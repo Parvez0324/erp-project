@@ -546,11 +546,8 @@
         </div>
         <div class="kan-reg-header-actions">
             <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
-            <button type="button" class="kan-reg-btn-draft" onclick="submitCustomerRegistration('draft')">
-                <i class="bi bi-bookmark"></i> Save as Draft
-            </button>
             <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
-                <i class="bi bi-plus-circle"></i> Save &amp; Create New
+                Save &amp; Create New
             </button>
             <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
                 <i class="bi bi-check-lg"></i> Save Customer
@@ -885,8 +882,8 @@
                                     <option value="Export under LUT">Export under LUT</option>
                                 </select>
                             </div>
-                            <div class="kan-field-group" style="justify-content: center;">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                            <div class="kan-field-group" style="justify-content: flex-end;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; height: 29px; margin: 0;">
                                     <input type="checkbox" name="tds_applicable" checked style="accent-color: #2563EB;"> TDS Applicable
                                 </label>
                             </div>
@@ -898,8 +895,8 @@
                                     <option value="1% - Individual Contractor">1% - Individual Contractor</option>
                                 </select>
                             </div>
-                            <div class="kan-field-group" style="justify-content: center;">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                            <div class="kan-field-group" style="justify-content: flex-end;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; height: 29px; margin: 0;">
                                     <input type="checkbox" name="tcs_applicable" style="accent-color: #2563EB;"> TCS Applicable
                                 </label>
                             </div>
@@ -956,24 +953,28 @@
                                     <option value="C - High Risk">C - High Risk</option>
                                 </select>
                             </div>
-                            <div class="kan-field-group" style="justify-content: center;">
-                                <label class="kan-switch-label">
-                                    <span class="kan-switch-wrap">
+                            <div class="kan-field-group" style="justify-content: flex-end;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; height: 29px;">
+                                    <span class="kan-label" style="margin: 0;">Credit Hold</span>
+                                    <label class="kan-switch-wrap">
                                         <input type="checkbox" name="credit_hold">
                                         <span class="kan-switch-slider"></span>
-                                    </span>
-                                    <span>Credit Hold</span>
-                                </label>
+                                    </label>
+                                </div>
                             </div>
-                            <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #F1F5F9;">
-                                <label class="kan-switch-label">
-                                    <span class="kan-switch-wrap">
+                            <div class="kan-field-group">
+                                <div style="display: flex; align-items: center; justify-content: space-between; height: 29px;">
+                                    <span class="kan-label" style="margin: 0; display: inline-flex; align-items: center; gap: 4px;">
+                                        Auto Credit Check <i class="bi bi-info-circle" style="font-size: 10px; color: #64748B;"></i>
+                                    </span>
+                                    <label class="kan-switch-wrap">
                                         <input type="checkbox" name="auto_credit_check" checked>
                                         <span class="kan-switch-slider"></span>
-                                    </span>
-                                    <span>Auto Credit Check <i class="bi bi-info-circle" style="font-size: 10px; color: #64748B;"></i></span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="kan-field-group">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; height: 29px; margin: 0;">
                                     <input type="checkbox" name="block_order_if_limit" checked style="accent-color: #2563EB;"> Block order if limit exceeded
                                 </label>
                             </div>
@@ -990,8 +991,8 @@
                                 <label class="kan-label">Default Discount (%)</label>
                                 <input type="number" class="kan-input" name="default_discount" value="0.00" step="0.01">
                             </div>
-                            <div class="kan-field-group" style="justify-content: center;">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                            <div class="kan-field-group" style="justify-content: flex-end;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; height: 29px; margin: 0;">
                                     <input type="checkbox" name="additional_discount_allowed" checked style="accent-color: #2563EB;"> Additional Discount Allowed
                                 </label>
                             </div>
@@ -1023,13 +1024,13 @@
                                     <option value="Percentage Completion">Percentage Completion</option>
                                 </select>
                             </div>
-                            <div class="kan-field-group" style="justify-content: center;">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                            <div class="kan-field-group">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; height: 29px; margin: 0;">
                                     <input type="checkbox" name="contract_required" checked style="accent-color: #2563EB;"> Contract Required
                                 </label>
                             </div>
-                            <div class="kan-field-group" style="justify-content: center;">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                            <div class="kan-field-group">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; height: 29px; margin: 0;">
                                     <input type="checkbox" name="po_mandatory" checked style="accent-color: #2563EB;"> PO Mandatory
                                 </label>
                             </div>
