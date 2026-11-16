@@ -891,7 +891,7 @@
                                     </div>
                                 </div>
                                 <div class="kan-form-row-h">
-                                    <label class="kan-label">PAN</label>
+                                    <label class="kan-label kan-label-compact">PAN</label>
                                     <div class="kan-control-wrap">
                                         <input type="text" class="kan-input" name="pan" value="AABCA1234F" maxlength="10">
                                     </div>
@@ -919,14 +919,14 @@
                             </div>
                             <div>
                                 <div class="kan-form-row-h">
-                                    <label class="kan-label">GSTIN</label>
+                                    <label class="kan-label kan-label-compact">GSTIN</label>
                                     <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input" name="gstin" id="inpGstin" value="27AABCA1234F1Z5" maxlength="15" style="padding-right: 24px;">
+                                        <input type="text" class="kan-input kan-input-with-icon-right" name="gstin" id="inpGstin" value="27AABCA1234F1Z5" maxlength="15" style="letter-spacing: 0.3px; font-weight: 500;">
                                         <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 11px;"></i>
                                     </div>
                                 </div>
                                 <div class="kan-form-row-h">
-                                    <label class="kan-label">TAN</label>
+                                    <label class="kan-label kan-label-compact">TAN</label>
                                     <div class="kan-control-wrap">
                                         <input type="text" class="kan-input" name="tan" value="MUMA12345B" maxlength="10">
                                     </div>
@@ -1185,8 +1185,8 @@
                         <div class="kan-field-group">
                             <label class="kan-label">Email <span class="req">*</span></label>
                             <div style="position: relative;">
-                                <input type="email" class="kan-input" id="cTabEmail" placeholder="rajiv.mehta@abctech.com" value="rajiv.mehta@abctech.com" style="padding-left: 26px;">
-                                <i class="bi bi-envelope" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                                <input type="email" class="kan-input kan-input-with-icon-left" id="cTabEmail" placeholder="rajiv.mehta@abctech.com" value="rajiv.mehta@abctech.com">
+                                <i class="bi bi-envelope" style="position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
                     </div>
@@ -1205,8 +1205,8 @@
                         <div class="kan-field-group">
                             <label class="kan-label">Phone</label>
                             <div style="position: relative;">
-                                <input type="text" class="kan-input" id="cTabPhone" placeholder="+91 22 4523 7800" value="+91 22 4523 7800" style="padding-left: 26px;">
-                                <i class="bi bi-telephone" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                                <input type="text" class="kan-input kan-input-with-icon-left" id="cTabPhone" placeholder="+91 22 4523 7800" value="+91 22 4523 7800">
+                                <i class="bi bi-telephone" style="position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
                     </div>
@@ -1225,8 +1225,8 @@
                         <div class="kan-field-group">
                             <label class="kan-label">Mobile <span class="req">*</span></label>
                             <div style="position: relative;">
-                                <input type="tel" class="kan-input" id="cTabMobile" placeholder="+91 98765 43210" value="+91 98765 43210" style="padding-left: 26px;">
-                                <i class="bi bi-phone" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                                <input type="tel" class="kan-input kan-input-with-icon-left" id="cTabMobile" placeholder="+91 98765 43210" value="+91 98765 43210">
+                                <i class="bi bi-phone" style="position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
                     </div>
@@ -1638,21 +1638,21 @@
                                 <div class="kan-form-row-h">
                                     <label class="kan-label">IFSC Code <span class="req">*</span></label>
                                     <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input" name="ifsc_code" id="inpIfscCode" value="HDFC0000234" style="padding-right: 24px;">
+                                        <input type="text" class="kan-input kan-input-with-icon-right" name="ifsc_code" id="inpIfscCode" value="HDFC0000234">
                                         <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 11px;"></i>
                                     </div>
                                 </div>
                                 <div class="kan-form-row-h">
                                     <label class="kan-label">IBAN</label>
                                     <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input" name="iban" id="inpIban" value="IN91HDFC000023450200078945621" style="padding-right: 24px;">
+                                        <input type="text" class="kan-input kan-input-with-icon-right" name="iban" id="inpIban" value="IN91HDFC000023450200078945621" style="font-size: 10px; font-family: monospace;">
                                         <i class="bi bi-box-arrow-up-right" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 10px; cursor: pointer;"></i>
                                     </div>
                                 </div>
                                 <div class="kan-form-row-h">
                                     <label class="kan-label">SWIFT / BIC Code</label>
                                     <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input" name="swift_code" id="inpSwiftCode" value="HDFCINBB" style="padding-right: 24px;">
+                                        <input type="text" class="kan-input kan-input-with-icon-right" name="swift_code" id="inpSwiftCode" value="HDFCINBB">
                                         <i class="bi bi-box-arrow-up-right" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 10px; cursor: pointer;"></i>
                                     </div>
                                 </div>
@@ -2169,7 +2169,7 @@
                             <div class="kan-form-row-h">
                                 <label class="kan-label">Parent Customer</label>
                                 <div class="kan-control-wrap" style="position: relative;">
-                                    <input type="text" class="kan-input" placeholder="Select Parent Customer" style="padding-right: 28px;">
+                                    <input type="text" class="kan-input kan-input-with-icon-right" placeholder="Select Parent Customer">
                                     <i class="bi bi-search" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                                 </div>
                             </div>
@@ -2263,7 +2263,7 @@
                         <div class="kan-form-row-h">
                             <label class="kan-label">Relationship Since</label>
                             <div class="kan-control-wrap" style="position: relative;">
-                                <input type="text" class="kan-input" value="01 Apr 2026" style="padding-left: 28px;">
+                                <input type="text" class="kan-input kan-input-with-icon-left" value="01 Apr 2026">
                                 <i class="bi bi-calendar3" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>

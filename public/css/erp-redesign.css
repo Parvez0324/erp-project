@@ -3688,6 +3688,94 @@ body.sidebar-collapsed .kan-collapse-icon {
   color: #D97706 !important;
 }
 
+/* Documents & Sub-tabs Banner Card */
+.kan-reg-banner-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+.kan-reg-banner-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.kan-reg-banner-avatar {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-reg-banner-name {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+}
+
+.kan-reg-banner-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 11px !important;
+  color: #64748B !important;
+  margin-top: 2px !important;
+}
+
+.kan-reg-banner-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+
+.kan-reg-metric-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 6px !important;
+  padding: 5px 12px !important;
+  min-width: 110px !important;
+}
+
+.kan-metric-icon {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 5px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-metric-label {
+  font-size: 9.5px !important;
+  color: #64748B !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  line-height: 1.1 !important;
+}
+
+.kan-metric-val {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  line-height: 1.2 !important;
+}
+
 /* 7 Tabs Bar Navigation */
 .kan-reg-tabs {
   background: #FFFFFF !important;
@@ -3871,6 +3959,18 @@ body.sidebar-collapsed .kan-collapse-icon {
   border-color: #2563EB !important;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
 }
+
+.kan-input-with-icon-left {
+  padding-left: 28px !important;
+}
+
+.kan-input-with-icon-right {
+  padding-right: 28px !important;
+}
+
+.kan-input-with-icon-left.kan-input-with-icon-right {
+  padding-left: 28px !important;
+  padding-right: 28px !important;
 }
 
 .kan-input.is-invalid,
@@ -4084,10 +4184,16 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-grid-2col-h .kan-form-row-h > .kan-label {
-  width: 115px !important;
-  min-width: 115px !important;
-  max-width: 120px !important;
+  width: 110px !important;
+  min-width: 110px !important;
+  max-width: 115px !important;
   font-size: 10.5px !important;
+}
+
+.kan-form-row-h > .kan-label.kan-label-compact {
+  width: 50px !important;
+  min-width: 50px !important;
+  max-width: 55px !important;
 }
 
 .kan-form-row-h > .kan-control-wrap {
@@ -4122,7 +4228,8 @@ body.sidebar-collapsed .kan-collapse-icon {
   background: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
   border-radius: 5px !important;
-  padding: 0 8px !important;
+  padding: 0 10px !important;
+  gap: 6px !important;
   font-size: 11px !important;
   color: #0F172A !important;
   display: flex !important;
