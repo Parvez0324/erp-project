@@ -26,12 +26,22 @@
             <!-- SECTION 1: CORE -->
             <li class="kan-nav-group-label">Core</li>
 
-            <!-- 1. Dashboard (Active) -->
-            <li class="kan-nav-item active">
+            @php
+                $isCustomer = request()->routeIs('customer*') || request()->is('contact/customer*');
+                $isSale = request()->is('sale*') || request()->is('quotation*') || $isCustomer;
+                $isHome = (request()->routeIs('home') || request()->is('home') || request()->is('/')) && !$isSale;
+            @endphp
+
+            <!-- 1. Dashboard -->
+            <li class="kan-nav-item {{ $isHome ? 'active' : '' }}">
                 <a href="{{ route('home') }}" class="kan-nav-link" title="Dashboard">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-grid-1x2-fill"></i></span>
                     <span class="kan-nav-text">Dashboard</span>
-                    <span class="kan-active-indicator"></span>
+                    @if($isHome)
+                        <span class="kan-active-indicator"></span>
+                    @else
+                        <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                    @endif
                 </a>
             </li>
 
@@ -44,14 +54,46 @@
                 </a>
             </li>
 
-            <!-- 3. Sales -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Sales">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-receipt-cutoff"></i></span>
+            <!-- 3. Sales (World-Class Expandable Submenu matching Reference Image) -->
+            <li class="kan-nav-item has-submenu {{ $isSale ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" title="Sales">
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-cart3"></i></span>
                     <span class="kan-nav-text">Sales</span>
-                    <span class="kan-nav-badge badge-red">12</span>
-                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                    <i class="bi {{ $isSale ? 'bi-chevron-down' : 'bi-chevron-right' }} kan-nav-arrow"></i>
                 </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('sale/sale') }}" class="kan-subnav-link {{ request()->is('sale/sale') && !$isCustomer ? 'active' : '' }}">
+                            Sales Dashboard
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('sale/sale') }}" class="kan-subnav-link">
+                            Sales Orders
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('quotation/quotation') }}" class="kan-subnav-link {{ request()->is('quotation*') ? 'active' : '' }}">
+                            Quotations
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('sale/sale') }}" class="kan-subnav-link">
+                            Invoices
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('sale/sale-return-create') }}" class="kan-subnav-link">
+                            Credit Notes
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ route('customer') }}" class="kan-subnav-link {{ $isCustomer ? 'active' : '' }}">
+                            @if($isCustomer)<span class="kan-subnav-dot"></span>@endif
+                            Customers
+                        </a>
+                    </li>
+                </ul>
             </li>
 
             <!-- 4. Purchase -->
@@ -176,5 +218,26 @@
             }
         });
     }
+
+    // Submenu click toggle
+    document.querySelectorAll('.kan-submenu-toggle').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            var parent = this.closest('.kan-nav-item');
+            if (parent) {
+                parent.classList.toggle('open');
+                var arrow = parent.querySelector('.kan-nav-arrow');
+                if (arrow) {
+                    if (parent.classList.contains('open')) {
+                        arrow.classList.remove('bi-chevron-right');
+                        arrow.classList.add('bi-chevron-down');
+                    } else {
+                        arrow.classList.remove('bi-chevron-down');
+                        arrow.classList.add('bi-chevron-right');
+                    }
+                }
+            }
+        });
+    });
 })();
 </script>
