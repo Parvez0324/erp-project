@@ -2198,6 +2198,11 @@ body.sidebar-collapsed .kan-collapse-icon {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
 }
 
+.kan-customer-container.kan-view-hidden,
+#customerListView.kan-view-hidden {
+  display: none !important;
+}
+
 /* Page Header */
 .kan-cust-header {
   display: flex !important;
@@ -2332,20 +2337,20 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-cust-metric-icon {
-  width: 36px !important;
-  height: 36px !important;
+  width: 44px !important;
+  height: 44px !important;
   border-radius: 50% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 15px !important;
+  font-size: 18px !important;
   flex-shrink: 0 !important;
 }
 
-.kan-icon-blue   { background: #EFF6FF !important; color: #2563EB !important; }
-.kan-icon-green  { background: #ECFDF5 !important; color: #059669 !important; }
-.kan-icon-purple { background: #FAF5FF !important; color: #7C3AED !important; }
-.kan-icon-orange { background: #FFF7ED !important; color: #EA580C !important; }
+.kan-icon-blue   { background: #2563EB !important; color: #FFFFFF !important; }
+.kan-icon-green  { background: #10B981 !important; color: #FFFFFF !important; }
+.kan-icon-purple { background: #8B5CF6 !important; color: #FFFFFF !important; }
+.kan-icon-orange { background: #F97316 !important; color: #FFFFFF !important; }
 
 .kan-cust-metric-info {
   display: flex !important;
@@ -2555,13 +2560,20 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-cust-table-wrap,
 .kan-cust-table-card .kan-table-responsive {
   width: 100% !important;
-  overflow-x: auto !important;
+  overflow-x: hidden !important;
   overflow-y: visible !important;
   display: block !important;
   flex: none !important;
   max-height: none !important;
   padding: 0 !important;
   margin: 0 !important;
+}
+
+@media (max-width: 1100px) {
+  .kan-cust-table-wrap,
+  .kan-cust-table-card .kan-table-responsive {
+    overflow-x: auto !important;
+  }
 }
 
 .kan-cust-table {
@@ -3390,16 +3402,18 @@ body.sidebar-collapsed .kan-collapse-icon {
 /* ==========================================================================
    KAN ERP: CUSTOMER REGISTRATION SINGLE-PAGE VIEW (Pixel-Perfect 7-Tab SaaS)
    ========================================================================== */
-.kan-cust-reg-container {
-  display: none;
-  padding: 14px 20px 24px 20px !important;
+.kan-cust-reg-container,
+#customerFormView {
+  display: none !important;
+  padding: 16px 22px 30px 22px !important;
   background: #F8FAFC !important;
   min-height: 100vh !important;
   box-sizing: border-box !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
 }
 
-.kan-cust-reg-container.active {
+.kan-cust-reg-container.active,
+#customerFormView.active {
   display: block !important;
 }
 
@@ -3815,17 +3829,29 @@ body.sidebar-collapsed .kan-collapse-icon {
 
 .kan-input,
 .kan-select-control {
-  height: 32px !important;
+  height: 34px !important;
   border: 1px solid #CBD5E1 !important;
   border-radius: 6px !important;
-  padding: 0 10px !important;
+  padding: 0 11px !important;
   font-size: 11.5px !important;
   color: #0F172A !important;
-  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   outline: none !important;
   box-sizing: border-box !important;
   transition: all 0.15s ease !important;
   width: 100% !important;
+}
+
+.kan-select-control {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 12px !important;
+  padding-right: 28px !important;
+  cursor: pointer !important;
 }
 
 .kan-input:focus,

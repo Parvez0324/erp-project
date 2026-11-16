@@ -1,31 +1,20 @@
-<!-- KAN ERP REDESIGNED SIDEBAR (World-Class Catchy Enterprise Design, Zero Scroll, Bottom Collapse) -->
+<!-- KAN ERP REDESIGNED SIDEBAR (Exact Match to Reference Mockup Image) -->
 <nav id="sidebar" class="kan-sidebar">
-    <!-- Brand / Official KAN Logo from ats.kaninfos.com -->
+    <!-- Brand / Official KAN ERP Logo (Matching Image 1) -->
     <div class="kan-sidebar-header">
         <a href="{{ route('home') }}" class="kan-sidebar-brand" title="KAN ERP">
-            <img src="{{ asset('public/images/kan-logo-white.png') }}" onerror="this.onerror=null; this.src='https://ats.kaninfos.com/images/logo-white.png';" alt="KAN ERP" class="kan-brand-logo-img">
-            <span class="kan-brand-tag">ERP</span>
+            <div class="kan-brand-logo-icon" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; background: #2563EB; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 5V19M6 12L15 5M9.5 12L16.5 19" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="kan-brand-title" style="font-size: 17px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.5px;">KAN ERP</span>
         </a>
     </div>
 
-    <!-- Quick Workspace / Company Status Card -->
-    <div class="kan-sidebar-ws-card" title="Active Organization">
-        <div class="kan-ws-indicator">
-            <span class="kan-ws-pulse"></span>
-        </div>
-        <div class="kan-ws-info">
-            <span class="kan-ws-name">KAN Industries</span>
-            <span class="kan-ws-role">HQ &bull; Mumbai</span>
-        </div>
-        <i class="bi bi-chevron-expand kan-ws-chevron"></i>
-    </div>
-
-    <!-- Navigation List (Grouped by Suites, Useful Badges, Zero Scroll) -->
+    <!-- Navigation List (Exact Match to Image 1: Zero Section Labels, Zero Badges) -->
     <div class="kan-sidebar-menu">
         <ul class="kan-nav">
-            <!-- SECTION 1: CORE -->
-            <li class="kan-nav-group-label">Core</li>
-
             @php
                 $isCustomer = request()->routeIs('customer*') || request()->is('contact/customer*');
                 $isSale = request()->is('sale*') || request()->is('quotation*') || $isCustomer;
@@ -35,13 +24,9 @@
             <!-- 1. Dashboard -->
             <li class="kan-nav-item {{ $isHome ? 'active' : '' }}">
                 <a href="{{ route('home') }}" class="kan-nav-link" title="Dashboard">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-grid-1x2-fill"></i></span>
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-speedometer2"></i></span>
                     <span class="kan-nav-text">Dashboard</span>
-                    @if($isHome)
-                        <span class="kan-active-indicator"></span>
-                    @else
-                        <i class="bi bi-chevron-right kan-nav-arrow"></i>
-                    @endif
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
             </li>
 
@@ -54,14 +39,14 @@
                 </a>
             </li>
 
-            <!-- 3. Sales (World-Class Expandable Submenu matching Reference Image) -->
+            <!-- 3. Sales (Active & Expanded matching Image 1) -->
             <li class="kan-nav-item has-submenu {{ $isSale ? 'active open' : '' }}">
                 <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Sales">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-cart3"></i></span>
                     <span class="kan-nav-text">Sales</span>
-                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                    <i class="bi bi-chevron-down kan-nav-arrow" style="color: #FFFFFF;"></i>
                 </a>
-                <ul class="kan-nav-submenu">
+                <ul class="kan-nav-submenu" style="{{ $isSale ? 'display: block;' : '' }}">
                     <li class="kan-subnav-item">
                         <a href="{{ url('sale/sale') }}" class="kan-subnav-link {{ request()->is('sale/sale') && !$isCustomer ? 'active' : '' }}">
                             <span class="kan-subnav-bullet"></span>
@@ -104,22 +89,17 @@
             <!-- 4. Purchase -->
             <li class="kan-nav-item">
                 <a href="javascript:void(0)" class="kan-nav-link" title="Purchase">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-cart3"></i></span>
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-bag-check"></i></span>
                     <span class="kan-nav-text">Purchase</span>
-                    <span class="kan-nav-badge badge-blue">8</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
             </li>
-
-            <!-- SECTION 2: OPERATIONS -->
-            <li class="kan-nav-group-label">Operations</li>
 
             <!-- 5. Inventory -->
             <li class="kan-nav-item">
                 <a href="javascript:void(0)" class="kan-nav-link" title="Inventory">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-box-seam"></i></span>
                     <span class="kan-nav-text">Inventory</span>
-                    <span class="kan-nav-badge badge-amber">6</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
             </li>
@@ -133,28 +113,7 @@
                 </a>
             </li>
 
-            <!-- 7. Manufacturing -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Manufacturing">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-gear-wide-connected"></i></span>
-                    <span class="kan-nav-text">Manufacturing</span>
-                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
-                </a>
-            </li>
-
-            <!-- 8. Projects -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Projects">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-kanban"></i></span>
-                    <span class="kan-nav-text">Projects</span>
-                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
-                </a>
-            </li>
-
-            <!-- SECTION 3: MANAGEMENT -->
-            <li class="kan-nav-group-label">Management</li>
-
-            <!-- 9. HR & Payroll -->
+            <!-- 7. HR & Payroll -->
             <li class="kan-nav-item">
                 <a href="javascript:void(0)" class="kan-nav-link" title="HR & Payroll">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-people-fill"></i></span>
@@ -163,68 +122,48 @@
                 </a>
             </li>
 
-            <!-- 10. Reports -->
+            <!-- 8. Projects -->
+            <li class="kan-nav-item">
+                <a href="javascript:void(0)" class="kan-nav-link" title="Projects">
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-briefcase-fill"></i></span>
+                    <span class="kan-nav-text">Projects</span>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                </a>
+            </li>
+
+            <!-- 9. Reports -->
             <li class="kan-nav-item">
                 <a href="javascript:void(0)" class="kan-nav-link" title="Reports">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-bar-chart-line-fill"></i></span>
                     <span class="kan-nav-text">Reports</span>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
             </li>
 
-            <!-- 11. Integrations -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Integrations">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-plugin"></i></span>
-                    <span class="kan-nav-text">Integrations</span>
-                </a>
-            </li>
-
-            <!-- 12. Settings -->
+            <!-- 10. Settings -->
             <li class="kan-nav-item">
                 <a href="javascript:void(0)" class="kan-nav-link" title="Settings">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-sliders2"></i></span>
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-gear-fill"></i></span>
                     <span class="kan-nav-text">Settings</span>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
             </li>
         </ul>
     </div>
 
-    <!-- Sidebar Bottom Area: Upgrade Card + Collapse Toggle -->
+    <!-- Sidebar Bottom: Upgrade Card (Matching Image 1) -->
     <div class="kan-sidebar-bottom">
         <div class="kan-upgrade-card">
-            <div class="kan-upgrade-crown">👑</div>
-            <div class="kan-upgrade-title">Upgrade to<br>Premium Plan</div>
-            <div class="kan-upgrade-desc">Unlock advanced features &amp; higher limits.</div>
-            <a href="javascript:void(0)" class="kan-upgrade-btn">Upgrade Now &rarr;</a>
-        </div>
-
-        <div class="kan-collapse-trigger" id="sidebarCollapseTrigger" title="Collapse Sidebar">
-            <i class="bi bi-chevron-bar-left kan-collapse-icon" id="collapseIcon"></i>
-            <span class="kan-collapse-label">Collapse</span>
+            <div class="kan-upgrade-crown" style="font-size: 20px; color: #F59E0B; margin-bottom: 4px;">👑</div>
+            <div class="kan-upgrade-title" style="font-size: 12px; font-weight: 700; color: #FFFFFF; line-height: 1.3;">Upgrade to<br>Premium Plan</div>
+            <a href="javascript:void(0)" class="kan-upgrade-btn" style="display: inline-block; margin-top: 8px; background: #2563EB; color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 6px; text-decoration: none; text-align: center;">Upgrade Now &rarr;</a>
         </div>
     </div>
 </nav>
 
 <script>
 (function() {
-    // Restore sidebar collapsed state
-    if (localStorage.getItem('kan_sidebar_collapsed') === '1') {
-        document.body.classList.add('sidebar-collapsed');
-    }
-
-    var trigger = document.getElementById('sidebarCollapseTrigger');
-    if (trigger) {
-        trigger.addEventListener('click', function() {
-            document.body.classList.toggle('sidebar-collapsed');
-            if (document.body.classList.contains('sidebar-collapsed')) {
-                localStorage.setItem('kan_sidebar_collapsed', '1');
-            } else {
-                localStorage.setItem('kan_sidebar_collapsed', '0');
-            }
-        });
-    }
-
-    // Global Submenu click toggle (Only fires once per click)
+    // Global Submenu click toggle
     window.toggleKanSubmenu = function(el, e) {
         if (e) {
             e.preventDefault();
@@ -233,6 +172,17 @@
         var parent = el.closest('.kan-nav-item');
         if (parent) {
             parent.classList.toggle('open');
+            var submenu = parent.querySelector('.kan-nav-submenu');
+            var arrow = parent.querySelector('.kan-nav-arrow');
+            if (submenu) {
+                if (parent.classList.contains('open')) {
+                    submenu.style.display = 'block';
+                    if (arrow) arrow.className = 'bi bi-chevron-down kan-nav-arrow';
+                } else {
+                    submenu.style.display = 'none';
+                    if (arrow) arrow.className = 'bi bi-chevron-right kan-nav-arrow';
+                }
+            }
         }
     };
 })();

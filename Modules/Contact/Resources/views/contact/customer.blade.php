@@ -96,12 +96,7 @@
         <div class="kan-cust-metric-card">
             <div class="kan-cust-metric-top">
                 <div class="kan-cust-metric-icon kan-icon-purple">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
+                    <i class="bi bi-people-fill" style="color: #FFFFFF; font-size: 19px;"></i>
                 </div>
                 <div class="kan-cust-metric-info">
                     <span class="kan-cust-metric-label">Active Customers</span>
@@ -528,7 +523,7 @@
 <!-- ==========================================================================
      6. FULL SINGLE-PAGE CUSTOMER REGISTRATION VIEW (7 Tabs Enterprise SaaS)
      ========================================================================== -->
-<div id="customerFormView" class="kan-cust-reg-container">
+<div id="customerFormView" class="kan-cust-reg-container" style="display: none !important;">
     <!-- Form Header & Actions -->
     <div class="kan-reg-header">
         <div class="kan-reg-header-left">
@@ -1997,57 +1992,73 @@ function openCustomerForm(mode, data) {
     var formView = document.getElementById('customerFormView');
     if (!listView || !formView) return;
 
-    clearFormErrors();
-    var form = document.getElementById('kanCustomerForm');
-    if (form) form.reset();
+    // STEP 1: IMMEDIATELY HIDE LIST VIEW & SHOW REGISTRATION SINGLE-PAGE VIEW
+    listView.classList.add('kan-view-hidden');
+    listView.style.setProperty('display', 'none', 'important');
 
-    if (mode === 'edit' && data) {
-        // Edit Mode
-        document.getElementById('formHeaderTitle').innerText = 'Edit Customer';
-        document.getElementById('formHeaderSubtitle').innerText = 'Update customer profile, commercial parameters, contacts, and compliance details.';
-        document.getElementById('formEditRowCode').value = data.code || '';
-        document.getElementById('saveCustBtn').innerHTML = '<i class="bi bi-check-lg"></i> Update Customer';
-
-        // Pre-fill inputs
-        document.getElementById('inpCustCode').value = data.code || '';
-        document.getElementById('inpCustName').value = data.name || '';
-        document.getElementById('inpTradeName').value = data.name || '';
-        document.getElementById('inpCustGroup').value = data.group || 'Corporate';
-        document.getElementById('inpContactPerson').value = data.contact || data.name || '';
-        document.getElementById('inpMobile').value = data.phone ? data.phone.replace(/[^0-9]/g, '').slice(-10) : '';
-        document.getElementById('inpEmail').value = data.email || '';
-        if (document.getElementById('inpGstin')) document.getElementById('inpGstin').value = data.gstin || '';
-        if (document.getElementById('inpStatusSelect')) document.getElementById('inpStatusSelect').value = data.status || 'Active';
-
-        // Pre-fill Top Summary Banner
-        document.getElementById('regBannerName').innerText = data.name || 'Customer Profile';
-        document.getElementById('regBannerCode').innerText = data.code || '';
-        document.getElementById('regBannerGroup').innerText = data.group || 'Corporate';
-        var statusClass = (data.status === 'Active') ? 'active' : (data.status === 'Draft' ? 'draft' : '');
-        document.getElementById('regBannerStatus').className = 'kan-badge-pill ' + statusClass;
-        document.getElementById('regBannerStatus').innerHTML = '<span class="kan-status-dot"></span> ' + (data.status || 'Active');
-    } else {
-        // Create Mode
-        document.getElementById('formHeaderTitle').innerText = 'Customer Registration';
-        document.getElementById('formHeaderSubtitle').innerText = 'Create and manage customer master with complete business, credit, contact, and compliance details.';
-        document.getElementById('formEditRowCode').value = '';
-        document.getElementById('saveCustBtn').innerHTML = '<i class="bi bi-check-lg"></i> Save Customer';
-
-        var autoCode = 'CUST-' + Math.floor(100000 + Math.random() * 900000);
-        document.getElementById('inpCustCode').value = autoCode;
-        document.getElementById('regBannerCode').innerText = autoCode;
-        document.getElementById('regBannerName').innerText = 'New Customer';
-        document.getElementById('regBannerGroup').innerText = 'Corporate';
-        document.getElementById('regBannerStatus').className = 'kan-badge-pill active';
-        document.getElementById('regBannerStatus').innerHTML = '<span class="kan-status-dot"></span> Active';
-    }
-
-    // Default to Tab 1
-    switchRegTab('tab-cust-details');
-
-    listView.style.display = 'none';
     formView.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    formView.style.setProperty('display', 'block', 'important');
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
+    // STEP 2: SAFELY INITIALIZE FORM FIELDS & TABS
+    try {
+        clearFormErrors();
+        var form = document.getElementById('kanCustomerForm');
+        if (form) form.reset();
+
+        if (mode === 'edit' && data) {
+            // Edit Mode
+            if (document.getElementById('formHeaderTitle')) document.getElementById('formHeaderTitle').innerText = 'Edit Customer';
+            if (document.getElementById('formHeaderSubtitle')) document.getElementById('formHeaderSubtitle').innerText = 'Update customer profile, commercial parameters, contacts, and compliance details.';
+            if (document.getElementById('formEditRowCode')) document.getElementById('formEditRowCode').value = data.code || '';
+            if (document.getElementById('saveCustBtn')) document.getElementById('saveCustBtn').innerHTML = '<i class="bi bi-check-lg"></i> Update Customer';
+
+            // Pre-fill inputs
+            if (document.getElementById('inpCustCode')) document.getElementById('inpCustCode').value = data.code || '';
+            if (document.getElementById('inpCustName')) document.getElementById('inpCustName').value = data.name || '';
+            if (document.getElementById('inpTradeName')) document.getElementById('inpTradeName').value = data.name || '';
+            if (document.getElementById('inpCustGroup')) document.getElementById('inpCustGroup').value = data.group || 'Corporate';
+            if (document.getElementById('inpContactPerson')) document.getElementById('inpContactPerson').value = data.contact || data.name || '';
+            if (document.getElementById('inpMobile')) document.getElementById('inpMobile').value = data.phone ? data.phone.replace(/[^0-9]/g, '').slice(-10) : '';
+            if (document.getElementById('inpEmail')) document.getElementById('inpEmail').value = data.email || '';
+            if (document.getElementById('inpGstin')) document.getElementById('inpGstin').value = data.gstin || '';
+            if (document.getElementById('inpStatusSelect')) document.getElementById('inpStatusSelect').value = data.status || 'Active';
+
+            // Pre-fill Top Summary Banner
+            if (document.getElementById('regBannerName')) document.getElementById('regBannerName').innerText = data.name || 'Customer Profile';
+            if (document.getElementById('regBannerCode')) document.getElementById('regBannerCode').innerText = data.code || '';
+            if (document.getElementById('regBannerGroup')) document.getElementById('regBannerGroup').innerText = data.group || 'Corporate';
+            var statusClass = (data.status === 'Active') ? 'active' : (data.status === 'Draft' ? 'draft' : '');
+            if (document.getElementById('regBannerStatus')) {
+                document.getElementById('regBannerStatus').className = 'kan-badge-pill ' + statusClass;
+                document.getElementById('regBannerStatus').innerHTML = '<span class="kan-status-dot"></span> ' + (data.status || 'Active');
+            }
+        } else {
+            // Create Mode
+            if (document.getElementById('formHeaderTitle')) document.getElementById('formHeaderTitle').innerText = 'Customer Registration';
+            if (document.getElementById('formHeaderSubtitle')) document.getElementById('formHeaderSubtitle').innerText = 'Create and manage customer master with complete business, credit, contact, and compliance details.';
+            if (document.getElementById('formEditRowCode')) document.getElementById('formEditRowCode').value = '';
+            if (document.getElementById('saveCustBtn')) document.getElementById('saveCustBtn').innerHTML = '<i class="bi bi-check-lg"></i> Save Customer';
+
+            var autoCode = 'CUST-' + Math.floor(100000 + Math.random() * 900000);
+            if (document.getElementById('inpCustCode')) document.getElementById('inpCustCode').value = autoCode;
+            if (document.getElementById('regBannerCode')) document.getElementById('regBannerCode').innerText = autoCode;
+            if (document.getElementById('regBannerName')) document.getElementById('regBannerName').innerText = 'New Customer';
+            if (document.getElementById('regBannerGroup')) document.getElementById('regBannerGroup').innerText = 'Corporate';
+            if (document.getElementById('regBannerStatus')) {
+                document.getElementById('regBannerStatus').className = 'kan-badge-pill active';
+                document.getElementById('regBannerStatus').innerHTML = '<span class="kan-status-dot"></span> Active';
+            }
+        }
+
+        // Default to Tab 1
+        switchRegTab('tab-cust-details');
+    } catch(err) {
+        console.warn('Form initialization warning:', err);
+    }
 }
 
 function closeCustomerForm() {
@@ -2055,21 +2066,38 @@ function closeCustomerForm() {
     var formView = document.getElementById('customerFormView');
     if (!listView || !formView) return;
 
+    // HIDE Customer Registration Form View
     formView.classList.remove('active');
-    listView.style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    formView.style.setProperty('display', 'none', 'important');
+
+    // SHOW Customer List View COMPLETELY
+    listView.classList.remove('kan-view-hidden');
+    listView.style.setProperty('display', 'block', 'important');
+
+    // Instant scroll to top
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
 }
 
 // 7 Tabs Switcher
 function switchRegTab(tabId) {
-    document.querySelectorAll('.kan-reg-tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.kan-reg-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.kan-reg-tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+    document.querySelectorAll('.kan-reg-pane').forEach(function(p) {
+        p.classList.remove('active');
+        p.style.setProperty('display', 'none', 'important');
+    });
 
-    var targetBtn = document.querySelector(`.kan-reg-tab-btn[onclick*="${tabId}"]`);
+    var targetBtn = document.querySelector('.kan-reg-tab-btn[onclick*="' + tabId + '"]');
     if (targetBtn) targetBtn.classList.add('active');
 
     var pane = document.getElementById(tabId);
-    if (pane) pane.classList.add('active');
+    if (pane) {
+        pane.classList.add('active');
+        pane.style.setProperty('display', 'block', 'important');
+    }
 }
 
 // ==========================================================================
