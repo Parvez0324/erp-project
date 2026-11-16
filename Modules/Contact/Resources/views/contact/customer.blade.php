@@ -546,60 +546,15 @@
         </div>
         <div class="kan-reg-header-actions">
             <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+            <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
+                <i class="bi bi-file-earmark-arrow-down" style="margin-right: 4px;"></i> Save as Draft
+            </button>
             <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
                 Save &amp; Create New
             </button>
             <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
                 <i class="bi bi-check-lg"></i> Save Customer
             </button>
-        </div>
-    </div>
-
-    <!-- Top Summary Banner -->
-    <div class="kan-cust-reg-banner">
-        <div class="kan-banner-left">
-            <div class="kan-banner-avatar" id="regBannerAvatar">
-                <i class="bi bi-building"></i>
-            </div>
-            <div>
-                <h2 class="kan-banner-name" id="regBannerName">ABC Technologies Pvt. Ltd.</h2>
-                <div class="kan-banner-meta" id="regBannerMeta">
-                    <span id="regBannerCode" style="font-family: monospace; font-weight: 600;">CUST-000125</span>
-                    <span>•</span>
-                    <span id="regBannerGroup">Corporate</span>
-                    <span>•</span>
-                    <span id="regBannerIndustry">IT Services</span>
-                </div>
-            </div>
-        </div>
-        <div class="kan-banner-right">
-            <div class="kan-banner-stat">
-                <div class="kan-banner-stat-icon"><i class="bi bi-wallet2"></i></div>
-                <div>
-                    <div class="kan-banner-stat-label">Credit Limit</div>
-                    <div class="kan-banner-stat-value" id="regBannerCredit">₹ 1,00,00,000</div>
-                </div>
-            </div>
-            <div class="kan-banner-stat">
-                <div class="kan-banner-stat-icon"><i class="bi bi-calendar-check"></i></div>
-                <div>
-                    <div class="kan-banner-stat-label">Payment Terms</div>
-                    <div class="kan-banner-stat-value" id="regBannerTerms">Net 30 Days</div>
-                </div>
-            </div>
-            <div class="kan-banner-stat">
-                <div class="kan-banner-stat-icon"><i class="bi bi-currency-exchange"></i></div>
-                <div>
-                    <div class="kan-banner-stat-label">Currency</div>
-                    <div class="kan-banner-stat-value">INR</div>
-                </div>
-            </div>
-            <div class="kan-banner-stat">
-                <div>
-                    <div class="kan-banner-stat-label">Status</div>
-                    <div id="regBannerStatus" class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -645,73 +600,82 @@
                             <h4 class="kan-card-title"><i class="bi bi-building"></i> Basic Information</h4>
                             <span style="font-size: 10px; color: #64748B;">Core identification</span>
                         </div>
-                        <div class="kan-fields-grid-2">
-                            <div class="kan-field-group">
+                        <div>
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Customer Code</label>
-                                <input type="text" class="kan-input" name="contact_id" id="inpCustCode" value="CUST-000125" readonly style="background: #F8FAFC; font-family: monospace; font-weight: 600;">
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="contact_id" id="inpCustCode" value="CUST-000125" readonly style="background: #F8FAFC; font-family: monospace; font-weight: 600;">
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
-                                <label class="kan-label">Customer / Company Name <span class="req">*</span></label>
-                                <input type="text" class="kan-input" name="name" id="inpCustName" placeholder="e.g. ABC Technologies Pvt. Ltd." required>
-                                <span class="kan-field-error" id="inpCustNameError"></span>
+                            <div class="kan-form-row-h">
+                                <label class="kan-label">Company Name <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="name" id="inpCustName" placeholder="e.g. ABC Technologies Pvt. Ltd." required>
+                                    <span class="kan-field-error" id="inpCustNameError"></span>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Trade Name / Brand</label>
-                                <input type="text" class="kan-input" name="trade_name" id="inpTradeName" placeholder="e.g. ABC Tech">
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="trade_name" id="inpTradeName" placeholder="e.g. ABC Tech">
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Customer Group <span class="req">*</span></label>
-                                <select class="kan-select-control" name="customer_group" id="inpCustGroup" required>
-                                    <option value="">Select Customer Group</option>
-                                    <option value="Corporate" selected>Corporate</option>
-                                    <option value="Retail">Retail</option>
-                                    <option value="Distribution">Distribution</option>
-                                    <option value="Services">Services</option>
-                                </select>
-                                <span class="kan-field-error" id="inpCustGroupError"></span>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="customer_group" id="inpCustGroup" required>
+                                        <option value="">Select Customer Group</option>
+                                        <option value="Corporate" selected>Corporate</option>
+                                        <option value="Retail">Retail</option>
+                                        <option value="Distribution">Distribution</option>
+                                        <option value="Services">Services</option>
+                                    </select>
+                                    <span class="kan-field-error" id="inpCustGroupError"></span>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Customer Category</label>
-                                <select class="kan-select-control" name="customer_category" id="inpCustCategory">
-                                    <option value="Enterprise" selected>Enterprise</option>
-                                    <option value="SME">SME</option>
-                                    <option value="Individual">Individual</option>
-                                </select>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="customer_category" id="inpCustCategory">
+                                        <option value="Enterprise" selected>Enterprise</option>
+                                        <option value="SME">SME</option>
+                                        <option value="Individual">Individual</option>
+                                    </select>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Industry</label>
-                                <select class="kan-select-control" name="industry" id="inpIndustry">
-                                    <option value="IT Services" selected>IT Services</option>
-                                    <option value="Manufacturing">Manufacturing</option>
-                                    <option value="Retail & FMCG">Retail &amp; FMCG</option>
-                                    <option value="Wholesale">Wholesale</option>
-                                    <option value="Healthcare">Healthcare</option>
-                                    <option value="Financial Services">Financial Services</option>
-                                </select>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="industry" id="inpIndustry">
+                                        <option value="IT Services" selected>IT Services</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Retail & FMCG">Retail &amp; FMCG</option>
+                                        <option value="Wholesale">Wholesale</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Financial Services">Financial Services</option>
+                                    </select>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Business Type</label>
-                                <select class="kan-select-control" name="business_type">
-                                    <option value="Private Limited" selected>Private Limited (Pvt Ltd)</option>
-                                    <option value="Public Limited">Public Limited</option>
-                                    <option value="Partnership">Partnership</option>
-                                    <option value="Proprietorship">Proprietorship</option>
-                                </select>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="business_type">
+                                        <option value="Private Limited" selected>Private Limited (Pvt Ltd)</option>
+                                        <option value="Public Limited">Public Limited</option>
+                                        <option value="Partnership">Partnership</option>
+                                        <option value="Proprietorship">Proprietorship</option>
+                                    </select>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Customer Status</label>
-                                <select class="kan-select-control" name="status_select" id="inpStatusSelect">
-                                    <option value="Active" selected>Active</option>
-                                    <option value="On Hold">On Hold</option>
-                                    <option value="Inactive">Inactive</option>
-                                </select>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="status_select" id="inpStatusSelect">
+                                        <option value="Active" selected>Active</option>
+                                        <option value="On Hold">On Hold</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -724,46 +688,44 @@
                             <h4 class="kan-card-title"><i class="bi bi-person-lines-fill"></i> Primary Contact Person</h4>
                             <span style="font-size: 10px; color: #64748B;">Key point of contact</span>
                         </div>
-                        <div class="kan-fields-grid-2">
-                            <div class="kan-field-group">
-                                <label class="kan-label">Contact Person Name <span class="req">*</span></label>
-                                <input type="text" class="kan-input" name="contact_person" id="inpContactPerson" placeholder="e.g. Rajiv Mehta" required>
-                                <span class="kan-field-error" id="inpContactPersonError"></span>
+                        <div>
+                            <div class="kan-form-row-h">
+                                <label class="kan-label">Contact Person <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="contact_person" id="inpContactPerson" placeholder="e.g. Rajiv Mehta" required>
+                                    <span class="kan-field-error" id="inpContactPersonError"></span>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Designation</label>
-                                <input type="text" class="kan-input" name="contact_designation" placeholder="e.g. IT Head / Director">
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="contact_designation" placeholder="e.g. IT Head / Director">
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
-                                <label class="kan-label">Mobile Number <span class="req">*</span> (10 Digits)</label>
-                                <input type="tel" class="kan-input" name="mobile" id="inpMobile" placeholder="e.g. 9876543210" maxlength="15" required>
-                                <span class="kan-field-error" id="inpMobileError"></span>
+                            <div class="kan-form-row-h">
+                                <label class="kan-label">Mobile Number <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <input type="tel" class="kan-input" name="mobile" id="inpMobile" placeholder="e.g. 9876543210" maxlength="15" required>
+                                    <span class="kan-field-error" id="inpMobileError"></span>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Email Address <span class="req">*</span></label>
-                                <input type="email" class="kan-input" name="email" id="inpEmail" placeholder="e.g. rajiv.mehta@abctech.com" required>
-                                <span class="kan-field-error" id="inpEmailError"></span>
+                                <div class="kan-control-wrap">
+                                    <input type="email" class="kan-input" name="email" id="inpEmail" placeholder="e.g. rajiv.mehta@abctech.com" required>
+                                    <span class="kan-field-error" id="inpEmailError"></span>
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Alternate Phone</label>
-                                <input type="text" class="kan-input" name="alternate_phone" placeholder="e.g. +91 22 4523 7800">
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="alternate_phone" placeholder="e.g. +91 22 4523 7800">
+                                </div>
                             </div>
-
-                            <div class="kan-field-group">
+                            <div class="kan-form-row-h">
                                 <label class="kan-label">Company Website</label>
-                                <input type="url" class="kan-input" name="website" placeholder="e.g. https://www.abctech.com">
-                            </div>
-
-                            <div class="kan-field-group col-span-2">
-                                <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;">
-                                    <div style="display: flex; align-items: center; gap: 8px;">
-                                        <i class="bi bi-info-circle-fill" style="color: #2563EB; font-size: 15px;"></i>
-                                        <span style="font-size: 10.5px; color: #1E40AF; font-weight: 500;">User accounts &amp; portal logins are managed separately in the dedicated User Management module.</span>
-                                    </div>
+                                <div class="kan-control-wrap">
+                                    <input type="url" class="kan-input" name="website" placeholder="e.g. https://www.abctech.com">
                                 </div>
                             </div>
                         </div>
@@ -774,6 +736,54 @@
 
         <!-- TAB 2: Commercial & Credit (Directly matching media_1794825639166_fc4f997e.jpg) -->
         <div class="kan-reg-pane" id="tab-commercial-credit">
+            <!-- Top Summary Banner (Matching media_1794825639166_fc4f997e.jpg) -->
+            <div class="kan-cust-reg-banner" style="margin-bottom: 14px;">
+                <div class="kan-banner-left">
+                    <div class="kan-banner-avatar" id="regBannerAvatar">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div>
+                        <h2 class="kan-banner-name" id="regBannerName">ABC Technologies Pvt. Ltd.</h2>
+                        <div class="kan-banner-meta" id="regBannerMeta">
+                            <span id="regBannerCode" style="font-family: monospace; font-weight: 600;">CUST-000125</span>
+                            <span>•</span>
+                            <span id="regBannerGroup">Corporate</span>
+                            <span>•</span>
+                            <span id="regBannerIndustry">IT Services</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="kan-banner-right">
+                    <div class="kan-banner-stat">
+                        <div class="kan-banner-stat-icon"><i class="bi bi-wallet2"></i></div>
+                        <div>
+                            <div class="kan-banner-stat-label">Credit Limit</div>
+                            <div class="kan-banner-stat-value" id="regBannerCredit">₹ 1,00,00,000</div>
+                        </div>
+                    </div>
+                    <div class="kan-banner-stat">
+                        <div class="kan-banner-stat-icon"><i class="bi bi-calendar-check"></i></div>
+                        <div>
+                            <div class="kan-banner-stat-label">Payment Terms</div>
+                            <div class="kan-banner-stat-value" id="regBannerTerms">Net 30 Days</div>
+                        </div>
+                    </div>
+                    <div class="kan-banner-stat">
+                        <div class="kan-banner-stat-icon"><i class="bi bi-currency-exchange"></i></div>
+                        <div>
+                            <div class="kan-banner-stat-label">Currency</div>
+                            <div class="kan-banner-stat-value">INR</div>
+                        </div>
+                    </div>
+                    <div class="kan-banner-stat">
+                        <div>
+                            <div class="kan-banner-stat-label">Status</div>
+                            <div id="regBannerStatus" class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="kan-reg-2col-layout">
                 <!-- LEFT COLUMN: Commercial Terms, Tax & Compliance, Internal Notes -->
                 <div class="kan-reg-column">
@@ -1165,59 +1175,86 @@
                 <div class="kan-card-header">
                     <h4 class="kan-card-title"><i class="bi bi-person-plus"></i> Add / Edit Contact</h4>
                 </div>
-                <div class="kan-fields-grid-3">
-                    <div class="kan-field-group">
-                        <label class="kan-label">Contact Name <span class="req">*</span></label>
-                        <input type="text" class="kan-input" id="cTabName" placeholder="e.g. Rajiv Mehta" value="Rajiv Mehta">
-                    </div>
-                    <div class="kan-field-group">
-                        <label class="kan-label">Designation <span class="req">*</span></label>
-                        <select class="kan-select-control" id="cTabDesig">
-                            <option value="IT Head" selected>IT Head</option>
-                            <option value="Procurement Manager">Procurement Manager</option>
-                            <option value="Finance Controller">Finance Controller</option>
-                            <option value="Project Manager">Project Manager</option>
-                        </select>
-                    </div>
-                    <div class="kan-field-group">
-                        <label class="kan-label">Department</label>
-                        <select class="kan-select-control" id="cTabDept">
-                            <option value="Information Technology" selected>Information Technology</option>
-                            <option value="Procurement">Procurement</option>
-                            <option value="Finance">Finance</option>
-                            <option value="Operations">Operations</option>
-                        </select>
-                    </div>
-                    <div class="kan-field-group">
-                        <label class="kan-label">Email <span class="req">*</span></label>
-                        <input type="email" class="kan-input" id="cTabEmail" placeholder="rajiv.mehta@abctech.com" value="rajiv.mehta@abctech.com">
-                    </div>
-                    <div class="kan-field-group">
-                        <label class="kan-label">Phone</label>
-                        <input type="text" class="kan-input" id="cTabPhone" placeholder="+91 22 4523 7800" value="+91 22 4523 7800">
-                    </div>
-                    <div class="kan-field-group">
-                        <label class="kan-label">Mobile <span class="req">*</span></label>
-                        <input type="tel" class="kan-input" id="cTabMobile" placeholder="+91 98765 43210" value="+91 98765 43210">
-                    </div>
-                    <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; gap: 20px; padding-top: 4px;">
-                        <label class="kan-switch-label">
-                            <span class="kan-switch-wrap">
-                                <input type="checkbox" id="cTabPrimary" checked>
-                                <span class="kan-switch-slider"></span>
-                            </span>
-                            <span>Primary Contact</span>
-                        </label>
-                        <div style="display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: #334155;">
-                            <span style="font-weight: 600;">Communication Preference:</span>
-                            <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" checked style="accent-color: #2563EB;"> Email</label>
-                            <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" checked style="accent-color: #2563EB;"> SMS</label>
-                            <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> WhatsApp</label>
+                <div style="display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.35fr; gap: 14px; align-items: start;">
+                    <!-- Col 1: Contact Name & Email -->
+                    <div>
+                        <div class="kan-field-group" style="margin-bottom: 8px;">
+                            <label class="kan-label">Contact Name <span class="req">*</span></label>
+                            <input type="text" class="kan-input" id="cTabName" placeholder="Rajiv Mehta" value="Rajiv Mehta">
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Email <span class="req">*</span></label>
+                            <div style="position: relative;">
+                                <input type="email" class="kan-input" id="cTabEmail" placeholder="rajiv.mehta@abctech.com" value="rajiv.mehta@abctech.com" style="padding-left: 26px;">
+                                <i class="bi bi-envelope" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                            </div>
                         </div>
                     </div>
-                    <div class="kan-field-group" style="display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 8px;">
-                        <button type="button" class="kan-btn-outline-action" style="height: 32px; padding: 0 12px; font-size: 11.5px;" onclick="clearContactTabInputs()">Clear</button>
-                        <button type="button" class="kan-btn-primary-action" style="height: 32px; padding: 0 14px; font-size: 11.5px;" onclick="addContactToTable()"><i class="bi bi-plus-lg"></i> Add Contact</button>
+
+                    <!-- Col 2: Designation & Phone -->
+                    <div>
+                        <div class="kan-field-group" style="margin-bottom: 8px;">
+                            <label class="kan-label">Designation <span class="req">*</span></label>
+                            <select class="kan-select-control kan-custom-select-source" id="cTabDesig">
+                                <option value="IT Head" selected>IT Head</option>
+                                <option value="Procurement Manager">Procurement Manager</option>
+                                <option value="Finance Controller">Finance Controller</option>
+                                <option value="Project Manager">Project Manager</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Phone</label>
+                            <div style="position: relative;">
+                                <input type="text" class="kan-input" id="cTabPhone" placeholder="+91 22 4523 7800" value="+91 22 4523 7800" style="padding-left: 26px;">
+                                <i class="bi bi-telephone" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Col 3: Department & Mobile -->
+                    <div>
+                        <div class="kan-field-group" style="margin-bottom: 8px;">
+                            <label class="kan-label">Department</label>
+                            <select class="kan-select-control kan-custom-select-source" id="cTabDept">
+                                <option value="Information Technology" selected>Information Technology</option>
+                                <option value="Procurement">Procurement</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Operations">Operations</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Mobile <span class="req">*</span></label>
+                            <div style="position: relative;">
+                                <input type="tel" class="kan-input" id="cTabMobile" placeholder="+91 98765 43210" value="+91 98765 43210" style="padding-left: 26px;">
+                                <i class="bi bi-phone" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Col 4: Primary Contact, Preferences, Clear & Add Buttons -->
+                    <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 105px;">
+                        <div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                <label class="kan-switch-label" style="margin: 0;">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox" id="cTabPrimary" checked>
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span style="font-size: 11px;">Primary Contact</span>
+                                </label>
+                                <span style="font-size: 11px; font-weight: 600; color: #16A34A;">Yes</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: #334155;">
+                                <span style="color: #64748B; font-size: 10.5px;">Communication:</span>
+                                <label style="display: flex; align-items: center; gap: 3px; cursor: pointer; margin: 0;"><input type="checkbox" checked style="accent-color: #2563EB;"> Email</label>
+                                <label style="display: flex; align-items: center; gap: 3px; cursor: pointer; margin: 0;"><input type="checkbox" checked style="accent-color: #2563EB;"> SMS</label>
+                                <label style="display: flex; align-items: center; gap: 3px; cursor: pointer; margin: 0;"><input type="checkbox" style="accent-color: #2563EB;"> WhatsApp</label>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 10px;">
+                            <button type="button" class="kan-btn-outline-action" style="height: 29px; padding: 0 16px; font-size: 11.5px;" onclick="clearContactTabInputs()">Clear</button>
+                            <button type="button" class="kan-btn-primary-action" style="height: 29px; padding: 0 16px; font-size: 11.5px;" onclick="addContactToTable()"><i class="bi bi-plus-lg"></i> Add Contact</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1237,91 +1274,104 @@
                     </div>
                 </div>
                 <div style="overflow-x: auto;">
-                    <table class="kan-subtable" id="contactsSubTable">
+                    <table class="kan-subtable" id="contactsSubTable" style="width: 100%; border-collapse: collapse;">
                         <thead>
                             <tr>
-                                <th style="width: 30px;">#</th>
-                                <th>Contact Name <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th>Designation <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th>Department <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th>Email <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th>Phone <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th>Mobile <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="text-align: center;">Primary <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="text-align: center;">Communication <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th>Status <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="text-align: center;">Actions</th>
+                                <th style="width: 32px; white-space: nowrap !important;">#</th>
+                                <th style="white-space: nowrap !important;">Contact Name <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="white-space: nowrap !important;">Designation <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="white-space: nowrap !important;">Department <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="white-space: nowrap !important;">Email <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="white-space: nowrap !important;">Phone <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="white-space: nowrap !important;">Mobile <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="text-align: center; white-space: nowrap !important;">Primary <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="text-align: center; white-space: nowrap !important;">Communication <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="white-space: nowrap !important;">Status <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th style="text-align: center; white-space: nowrap !important;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>1</td>
-                                <td><span style="font-weight: 600; color: #2563EB;">Rajiv Mehta</span></td>
-                                <td>IT Head</td>
-                                <td>Information Technology</td>
-                                <td><a href="mailto:rajiv.mehta@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> rajiv.mehta@abctech.com</a></td>
-                                <td><i class="bi bi-telephone"></i> +91 22 4523 7800</td>
-                                <td><i class="bi bi-phone"></i> +91 98765 43210</td>
-                                <td style="text-align: center;"><i class="bi bi-check-circle-fill" style="color: #10B981;"></i></td>
-                                <td style="text-align: center; color: #2563EB;"><i class="bi bi-envelope"></i> <i class="bi bi-chat-dots"></i></td>
-                                <td><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
-                                <td style="text-align: center; white-space: nowrap;">
+                                <td style="white-space: nowrap !important;">1</td>
+                                <td style="white-space: nowrap !important;"><span style="font-weight: 600; color: #2563EB;">Rajiv Mehta</span></td>
+                                <td style="white-space: nowrap !important;">IT Head</td>
+                                <td style="white-space: nowrap !important;">Information Technology</td>
+                                <td style="white-space: nowrap !important;"><a href="mailto:rajiv.mehta@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> rajiv.mehta@abctech.com</a></td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-telephone"></i> +91 22 4523 7800</td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-phone"></i> +91 98765 43210</td>
+                                <td style="text-align: center; white-space: nowrap !important;"><i class="bi bi-check-circle-fill" style="color: #10B981;"></i></td>
+                                <td style="text-align: center; color: #2563EB; white-space: nowrap !important;"><i class="bi bi-envelope"></i> <i class="bi bi-chat-dots"></i></td>
+                                <td style="white-space: nowrap !important;"><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
+                                <td style="text-align: center; white-space: nowrap !important;">
                                     <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editContactTableRow(this)"><i class="bi bi-pencil"></i></button>
                                     <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteContactTableRow(this)"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td>2</td>
-                                <td><span style="font-weight: 600; color: #0F172A;">Neha Sharma</span></td>
-                                <td>Procurement Manager</td>
-                                <td>Procurement</td>
-                                <td><a href="mailto:neha.sharma@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> neha.sharma@abctech.com</a></td>
-                                <td><i class="bi bi-telephone"></i> +91 22 4523 7801</td>
-                                <td><i class="bi bi-phone"></i> +91 98200 12345</td>
-                                <td style="text-align: center; color: #94A3B8;">—</td>
-                                <td style="text-align: center; color: #2563EB;"><i class="bi bi-envelope"></i> <i class="bi bi-chat-dots"></i> <i class="bi bi-whatsapp" style="color: #10B981;"></i></td>
-                                <td><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
-                                <td style="text-align: center; white-space: nowrap;">
+                                <td style="white-space: nowrap !important;">2</td>
+                                <td style="white-space: nowrap !important;"><span style="font-weight: 600; color: #0F172A;">Neha Sharma</span></td>
+                                <td style="white-space: nowrap !important;">Procurement Manager</td>
+                                <td style="white-space: nowrap !important;">Procurement</td>
+                                <td style="white-space: nowrap !important;"><a href="mailto:neha.sharma@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> neha.sharma@abctech.com</a></td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-telephone"></i> +91 22 4523 7801</td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-phone"></i> +91 98200 12345</td>
+                                <td style="text-align: center; color: #94A3B8; white-space: nowrap !important;">—</td>
+                                <td style="text-align: center; color: #2563EB; white-space: nowrap !important;"><i class="bi bi-envelope"></i> <i class="bi bi-chat-dots"></i> <i class="bi bi-whatsapp" style="color: #10B981;"></i></td>
+                                <td style="white-space: nowrap !important;"><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
+                                <td style="text-align: center; white-space: nowrap !important;">
                                     <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editContactTableRow(this)"><i class="bi bi-pencil"></i></button>
                                     <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteContactTableRow(this)"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td>3</td>
-                                <td><span style="font-weight: 600; color: #0F172A;">Amit Verma</span></td>
-                                <td>Finance Controller</td>
-                                <td>Finance</td>
-                                <td><a href="mailto:amit.verma@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> amit.verma@abctech.com</a></td>
-                                <td><i class="bi bi-telephone"></i> +91 22 4523 7802</td>
-                                <td><i class="bi bi-phone"></i> +91 98920 55667</td>
-                                <td style="text-align: center; color: #94A3B8;">—</td>
-                                <td style="text-align: center; color: #2563EB;"><i class="bi bi-envelope"></i></td>
-                                <td><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
-                                <td style="text-align: center; white-space: nowrap;">
+                                <td style="white-space: nowrap !important;">3</td>
+                                <td style="white-space: nowrap !important;"><span style="font-weight: 600; color: #0F172A;">Amit Verma</span></td>
+                                <td style="white-space: nowrap !important;">Finance Controller</td>
+                                <td style="white-space: nowrap !important;">Finance</td>
+                                <td style="white-space: nowrap !important;"><a href="mailto:amit.verma@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> amit.verma@abctech.com</a></td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-telephone"></i> +91 22 4523 7802</td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-phone"></i> +91 98920 55667</td>
+                                <td style="text-align: center; color: #94A3B8; white-space: nowrap !important;">—</td>
+                                <td style="text-align: center; color: #2563EB; white-space: nowrap !important;"><i class="bi bi-envelope"></i></td>
+                                <td style="white-space: nowrap !important;"><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
+                                <td style="text-align: center; white-space: nowrap !important;">
                                     <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editContactTableRow(this)"><i class="bi bi-pencil"></i></button>
                                     <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteContactTableRow(this)"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td>4</td>
-                                <td><span style="font-weight: 600; color: #0F172A;">Priya Desai</span></td>
-                                <td>Project Manager</td>
-                                <td>Operations</td>
-                                <td><a href="mailto:priya.desai@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> priya.desai@abctech.com</a></td>
-                                <td><i class="bi bi-telephone"></i> +91 22 4523 7803</td>
-                                <td><i class="bi bi-phone"></i> +91 98198 77654</td>
-                                <td style="text-align: center; color: #94A3B8;">—</td>
-                                <td style="text-align: center; color: #2563EB;"><i class="bi bi-envelope"></i> <i class="bi bi-chat-dots"></i></td>
-                                <td><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
-                                <td style="text-align: center; white-space: nowrap;">
+                                <td style="white-space: nowrap !important;">4</td>
+                                <td style="white-space: nowrap !important;"><span style="font-weight: 600; color: #0F172A;">Priya Desai</span></td>
+                                <td style="white-space: nowrap !important;">Project Manager</td>
+                                <td style="white-space: nowrap !important;">Operations</td>
+                                <td style="white-space: nowrap !important;"><a href="mailto:priya.desai@abctech.com" style="color: #2563EB; text-decoration: none;"><i class="bi bi-envelope"></i> priya.desai@abctech.com</a></td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-telephone"></i> +91 22 4523 7803</td>
+                                <td style="white-space: nowrap !important;"><i class="bi bi-phone"></i> +91 98198 77654</td>
+                                <td style="text-align: center; color: #94A3B8; white-space: nowrap !important;">—</td>
+                                <td style="text-align: center; color: #2563EB; white-space: nowrap !important;"><i class="bi bi-envelope"></i> <i class="bi bi-chat-dots"></i></td>
+                                <td style="white-space: nowrap !important;"><span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span></td>
+                                <td style="text-align: center; white-space: nowrap !important;">
                                     <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editContactTableRow(this)"><i class="bi bi-pencil"></i></button>
                                     <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteContactTableRow(this)"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
-                        </tbody>
-                    </table>
+                </div>
+
+                <!-- Table Footer Pagination (Matching media_1794825672667_56c74d80.jpg) -->
+                <div class="kan-table-footer" style="padding-top: 10px; margin-top: 8px; display: flex; align-items: center; justify-content: space-between;">
+                    <span style="font-size: 11px; color: #64748B;">Showing 1 to 4 of 4 contacts</span>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="kan-pagination" style="gap: 4px;">
+                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-left"></i></button>
+                            <button type="button" class="kan-page-btn active" style="width: 24px; height: 24px; font-size: 11px;">1</button>
+                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                        <select class="kan-select-control" style="width: 85px; height: 26px; font-size: 10.5px;">
+                            <option>10 / page</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1807,10 +1857,6 @@
                             <textarea class="kan-textarea" name="remittance_instructions" id="remittanceInstructionsInp" maxlength="500" style="min-height: 80px;" oninput="document.getElementById('remittanceCharCount').innerText = this.value.length">Please remit the payment to the above-mentioned account and share the payment confirmation with remittance advice (Invoice No. / Customer Code) at accounts@abctech.com.</textarea>
                             <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
                                 <span id="remittanceCharCount">141</span> / 500
-                            </div>
-                        </div>
-                    </div>
-                                <span>141</span> / 500
                             </div>
                         </div>
                     </div>
@@ -2524,6 +2570,7 @@ function switchRegTab(tabId) {
         pane.classList.add('active');
         pane.style.setProperty('display', 'block', 'important');
     }
+    setTimeout(initCustomSelects, 20);
 }
 
 // ==========================================================================
@@ -2599,6 +2646,14 @@ function validateCustomerForm(isDraft) {
         setFieldError('inpCustName', 'Customer / Company Name is required.');
         isValid = false;
         if (!firstInvalidField) { firstInvalidField = nameEl; firstInvalidTab = 'tab-cust-details'; }
+    }
+
+    if (isDraft) {
+        if (!isValid && firstInvalidTab) {
+            switchRegTab(firstInvalidTab);
+            if (firstInvalidField) firstInvalidField.focus();
+        }
+        return isValid;
     }
 
     // 2. Customer Group Validation

@@ -4017,6 +4017,15 @@ body.sidebar-collapsed .kan-collapse-icon {
   background: #F8FAFC !important;
 }
 
+#contactsSubTable th,
+#contactsSubTable td,
+#customerAddressesTable th,
+#customerAddressesTable td,
+#customAttributesTable th,
+#customAttributesTable td {
+  white-space: nowrap !important;
+}
+
 /* Table Square Action Buttons (Matching Mockup) */
 .kan-table-icon-btn {
   width: 26px !important;
@@ -4057,21 +4066,28 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
+  gap: 10px !important;
   margin-bottom: 7px !important;
 }
 
 .kan-form-row-h > .kan-label {
-  width: 125px !important;
-  min-width: 125px !important;
-  max-width: 135px !important;
+  width: 135px !important;
+  min-width: 135px !important;
+  max-width: 145px !important;
   margin: 0 !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 500 !important;
   color: #334155 !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
   text-align: left !important;
+}
+
+.kan-grid-2col-h .kan-form-row-h > .kan-label {
+  width: 115px !important;
+  min-width: 115px !important;
+  max-width: 120px !important;
+  font-size: 10.5px !important;
 }
 
 .kan-form-row-h > .kan-control-wrap {
@@ -4083,7 +4099,8 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-form-row-h > .kan-control-wrap > .kan-input,
-.kan-form-row-h > .kan-control-wrap > .kan-select-control {
+.kan-form-row-h > .kan-control-wrap > .kan-select-control,
+.kan-form-row-h > .kan-control-wrap > .kan-select-wrap {
   width: 100% !important;
 }
 
