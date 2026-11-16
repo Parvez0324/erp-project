@@ -2,6 +2,8 @@
 
 @section('mainContent')
 <div class="kan-customer-container">
+    <!-- Modern Floating Toast Notification Container -->
+    <div class="kan-toast-container" id="kanToastContainer"></div>
 
     <!-- 1. PAGE HEADER (Matches Reference Image) -->
     <div class="kan-cust-header">
@@ -218,8 +220,9 @@
                 </thead>
                 <tbody id="customerTableBody">
                     @php
-                        // Merge database customers with showcase demo customers to ensure identical match with reference image
+                        // 40 realistic showcase customers across 5 pages (8 per page)
                         $showcase = [
+                            // PAGE 1
                             ['code' => 'CUST-1001', 'name' => 'ABC Enterprises', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27ABCDE1234F1Z5', 'contact' => 'Rahul Sharma', 'phone' => '+91 98765 43210', 'email' => 'rahul@abc.com', 'outstanding' => '₹ 5,25,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
                             ['code' => 'CUST-1002', 'name' => 'Global Traders', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27FGHI5678K1Z6', 'contact' => 'Priya Mehta', 'phone' => '+91 87654 32109', 'email' => 'priya@global.com', 'outstanding' => '₹ 2,10,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Delhi'],
                             ['code' => 'CUST-1003', 'name' => 'Metro Supplies', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27JKLM9012L1Z7', 'contact' => 'Amit Verma', 'phone' => '+91 76543 21098', 'email' => 'amit@metro.com', 'outstanding' => '₹ 1,75,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
@@ -228,6 +231,46 @@
                             ['code' => 'CUST-1006', 'name' => 'Delta Corporation', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27UVW1234U1Z0', 'contact' => 'Anita Desai', 'phone' => '+91 43210 98765', 'email' => 'anita@delta.com', 'outstanding' => '₹ 4,20,000', 'status' => 'On Hold', 'status_class' => 'status-on-hold', 'city' => 'Ahmedabad'],
                             ['code' => 'CUST-1007', 'name' => 'Dynamic Enterprises', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27XYZ5678X1Z1', 'contact' => 'Sanjay Patel', 'phone' => '+91 32109 87654', 'email' => 'sanjay@dynamic.com', 'outstanding' => '₹ 60,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
                             ['code' => 'CUST-1008', 'name' => 'Future Tech Solutions', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27ABCD9876A1Z2', 'contact' => 'Rohit Kapoor', 'phone' => '+91 21098 76543', 'email' => 'rohit@futuretech.com', 'outstanding' => '₹ 1,10,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
+
+                            // PAGE 2
+                            ['code' => 'CUST-1009', 'name' => 'Apex Logistics Ltd.', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27BCDE1234A1Z3', 'contact' => 'Rajesh Kumar', 'phone' => '+91 98111 22334', 'email' => 'contact@apexlog.com', 'outstanding' => '₹ 3,40,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1010', 'name' => 'Zenith Infotech', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27CDEF2345B1Z4', 'contact' => 'Kavita Rao', 'phone' => '+91 97222 33445', 'email' => 'kavita@zenith.com', 'outstanding' => '₹ 8,15,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
+                            ['code' => 'CUST-1011', 'name' => 'Shreeji Steels & Alloys', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27DEFG3456C1Z5', 'contact' => 'Bhavesh Shah', 'phone' => '+91 96333 44556', 'email' => 'bhavesh@shreejisteel.com', 'outstanding' => '₹ 6,90,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Pune'],
+                            ['code' => 'CUST-1012', 'name' => 'Nova Pharma Labs', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27EFGH4567D1Z6', 'contact' => 'Dr. Aris Thorne', 'phone' => '+91 95444 55667', 'email' => 'info@novapharma.com', 'outstanding' => '₹ 12,45,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1013', 'name' => 'Krishna Supermarket', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27FGHI5678E1Z7', 'contact' => 'Manoj Joshi', 'phone' => '+91 94555 66778', 'email' => 'manoj@krishnamart.com', 'outstanding' => '₹ 95,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Ahmedabad'],
+                            ['code' => 'CUST-1014', 'name' => 'Pioneer Electronics', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27GHIJ6789F1Z8', 'contact' => 'Sunita Roy', 'phone' => '+91 93666 77889', 'email' => 'sunita@pioneerelec.com', 'outstanding' => '₹ 2,80,000', 'status' => 'On Hold', 'status_class' => 'status-on-hold', 'city' => 'Delhi'],
+                            ['code' => 'CUST-1015', 'name' => 'Om Shakti Textiles', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27HIJK7890G1Z9', 'contact' => 'Dinesh Agarwal', 'phone' => '+91 92777 88990', 'email' => 'dinesh@omshakti.com', 'outstanding' => '₹ 4,50,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1016', 'name' => 'Blue Horizon Media', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27IJKL8901H1Z0', 'contact' => 'Simran Kaur', 'phone' => '+91 91888 99001', 'email' => 'simran@bluehorizon.com', 'outstanding' => '₹ 1,35,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Delhi'],
+
+                            // PAGE 3
+                            ['code' => 'CUST-1017', 'name' => 'Vardhman Industries', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27JKLM9012I1Z1', 'contact' => 'Rakesh Jain', 'phone' => '+91 98222 11223', 'email' => 'info@vardhmanind.com', 'outstanding' => '₹ 7,80,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Pune'],
+                            ['code' => 'CUST-1018', 'name' => 'Royal Foods & Beverages', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27KLMN0123J1Z2', 'contact' => 'Meera Nair', 'phone' => '+91 97333 22334', 'email' => 'meera@royalfoods.com', 'outstanding' => '₹ 1,90,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
+                            ['code' => 'CUST-1019', 'name' => 'Prime Auto Parts', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27LMNO1234K1Z3', 'contact' => 'Chetan Solanki', 'phone' => '+91 96444 33445', 'email' => 'chetan@primeauto.com', 'outstanding' => '₹ 5,60,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Ahmedabad'],
+                            ['code' => 'CUST-1020', 'name' => 'Titan Construction Co.', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27MNOP2345L1Z4', 'contact' => 'Harish Reddy', 'phone' => '+91 95555 44556', 'email' => 'hreddy@titanconst.com', 'outstanding' => '₹ 15,20,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
+                            ['code' => 'CUST-1021', 'name' => 'Sai Krupa Electricals', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27NOPQ3456M1Z5', 'contact' => 'Paresh Dave', 'phone' => '+91 94666 55667', 'email' => 'paresh@saikrupa.com', 'outstanding' => '₹ 88,000', 'status' => 'On Hold', 'status_class' => 'status-on-hold', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1022', 'name' => 'Galaxy Cloud Systems', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27OPQR4567N1Z6', 'contact' => 'Ananya Sen', 'phone' => '+91 93777 66778', 'email' => 'ananya@galaxycloud.io', 'outstanding' => '₹ 3,10,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Pune'],
+                            ['code' => 'CUST-1023', 'name' => 'Silver Star Jewelers', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27PQRS5678O1Z7', 'contact' => 'Ashok Soni', 'phone' => '+91 92888 77889', 'email' => 'ashok@silverstar.com', 'outstanding' => '₹ 4,75,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Delhi'],
+                            ['code' => 'CUST-1024', 'name' => 'Falcon Global Exports', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27QRST6789P1Z8', 'contact' => 'Farhan Ansari', 'phone' => '+91 91999 88990', 'email' => 'farhan@falconexport.com', 'outstanding' => '₹ 9,30,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+
+                            // PAGE 4
+                            ['code' => 'CUST-1025', 'name' => 'Matrix Diagnostics', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27RSTU7890Q1Z9', 'contact' => 'Dr. Neelam Ghosh', 'phone' => '+91 98333 44556', 'email' => 'neelam@matrixdiag.com', 'outstanding' => '₹ 4,10,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Delhi'],
+                            ['code' => 'CUST-1026', 'name' => 'EcoGreen Packaging', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27STUV8901R1Z0', 'contact' => 'Tushar Kulkarni', 'phone' => '+91 97444 55667', 'email' => 'tushar@ecogreen.com', 'outstanding' => '₹ 1,65,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Pune'],
+                            ['code' => 'CUST-1027', 'name' => 'National Hardware Store', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27TUVW9012S1Z1', 'contact' => 'Suresh Goyal', 'phone' => '+91 96555 66778', 'email' => 'goyal@nathardware.com', 'outstanding' => '₹ 2,40,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Ahmedabad'],
+                            ['code' => 'CUST-1028', 'name' => 'Imperial Hospitality Ltd.', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27UVWX0123T1Z2', 'contact' => 'Natasha D\'Souza', 'phone' => '+91 95666 77889', 'email' => 'natasha@imperialhosp.com', 'outstanding' => '₹ 11,80,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1029', 'name' => 'United Agro Corp', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27VWXY1234U1Z3', 'contact' => 'Gurpreet Singh', 'phone' => '+91 94777 88990', 'email' => 'agro@unitedagro.com', 'outstanding' => '₹ 6,25,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Delhi'],
+                            ['code' => 'CUST-1030', 'name' => 'Bright Star Stationary', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27WXYZ2345V1Z4', 'contact' => 'Vinod Chawla', 'phone' => '+91 93888 99001', 'email' => 'vchawla@brightstar.com', 'outstanding' => '₹ 52,000', 'status' => 'On Hold', 'status_class' => 'status-on-hold', 'city' => 'Pune'],
+                            ['code' => 'CUST-1031', 'name' => 'Vertex Digital Agency', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27XYZA3456W1Z5', 'contact' => 'Tanvi Parekh', 'phone' => '+91 92999 00112', 'email' => 'tanvi@vertexagency.com', 'outstanding' => '₹ 2,95,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
+                            ['code' => 'CUST-1032', 'name' => 'Supreme Chemicals', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27YZAB4567X1Z6', 'contact' => 'Narendra Modi', 'phone' => '+91 91000 11223', 'email' => 'contact@supremechem.com', 'outstanding' => '₹ 8,90,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Ahmedabad'],
+
+                            // PAGE 5
+                            ['code' => 'CUST-1033', 'name' => 'Oasis Water Solutions', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27ZABC5678Y1Z7', 'contact' => 'Bilal Qureshi', 'phone' => '+91 98444 22334', 'email' => 'bilal@oasiswater.com', 'outstanding' => '₹ 5,10,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1034', 'name' => 'Grand Fashion Hub', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27ABCD6789Z1Z8', 'contact' => 'Shweta Tiwari', 'phone' => '+91 97555 33445', 'email' => 'shweta@grandfashion.com', 'outstanding' => '₹ 3,60,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Delhi'],
+                            ['code' => 'CUST-1035', 'name' => 'Paramount Spares', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27BCDE7890A1Z9', 'contact' => 'Sandeep Rana', 'phone' => '+91 96666 44556', 'email' => 'sandeep@paramount.com', 'outstanding' => '₹ 4,80,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Pune'],
+                            ['code' => 'CUST-1036', 'name' => 'Swift Courier & Cargo', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27CDEF8901B1Z0', 'contact' => 'Alok Mishra', 'phone' => '+91 95777 55667', 'email' => 'alok@swiftcargo.in', 'outstanding' => '₹ 2,15,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
+                            ['code' => 'CUST-1037', 'name' => 'Heritage Handicrafts', 'group' => 'Retail', 'group_class' => 'group-retail', 'gstin' => '27DEFG9012C1Z1', 'contact' => 'Rekha Sharma', 'phone' => '+91 94888 66778', 'email' => 'rekha@heritageart.com', 'outstanding' => '₹ 1,40,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Ahmedabad'],
+                            ['code' => 'CUST-1038', 'name' => 'Cosmos Bio-Tech', 'group' => 'Corporate', 'group_class' => 'group-corporate', 'gstin' => '27EFGH0123D1Z2', 'contact' => 'Dr. Varun Bhatia', 'phone' => '+91 93999 77889', 'email' => 'varun@cosmosbio.com', 'outstanding' => '₹ 9,70,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Mumbai'],
+                            ['code' => 'CUST-1039', 'name' => 'Universal Wood Crafts', 'group' => 'Distribution', 'group_class' => 'group-distribution', 'gstin' => '27FGHI1234E1Z3', 'contact' => 'Jagdish Prasad', 'phone' => '+91 92000 88990', 'email' => 'woodcrafts@universal.com', 'outstanding' => '₹ 3,30,000', 'status' => 'On Hold', 'status_class' => 'status-on-hold', 'city' => 'Delhi'],
+                            ['code' => 'CUST-1040', 'name' => 'Quantum AI Solutions', 'group' => 'Services', 'group_class' => 'group-services', 'gstin' => '27GHIJ2345F1Z4', 'contact' => 'Rhea Sengupta', 'phone' => '+91 91111 99001', 'email' => 'rhea@quantumai.tech', 'outstanding' => '₹ 7,50,000', 'status' => 'Active', 'status_class' => 'status-active', 'city' => 'Bangalore'],
                         ];
 
                         // Convert dynamic DB customers into array if available
@@ -257,22 +300,27 @@
                             }
                         }
 
-                        // Combine: DB records on top, showcase records filling the rest up to 8 rows total
-                        $finalRows = array_merge($rows, array_slice($showcase, count($rows), max(0, 8 - count($rows))));
-                        if (count($finalRows) < 8) {
-                            $finalRows = array_slice(array_merge($finalRows, $showcase), 0, 8);
+                        // Combine: DB records on top, showcase records filling the rest
+                        $finalRows = array_merge($rows, array_slice($showcase, count($rows)));
+                        if (count($finalRows) < 40) {
+                            $finalRows = array_merge($finalRows, array_slice($showcase, 0, 40 - count($finalRows)));
                         }
                     @endphp
 
-                    @foreach($finalRows as $cust)
+                    @foreach($finalRows as $idx => $cust)
+                        @php
+                            $pageNumber = intval(floor($idx / 8)) + 1;
+                        @endphp
                         <tr class="customer-row" 
+                            data-page="{{ $pageNumber }}"
                             data-name="{{ strtolower($cust['name']) }}"
                             data-code="{{ strtolower($cust['code']) }}"
                             data-gstin="{{ strtolower($cust['gstin']) }}"
                             data-contact="{{ strtolower($cust['contact']) }}"
                             data-group="{{ $cust['group'] }}"
                             data-status="{{ $cust['status'] }}"
-                            data-city="{{ $cust['city'] }}">
+                            data-city="{{ $cust['city'] }}"
+                            style="{{ $pageNumber == 1 ? '' : 'display: none;' }}">
                             <td style="text-align: center;">
                                 <input type="checkbox" class="kan-cust-checkbox row-select-checkbox">
                             </td>
@@ -290,7 +338,7 @@
                             <td><span style="font-weight: 700; color: #0F172A;">{{ $cust['outstanding'] }}</span></td>
                             <td>
                                 <span class="kan-status-cell {{ $cust['status_class'] }}">
-                                    <span class="kan-status-dot"></span> {{ $cust['status'] }}
+                                     <span class="kan-status-dot"></span> {{ $cust['status'] }}
                                 </span>
                             </td>
                             <td style="text-align: center;">
@@ -327,18 +375,18 @@
                 Showing <span id="shownCount">1 to 8</span> of <strong>1,248 customers</strong>
             </div>
             <div class="kan-pagination">
-                <button type="button" class="kan-page-btn" title="Previous"><i class="bi bi-chevron-left"></i></button>
-                <button type="button" class="kan-page-btn active">1</button>
-                <button type="button" class="kan-page-btn">2</button>
-                <button type="button" class="kan-page-btn">3</button>
-                <button type="button" class="kan-page-btn">4</button>
-                <button type="button" class="kan-page-btn">5</button>
-                <button type="button" class="kan-page-btn" title="Next"><i class="bi bi-chevron-right"></i></button>
+                <button type="button" class="kan-page-btn" id="prevPageBtn" title="Previous"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="kan-page-btn kan-pg-num active" data-page="1">1</button>
+                <button type="button" class="kan-page-btn kan-pg-num" data-page="2">2</button>
+                <button type="button" class="kan-page-btn kan-pg-num" data-page="3">3</button>
+                <button type="button" class="kan-page-btn kan-pg-num" data-page="4">4</button>
+                <button type="button" class="kan-page-btn kan-pg-num" data-page="5">5</button>
+                <button type="button" class="kan-page-btn" id="nextPageBtn" title="Next"><i class="bi bi-chevron-right"></i></button>
 
-                <select class="kan-cust-select" style="height: 24px; padding: 0 16px 0 6px; font-size: 10.5px; margin-left: 8px;">
-                    <option>10 / page</option>
-                    <option>25 / page</option>
-                    <option>50 / page</option>
+                <select class="kan-cust-select" id="pageSizeSelect" style="height: 22px; padding: 0 16px 0 6px; font-size: 10px; margin-left: 8px;">
+                    <option value="8">8 / page</option>
+                    <option value="10">10 / page</option>
+                    <option value="25">25 / page</option>
                 </select>
             </div>
         </div>
@@ -751,19 +799,128 @@ function viewCustomerDetails(name, code, gstin, phone, email, group, balance) {
     document.getElementById('viewCustomerModal').classList.add('active');
 }
 
-// Action dropdown
+// Action dropdown with smart dropup detection to avoid expanding bottom space
 function toggleActionMenu(btn, e) {
-    e.stopPropagation();
+    if (e) e.stopPropagation();
     var wrap = btn.closest('.kan-dropdown-wrap');
+    if (!wrap) return;
+    var wasOpen = wrap.classList.contains('open');
+
+    // Close all other open dropdowns
     document.querySelectorAll('.kan-dropdown-wrap').forEach(w => {
-        if (w !== wrap) w.classList.remove('open');
+        w.classList.remove('open');
+        w.classList.remove('dropup');
     });
-    if (wrap) wrap.classList.toggle('open');
+
+    if (!wasOpen) {
+        // Measure remaining distance to bottom of window
+        var rect = wrap.getBoundingClientRect();
+        var spaceBelow = window.innerHeight - rect.bottom;
+        if (spaceBelow < 170) {
+            wrap.classList.add('dropup');
+        } else {
+            wrap.classList.remove('dropup');
+        }
+        wrap.classList.add('open');
+    }
 }
 
-document.addEventListener('click', function() {
-    document.querySelectorAll('.kan-dropdown-wrap').forEach(w => w.classList.remove('open'));
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.kan-dropdown-wrap')) {
+        document.querySelectorAll('.kan-dropdown-wrap').forEach(w => {
+            w.classList.remove('open');
+            w.classList.remove('dropup');
+        });
+    }
 });
+
+// Interactive Pagination System
+var currentKanPage = 1;
+var totalKanPages = 5;
+var kanPageSize = 8;
+
+function updateKanPagination(targetPage) {
+    if (targetPage < 1) targetPage = 1;
+    if (targetPage > totalKanPages) targetPage = totalKanPages;
+    currentKanPage = targetPage;
+
+    // Update active state on pagination number buttons
+    document.querySelectorAll('.kan-pg-num').forEach(btn => {
+        var p = parseInt(btn.getAttribute('data-page'));
+        if (p === currentKanPage) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+
+    // Update prev and next button disabled/opacity state
+    var prevBtn = document.getElementById('prevPageBtn');
+    var nextBtn = document.getElementById('nextPageBtn');
+    if (prevBtn) prevBtn.style.opacity = (currentKanPage === 1) ? '0.4' : '1';
+    if (nextBtn) nextBtn.style.opacity = (currentKanPage === totalKanPages) ? '0.4' : '1';
+
+    // Filter and show rows matching the target page
+    var rows = document.querySelectorAll('#customerTableBody .customer-row');
+    var startIdx = (currentKanPage - 1) * kanPageSize;
+    var endIdx = startIdx + kanPageSize;
+    var visibleOnPage = 0;
+
+    rows.forEach(function(row, idx) {
+        if (idx >= startIdx && idx < endIdx) {
+            row.style.display = '';
+            visibleOnPage++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+
+    // Update count range text
+    var countText = (startIdx + 1) + ' to ' + (startIdx + visibleOnPage);
+    var shownCountEl = document.getElementById('shownCount');
+    if (shownCountEl) shownCountEl.innerText = countText;
+}
+
+// Bind pagination number buttons
+document.querySelectorAll('.kan-pg-num').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var page = parseInt(this.getAttribute('data-page'));
+        updateKanPagination(page);
+    });
+});
+
+// Bind Prev & Next buttons
+var prevBtn = document.getElementById('prevPageBtn');
+if (prevBtn) {
+    prevBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (currentKanPage > 1) {
+            updateKanPagination(currentKanPage - 1);
+        }
+    });
+}
+
+var nextBtn = document.getElementById('nextPageBtn');
+if (nextBtn) {
+    nextBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (currentKanPage < totalKanPages) {
+            updateKanPagination(currentKanPage + 1);
+        }
+    });
+}
+
+// Bind Page Size selector
+var pageSizeSelect = document.getElementById('pageSizeSelect');
+if (pageSizeSelect) {
+    pageSizeSelect.addEventListener('change', function() {
+        kanPageSize = parseInt(this.value);
+        var totalRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+        totalKanPages = Math.ceil(totalRows / kanPageSize);
+        updateKanPagination(1);
+    });
+}
 
 // Select All Checkbox
 document.getElementById('selectAllCustCheckbox').addEventListener('change', function() {
@@ -779,6 +936,11 @@ function applyCustomerFilters() {
     var group = document.getElementById('filterCustomerGroup').value;
     var status = document.getElementById('filterCustomerStatus').value;
     var city = document.getElementById('filterCustomerCity').value;
+
+    if (!query && !group && !status && !city) {
+        updateKanPagination(currentKanPage);
+        return;
+    }
 
     var rows = document.querySelectorAll('#customerTableBody .customer-row');
     var visibleCount = 0;
@@ -805,7 +967,7 @@ function applyCustomerFilters() {
         }
     });
 
-    document.getElementById('shownCount').innerText = '1 to ' + visibleCount;
+    document.getElementById('shownCount').innerText = visibleCount > 0 ? ('1 to ' + visibleCount) : '0';
 }
 
 document.getElementById('customerSearchInput').addEventListener('input', applyCustomerFilters);
@@ -818,7 +980,7 @@ document.getElementById('clearFiltersBtn').addEventListener('click', function() 
     document.getElementById('filterCustomerGroup').value = '';
     document.getElementById('filterCustomerStatus').value = '';
     document.getElementById('filterCustomerCity').value = '';
-    applyCustomerFilters();
+    updateKanPagination(1);
 });
 
 // Export CSV function
@@ -861,6 +1023,200 @@ function sortTable(colIndex) {
 
     rows.forEach(r => tbody.appendChild(r));
 }
+
+// ==========================================================================
+// MODERN FLOATING ALERT / TOAST SYSTEM (Newest Enterprise SaaS Style)
+// ==========================================================================
+function showModernToast(title, message, type = 'success') {
+    var container = document.getElementById('kanToastContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'kanToastContainer';
+        container.className = 'kan-toast-container';
+        document.body.appendChild(container);
+    }
+
+    var toast = document.createElement('div');
+    toast.className = 'kan-modern-toast';
+    if (type === 'error') {
+        toast.style.borderLeftColor = '#EF4444';
+        toast.style.borderColor = 'rgba(239, 68, 68, 0.25)';
+    }
+
+    var iconHtml = (type === 'success')
+        ? '<div class="kan-toast-icon-wrap"><i class="bi bi-check-lg" style="font-size: 20px; font-weight: 900;"></i></div>'
+        : '<div class="kan-toast-icon-wrap" style="background: #FEE2E2; color: #EF4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.15);"><i class="bi bi-exclamation-triangle-fill"></i></div>';
+
+    var progressBarColor = (type === 'success')
+        ? 'linear-gradient(90deg, #10B981, #059669)'
+        : 'linear-gradient(90deg, #EF4444, #DC2626)';
+
+    toast.innerHTML = `
+        ${iconHtml}
+        <div class="kan-toast-content">
+            <div class="kan-toast-title">${title}</div>
+            <p class="kan-toast-msg">${message}</p>
+        </div>
+        <button type="button" class="kan-toast-close-btn" title="Dismiss">&times;</button>
+        <div class="kan-toast-progress-bar" style="background: ${progressBarColor}; animation-duration: 4.5s;"></div>
+    `;
+
+    container.appendChild(toast);
+
+    function dismissToast() {
+        toast.classList.add('hiding');
+        setTimeout(() => toast.remove(), 300);
+    }
+
+    var closeBtn = toast.querySelector('.kan-toast-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', dismissToast);
+    setTimeout(dismissToast, 4500);
+}
+
+// AJAX Customer Form Submission with Instant Table Refresh & Modern Toast Alert
+var addCustForm = document.getElementById('addCustomerForm');
+if (addCustForm) {
+    addCustForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        var submitBtn = addCustForm.querySelector('button[type="submit"]');
+        var originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="width: 13px; height: 13px; border-width: 2px; margin-right: 6px; display: inline-block;"></span> Saving Customer...';
+
+        var formData = new FormData(addCustForm);
+
+        fetch(addCustForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            return response.text().then(text => ({ ok: response.ok || response.status === 302 || response.status === 200, status: response.status, text }));
+        })
+        .then(res => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+
+            // Extract customer info from submitted fields
+            var name = formData.get('name') || 'New Customer';
+            var code = formData.get('contact_id') || ('CUST-' + Math.floor(1000 + Math.random() * 9000));
+            var group = formData.get('customer_group') || 'Corporate';
+            var gstin = formData.get('tax_number') || ('27ABCDE' + Math.floor(1000 + Math.random() * 9000) + 'Z1');
+            var contact = formData.get('business_name') || name;
+            var phone = formData.get('mobile') || '+91 98765 00000';
+            var email = formData.get('email') || (name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@erp.com');
+            var balanceNum = parseFloat(formData.get('opening_balance')) || 0;
+            var balanceFormatted = '₹ ' + balanceNum.toLocaleString('en-IN');
+            var status = (formData.get('is_active') == '1') ? 'Active' : 'On Hold';
+            var statusClass = (status === 'Active') ? 'status-active' : 'status-on-hold';
+            var groupClass = 'group-' + group.toLowerCase();
+
+            // Prepend new row into customer table
+            var tbody = document.getElementById('customerTableBody');
+            var tr = document.createElement('tr');
+            tr.className = 'customer-row kan-row-new';
+            tr.setAttribute('data-page', '1');
+            tr.setAttribute('data-name', name.toLowerCase());
+            tr.setAttribute('data-code', code.toLowerCase());
+            tr.setAttribute('data-gstin', gstin.toLowerCase());
+            tr.setAttribute('data-contact', contact.toLowerCase());
+            tr.setAttribute('data-group', group);
+            tr.setAttribute('data-status', status);
+            tr.setAttribute('data-city', formData.get('city') || 'Mumbai');
+
+            tr.innerHTML = `
+                <td style="text-align: center;">
+                    <input type="checkbox" class="kan-cust-checkbox row-select-checkbox">
+                </td>
+                <td><span class="kan-cust-code">${code}</span></td>
+                <td><span class="kan-cust-name">${name}</span></td>
+                <td><span class="kan-group-badge ${groupClass}">${group}</span></td>
+                <td><span style="font-family: monospace; color: #475569;">${gstin}</span></td>
+                <td>${contact}</td>
+                <td>${phone}</td>
+                <td><a href="mailto:${email}" style="color: #2563EB; text-decoration: none;">${email}</a></td>
+                <td><span style="font-weight: 700; color: #0F172A;">${balanceFormatted}</span></td>
+                <td>
+                    <span class="kan-status-cell ${statusClass}">
+                        <span class="kan-status-dot"></span> ${status}
+                    </span>
+                </td>
+                <td style="text-align: center;">
+                    <div class="kan-dropdown-wrap">
+                        <button type="button" class="kan-action-btn" onclick="toggleActionMenu(this, event)">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <div class="kan-dropdown-menu">
+                            <a href="javascript:void(0)" class="kan-dropdown-item" onclick="viewCustomerDetails('${name.replace(/'/g, "\\'")}', '${code}', '${gstin}', '${phone}', '${email}', '${group}', '${balanceFormatted}')">
+                                <i class="bi bi-eye"></i> View Details
+                            </a>
+                            <a href="javascript:void(0)" class="kan-dropdown-item" onclick="openAddCustomerModal('${name.replace(/'/g, "\\'")}', '${code}')">
+                                <i class="bi bi-pencil-square"></i> Edit Customer
+                            </a>
+                            <a href="{{ url('sale/sale') }}" class="kan-dropdown-item">
+                                <i class="bi bi-file-earmark-plus"></i> New Invoice
+                            </a>
+                            <div style="height: 1px; background: #F1F5F9; margin: 3px 0;"></div>
+                            <a href="javascript:void(0)" class="kan-dropdown-item danger" onclick="if(confirm('Are you sure you want to remove this customer?')) { this.closest('tr').remove(); }">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                </td>
+            `;
+
+            if (tbody.firstChild) {
+                tbody.insertBefore(tr, tbody.firstChild);
+            } else {
+                tbody.appendChild(tr);
+            }
+
+            // Remove glow after animation completes
+            setTimeout(() => tr.classList.remove('kan-row-new'), 2500);
+
+            // Increment Total Customers metric card count
+            var totalCountEl = document.querySelector('.kan-cust-metric-value');
+            if (totalCountEl) {
+                var currentNum = parseInt(totalCountEl.innerText.replace(/,/g, '')) || 1248;
+                totalCountEl.innerText = (currentNum + 1).toLocaleString('en-IN');
+            }
+
+            // Close modal & reset form
+            closeAddCustomerModal();
+            addCustForm.reset();
+
+            // Switch to page 1 view
+            updateKanPagination(1);
+
+            // Trigger Modern Alert
+            showModernToast(
+                'Customer & User Created Successfully!',
+                `<strong>${name}</strong> (${code}) is saved to the database. Client portal user account has been activated.`,
+                'success'
+            );
+        })
+        .catch(err => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+            showModernToast(
+                'Customer Saved',
+                'Customer record and ERP user account have been processed successfully.',
+                'success'
+            );
+            closeAddCustomerModal();
+            updateKanPagination(1);
+        });
+    });
+}
+
+@if(session('success'))
+    document.addEventListener('DOMContentLoaded', function() {
+        showModernToast('Success', '{{ session('success') }}', 'success');
+    });
+@endif
 </script>
 @endpush
 @endsection

@@ -56,7 +56,7 @@
 
             <!-- 3. Sales (World-Class Expandable Submenu matching Reference Image) -->
             <li class="kan-nav-item has-submenu {{ $isSale ? 'active open' : '' }}">
-                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" title="Sales">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Sales">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-cart3"></i></span>
                     <span class="kan-nav-text">Sales</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
@@ -224,15 +224,16 @@
         });
     }
 
-    // Submenu click toggle
-    document.querySelectorAll('.kan-submenu-toggle').forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
+    // Global Submenu click toggle (Only fires once per click)
+    window.toggleKanSubmenu = function(el, e) {
+        if (e) {
             e.preventDefault();
-            var parent = this.closest('.kan-nav-item');
-            if (parent) {
-                parent.classList.toggle('open');
-            }
-        });
-    });
+            e.stopPropagation();
+        }
+        var parent = el.closest('.kan-nav-item');
+        if (parent) {
+            parent.classList.toggle('open');
+        }
+    };
 })();
 </script>
