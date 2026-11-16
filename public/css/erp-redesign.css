@@ -959,10 +959,11 @@ nav#sidebar.kan-sidebar {
 }
 
 .kan-nav-arrow {
-  font-size: 7.5px !important;
-  color: #475569 !important;
+  font-size: 8px !important;
+  color: #FFFFFF !important;
+  opacity: 0.8 !important;
   margin-left: auto !important;
-  transition: transform 0.15s ease, color 0.15s ease !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease, color 0.15s ease !important;
 }
 
 .kan-nav-item:not(.active) .kan-nav-link:hover {
@@ -972,7 +973,8 @@ nav#sidebar.kan-sidebar {
 }
 
 .kan-nav-item:not(.active) .kan-nav-link:hover .kan-nav-arrow {
-  color: #CBD5E1 !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
   transform: translateX(1px) !important;
 }
 
@@ -986,6 +988,13 @@ nav#sidebar.kan-sidebar {
 
 .kan-nav-item.active .kan-nav-link .kan-nav-icon-wrap {
   color: #FFFFFF !important;
+}
+
+.kan-nav-item.active .kan-nav-arrow,
+.kan-nav-item.open .kan-nav-arrow,
+.kan-nav-item.active .kan-nav-link .kan-nav-arrow {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
 }
 
 .kan-active-indicator {
@@ -2042,15 +2051,35 @@ body.sidebar-collapsed .kan-collapse-icon {
 
 
 /* ==========================================================================
-   KAN ERP: SALES SUBMENU & SIDEBAR ENHANCEMENTS (Matches Reference Design)
+   KAN ERP: SALES SUBMENU & SIDEBAR (Ultra-Sleek Modern SaaS Tree Design)
    ========================================================================== */
+#sidebar ul.kan-nav-submenu,
+#sidebar .kan-nav-submenu,
 .kan-nav-item.has-submenu > .kan-nav-submenu {
   display: none !important;
   list-style: none !important;
-  padding: 4px 0 4px 28px !important;
-  margin: 2px 0 3px 0 !important;
+  padding: 4px 0 6px 0 !important;
+  margin: 3px 0 6px 0 !important;
   flex-direction: column !important;
-  gap: 2px !important;
+  gap: 1px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: relative !important;
+  opacity: 1 !important;
+}
+
+/* Delicate subtle vertical guide line on the left */
+#sidebar ul.kan-nav-submenu::before,
+#sidebar .kan-nav-submenu::before,
+.kan-nav-item.has-submenu > .kan-nav-submenu::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 20px !important;
+  top: 4px !important;
+  bottom: 8px !important;
+  width: 1px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
 }
 
 .kan-nav-item.has-submenu.open > .kan-nav-submenu {
@@ -2060,45 +2089,87 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-nav-item.has-submenu.open > .kan-nav-link .kan-nav-arrow {
   transform: rotate(90deg) !important;
   color: #FFFFFF !important;
+  opacity: 1 !important;
 }
 
+#sidebar .kan-subnav-item,
 .kan-subnav-item {
   list-style: none !important;
+  background: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
+/* Neutralize all legacy styles from style.css or infix.css */
+#sidebar ul li ul li a,
+#sidebar .kan-subnav-link,
 .kan-subnav-link {
   display: flex !important;
   align-items: center !important;
-  padding: 4px 9px !important;
-  font-size: 11.5px !important;
+  padding: 5px 10px 5px 28px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
   color: #94A3B8 !important;
   text-decoration: none !important;
-  border-radius: 5px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-image: none !important;
+  box-shadow: none !important;
   transition: all 0.15s ease !important;
-  line-height: 1.25 !important;
+  line-height: 1.3 !important;
   position: relative !important;
+  margin: 1px 4px !important;
 }
 
+#sidebar ul li ul li a:hover,
+#sidebar .kan-subnav-link:hover,
 .kan-subnav-link:hover {
   color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
   transform: translateX(2px) !important;
 }
 
+#sidebar ul li ul li a.active,
+#sidebar .kan-subnav-link.active,
 .kan-subnav-link.active {
   color: #FFFFFF !important;
   font-weight: 600 !important;
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: none !important;
+  border-left: none !important;
+  border-image: none !important;
+  box-shadow: none !important;
 }
 
+/* Clean circular dot bullets for each submenu item */
+.kan-subnav-bullet {
+  width: 4px !important;
+  height: 4px !important;
+  border-radius: 50% !important;
+  background: #64748B !important;
+  display: inline-block !important;
+  margin-right: 9px !important;
+  flex-shrink: 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+.kan-subnav-link:hover .kan-subnav-bullet {
+  background: #CBD5E1 !important;
+}
+
+.kan-subnav-bullet.active-dot,
+.kan-subnav-link.active .kan-subnav-bullet,
 .kan-subnav-dot {
-  width: 5px !important;
-  height: 5px !important;
+  width: 5.5px !important;
+  height: 5.5px !important;
   border-radius: 50% !important;
   background: #38BDF8 !important;
-  box-shadow: 0 0 7px #38BDF8 !important;
+  box-shadow: 0 0 8px #38BDF8, 0 0 3px #0EA5E9 !important;
   display: inline-block !important;
-  margin-right: 8px !important;
+  margin-right: 9px !important;
   flex-shrink: 0 !important;
 }
 
@@ -2106,12 +2177,10 @@ body.sidebar-collapsed .kan-collapse-icon {
    KAN ERP: CUSTOMERS MANAGEMENT PAGE (Pixel-Perfect Enterprise Design)
    ========================================================================== */
 .kan-customer-container {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 10px !important;
-  padding: 10px 18px 24px 18px !important;
+  display: block !important;
+  padding: 12px 20px 40px 20px !important;
   background: #F8FAFC !important;
-  min-height: calc(100vh - 54px) !important;
+  min-height: auto !important;
   box-sizing: border-box !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
 }
@@ -2123,6 +2192,7 @@ body.sidebar-collapsed .kan-collapse-icon {
   justify-content: space-between !important;
   flex-wrap: wrap !important;
   gap: 12px !important;
+  margin-bottom: 12px !important;
 }
 
 .kan-cust-header-left {
@@ -2223,21 +2293,22 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-cust-metrics-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
-  gap: 10px !important;
+  gap: 12px !important;
+  margin-bottom: 12px !important;
 }
 
 .kan-cust-metric-card {
   background: #FFFFFF !important;
-  border: 1px solid #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 10px !important;
-  padding: 12px 14px 8px 14px !important;
+  padding: 12px 14px 10px 14px !important;
   position: relative !important;
   overflow: hidden !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  min-height: 86px !important;
+  min-height: 84px !important;
 }
 
 .kan-cust-metric-top {
@@ -2266,6 +2337,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-cust-metric-info {
   display: flex !important;
   flex-direction: column !important;
+  flex-grow: 1 !important;
 }
 
 .kan-cust-metric-label {
@@ -2277,16 +2349,19 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-cust-metric-value-row {
   display: flex !important;
   align-items: baseline !important;
-  gap: 8px !important;
-  margin-top: 1px !important;
+  gap: 10px !important;
+  margin-top: 5px !important;
+  z-index: 2 !important;
+  position: relative !important;
 }
 
 .kan-cust-metric-value {
-  font-size: 20px !important;
+  font-size: 19px !important;
   font-weight: 700 !important;
   color: #0F172A !important;
   letter-spacing: -0.3px !important;
-  line-height: 1.1 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
 }
 
 .kan-cust-metric-trend {
@@ -2295,26 +2370,29 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: inline-flex !important;
   align-items: center !important;
   gap: 2px !important;
+  white-space: nowrap !important;
 }
 
 .trend-up { color: #16A34A !important; }
 .trend-warning { color: #EA580C !important; }
 
+/* Keep sparkline strictly on the right */
 .kan-cust-metric-sparkline {
   position: absolute !important;
-  bottom: 0 !important;
-  right: 0 !important;
-  left: 30% !important;
+  bottom: 6px !important;
+  right: 12px !important;
+  width: 95px !important;
   height: 32px !important;
+  left: auto !important;
   pointer-events: none !important;
-  opacity: 0.8 !important;
+  opacity: 0.85 !important;
   z-index: 1 !important;
 }
 
 /* Filter Bar */
 .kan-cust-filter-bar {
   background: #FFFFFF !important;
-  border: 1px solid #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 8px !important;
   padding: 8px 12px !important;
   display: flex !important;
@@ -2323,6 +2401,7 @@ body.sidebar-collapsed .kan-collapse-icon {
   flex-wrap: wrap !important;
   gap: 8px !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  margin-bottom: 12px !important;
 }
 
 .kan-cust-filter-left {
@@ -2430,24 +2509,34 @@ body.sidebar-collapsed .kan-collapse-icon {
   border-color: #2563EB !important;
 }
 
-/* Customer Data Table */
+/* Customer Data Table Card & Wrap */
 .kan-cust-table-card {
   background: #FFFFFF !important;
-  border: 1px solid #F1F5F9 !important;
-  border-radius: 8px !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
-  overflow: hidden !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  overflow: visible !important;
+  margin-top: 12px !important;
+  margin-bottom: 20px !important;
 }
 
-.kan-table-responsive {
+.kan-cust-table-wrap,
+.kan-cust-table-card .kan-table-responsive {
   width: 100% !important;
   overflow-x: auto !important;
+  overflow-y: visible !important;
+  display: block !important;
+  flex: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .kan-cust-table {
   width: 100% !important;
   border-collapse: collapse !important;
   font-size: 11px !important;
+  margin: 0 !important;
 }
 
 .kan-cust-table th {
@@ -2455,7 +2544,7 @@ body.sidebar-collapsed .kan-collapse-icon {
   color: #475569 !important;
   font-weight: 600 !important;
   font-size: 10.5px !important;
-  padding: 9px 10px !important;
+  padding: 10px 12px !important;
   border-bottom: 1px solid #E2E8F0 !important;
   text-align: left !important;
   white-space: nowrap !important;
@@ -2471,12 +2560,13 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-cust-table td {
-  padding: 8px 10px !important;
+  padding: 9px 12px !important;
   color: #334155 !important;
   border-bottom: 1px solid #F1F5F9 !important;
   vertical-align: middle !important;
   white-space: nowrap !important;
   font-size: 11px !important;
+  line-height: 1.3 !important;
 }
 
 .kan-cust-table tr:hover td {
@@ -2577,13 +2667,14 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 8px 12px !important;
+  padding: 10px 14px !important;
   background: #FFFFFF !important;
-  border-top: 1px solid #F1F5F9 !important;
+  border-top: 1px solid #E2E8F0 !important;
   font-size: 11px !important;
   color: #64748B !important;
   flex-wrap: wrap !important;
   gap: 8px !important;
+  border-radius: 0 0 10px 10px !important;
 }
 
 .kan-pagination {
@@ -2626,21 +2717,23 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-cust-insights-grid {
   display: grid !important;
   grid-template-columns: 1.1fr 1fr 1fr 1.3fr !important;
-  gap: 10px !important;
+  gap: 12px !important;
+  margin-top: 20px !important;
+  margin-bottom: 30px !important;
 }
 
 .kan-insight-card {
   background: #FFFFFF !important;
-  border: 1px solid #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 10px !important;
-  padding: 10px 14px !important;
+  padding: 12px 14px !important;
   position: relative !important;
   overflow: hidden !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  min-height: 80px !important;
+  min-height: 82px !important;
 }
 
 .kan-insight-header {
@@ -2680,14 +2773,14 @@ body.sidebar-collapsed .kan-collapse-icon {
 /* Upgrade Card */
 .kan-upgrade-insight-card {
   background: #FFFFFF !important;
-  border: 1px solid #E0E7FF !important;
+  border: 1px solid #DBEAFE !important;
   border-radius: 10px !important;
-  padding: 10px 14px !important;
+  padding: 12px 16px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 12px !important;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05) !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.05) !important;
 }
 
 .kan-upgrade-content {
@@ -2697,7 +2790,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-upgrade-rocket {
-  font-size: 26px !important;
+  font-size: 24px !important;
   line-height: 1 !important;
 }
 
@@ -2709,9 +2802,9 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-upgrade-texts p {
-  font-size: 10.5px !important;
+  font-size: 10px !important;
   color: #64748B !important;
-  margin: 1px 0 0 0 !important;
+  margin: 2px 0 0 0 !important;
 }
 
 .kan-upgrade-action-btn {
@@ -2732,7 +2825,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 /* ==========================================================================
-   KAN ERP: ADD CUSTOMER & USER MANAGEMENT MODAL
+   KAN ERP: ADD CUSTOMER & USER MANAGEMENT MODAL (Centered, Compact & Sleek)
    ========================================================================== */
 .kan-modal-backdrop {
   position: fixed !important;
@@ -2746,7 +2839,7 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: none;
   align-items: center !important;
   justify-content: center !important;
-  padding: 20px !important;
+  padding: 16px !important;
 }
 
 .kan-modal-backdrop.active {
@@ -2755,14 +2848,15 @@ body.sidebar-collapsed .kan-collapse-icon {
 
 .kan-modal-dialog {
   background: #FFFFFF !important;
-  border-radius: 12px !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
   width: 100% !important;
-  max-width: 820px !important;
-  max-height: 90vh !important;
+  max-width: 580px !important;
+  max-height: 85vh !important;
   display: flex !important;
   flex-direction: column !important;
   overflow: hidden !important;
+  margin: auto !important;
   animation: kanModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -2772,7 +2866,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-modal-header {
-  padding: 14px 20px !important;
+  padding: 10px 16px !important;
   border-bottom: 1px solid #E2E8F0 !important;
   display: flex !important;
   align-items: center !important;
@@ -2781,13 +2875,13 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-modal-title {
-  font-size: 15px !important;
+  font-size: 13.5px !important;
   font-weight: 700 !important;
   color: #0F172A !important;
   margin: 0 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 7px !important;
 }
 
 .kan-modal-close-btn {
@@ -2796,9 +2890,9 @@ body.sidebar-collapsed .kan-collapse-icon {
   color: #64748B !important;
   font-size: 18px !important;
   cursor: pointer !important;
-  width: 28px !important;
-  height: 28px !important;
-  border-radius: 6px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 4px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2814,22 +2908,22 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: flex !important;
   border-bottom: 1px solid #E2E8F0 !important;
   background: #FFFFFF !important;
-  padding: 0 18px !important;
-  gap: 16px !important;
+  padding: 0 16px !important;
+  gap: 14px !important;
 }
 
 .kan-modal-tab-btn {
   background: transparent !important;
   border: none !important;
-  padding: 10px 4px !important;
-  font-size: 12px !important;
+  padding: 8px 2px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   color: #64748B !important;
   cursor: pointer !important;
   border-bottom: 2px solid transparent !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 5px !important;
   transition: all 0.15s ease !important;
 }
 
@@ -2843,7 +2937,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-modal-body {
-  padding: 16px 20px !important;
+  padding: 12px 16px !important;
   overflow-y: auto !important;
   flex-grow: 1 !important;
 }
@@ -2859,13 +2953,13 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-form-grid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
-  gap: 12px !important;
+  gap: 8px 12px !important;
 }
 
 .kan-form-group {
   display: flex !important;
   flex-direction: column !important;
-  gap: 4px !important;
+  gap: 3px !important;
 }
 
 .kan-form-group.col-full {
@@ -2873,7 +2967,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-form-label {
-  font-size: 11px !important;
+  font-size: 10.5px !important;
   font-weight: 600 !important;
   color: #334155 !important;
 }
@@ -2883,35 +2977,37 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-form-control {
-  height: 34px !important;
+  height: 30px !important;
   border: 1px solid #CBD5E1 !important;
-  border-radius: 6px !important;
-  padding: 0 10px !important;
-  font-size: 12px !important;
+  border-radius: 5px !important;
+  padding: 0 9px !important;
+  font-size: 11px !important;
   color: #0F172A !important;
   background: #FFFFFF !important;
   outline: none !important;
+  box-sizing: border-box !important;
   transition: all 0.15s ease !important;
 }
 
 .kan-form-control:focus {
   border-color: #2563EB !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1) !important;
 }
 
 .kan-form-control-textarea {
-  height: 60px !important;
-  padding: 8px 10px !important;
+  height: 48px !important;
+  padding: 6px 9px !important;
   resize: vertical !important;
+  font-size: 11px !important;
 }
 
 /* User Management Highlight Box */
 .kan-user-mgmt-card {
   background: #EFF6FF !important;
   border: 1px solid #BFDBFE !important;
-  border-radius: 8px !important;
-  padding: 12px 14px !important;
-  margin-top: 6px !important;
+  border-radius: 6px !important;
+  padding: 8px 10px !important;
+  margin-top: 4px !important;
 }
 
 .kan-user-toggle-header {
@@ -2923,14 +3019,14 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-user-toggle-title {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  font-size: 12px !important;
+  gap: 6px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   color: #1E40AF !important;
 }
 
 .kan-modal-footer {
-  padding: 12px 20px !important;
+  padding: 8px 16px !important;
   border-top: 1px solid #E2E8F0 !important;
   background: #F8FAFC !important;
   display: flex !important;

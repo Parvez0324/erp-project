@@ -94,7 +94,12 @@
         <div class="kan-cust-metric-card">
             <div class="kan-cust-metric-top">
                 <div class="kan-cust-metric-icon kan-icon-purple">
-                    <i class="bi bi-handshake"></i>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
                 </div>
                 <div class="kan-cust-metric-info">
                     <span class="kan-cust-metric-label">Active Customers</span>
@@ -192,7 +197,7 @@
 
     <!-- 4. CUSTOMER DATA TABLE -->
     <div class="kan-cust-table-card">
-        <div class="kan-table-responsive">
+        <div class="kan-cust-table-wrap">
             <table class="kan-cust-table" id="customerTable">
                 <thead>
                     <tr>
@@ -252,8 +257,11 @@
                             }
                         }
 
-                        // Combine: DB records on top, showcase records filling the rest
-                        $finalRows = array_merge($rows, array_slice($showcase, count($rows)));
+                        // Combine: DB records on top, showcase records filling the rest up to 8 rows total
+                        $finalRows = array_merge($rows, array_slice($showcase, count($rows), max(0, 8 - count($rows))));
+                        if (count($finalRows) < 8) {
+                            $finalRows = array_slice(array_merge($finalRows, $showcase), 0, 8);
+                        }
                     @endphp
 
                     @foreach($finalRows as $cust)

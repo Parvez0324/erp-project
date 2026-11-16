@@ -59,37 +59,42 @@
                 <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" title="Sales">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-cart3"></i></span>
                     <span class="kan-nav-text">Sales</span>
-                    <i class="bi {{ $isSale ? 'bi-chevron-down' : 'bi-chevron-right' }} kan-nav-arrow"></i>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
                 <ul class="kan-nav-submenu">
                     <li class="kan-subnav-item">
                         <a href="{{ url('sale/sale') }}" class="kan-subnav-link {{ request()->is('sale/sale') && !$isCustomer ? 'active' : '' }}">
+                            <span class="kan-subnav-bullet"></span>
                             Sales Dashboard
                         </a>
                     </li>
                     <li class="kan-subnav-item">
                         <a href="{{ url('sale/sale') }}" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
                             Sales Orders
                         </a>
                     </li>
                     <li class="kan-subnav-item">
                         <a href="{{ url('quotation/quotation') }}" class="kan-subnav-link {{ request()->is('quotation*') ? 'active' : '' }}">
+                            <span class="kan-subnav-bullet"></span>
                             Quotations
                         </a>
                     </li>
                     <li class="kan-subnav-item">
                         <a href="{{ url('sale/sale') }}" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
                             Invoices
                         </a>
                     </li>
                     <li class="kan-subnav-item">
                         <a href="{{ url('sale/sale-return-create') }}" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
                             Credit Notes
                         </a>
                     </li>
                     <li class="kan-subnav-item">
                         <a href="{{ route('customer') }}" class="kan-subnav-link {{ $isCustomer ? 'active' : '' }}">
-                            @if($isCustomer)<span class="kan-subnav-dot"></span>@endif
+                            <span class="kan-subnav-bullet {{ $isCustomer ? 'active-dot' : '' }}"></span>
                             Customers
                         </a>
                     </li>
@@ -226,16 +231,6 @@
             var parent = this.closest('.kan-nav-item');
             if (parent) {
                 parent.classList.toggle('open');
-                var arrow = parent.querySelector('.kan-nav-arrow');
-                if (arrow) {
-                    if (parent.classList.contains('open')) {
-                        arrow.classList.remove('bi-chevron-right');
-                        arrow.classList.add('bi-chevron-down');
-                    } else {
-                        arrow.classList.remove('bi-chevron-down');
-                        arrow.classList.add('bi-chevron-right');
-                    }
-                }
             }
         });
     });
