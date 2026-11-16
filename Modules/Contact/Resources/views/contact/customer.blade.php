@@ -640,129 +640,133 @@
 
         <!-- TAB 1: Customer Details -->
         <div class="kan-reg-pane active" id="tab-cust-details">
-            <div class="kan-reg-grid-2col">
-                <!-- Card: Basic Information -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-building"></i> Basic Information</h4>
-                        <span style="font-size: 10.5px; color: #64748B;">Core identification</span>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">Customer Code</label>
-                            <input type="text" class="kan-input" name="contact_id" id="inpCustCode" value="CUST-000125" readonly style="background: #F8FAFC; font-family: monospace; font-weight: 600;">
+            <div class="kan-reg-2col-layout">
+                <!-- Left: Basic Information -->
+                <div class="kan-reg-column">
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-building"></i> Basic Information</h4>
+                            <span style="font-size: 10px; color: #64748B;">Core identification</span>
                         </div>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group">
+                                <label class="kan-label">Customer Code</label>
+                                <input type="text" class="kan-input" name="contact_id" id="inpCustCode" value="CUST-000125" readonly style="background: #F8FAFC; font-family: monospace; font-weight: 600;">
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Customer / Company Name <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="name" id="inpCustName" placeholder="e.g. ABC Technologies Pvt. Ltd." required>
-                            <span class="kan-field-error" id="inpCustNameError"></span>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Customer / Company Name <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="name" id="inpCustName" placeholder="e.g. ABC Technologies Pvt. Ltd." required>
+                                <span class="kan-field-error" id="inpCustNameError"></span>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Trade Name / Brand</label>
-                            <input type="text" class="kan-input" name="trade_name" id="inpTradeName" placeholder="e.g. ABC Tech">
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Trade Name / Brand</label>
+                                <input type="text" class="kan-input" name="trade_name" id="inpTradeName" placeholder="e.g. ABC Tech">
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Customer Group <span class="req">*</span></label>
-                            <select class="kan-select-control" name="customer_group" id="inpCustGroup" required>
-                                <option value="">Select Customer Group</option>
-                                <option value="Corporate" selected>Corporate</option>
-                                <option value="Retail">Retail</option>
-                                <option value="Distribution">Distribution</option>
-                                <option value="Services">Services</option>
-                            </select>
-                            <span class="kan-field-error" id="inpCustGroupError"></span>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Customer Group <span class="req">*</span></label>
+                                <select class="kan-select-control" name="customer_group" id="inpCustGroup" required>
+                                    <option value="">Select Customer Group</option>
+                                    <option value="Corporate" selected>Corporate</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Distribution">Distribution</option>
+                                    <option value="Services">Services</option>
+                                </select>
+                                <span class="kan-field-error" id="inpCustGroupError"></span>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Customer Category</label>
-                            <select class="kan-select-control" name="customer_category" id="inpCustCategory">
-                                <option value="Enterprise" selected>Enterprise</option>
-                                <option value="SME">SME</option>
-                                <option value="Individual">Individual</option>
-                            </select>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Customer Category</label>
+                                <select class="kan-select-control" name="customer_category" id="inpCustCategory">
+                                    <option value="Enterprise" selected>Enterprise</option>
+                                    <option value="SME">SME</option>
+                                    <option value="Individual">Individual</option>
+                                </select>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Industry</label>
-                            <select class="kan-select-control" name="industry" id="inpIndustry">
-                                <option value="IT Services" selected>IT Services</option>
-                                <option value="Manufacturing">Manufacturing</option>
-                                <option value="Retail & FMCG">Retail &amp; FMCG</option>
-                                <option value="Wholesale">Wholesale</option>
-                                <option value="Healthcare">Healthcare</option>
-                                <option value="Financial Services">Financial Services</option>
-                            </select>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Industry</label>
+                                <select class="kan-select-control" name="industry" id="inpIndustry">
+                                    <option value="IT Services" selected>IT Services</option>
+                                    <option value="Manufacturing">Manufacturing</option>
+                                    <option value="Retail & FMCG">Retail &amp; FMCG</option>
+                                    <option value="Wholesale">Wholesale</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Financial Services">Financial Services</option>
+                                </select>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Business Type</label>
-                            <select class="kan-select-control" name="business_type">
-                                <option value="Private Limited" selected>Private Limited (Pvt Ltd)</option>
-                                <option value="Public Limited">Public Limited</option>
-                                <option value="Partnership">Partnership</option>
-                                <option value="Proprietorship">Proprietorship</option>
-                            </select>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Business Type</label>
+                                <select class="kan-select-control" name="business_type">
+                                    <option value="Private Limited" selected>Private Limited (Pvt Ltd)</option>
+                                    <option value="Public Limited">Public Limited</option>
+                                    <option value="Partnership">Partnership</option>
+                                    <option value="Proprietorship">Proprietorship</option>
+                                </select>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Customer Status</label>
-                            <select class="kan-select-control" name="status_select" id="inpStatusSelect">
-                                <option value="Active" selected>Active</option>
-                                <option value="On Hold">On Hold</option>
-                                <option value="Inactive">Inactive</option>
-                            </select>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Customer Status</label>
+                                <select class="kan-select-control" name="status_select" id="inpStatusSelect">
+                                    <option value="Active" selected>Active</option>
+                                    <option value="On Hold">On Hold</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card: Primary Contact & Communication (No User Login credentials) -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-person-lines-fill"></i> Primary Contact Person</h4>
-                        <span style="font-size: 10.5px; color: #64748B;">Key point of contact</span>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">Contact Person Name <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="contact_person" id="inpContactPerson" placeholder="e.g. Rajiv Mehta" required>
-                            <span class="kan-field-error" id="inpContactPersonError"></span>
+                <!-- Right: Primary Contact Person -->
+                <div class="kan-reg-column">
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-person-lines-fill"></i> Primary Contact Person</h4>
+                            <span style="font-size: 10px; color: #64748B;">Key point of contact</span>
                         </div>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group">
+                                <label class="kan-label">Contact Person Name <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="contact_person" id="inpContactPerson" placeholder="e.g. Rajiv Mehta" required>
+                                <span class="kan-field-error" id="inpContactPersonError"></span>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Designation</label>
-                            <input type="text" class="kan-input" name="contact_designation" placeholder="e.g. IT Head / Director">
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Designation</label>
+                                <input type="text" class="kan-input" name="contact_designation" placeholder="e.g. IT Head / Director">
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Mobile Number <span class="req">*</span> (10 Digits)</label>
-                            <input type="tel" class="kan-input" name="mobile" id="inpMobile" placeholder="e.g. 9876543210" maxlength="15" required>
-                            <span class="kan-field-error" id="inpMobileError"></span>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Mobile Number <span class="req">*</span> (10 Digits)</label>
+                                <input type="tel" class="kan-input" name="mobile" id="inpMobile" placeholder="e.g. 9876543210" maxlength="15" required>
+                                <span class="kan-field-error" id="inpMobileError"></span>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Email Address <span class="req">*</span></label>
-                            <input type="email" class="kan-input" name="email" id="inpEmail" placeholder="e.g. rajiv.mehta@abctech.com" required>
-                            <span class="kan-field-error" id="inpEmailError"></span>
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Email Address <span class="req">*</span></label>
+                                <input type="email" class="kan-input" name="email" id="inpEmail" placeholder="e.g. rajiv.mehta@abctech.com" required>
+                                <span class="kan-field-error" id="inpEmailError"></span>
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Alternate Phone</label>
-                            <input type="text" class="kan-input" name="alternate_phone" placeholder="e.g. +91 22 4523 7800">
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Alternate Phone</label>
+                                <input type="text" class="kan-input" name="alternate_phone" placeholder="e.g. +91 22 4523 7800">
+                            </div>
 
-                        <div class="kan-field-group">
-                            <label class="kan-label">Company Website</label>
-                            <input type="url" class="kan-input" name="website" placeholder="e.g. https://www.abctech.com">
-                        </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Company Website</label>
+                                <input type="url" class="kan-input" name="website" placeholder="e.g. https://www.abctech.com">
+                            </div>
 
-                        <div class="kan-field-group col-span-2">
-                            <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
-                                <div style="display: flex; align-items: center; gap: 8px;">
-                                    <i class="bi bi-info-circle-fill" style="color: #2563EB; font-size: 16px;"></i>
-                                    <span style="font-size: 11px; color: #1E40AF; font-weight: 500;">User accounts &amp; portal logins are managed separately in the dedicated User Management module.</span>
+                            <div class="kan-field-group col-span-2">
+                                <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <i class="bi bi-info-circle-fill" style="color: #2563EB; font-size: 15px;"></i>
+                                        <span style="font-size: 10.5px; color: #1E40AF; font-weight: 500;">User accounts &amp; portal logins are managed separately in the dedicated User Management module.</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -773,274 +777,280 @@
 
         <!-- TAB 2: Commercial & Credit (Directly matching media_1794825639166_fc4f997e.jpg) -->
         <div class="kan-reg-pane" id="tab-commercial-credit">
-            <div class="kan-reg-grid-2col">
-                <!-- Card 1: Commercial Terms -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-handshake"></i> Commercial Terms</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">Sales Organization <span class="req">*</span></label>
-                            <select class="kan-select-control" name="sales_org">
-                                <option value="KAN Sales India" selected>KAN Sales India</option>
-                                <option value="KAN Global Exports">KAN Global Exports</option>
-                            </select>
+            <div class="kan-reg-2col-layout">
+                <!-- LEFT COLUMN: Commercial Terms, Tax & Compliance, Internal Notes -->
+                <div class="kan-reg-column">
+                    <!-- Card 1: Commercial Terms -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-handshake"></i> Commercial Terms</h4>
                         </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Currency <span class="req">*</span></label>
-                            <select class="kan-select-control" name="currency">
-                                <option value="INR" selected>INR - Indian Rupee (₹)</option>
-                                <option value="USD">USD - US Dollar ($)</option>
-                                <option value="EUR">EUR - Euro (€)</option>
-                                <option value="AED">AED - UAE Dirham (د.إ)</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Business Unit <span class="req">*</span></label>
-                            <select class="kan-select-control" name="business_unit">
-                                <option value="IT Services" selected>IT Services</option>
-                                <option value="Products">Products</option>
-                                <option value="Consulting">Consulting</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Payment Terms <span class="req">*</span></label>
-                            <select class="kan-select-control" name="payment_terms">
-                                <option value="Immediate">Immediate / Advance</option>
-                                <option value="Net 15 Days">Net 15 Days</option>
-                                <option value="Net 30 Days" selected>Net 30 Days</option>
-                                <option value="Net 45 Days">Net 45 Days</option>
-                                <option value="Net 60 Days">Net 60 Days</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Price List <span class="req">*</span></label>
-                            <select class="kan-select-control" name="price_list">
-                                <option value="Standard - India" selected>Standard - India</option>
-                                <option value="Wholesale Tier 1">Wholesale Tier 1</option>
-                                <option value="Corporate Tier 2">Corporate Tier 2</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Inco Terms</label>
-                            <select class="kan-select-control" name="inco_terms">
-                                <option value="EXW - Ex Works" selected>EXW - Ex Works</option>
-                                <option value="FOB - Free on Board">FOB - Free on Board</option>
-                                <option value="CIF - Cost, Insurance & Freight">CIF - Cost, Insurance & Freight</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Delivery Terms</label>
-                            <select class="kan-select-control" name="delivery_terms">
-                                <option value="Standard Delivery" selected>Standard Delivery</option>
-                                <option value="Express Dispatch">Express Dispatch</option>
-                                <option value="Customer Pickup">Customer Pickup</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Credit Control -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-shield-check"></i> Credit Control</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">Credit Limit (₹) <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="credit_limit" value="1,00,00,000">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Credit Days</label>
-                            <input type="number" class="kan-input" name="credit_days" value="30">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Credit Control Type <span class="req">*</span></label>
-                            <select class="kan-select-control" name="credit_control_type">
-                                <option value="Balance Based" selected>Balance Based</option>
-                                <option value="Invoice Based">Invoice Based</option>
-                                <option value="Days Based">Days Based</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Overdue Tolerance (Days)</label>
-                            <input type="number" class="kan-input" name="overdue_tolerance_days" value="7">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Credit Rating</label>
-                            <select class="kan-select-control" name="credit_rating">
-                                <option value="A - Low Risk" selected>A - Low Risk</option>
-                                <option value="B - Moderate Risk">B - Moderate Risk</option>
-                                <option value="C - High Risk">C - High Risk</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group" style="justify-content: center;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
-                                    <input type="checkbox" name="credit_hold">
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Credit Hold</span>
-                            </label>
-                        </div>
-                        <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #F1F5F9;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
-                                    <input type="checkbox" name="auto_credit_check" checked>
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Auto Credit Check <i class="bi bi-info-circle" style="font-size: 10px; color: #64748B;"></i></span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" name="block_order_if_limit" checked style="accent-color: #2563EB;"> Block order if limit exceeded
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Tax & Compliance -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-bank2"></i> Tax &amp; Compliance</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">GST Treatment <span class="req">*</span></label>
-                            <select class="kan-select-control" name="gst_treatment">
-                                <option value="Registered - Regular" selected>Registered - Regular</option>
-                                <option value="Registered - Composition">Registered - Composition</option>
-                                <option value="Unregistered">Unregistered</option>
-                                <option value="Overseas / Export">Overseas / Export</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">GSTIN</label>
-                            <div style="position: relative;">
-                                <input type="text" class="kan-input" name="gstin" id="inpGstin" value="27AABCA1234F1Z5" maxlength="15" style="padding-right: 26px;">
-                                <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 12px;"></i>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group">
+                                <label class="kan-label">Sales Organization <span class="req">*</span></label>
+                                <select class="kan-select-control" name="sales_org">
+                                    <option value="KAN Sales India" selected>KAN Sales India</option>
+                                    <option value="KAN Global Exports">KAN Global Exports</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Currency <span class="req">*</span></label>
+                                <select class="kan-select-control" name="currency">
+                                    <option value="INR" selected>INR - Indian Rupee (₹)</option>
+                                    <option value="USD">USD - US Dollar ($)</option>
+                                    <option value="EUR">EUR - Euro (€)</option>
+                                    <option value="AED">AED - UAE Dirham (د.إ)</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Business Unit <span class="req">*</span></label>
+                                <select class="kan-select-control" name="business_unit">
+                                    <option value="IT Services" selected>IT Services</option>
+                                    <option value="Products">Products</option>
+                                    <option value="Consulting">Consulting</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Payment Terms <span class="req">*</span></label>
+                                <select class="kan-select-control" name="payment_terms">
+                                    <option value="Immediate">Immediate / Advance</option>
+                                    <option value="Net 15 Days">Net 15 Days</option>
+                                    <option value="Net 30 Days" selected>Net 30 Days</option>
+                                    <option value="Net 45 Days">Net 45 Days</option>
+                                    <option value="Net 60 Days">Net 60 Days</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Price List <span class="req">*</span></label>
+                                <select class="kan-select-control" name="price_list">
+                                    <option value="Standard - India" selected>Standard - India</option>
+                                    <option value="Wholesale Tier 1">Wholesale Tier 1</option>
+                                    <option value="Corporate Tier 2">Corporate Tier 2</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Inco Terms</label>
+                                <select class="kan-select-control" name="inco_terms">
+                                    <option value="EXW - Ex Works" selected>EXW - Ex Works</option>
+                                    <option value="FOB - Free on Board">FOB - Free on Board</option>
+                                    <option value="CIF - Cost, Insurance & Freight">CIF - Cost, Insurance & Freight</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Delivery Terms</label>
+                                <select class="kan-select-control" name="delivery_terms">
+                                    <option value="Standard Delivery" selected>Standard Delivery</option>
+                                    <option value="Express Dispatch">Express Dispatch</option>
+                                    <option value="Customer Pickup">Customer Pickup</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">PAN</label>
-                            <input type="text" class="kan-input" name="pan" value="AABCA1234F" maxlength="10">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">TAN</label>
-                            <input type="text" class="kan-input" name="tan" value="MUMA12345B" maxlength="10">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Tax Category <span class="req">*</span></label>
-                            <select class="kan-select-control" name="tax_category">
-                                <option value="Domestic" selected>Domestic</option>
-                                <option value="SEZ with Payment">SEZ with Payment</option>
-                                <option value="Export under LUT">Export under LUT</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group" style="justify-content: center;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" name="tds_applicable" checked style="accent-color: #2563EB;"> TDS Applicable
-                            </label>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">TDS Rate</label>
-                            <select class="kan-select-control" name="tds_rate">
-                                <option value="10% - Professional Services" selected>10% - Professional Services</option>
-                                <option value="2% - Contractors">2% - Contractors</option>
-                                <option value="1% - Individual Contractor">1% - Individual Contractor</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group" style="justify-content: center;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" name="tcs_applicable" style="accent-color: #2563EB;"> TCS Applicable
-                            </label>
-                        </div>
                     </div>
-                </div>
 
-                <!-- Card 4: Pricing & Commercial -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-tag"></i> Pricing &amp; Commercial</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">Default Discount (%)</label>
-                            <input type="number" class="kan-input" name="default_discount" value="0.00" step="0.01">
+                    <!-- Card 2: Tax & Compliance -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-bank2"></i> Tax &amp; Compliance</h4>
                         </div>
-                        <div class="kan-field-group" style="justify-content: center;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" name="additional_discount_allowed" checked style="accent-color: #2563EB;"> Additional Discount Allowed
-                            </label>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Margin Policy</label>
-                            <select class="kan-select-control" name="margin_policy">
-                                <option value="Standard Margin" selected>Standard Margin</option>
-                                <option value="High Volume Low Margin">High Volume Low Margin</option>
-                                <option value="Premium Fixed Margin">Premium Fixed Margin</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Price Validity (Days)</label>
-                            <input type="number" class="kan-input" name="price_validity_days" value="90">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Billing Cycle <span class="req">*</span></label>
-                            <select class="kan-select-control" name="billing_cycle">
-                                <option value="Monthly" selected>Monthly</option>
-                                <option value="Quarterly">Quarterly</option>
-                                <option value="Milestone Based">Milestone Based</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Revenue Recognition</label>
-                            <select class="kan-select-control" name="revenue_recognition">
-                                <option value="On Invoicing" selected>On Invoicing</option>
-                                <option value="On Delivery">On Delivery</option>
-                                <option value="Percentage Completion">Percentage Completion</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group" style="justify-content: center;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" name="contract_required" checked style="accent-color: #2563EB;"> Contract Required
-                            </label>
-                        </div>
-                        <div class="kan-field-group" style="justify-content: center;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" name="po_mandatory" checked style="accent-color: #2563EB;"> PO Mandatory
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 5: Internal Notes -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-file-earmark-text"></i> Internal Notes</h4>
-                    </div>
-                    <div class="kan-field-group">
-                        <textarea class="kan-textarea" name="internal_notes" id="internalNotesInput" maxlength="500" placeholder="Add confidential credit or sales remarks...">Strategic customer - Annual contract expected. Credit limit approved as per finance review.</textarea>
-                        <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
-                            <span id="charCountNotes">82</span> / 500
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 6: Audit Information -->
-                <div class="kan-reg-card" style="justify-content: center; background: #F8FAFC;">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 36px; height: 36px; border-radius: 50%; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 18px;">
-                            <i class="bi bi-info-circle"></i>
-                        </div>
-                        <div style="display: flex; gap: 24px; flex-wrap: wrap;">
-                            <div>
-                                <div style="font-size: 10px; color: #64748B; text-transform: uppercase; font-weight: 600;">Last Updated</div>
-                                <div style="font-size: 12px; font-weight: 600; color: #0F172A; margin-top: 1px;">By Imran Khan on 30 Nov 2026, 04:28 PM</div>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group">
+                                <label class="kan-label">GST Treatment <span class="req">*</span></label>
+                                <select class="kan-select-control" name="gst_treatment">
+                                    <option value="Registered - Regular" selected>Registered - Regular</option>
+                                    <option value="Registered - Composition">Registered - Composition</option>
+                                    <option value="Unregistered">Unregistered</option>
+                                    <option value="Overseas / Export">Overseas / Export</option>
+                                </select>
                             </div>
-                            <div>
-                                <div style="font-size: 10px; color: #64748B; text-transform: uppercase; font-weight: 600;">Created On</div>
-                                <div style="font-size: 12px; font-weight: 600; color: #0F172A; margin-top: 1px;">01 Apr 2026, 11:20 AM</div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">GSTIN</label>
+                                <div style="position: relative;">
+                                    <input type="text" class="kan-input" name="gstin" id="inpGstin" value="27AABCA1234F1Z5" maxlength="15" style="padding-right: 24px;">
+                                    <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 11px;"></i>
+                                </div>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">PAN</label>
+                                <input type="text" class="kan-input" name="pan" value="AABCA1234F" maxlength="10">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">TAN</label>
+                                <input type="text" class="kan-input" name="tan" value="MUMA12345B" maxlength="10">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Tax Category <span class="req">*</span></label>
+                                <select class="kan-select-control" name="tax_category">
+                                    <option value="Domestic" selected>Domestic</option>
+                                    <option value="SEZ with Payment">SEZ with Payment</option>
+                                    <option value="Export under LUT">Export under LUT</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group" style="justify-content: center;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" name="tds_applicable" checked style="accent-color: #2563EB;"> TDS Applicable
+                                </label>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">TDS Rate</label>
+                                <select class="kan-select-control" name="tds_rate">
+                                    <option value="10% - Professional Services" selected>10% - Professional Services</option>
+                                    <option value="2% - Contractors">2% - Contractors</option>
+                                    <option value="1% - Individual Contractor">1% - Individual Contractor</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group" style="justify-content: center;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" name="tcs_applicable" style="accent-color: #2563EB;"> TCS Applicable
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Internal Notes -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-file-earmark-text"></i> Internal Notes</h4>
+                        </div>
+                        <div class="kan-field-group">
+                            <textarea class="kan-textarea" name="internal_notes" id="internalNotesInput" maxlength="500" placeholder="Add confidential credit or sales remarks...">Strategic customer - Annual contract expected. Credit limit approved as per finance review.</textarea>
+                            <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
+                                <span id="charCountNotes">82</span> / 500
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Credit Control, Pricing & Commercial, Audit Information -->
+                <div class="kan-reg-column">
+                    <!-- Card 4: Credit Control -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-shield-check"></i> Credit Control</h4>
+                        </div>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group">
+                                <label class="kan-label">Credit Limit (₹) <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="credit_limit" value="1,00,00,000">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Credit Days</label>
+                                <input type="number" class="kan-input" name="credit_days" value="30">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Credit Control Type <span class="req">*</span></label>
+                                <select class="kan-select-control" name="credit_control_type">
+                                    <option value="Balance Based" selected>Balance Based</option>
+                                    <option value="Invoice Based">Invoice Based</option>
+                                    <option value="Days Based">Days Based</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Overdue Tolerance (Days)</label>
+                                <input type="number" class="kan-input" name="overdue_tolerance_days" value="7">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Credit Rating</label>
+                                <select class="kan-select-control" name="credit_rating">
+                                    <option value="A - Low Risk" selected>A - Low Risk</option>
+                                    <option value="B - Moderate Risk">B - Moderate Risk</option>
+                                    <option value="C - High Risk">C - High Risk</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group" style="justify-content: center;">
+                                <label class="kan-switch-label">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox" name="credit_hold">
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span>Credit Hold</span>
+                                </label>
+                            </div>
+                            <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #F1F5F9;">
+                                <label class="kan-switch-label">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox" name="auto_credit_check" checked>
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span>Auto Credit Check <i class="bi bi-info-circle" style="font-size: 10px; color: #64748B;"></i></span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" name="block_order_if_limit" checked style="accent-color: #2563EB;"> Block order if limit exceeded
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Pricing & Commercial -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-tag"></i> Pricing &amp; Commercial</h4>
+                        </div>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group">
+                                <label class="kan-label">Default Discount (%)</label>
+                                <input type="number" class="kan-input" name="default_discount" value="0.00" step="0.01">
+                            </div>
+                            <div class="kan-field-group" style="justify-content: center;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" name="additional_discount_allowed" checked style="accent-color: #2563EB;"> Additional Discount Allowed
+                                </label>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Margin Policy</label>
+                                <select class="kan-select-control" name="margin_policy">
+                                    <option value="Standard Margin" selected>Standard Margin</option>
+                                    <option value="High Volume Low Margin">High Volume Low Margin</option>
+                                    <option value="Premium Fixed Margin">Premium Fixed Margin</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Price Validity (Days)</label>
+                                <input type="number" class="kan-input" name="price_validity_days" value="90">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Billing Cycle <span class="req">*</span></label>
+                                <select class="kan-select-control" name="billing_cycle">
+                                    <option value="Monthly" selected>Monthly</option>
+                                    <option value="Quarterly">Quarterly</option>
+                                    <option value="Milestone Based">Milestone Based</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Revenue Recognition</label>
+                                <select class="kan-select-control" name="revenue_recognition">
+                                    <option value="On Invoicing" selected>On Invoicing</option>
+                                    <option value="On Delivery">On Delivery</option>
+                                    <option value="Percentage Completion">Percentage Completion</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group" style="justify-content: center;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" name="contract_required" checked style="accent-color: #2563EB;"> Contract Required
+                                </label>
+                            </div>
+                            <div class="kan-field-group" style="justify-content: center;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" name="po_mandatory" checked style="accent-color: #2563EB;"> PO Mandatory
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Audit Information -->
+                    <div class="kan-reg-card" style="background: #F0F9FF; border: 1px solid #BAE6FD;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;">
+                                <i class="bi bi-info-circle"></i>
+                            </div>
+                            <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+                                <div>
+                                    <div style="font-size: 9.5px; color: #64748B; text-transform: uppercase; font-weight: 600;">Last Updated</div>
+                                    <div style="font-size: 11.5px; font-weight: 600; color: #0F172A; margin-top: 1px;">By Imran Khan on 30 Nov 2026, 04:28 PM</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 9.5px; color: #64748B; text-transform: uppercase; font-weight: 600;">Created On</div>
+                                    <div style="font-size: 11.5px; font-weight: 600; color: #0F172A; margin-top: 1px;">01 Apr 2026, 11:20 AM</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1241,108 +1251,112 @@
 
         <!-- TAB 4: Address (Directly matching media_1794825692689_b93b613a.jpg) -->
         <div class="kan-reg-pane" id="tab-address">
-            <div class="kan-reg-grid-2col">
-                <!-- Card 1: Billing Address -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-receipt"></i> Billing Address</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Address Line 1 <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="bill_address_1" id="billAddress1" value="Unit No. 101, A Wing, Technopark">
+            <div class="kan-reg-2col-layout">
+                <!-- Left: Billing Address -->
+                <div class="kan-reg-column">
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-receipt"></i> Billing Address</h4>
                         </div>
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Address Line 2</label>
-                            <input type="text" class="kan-input" name="bill_address_2" id="billAddress2" value="MIDC, Andheri (E)">
-                        </div>
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Address Line 3</label>
-                            <input type="text" class="kan-input" name="bill_address_3" id="billAddress3" placeholder="e.g., Near Metro Station">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">City <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="city" id="billCity" value="Mumbai">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">State <span class="req">*</span></label>
-                            <select class="kan-select-control" name="state" id="billState">
-                                <option value="Maharashtra" selected>Maharashtra</option>
-                                <option value="Delhi">Delhi</option>
-                                <option value="Karnataka">Karnataka</option>
-                                <option value="Gujarat">Gujarat</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Country <span class="req">*</span></label>
-                            <select class="kan-select-control" name="country" id="billCountry">
-                                <option value="India" selected>India</option>
-                                <option value="United Arab Emirates">United Arab Emirates</option>
-                                <option value="United States">United States</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Postal Code <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="zip_code" id="billZip" value="400093">
-                        </div>
-                        <div class="kan-field-group col-span-2" style="margin-top: 4px;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" checked style="accent-color: #2563EB;"> Set as Default Billing Address <i class="bi bi-info-circle" style="color: #64748B;"></i>
-                            </label>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Address Line 1 <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="bill_address_1" id="billAddress1" value="Unit No. 101, A Wing, Technopark">
+                            </div>
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Address Line 2</label>
+                                <input type="text" class="kan-input" name="bill_address_2" id="billAddress2" value="MIDC, Andheri (E)">
+                            </div>
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Address Line 3</label>
+                                <input type="text" class="kan-input" name="bill_address_3" id="billAddress3" placeholder="e.g., Near Metro Station">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">City <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="city" id="billCity" value="Mumbai">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">State <span class="req">*</span></label>
+                                <select class="kan-select-control" name="state" id="billState">
+                                    <option value="Maharashtra" selected>Maharashtra</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Country <span class="req">*</span></label>
+                                <select class="kan-select-control" name="country" id="billCountry">
+                                    <option value="India" selected>India</option>
+                                    <option value="United Arab Emirates">United Arab Emirates</option>
+                                    <option value="United States">United States</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Postal Code <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="zip_code" id="billZip" value="400093">
+                            </div>
+                            <div class="kan-field-group col-span-2" style="margin-top: 4px;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" checked style="accent-color: #2563EB;"> Set as Default Billing Address <i class="bi bi-info-circle" style="color: #64748B;"></i>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card 2: Shipping Address -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-truck"></i> Shipping Address</h4>
-                        <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #2563EB; cursor: pointer;">
-                            <input type="checkbox" id="cbSameAsBilling" checked style="accent-color: #2563EB;"> Same as Billing Address
-                        </label>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Address Line 1 <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="ship_address_1" id="shipAddress1" value="Unit No. 101, A Wing, Technopark">
-                        </div>
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Address Line 2</label>
-                            <input type="text" class="kan-input" name="ship_address_2" id="shipAddress2" value="MIDC, Andheri (E)">
-                        </div>
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Address Line 3</label>
-                            <input type="text" class="kan-input" name="ship_address_3" id="shipAddress3" placeholder="e.g., Near Metro Station">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">City <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="ship_city" id="shipCity" value="Mumbai">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">State <span class="req">*</span></label>
-                            <select class="kan-select-control" name="ship_state" id="shipState">
-                                <option value="Maharashtra" selected>Maharashtra</option>
-                                <option value="Delhi">Delhi</option>
-                                <option value="Karnataka">Karnataka</option>
-                                <option value="Gujarat">Gujarat</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Country <span class="req">*</span></label>
-                            <select class="kan-select-control" name="ship_country" id="shipCountry">
-                                <option value="India" selected>India</option>
-                                <option value="United Arab Emirates">United Arab Emirates</option>
-                                <option value="United States">United States</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Postal Code <span class="req">*</span></label>
-                            <input type="text" class="kan-input" name="ship_zip" id="shipZip" value="400093">
-                        </div>
-                        <div class="kan-field-group col-span-2" style="margin-top: 4px;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" style="accent-color: #2563EB;"> Set as Default Shipping Address <i class="bi bi-info-circle" style="color: #64748B;"></i>
+                <!-- Right: Shipping Address -->
+                <div class="kan-reg-column">
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-truck"></i> Shipping Address</h4>
+                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #2563EB; cursor: pointer;">
+                                <input type="checkbox" id="cbSameAsBilling" checked style="accent-color: #2563EB;"> Same as Billing Address
                             </label>
+                        </div>
+                        <div class="kan-fields-grid-2">
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Address Line 1 <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="ship_address_1" id="shipAddress1" value="Unit No. 101, A Wing, Technopark">
+                            </div>
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Address Line 2</label>
+                                <input type="text" class="kan-input" name="ship_address_2" id="shipAddress2" value="MIDC, Andheri (E)">
+                            </div>
+                            <div class="kan-field-group col-span-2">
+                                <label class="kan-label">Address Line 3</label>
+                                <input type="text" class="kan-input" name="ship_address_3" id="shipAddress3" placeholder="e.g., Near Metro Station">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">City <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="ship_city" id="shipCity" value="Mumbai">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">State <span class="req">*</span></label>
+                                <select class="kan-select-control" name="ship_state" id="shipState">
+                                    <option value="Maharashtra" selected>Maharashtra</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Country <span class="req">*</span></label>
+                                <select class="kan-select-control" name="ship_country" id="shipCountry">
+                                    <option value="India" selected>India</option>
+                                    <option value="United Arab Emirates">United Arab Emirates</option>
+                                    <option value="United States">United States</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Postal Code <span class="req">*</span></label>
+                                <input type="text" class="kan-input" name="ship_zip" id="shipZip" value="400093">
+                            </div>
+                            <div class="kan-field-group col-span-2" style="margin-top: 4px;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                    <input type="checkbox" style="accent-color: #2563EB;"> Set as Default Shipping Address <i class="bi bi-info-circle" style="color: #64748B;"></i>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1413,212 +1427,218 @@
 
         <!-- TAB 5: Bank & Payments (Directly matching media_1794825711823_6604e300.jpg) -->
         <div class="kan-reg-pane" id="tab-bank-payments">
-            <div class="kan-reg-grid-2col">
-                <!-- Card 1: Bank Account Details -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-bank"></i> Bank Account Details</h4>
-                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
-                            <i class="bi bi-plus-lg"></i> Add Bank Account
-                        </button>
+            <div class="kan-reg-2col-layout">
+                <!-- Left Column: Bank Account Details & Additional Payment Details -->
+                <div class="kan-reg-column">
+                    <!-- Card 1: Bank Account Details -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-bank"></i> Bank Account Details</h4>
+                            <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                                <i class="bi bi-plus-lg"></i> Add Bank Account
+                            </button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 14px;">
+                            <div class="kan-fields-grid-2">
+                                <div class="kan-field-group">
+                                    <label class="kan-label">Bank Name <span class="req">*</span></label>
+                                    <select class="kan-select-control" name="bank_name">
+                                        <option value="HDFC Bank Ltd." selected>HDFC Bank Ltd.</option>
+                                        <option value="ICICI Bank Ltd.">ICICI Bank Ltd.</option>
+                                        <option value="State Bank of India">State Bank of India</option>
+                                        <option value="Axis Bank Ltd.">Axis Bank Ltd.</option>
+                                    </select>
+                                </div>
+                                <div class="kan-field-group">
+                                    <label class="kan-label">Account Type <span class="req">*</span></label>
+                                    <select class="kan-select-control" name="account_type">
+                                        <option value="Current Account" selected>Current Account</option>
+                                        <option value="Savings Account">Savings Account</option>
+                                        <option value="Escrow Account">Escrow Account</option>
+                                    </select>
+                                </div>
+                                <div class="kan-field-group col-span-2">
+                                    <label class="kan-label">Account Holder Name <span class="req">*</span></label>
+                                    <input type="text" class="kan-input" name="account_holder" value="ABC Technologies Pvt. Ltd.">
+                                </div>
+                                <div class="kan-field-group col-span-2">
+                                    <label class="kan-label">Account Number <span class="req">*</span></label>
+                                    <input type="text" class="kan-input" name="account_number" value="50200078945621">
+                                </div>
+                                <div class="kan-field-group">
+                                    <label class="kan-label">IFSC Code <span class="req">*</span></label>
+                                    <div style="position: relative;">
+                                        <input type="text" class="kan-input" name="ifsc_code" value="HDFC0000234">
+                                        <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 12px;"></i>
+                                    </div>
+                                </div>
+                                <div class="kan-field-group">
+                                    <label class="kan-label">Branch <span class="req">*</span></label>
+                                    <input type="text" class="kan-input" name="branch" value="Andheri (East), Mumbai">
+                                </div>
+                                <div class="kan-field-group">
+                                    <label class="kan-label">IBAN</label>
+                                    <input type="text" class="kan-input" name="iban" value="IN91HDFC000023450200078945621">
+                                </div>
+                                <div class="kan-field-group">
+                                    <label class="kan-label">SWIFT / BIC Code</label>
+                                    <input type="text" class="kan-input" name="swift_code" value="HDFCINBB">
+                                </div>
+                                <div class="kan-field-group col-span-2">
+                                    <label class="kan-label">Account Currency <span class="req">*</span></label>
+                                    <select class="kan-select-control" name="bank_currency">
+                                        <option value="INR" selected>INR - Indian Rupee (₹)</option>
+                                        <option value="USD">USD - US Dollar ($)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Bank Verification Badge Card -->
+                            <div style="background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%); border: 1px solid #BFDBFE; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
+                                <div style="width: 44px; height: 44px; border-radius: 50%; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                                    <i class="bi bi-bank"></i>
+                                </div>
+                                <div style="font-size: 12.5px; font-weight: 700; color: #0F172A;">HDFC Bank Ltd.</div>
+                                <div style="font-size: 10.5px; color: #64748B;">Andheri (East) Branch</div>
+                                <span class="kan-badge-pill active" style="margin-top: 4px;">
+                                    <i class="bi bi-shield-check"></i> Verified Account
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 14px;">
+
+                    <!-- Card 2: Additional Payment Details -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-wallet-fill"></i> Additional Payment Details</h4>
+                        </div>
                         <div class="kan-fields-grid-2">
-                            <div class="kan-field-group">
-                                <label class="kan-label">Bank Name <span class="req">*</span></label>
-                                <select class="kan-select-control" name="bank_name">
-                                    <option value="HDFC Bank Ltd." selected>HDFC Bank Ltd.</option>
-                                    <option value="ICICI Bank Ltd.">ICICI Bank Ltd.</option>
-                                    <option value="State Bank of India">State Bank of India</option>
-                                    <option value="Axis Bank Ltd.">Axis Bank Ltd.</option>
-                                </select>
-                            </div>
-                            <div class="kan-field-group">
-                                <label class="kan-label">Account Type <span class="req">*</span></label>
-                                <select class="kan-select-control" name="account_type">
-                                    <option value="Current Account" selected>Current Account</option>
-                                    <option value="Savings Account">Savings Account</option>
-                                    <option value="Escrow Account">Escrow Account</option>
-                                </select>
-                            </div>
                             <div class="kan-field-group col-span-2">
-                                <label class="kan-label">Account Holder Name <span class="req">*</span></label>
-                                <input type="text" class="kan-input" name="account_holder" value="ABC Technologies Pvt. Ltd.">
+                                <label class="kan-label">Accepted Currencies</label>
+                                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">INR (₹) &times;</span>
+                                    <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">USD ($) &times;</span>
+                                    <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">AED (د.إ) &times;</span>
+                                </div>
                             </div>
+                            <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
+                                <label class="kan-switch-label">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox">
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span>Advance Payment Required</span>
+                                </label>
+                                <span style="font-size: 11px; color: #64748B;">No</span>
+                            </div>
+                            <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
+                                <label class="kan-switch-label">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox" checked>
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span>Retention / Withholding</span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
+                                    <input type="text" class="kan-input" style="width: 70px; height: 26px; text-align: right;" value="5.00 %">
+                                </div>
+                            </div>
+                            <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
+                                <label class="kan-switch-label">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox" checked>
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span>Late Payment Interest</span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
+                                    <input type="text" class="kan-input" style="width: 90px; height: 26px; text-align: right;" value="18.00 % p.a.">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Payment & Commercial Terms & Remittance Instructions -->
+                <div class="kan-reg-column">
+                    <!-- Card 3: Payment & Commercial Terms -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-credit-card"></i> Payment &amp; Commercial Terms</h4>
+                        </div>
+                        <div class="kan-fields-grid-2">
                             <div class="kan-field-group col-span-2">
-                                <label class="kan-label">Account Number <span class="req">*</span></label>
-                                <input type="text" class="kan-input" name="account_number" value="50200078945621">
-                            </div>
-                            <div class="kan-field-group">
-                                <label class="kan-label">IFSC Code <span class="req">*</span></label>
-                                <div style="position: relative;">
-                                    <input type="text" class="kan-input" name="ifsc_code" value="HDFC0000234">
-                                    <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 12px;"></i>
+                                <label class="kan-label">Preferred Payment Method <span class="req">*</span></label>
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; font-size: 11.5px; color: #334155;">
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" checked style="accent-color: #2563EB;"> Bank Transfer (NEFT/RTGS)</label>
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> UPI</label>
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Cheque</label>
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Credit Card</label>
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Online Payment Link</label>
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Others</label>
                                 </div>
                             </div>
                             <div class="kan-field-group">
-                                <label class="kan-label">Branch <span class="req">*</span></label>
-                                <input type="text" class="kan-input" name="branch" value="Andheri (East), Mumbai">
-                            </div>
-                            <div class="kan-field-group">
-                                <label class="kan-label">IBAN</label>
-                                <input type="text" class="kan-input" name="iban" value="IN91HDFC000023450200078945621">
-                            </div>
-                            <div class="kan-field-group">
-                                <label class="kan-label">SWIFT / BIC Code</label>
-                                <input type="text" class="kan-input" name="swift_code" value="HDFCINBB">
-                            </div>
-                            <div class="kan-field-group col-span-2">
-                                <label class="kan-label">Account Currency <span class="req">*</span></label>
-                                <select class="kan-select-control" name="bank_currency">
-                                    <option value="INR" selected>INR - Indian Rupee (₹)</option>
-                                    <option value="USD">USD - US Dollar ($)</option>
+                                <label class="kan-label">Payment Terms <span class="req">*</span></label>
+                                <select class="kan-select-control">
+                                    <option value="Net 30 Days" selected>Net 30 Days</option>
+                                    <option value="Net 15 Days">Net 15 Days</option>
+                                    <option value="Immediate">Immediate</option>
                                 </select>
                             </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Credit Period (Days)</label>
+                                <input type="number" class="kan-input" value="30">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Credit Limit (₹)</label>
+                                <input type="text" class="kan-input" value="50,00,000">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Billing Cycle</label>
+                                <select class="kan-select-control">
+                                    <option value="Monthly" selected>Monthly</option>
+                                    <option value="Quarterly">Quarterly</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Price List</label>
+                                <input type="text" class="kan-input" value="Standard Price List" readonly style="background: #F8FAFC;">
+                            </div>
+                            <div class="kan-field-group">
+                                <label class="kan-label">Tax Treatment <span class="req">*</span></label>
+                                <select class="kan-select-control">
+                                    <option value="Taxable (GST Applicable)" selected>Taxable (GST Applicable)</option>
+                                    <option value="Exempt">Exempt</option>
+                                </select>
+                            </div>
+                            <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 4px; border-top: 1px solid #F1F5F9;">
+                                <label class="kan-switch-label">
+                                    <span class="kan-switch-wrap">
+                                        <input type="checkbox" checked>
+                                        <span class="kan-switch-slider"></span>
+                                    </span>
+                                    <span>TDS Applicable: Yes</span>
+                                </label>
+                                <div style="font-size: 11px; color: #475569;">
+                                    TDS Rate: <strong>2.00 % (as per applicable section)</strong>
+                                </div>
+                            </div>
                         </div>
+                    </div>
 
-                        <!-- Bank Verification Badge Card -->
-                        <div style="background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%); border: 1px solid #BFDBFE; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;">
-                            <div style="width: 44px; height: 44px; border-radius: 50%; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                                <i class="bi bi-bank"></i>
-                            </div>
-                            <div style="font-size: 12.5px; font-weight: 700; color: #0F172A;">HDFC Bank Ltd.</div>
-                            <div style="font-size: 10.5px; color: #64748B;">Andheri (East) Branch</div>
-                            <span class="kan-badge-pill active" style="margin-top: 4px;">
-                                <i class="bi bi-shield-check"></i> Verified Account
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Payment & Commercial Terms -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-credit-card"></i> Payment &amp; Commercial Terms</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Preferred Payment Method <span class="req">*</span></label>
-                            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; font-size: 11.5px; color: #334155;">
-                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" checked style="accent-color: #2563EB;"> Bank Transfer (NEFT/RTGS)</label>
-                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> UPI</label>
-                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Cheque</label>
-                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Credit Card</label>
-                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Online Payment Link</label>
-                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Others</label>
-                            </div>
+                    <!-- Card 4: Remittance Instructions -->
+                    <div class="kan-reg-card">
+                        <div class="kan-card-header">
+                            <h4 class="kan-card-title"><i class="bi bi-file-text"></i> Remittance Instructions</h4>
                         </div>
                         <div class="kan-field-group">
-                            <label class="kan-label">Payment Terms <span class="req">*</span></label>
-                            <select class="kan-select-control">
-                                <option value="Net 30 Days" selected>Net 30 Days</option>
-                                <option value="Net 15 Days">Net 15 Days</option>
-                                <option value="Immediate">Immediate</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Credit Period (Days)</label>
-                            <input type="number" class="kan-input" value="30">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Credit Limit (₹)</label>
-                            <input type="text" class="kan-input" value="50,00,000">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Billing Cycle</label>
-                            <select class="kan-select-control">
-                                <option value="Monthly" selected>Monthly</option>
-                                <option value="Quarterly">Quarterly</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Price List</label>
-                            <input type="text" class="kan-input" value="Standard Price List" readonly style="background: #F8FAFC;">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Tax Treatment <span class="req">*</span></label>
-                            <select class="kan-select-control">
-                                <option value="Taxable (GST Applicable)" selected>Taxable (GST Applicable)</option>
-                                <option value="Exempt">Exempt</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 4px; border-top: 1px solid #F1F5F9;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
-                                    <input type="checkbox" checked>
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>TDS Applicable: Yes</span>
-                            </label>
-                            <div style="font-size: 11px; color: #475569;">
-                                TDS Rate: <strong>2.00 % (as per applicable section)</strong>
+                            <textarea class="kan-textarea" name="remittance_instructions" maxlength="500" style="min-height: 80px;">Please remit the payment to the above-mentioned account and share the payment confirmation with remittance advice (Invoice No. / Customer Code) at accounts@abctech.com.</textarea>
+                            <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
+                                <span>141</span> / 500
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Additional Payment Details -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-wallet-fill"></i> Additional Payment Details</h4>
-                    </div>
-                    <div class="kan-fields-grid-2">
-                        <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Accepted Currencies</label>
-                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                                <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">INR (₹) &times;</span>
-                                <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">USD ($) &times;</span>
-                                <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">AED (د.إ) &times;</span>
-                            </div>
-                        </div>
-                        <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
-                                    <input type="checkbox">
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Advance Payment Required</span>
-                            </label>
-                            <span style="font-size: 11px; color: #64748B;">No</span>
-                        </div>
-                        <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
-                                    <input type="checkbox" checked>
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Retention / Withholding</span>
-                            </label>
-                            <div style="display: flex; align-items: center; gap: 6px;">
-                                <span style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
-                                <input type="text" class="kan-input" style="width: 70px; height: 26px; text-align: right;" value="5.00 %">
-                            </div>
-                        </div>
-                        <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
-                                    <input type="checkbox" checked>
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Late Payment Interest</span>
-                            </label>
-                            <div style="display: flex; align-items: center; gap: 6px;">
-                                <span style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
-                                <input type="text" class="kan-input" style="width: 90px; height: 26px; text-align: right;" value="18.00 % p.a.">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Remittance Instructions -->
-                <div class="kan-reg-card">
-                    <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-file-text"></i> Remittance Instructions</h4>
-                    </div>
-                    <div class="kan-field-group">
-                        <textarea class="kan-textarea" name="remittance_instructions" maxlength="500" style="min-height: 80px;">Please remit the payment to the above-mentioned account and share the payment confirmation with remittance advice (Invoice No. / Customer Code) at accounts@abctech.com.</textarea>
-                        <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
-                            <span>141</span> / 500
                         </div>
                     </div>
                 </div>
@@ -1627,162 +1647,295 @@
 
         <!-- TAB 6: Documents (Directly matching media_1794825731004_48d5b5d5.jpg) -->
         <div class="kan-reg-pane" id="tab-documents">
-            <!-- Stats Sub-Banner -->
-            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: #0F172A;">
-                    <i class="bi bi-folder-check" style="color: #2563EB;"></i> Customer Compliance &amp; KYC Documents
+            <!-- Documents Top Summary Banner -->
+            <div class="kan-reg-banner-card" style="margin-bottom: 12px;">
+                <div class="kan-reg-banner-left">
+                    <div class="kan-reg-banner-avatar" style="background: #EFF6FF; color: #2563EB;">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div>
+                        <div class="kan-reg-banner-name">ABC Technologies Pvt. Ltd.</div>
+                        <div class="kan-reg-banner-meta">
+                            <span>Customer Code: <strong>CUST-000125</strong></span>
+                            <span>&bull;</span>
+                            <span>Type: <strong>Corporate</strong></span>
+                            <span>&bull;</span>
+                            <span class="kan-badge-pill draft" style="font-size: 10px; padding: 2px 7px;">Draft</span>
+                        </div>
+                    </div>
                 </div>
-                <div style="display: gap: 16px;">
-                    <span style="font-size: 11.5px; color: #334155;">Total Documents: <strong>6</strong></span>
-                    <span style="font-size: 11.5px; color: #16A34A;"><i class="bi bi-check-circle"></i> Verified: <strong>4</strong></span>
-                    <span style="font-size: 11.5px; color: #D97706;"><i class="bi bi-clock"></i> Expiring Soon: <strong>1</strong></span>
-                    <span style="font-size: 11.5px; color: #EF4444;"><i class="bi bi-exclamation-circle"></i> Expired: <strong>1</strong></span>
+
+                <div class="kan-reg-banner-right" style="gap: 12px;">
+                    <div class="kan-reg-metric-pill">
+                        <div class="kan-metric-icon" style="background: #EFF6FF; color: #2563EB;"><i class="bi bi-file-earmark-text"></i></div>
+                        <div>
+                            <div class="kan-metric-label">Total Documents</div>
+                            <div class="kan-metric-val" style="font-size: 13px;">6</div>
+                        </div>
+                    </div>
+                    <div class="kan-reg-metric-pill">
+                        <div class="kan-metric-icon" style="background: #DCFCE7; color: #16A34A;"><i class="bi bi-check-circle"></i></div>
+                        <div>
+                            <div class="kan-metric-label">Verified</div>
+                            <div class="kan-metric-val" style="font-size: 13px; color: #16A34A;">4</div>
+                        </div>
+                    </div>
+                    <div class="kan-reg-metric-pill">
+                        <div class="kan-metric-icon" style="background: #FEF3C7; color: #D97706;"><i class="bi bi-clock"></i></div>
+                        <div>
+                            <div class="kan-metric-label">Expiring Soon</div>
+                            <div class="kan-metric-val" style="font-size: 13px; color: #D97706;">1</div>
+                        </div>
+                    </div>
+                    <div class="kan-reg-metric-pill">
+                        <div class="kan-metric-icon" style="background: #FEE2E2; color: #EF4444;"><i class="bi bi-exclamation-triangle"></i></div>
+                        <div>
+                            <div class="kan-metric-label">Expired</div>
+                            <div class="kan-metric-val" style="font-size: 13px; color: #EF4444;">1</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Drag & Drop Upload Box -->
-            <div class="kan-doc-upload-box" style="margin-bottom: 14px;" onclick="alert('Document upload simulation ready. Select files to attach.')">
-                <div class="kan-doc-upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
-                <div style="font-size: 13px; font-weight: 700; color: #0F172A;">Click to upload or drag files here</div>
-                <div style="font-size: 11px; color: #64748B; margin-top: 2px;">Supported: PDF, JPG, PNG, DOCX (Max 10MB per file)</div>
-            </div>
-
-            <!-- Documents Table -->
+            <!-- Documents Card with Dropzone & Table -->
             <div class="kan-reg-card">
                 <div class="kan-card-header">
-                    <h4 class="kan-card-title"><i class="bi bi-file-earmark-check"></i> Attached Verification Documents</h4>
+                    <div>
+                        <h4 class="kan-card-title"><i class="bi bi-file-earmark-text"></i> Documents</h4>
+                        <div style="font-size: 11px; color: #64748B; margin-top: 1px;">Upload and manage customer's KYC, registration, tax and other supporting documents.</div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                            <i class="bi bi-download"></i> Download All
+                        </button>
+                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                            <i class="bi bi-funnel"></i> Filter
+                        </button>
+                    </div>
                 </div>
+
+                <!-- Drag & Drop Upload Dropzone -->
+                <div class="kan-doc-upload-box" style="margin: 4px 0 12px 0;" onclick="alert('Select document files to upload.')">
+                    <div class="kan-doc-upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                    <div style="font-size: 12px; font-weight: 600; color: #0F172A;">
+                        Drag &amp; drop files here or <span style="color: #2563EB; cursor: pointer; text-decoration: underline;">click to upload</span>
+                    </div>
+                    <div style="font-size: 10.5px; color: #64748B; margin-top: 2px;">Supported formats: PDF, JPG, PNG | Max file size: 10 MB per file</div>
+                </div>
+
+                <!-- Documents Table -->
                 <div style="overflow-x: auto;">
                     <table class="kan-subtable">
                         <thead>
                             <tr>
-                                <th>Document Type</th>
-                                <th>Document / Ref No</th>
-                                <th>Issue Date</th>
-                                <th>Expiry Date</th>
-                                <th>Verification Status</th>
-                                <th>File Name</th>
+                                <th style="width: 28px;"><input type="checkbox" style="accent-color: #2563EB;"></th>
+                                <th>Document Name <i class="bi bi-arrow-down-up" style="font-size: 9px; opacity: 0.6;"></i></th>
+                                <th>Document Type <i class="bi bi-arrow-down-up" style="font-size: 9px; opacity: 0.6;"></i></th>
+                                <th>Upload Date <i class="bi bi-chevron-down" style="font-size: 9px; opacity: 0.6;"></i></th>
+                                <th>Expiry Date <i class="bi bi-arrow-down-up" style="font-size: 9px; opacity: 0.6;"></i></th>
+                                <th>Status <i class="bi bi-chevron-down" style="font-size: 9px; opacity: 0.6;"></i></th>
                                 <th style="text-align: center;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span style="font-weight: 600; color: #0F172A;">Certificate of Incorporation</span></td>
-                                <td><span style="font-family: monospace;">U72200MH2018PTC123456</span></td>
-                                <td>15 Jan 2018</td>
-                                <td>Permanent</td>
-                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle"></i> Verified</span></td>
-                                <td><a href="javascript:void(0)" style="color: #2563EB; text-decoration: none;"><i class="bi bi-file-pdf"></i> COI_ABC_Tech.pdf</a></td>
+                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
+                                        <span style="font-weight: 600; color: #0F172A;">Certificate of Incorporation.pdf</span>
+                                        <span style="font-size: 10px; color: #94A3B8;">(1.2 MB)</span>
+                                    </div>
+                                </td>
+                                <td><span class="kan-group-badge group-corporate">Legal</span></td>
+                                <td>01 Nov 2026, 11:24 AM</td>
+                                <td>-</td>
+                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
                                     <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><span style="font-weight: 600; color: #0F172A;">PAN Card</span></td>
-                                <td><span style="font-family: monospace;">AABCA1234F</span></td>
-                                <td>10 Feb 2018</td>
-                                <td>Permanent</td>
-                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle"></i> Verified</span></td>
-                                <td><a href="javascript:void(0)" style="color: #2563EB; text-decoration: none;"><i class="bi bi-file-pdf"></i> PAN_Card.pdf</a></td>
+                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
+                                        <span style="font-weight: 600; color: #0F172A;">PAN Card.pdf</span>
+                                        <span style="font-size: 10px; color: #94A3B8;">(480 KB)</span>
+                                    </div>
+                                </td>
+                                <td><span class="kan-group-badge group-corporate">Tax / KYC</span></td>
+                                <td>01 Nov 2026, 11:26 AM</td>
+                                <td>-</td>
+                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
                                     <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><span style="font-weight: 600; color: #0F172A;">GST Registration Certificate</span></td>
-                                <td><span style="font-family: monospace;">27AABCA1234F1Z5</span></td>
-                                <td>01 Jul 2017</td>
-                                <td>Permanent</td>
-                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle"></i> Verified</span></td>
-                                <td><a href="javascript:void(0)" style="color: #2563EB; text-decoration: none;"><i class="bi bi-file-pdf"></i> GST_Reg_Cert.pdf</a></td>
+                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
+                                        <span style="font-weight: 600; color: #0F172A;">GST Registration Certificate.pdf</span>
+                                        <span style="font-size: 10px; color: #94A3B8;">(890 KB)</span>
+                                    </div>
+                                </td>
+                                <td><span class="kan-group-badge group-corporate">Tax / Compliance</span></td>
+                                <td>01 Nov 2026, 11:27 AM</td>
+                                <td>31 Mar 2028</td>
+                                <td><span class="kan-badge-pill draft" style="background: #FEF3C7; color: #D97706;"><i class="bi bi-clock"></i> Expiring Soon</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
                                     <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><span style="font-weight: 600; color: #0F172A;">MSME Udyam Certificate</span></td>
-                                <td><span style="font-family: monospace;">UDYAM-MH-01-0012345</span></td>
-                                <td>12 Mar 2021</td>
-                                <td>31 Mar 2027</td>
-                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle"></i> Verified</span></td>
-                                <td><a href="javascript:void(0)" style="color: #2563EB; text-decoration: none;"><i class="bi bi-file-pdf"></i> MSME_Udyam.pdf</a></td>
+                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
+                                        <span style="font-weight: 600; color: #0F172A;">MSME Certificate.pdf</span>
+                                        <span style="font-size: 10px; color: #94A3B8;">(560 KB)</span>
+                                    </div>
+                                </td>
+                                <td><span class="kan-group-badge group-retail">Registration</span></td>
+                                <td>02 Nov 2026, 09:10 AM</td>
+                                <td>-</td>
+                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
                                     <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><span style="font-weight: 600; color: #0F172A;">Authorized Signatory ID</span></td>
-                                <td><span style="font-family: monospace;">PASSPORT-Z9876543</span></td>
-                                <td>04 Jun 2019</td>
-                                <td><span style="color: #D97706; font-weight: 600;">30 Dec 2026</span></td>
-                                <td><span class="kan-badge-pill draft"><i class="bi bi-clock"></i> Expiring Soon</span></td>
-                                <td><a href="javascript:void(0)" style="color: #2563EB; text-decoration: none;"><i class="bi bi-file-pdf"></i> Director_Passport.pdf</a></td>
+                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <i class="bi bi-file-earmark-image-fill" style="color: #0284C7; font-size: 14px;"></i>
+                                        <span style="font-weight: 600; color: #0F172A;">Authorized Signatory ID (Aadhaar).jpg</span>
+                                        <span style="font-size: 10px; color: #94A3B8;">(320 KB)</span>
+                                    </div>
+                                </td>
+                                <td><span class="kan-group-badge group-services">KYC</span></td>
+                                <td>02 Nov 2026, 09:15 AM</td>
+                                <td>30 Nov 2025</td>
+                                <td><span class="kan-badge-pill" style="background: #FEE2E2; color: #EF4444;"><i class="bi bi-clock"></i> Expired</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
                                     <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><span style="font-weight: 600; color: #0F172A;">Bank Account Proof (Cancelled Cheque)</span></td>
-                                <td><span style="font-family: monospace;">CHQ-456789</span></td>
-                                <td>01 Jan 2024</td>
-                                <td><span style="color: #EF4444; font-weight: 600;">Expired</span></td>
-                                <td><span class="kan-badge-pill" style="background: #FEE2E2; color: #EF4444;"><i class="bi bi-exclamation-circle"></i> Expired</span></td>
-                                <td><a href="javascript:void(0)" style="color: #2563EB; text-decoration: none;"><i class="bi bi-file-image"></i> Cancelled_Cheque.jpg</a></td>
+                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
+                                        <span style="font-weight: 600; color: #0F172A;">Bank Account Proof (Cancelled Cheque).pdf</span>
+                                        <span style="font-size: 10px; color: #94A3B8;">(430 KB)</span>
+                                    </div>
+                                </td>
+                                <td><span class="kan-group-badge group-distribution">Banking</span></td>
+                                <td>02 Nov 2026, 09:20 AM</td>
+                                <td>-</td>
+                                <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="kan-action-btn"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
                                     <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+
+                <!-- Table Footer Pagination -->
+                <div class="kan-table-footer" style="padding-top: 10px; margin-top: 8px;">
+                    <span style="font-size: 11px; color: #64748B;">Showing 1 to 6 of 6 documents</span>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="kan-pagination" style="gap: 4px;">
+                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-left"></i></button>
+                            <button type="button" class="kan-page-btn active" style="width: 24px; height: 24px; font-size: 11px;">1</button>
+                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                        <select class="kan-select-control" style="width: 85px; height: 26px; font-size: 10.5px;">
+                            <option>10 / page</option>
+                        </select>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- TAB 7: Additional Info (Directly matching media_1794825750401_a6530404.jpg) -->
         <div class="kan-reg-pane" id="tab-additional-info">
-            <div class="kan-reg-grid-2col">
+            <!-- Row 1: Business & Classification (2/3 width) and Status & Control (1/3 width) -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 12px; align-items: start;">
                 <!-- Card 1: Business & Classification -->
                 <div class="kan-reg-card">
                     <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-diagram-3"></i> Business &amp; Classification</h4>
+                        <h4 class="kan-card-title"><i class="bi bi-building"></i> Business &amp; Classification</h4>
                     </div>
                     <div class="kan-fields-grid-2">
                         <div class="kan-field-group">
-                            <label class="kan-label">Region</label>
+                            <label class="kan-label">Customer Category <span class="req">*</span></label>
                             <select class="kan-select-control">
-                                <option value="West India" selected>West India</option>
-                                <option value="North India">North India</option>
-                                <option value="South India">South India</option>
-                                <option value="East India">East India</option>
+                                <option value="Enterprise" selected>Enterprise</option>
+                                <option value="SME">SME</option>
+                                <option value="Startup">Startup</option>
                             </select>
                         </div>
                         <div class="kan-field-group">
-                            <label class="kan-label">Zone</label>
-                            <input type="text" class="kan-input" value="Maharashtra Zone 1">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Territory</label>
-                            <input type="text" class="kan-input" value="Mumbai Metropolitan">
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Customer Priority</label>
+                            <label class="kan-label">Company Size</label>
                             <select class="kan-select-control">
-                                <option value="High (Tier 1)" selected>High (Tier 1)</option>
-                                <option value="Medium (Tier 2)">Medium (Tier 2)</option>
-                                <option value="Standard">Standard</option>
+                                <option value="500 - 2,000 Employees" selected>500 - 2,000 Employees</option>
+                                <option value="100 - 500 Employees">100 - 500 Employees</option>
+                                <option value="50 - 100 Employees">50 - 100 Employees</option>
                             </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Industry <span class="req">*</span></label>
+                            <select class="kan-select-control">
+                                <option value="IT Services" selected>IT Services</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Finance">Finance</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Customer Tier</label>
+                            <select class="kan-select-control">
+                                <option value="A - Strategic" selected>A - Strategic</option>
+                                <option value="B - Standard">B - Standard</option>
+                                <option value="C - Basic">C - Basic</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Business Type</label>
+                            <select class="kan-select-control">
+                                <option value="B2B" selected>B2B</option>
+                                <option value="B2C">B2C</option>
+                                <option value="B2G">B2G</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Region / Territory</label>
+                            <select class="kan-select-control">
+                                <option value="West - India" selected>West - India</option>
+                                <option value="North - India">North - India</option>
+                                <option value="South - India">South - India</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Annual Turnover (₹) <i class="bi bi-info-circle" style="color: #64748B;"></i></label>
+                            <input type="text" class="kan-input" value="100,00,00,000">
+                        </div>
+                        <div class="kan-field-group">
+                            <label class="kan-label">Parent Customer</label>
+                            <div style="position: relative;">
+                                <input type="text" class="kan-input" placeholder="Select Parent Customer" style="padding-right: 28px;">
+                                <i class="bi bi-search" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1790,97 +1943,137 @@
                 <!-- Card 2: Status & Control -->
                 <div class="kan-reg-card">
                     <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-toggle-on"></i> Status &amp; Control</h4>
+                        <h4 class="kan-card-title"><i class="bi bi-flag"></i> Status &amp; Control</h4>
                     </div>
                     <div class="kan-fields-grid-2">
                         <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
+                            <span class="kan-label" style="margin: 0;">Active Status</span>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label class="kan-switch-wrap">
                                     <input type="checkbox" checked>
-                                    <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Active Customer Status</span>
-                            </label>
-                            <span class="kan-badge-pill active"><span class="kan-status-dot"></span> Active</span>
+                                    <span class="kan-switch-slider" style="background-color: #22C55E !important;"></span>
+                                </label>
+                                <span style="font-size: 11px; font-weight: 600; color: #16A34A;">Active</span>
+                            </div>
                         </div>
                         <div class="kan-field-group col-span-2" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
-                            <label class="kan-switch-label">
-                                <span class="kan-switch-wrap">
+                            <span class="kan-label" style="margin: 0;">Blocked for Transactions</span>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label class="kan-switch-wrap">
                                     <input type="checkbox">
                                     <span class="kan-switch-slider"></span>
-                                </span>
-                                <span>Blocked / Suspended</span>
-                            </label>
-                            <span style="font-size: 11px; color: #64748B;">No</span>
+                                </label>
+                                <span style="font-size: 11px; color: #64748B;">No</span>
+                            </div>
                         </div>
-                        <div class="kan-field-group col-span-2" style="display: flex; gap: 16px; margin-top: 4px; border-top: 1px solid #F1F5F9; padding-top: 8px;">
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
+                        <div class="kan-field-group col-span-2" style="margin-top: 4px;">
+                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
                                 <input type="checkbox" checked style="accent-color: #2563EB;"> Preferred Customer
                             </label>
-                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #334155; cursor: pointer;">
-                                <input type="checkbox" style="accent-color: #2563EB;"> Credit Hold
+                        </div>
+                        <div class="kan-field-group col-span-2">
+                            <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer;">
+                                <input type="checkbox" style="accent-color: #2563EB;"> Credit Hold <i class="bi bi-info-circle" style="color: #64748B;"></i>
                             </label>
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <!-- Row 2: Sales & Relationship (1/3), Additional Details (1/3), Audit Information (1/3) -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; align-items: start;">
                 <!-- Card 3: Sales & Relationship -->
                 <div class="kan-reg-card">
                     <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-person-badge"></i> Sales &amp; Relationship</h4>
+                        <h4 class="kan-card-title"><i class="bi bi-handshake"></i> Sales &amp; Relationship</h4>
                     </div>
                     <div class="kan-fields-grid-2">
-                        <div class="kan-field-group">
-                            <label class="kan-label">Assigned Sales Executive</label>
+                        <div class="kan-field-group col-span-2">
+                            <label class="kan-label">Source <span class="req">*</span></label>
                             <select class="kan-select-control">
-                                <option value="Imran Khan (Sales Lead)" selected>Imran Khan (Sales Lead)</option>
-                                <option value="Aman Gupta (Key Accounts)">Aman Gupta (Key Accounts)</option>
-                            </select>
-                        </div>
-                        <div class="kan-field-group">
-                            <label class="kan-label">Lead Source</label>
-                            <select class="kan-select-control">
-                                <option value="Direct Inbound" selected>Direct Inbound</option>
-                                <option value="Referral Partner">Referral Partner</option>
-                                <option value="Exhibition / Trade Show">Exhibition / Trade Show</option>
+                                <option value="Referral" selected>Referral</option>
+                                <option value="Inbound Website">Inbound Website</option>
+                                <option value="Outbound Sales">Outbound Sales</option>
                             </select>
                         </div>
                         <div class="kan-field-group col-span-2">
-                            <label class="kan-label">Customer Lifecycle Stage</label>
-                            <div style="display: flex; gap: 8px; margin-top: 4px;">
-                                <span class="kan-badge-pill" style="background: #E2E8F0; color: #475569;">Lead</span>
-                                <span class="kan-badge-pill" style="background: #E2E8F0; color: #475569;">Prospect</span>
-                                <span class="kan-badge-pill active"><i class="bi bi-check2"></i> Established Customer</span>
+                            <label class="kan-label">Sales Representative <span class="req">*</span></label>
+                            <select class="kan-select-control">
+                                <option value="Vijaya Singh" selected>Vijaya Singh</option>
+                                <option value="Imran Khan">Imran Khan</option>
+                                <option value="Rahul Sharma">Rahul Sharma</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group col-span-2">
+                            <label class="kan-label">Account Manager</label>
+                            <select class="kan-select-control">
+                                <option value="Amit Deshmukh" selected>Amit Deshmukh</option>
+                                <option value="Neha Gupta">Neha Gupta</option>
+                            </select>
+                        </div>
+                        <div class="kan-field-group col-span-2">
+                            <label class="kan-label">Relationship Since</label>
+                            <div style="position: relative;">
+                                <input type="text" class="kan-input" value="01 Apr 2026" style="padding-left: 28px;">
+                                <i class="bi bi-calendar3" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card 4: Additional Details & Customer Tags -->
+                <!-- Card 4: Additional Details -->
                 <div class="kan-reg-card">
                     <div class="kan-card-header">
-                        <h4 class="kan-card-title"><i class="bi bi-tags"></i> Customer Tags &amp; Labels</h4>
+                        <h4 class="kan-card-title"><i class="bi bi-file-earmark-text"></i> Additional Details</h4>
                     </div>
                     <div class="kan-field-group">
                         <label class="kan-label">Customer Tags</label>
-                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">Corporate Client &times;</span>
-                            <span class="kan-badge-pill" style="background: #DCFCE7; color: #16A34A;">High Value &times;</span>
-                            <span class="kan-badge-pill" style="background: #FEF3C7; color: #D97706;">Priority SLA &times;</span>
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                            <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">Strategic &times;</span>
+                            <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">Qlik &times;</span>
+                            <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB;">Existing Account &times;</span>
                         </div>
                     </div>
                     <div class="kan-field-group" style="margin-top: 6px;">
-                        <label class="kan-label">Internal Remarks</label>
-                        <textarea class="kan-textarea" placeholder="Any additional internal remarks or instructions..."></textarea>
+                        <label class="kan-label">Notes</label>
+                        <textarea class="kan-textarea" style="min-height: 80px;" maxlength="500">Key strategic customer for Data &amp; Analytics solutions. Renewal due in Q2 FY27.</textarea>
+                        <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
+                            <span>78</span> / 500
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Audit Information -->
+                <div class="kan-reg-card">
+                    <div class="kan-card-header">
+                        <h4 class="kan-card-title"><i class="bi bi-clock-history"></i> Audit Information</h4>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 11px;">
+                        <div>
+                            <div style="color: #64748B; font-size: 10px;">Created By</div>
+                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">Imran Khan</div>
+                        </div>
+                        <div>
+                            <div style="color: #64748B; font-size: 10px;">Created On</div>
+                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">01 Apr 2026, 11:24 AM</div>
+                        </div>
+                        <div>
+                            <div style="color: #64748B; font-size: 10px;">Last Updated By</div>
+                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">Vijaya Singh</div>
+                        </div>
+                        <div>
+                            <div style="color: #64748B; font-size: 10px;">Last Updated On</div>
+                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">14 Nov 2026, 04:32 PM</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Custom Attributes Table -->
+            <!-- Row 3: Custom Attributes Table -->
             <div class="kan-reg-card">
                 <div class="kan-card-header">
-                    <h4 class="kan-card-title"><i class="bi bi-sliders"></i> Custom ERP Attributes &amp; Fields</h4>
-                    <button type="button" class="kan-btn-outline-action" style="height: 30px; padding: 0 12px; font-size: 11px;">
+                    <h4 class="kan-card-title"><i class="bi bi-layers"></i> Custom Attributes</h4>
+                    <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
                         <i class="bi bi-plus-lg"></i> Add Attribute
                     </button>
                 </div>
@@ -1888,27 +2081,48 @@
                     <table class="kan-subtable">
                         <thead>
                             <tr>
-                                <th>Field Key</th>
-                                <th>Field Name</th>
+                                <th>Attribute Name</th>
+                                <th>Attribute Value</th>
                                 <th>Data Type</th>
-                                <th>Field Value</th>
                                 <th style="text-align: center;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span style="font-family: monospace;">erp_cust_tier</span></td>
-                                <td>Enterprise Tier Level</td>
-                                <td>String</td>
-                                <td>Tier 1 Gold</td>
-                                <td style="text-align: center;"><button type="button" class="kan-action-btn"><i class="bi bi-pencil"></i></button></td>
+                                <td style="font-weight: 600; color: #0F172A;">Preferred Technology</td>
+                                <td>Qlik, Talend, Snowflake</td>
+                                <td>Text</td>
+                                <td style="text-align: center;">
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                </td>
                             </tr>
                             <tr>
-                                <td><span style="font-family: monospace;">contract_signed_date</span></td>
-                                <td>Master Service Agreement Date</td>
-                                <td>Date</td>
-                                <td>2026-04-01</td>
-                                <td style="text-align: center;"><button type="button" class="kan-action-btn"><i class="bi bi-pencil"></i></button></td>
+                                <td style="font-weight: 600; color: #0F172A;">Contract Renewal Cycle</td>
+                                <td>Annual</td>
+                                <td>Dropdown</td>
+                                <td style="text-align: center;">
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: #0F172A;">NDA Signed</td>
+                                <td>Yes</td>
+                                <td>Boolean</td>
+                                <td style="text-align: center;">
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: #0F172A;">ERP Integration Required</td>
+                                <td>Yes</td>
+                                <td>Boolean</td>
+                                <td style="text-align: center;">
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
