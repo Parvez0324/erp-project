@@ -6,7 +6,18 @@
      Zero Overflow in both Full & Collapsed Sidebar views
      ============================================================ -->
 <header class="kan-header">
-    <!-- CENTER/LEFT: Company & Location (Matching Reference Image) -->
+    <!-- LEFT: Breadcrumb (Matching Reference Image) -->
+    <div class="kan-header-left">
+        <a href="{{ route('home') }}" class="kan-breadcrumb-home" title="Home">
+            <i class="bi bi-house-door"></i>
+        </a>
+        <i class="bi bi-chevron-right kan-breadcrumb-sep"></i>
+        <span class="kan-breadcrumb-item">Workspace</span>
+        <i class="bi bi-chevron-right kan-breadcrumb-sep"></i>
+        <span class="kan-breadcrumb-item active">Dashboard</span>
+    </div>
+
+    <!-- CENTER: Company, Location & Search (Matching Reference Image) -->
     <div class="kan-header-center">
         <!-- Company Selector Dropdown -->
         <div class="kan-dropdown-wrap" id="kanCompanyWrap">
