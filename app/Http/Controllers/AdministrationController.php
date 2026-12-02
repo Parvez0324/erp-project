@@ -257,6 +257,8 @@ class AdministrationController extends Controller
 
     public function rolesIndex(Request $request)
     {
+        $this->ensureErpPermissionsSeeded();
+
         $roles = Role::withCount('permissions')->get();
 
         // Single grouped queries instead of N+1 per-role queries
@@ -540,5 +542,31 @@ class AdministrationController extends Controller
 
         return redirect()->route('admin.branding.index')
             ->with('success', 'Company branding, logos, and signatures updated successfully!');
+    }
+
+    /**
+     * Ensure the official ERP business module permissions (1010-1060 and children)
+     * exist in the database on fresh or live environments.
+     */
+    private function ensureErpPermissionsSeeded(): void
+    {
+        $allowedMainIds = [1010, 1020, 1030, 1040, 1050, 1060];
+        if (Permission::whereIn('id', $allowedMainIds)->count() >= count($allowedMainIds)) {
+            return;
+        }
+
+        $jsonPath = database_path('erp_permissions.json');
+        if (!File::exists($jsonPath)) {
+            return;
+        }
+
+        $rows = json_decode(File::get($jsonPath), true);
+        if (!is_array($rows) || empty($rows)) {
+            return;
+        }
+
+        foreach (array_chunk($rows, 50) as $chunk) {
+            DB::table('permissions')->insertOrIgnore($chunk);
+        }
     }
 }
