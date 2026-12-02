@@ -490,16 +490,13 @@
         {
             "name": "consoletvs/charts",
             "version": "6.5.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ConsoleTVs/Charts.git",
+            "dist": {
+                "type": "path",
+                "url": "packages/consoletvs/charts",
                 "reference": "0005d14e4fe6715f4146a4dc3b56add768233001"
             },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ConsoleTVs/Charts/zipball/0005d14e4fe6715f4146a4dc3b56add768233001",
-                "reference": "0005d14e4fe6715f4146a4dc3b56add768233001",
-                "shasum": ""
+            "transport-options": {
+                "symlink": false
             },
             "require": {
                 "balping/json-raw-encoder": "^1.0",
