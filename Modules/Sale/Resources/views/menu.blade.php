@@ -26,7 +26,7 @@
 
             @if(permissionCheck('sale.index'))
                 <li>
-                    <a href="{{route('sale.index')}}" class="{{request()->is('sale/sale') || request()->is('sale/sale/*') && !request()->is('sale/sale-return/*') ? 'active' : ''}}"> {{__('sale.Sale')}}</a>
+                    <a href="{{url('sale/invoices')}}" class="{{request()->is('sale/invoices*') || request()->is('sale/invoice*') || request()->is('sale') || request()->is('sale/sale') ? 'active' : ''}}"> Invoices</a>
                 </li>
             @endif
 

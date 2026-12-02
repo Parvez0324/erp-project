@@ -40,6 +40,8 @@ if ($uri !== '/') {
             if (isset($mimes[$ext])) {
                 header('Content-Type: ' . $mimes[$ext]);
             }
+            header('Cache-Control: public, max-age=86400');
+            header('Content-Length: ' . filesize($filePath));
             readfile($filePath);
             exit;
         }

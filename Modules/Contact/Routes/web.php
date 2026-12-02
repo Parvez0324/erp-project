@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('contact')->group(function () {
 
+    Route::get("/vendor-customer", "ContactController@vendorCustomer")->name("contact.vendor_customer");
+    Route::post("/vendor-customer/store", "ContactController@storeVendorCustomer")->name("contact.vendor_customer.store");
     Route::get("/supplier/search", "ContactController@supplier")->name("supplier.search_index");
     Route::get("/supplier/{id}/details", "ContactController@show")->name("supplier.view");
     Route::get("/customer/search", "ContactController@customer")->name("customer.search_index");
@@ -12,8 +14,8 @@ Route::prefix('contact')->group(function () {
     Route::post("/status", "ContactController@statusChange")->name("contact.update_active_status");
 
     Route::middleware('permission')->group(function(){
-        Route::get("/supplier", "ContactController@supplier")->name("supplier");
-        Route::get("/customer", "ContactController@customer")->name("customer");
+        Route::get("/supplier", function() { return redirect('/purchase/vendors'); })->name("supplier");
+        Route::get("/customer", function() { return redirect('/sale/customers'); })->name("customer");
         Route::get('/add_contact/{id}/delete', 'ContactController@destroy')->name('add_contact.delete');
         Route::resource('/add_contact', 'ContactController');
     });

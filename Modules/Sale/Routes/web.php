@@ -3,7 +3,12 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('sale')->middleware('auth')->group(function() {
-    Route::get('/', 'SaleController@index');
+    Route::get('/', 'SaleController@index')->name('sale.index');
+    Route::get('/invoice/create', 'SaleController@create')->name('invoice.create');
+    Route::get('/invoices/{id}/edit', 'SaleController@edit')->name('invoices.edit');
+    Route::get('/invoice/{id}/edit', 'SaleController@edit')->name('invoice.edit');
+    Route::get('/invoices', 'SaleController@index')->name('invoices.index');
+    Route::get('/invoice', 'SaleController@index')->name('invoice.index');
 
     Route::middleware('permission')->group(function() {
         Route::resource('sale','SaleController');
@@ -20,6 +25,8 @@ Route::prefix('sale')->middleware('auth')->group(function() {
     Route::get('sale-challan-print-view/{id}', 'SaleController@challan_print_view')->name('sale.challan_print_view');
 
     Route::get('/sale-pdf/{id}', 'SaleController@getPdf')->name('sale.pdf');
+    Route::get('/pdf/{id}', 'SaleController@getPdf')->name('sale.direct_pdf');
+    Route::get('/sale/pdf/{id}', 'SaleController@getPdf');
     Route::get('/sale-challan-pdf/{id}', 'SaleController@getChallanPdf')->name('sale.challan_pdf');
 
     Route::get('/sale-configurations', 'SaleController@saleConfiguration')->name('sale.configurations');

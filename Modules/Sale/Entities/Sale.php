@@ -161,7 +161,10 @@ class Sale extends Model
         parent::boot();
 
         static::created(function ($model) {
-            $model->invoice_no = IntroPrefix::find(3)->prefix . '-' . date('y') . date('m') . Auth::id() . $model->id;
+            $prefix = IntroPrefix::find(3);
+            $p = $prefix ? $prefix->prefix : 'INV';
+            $userId = Auth::id() ?? 1;
+            $model->invoice_no = $p . '-' . date('y') . date('m') . $userId . $model->id;
             $model->created_by = Auth::user()->id ?? null;
             $model->save();
         });

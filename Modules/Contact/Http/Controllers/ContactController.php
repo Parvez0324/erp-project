@@ -40,7 +40,6 @@ class ContactController extends Controller
 
     public function supplier(Request $request)
     {
-
         try {
             $search_keyword = null;
             if ($request->input('search_keyword') != null) {
@@ -49,13 +48,148 @@ class ContactController extends Controller
             } else {
                 $suppliers = $this->contactRepository->supplier();
             }
+
             return view('contact::contact.supplier', [
                 "suppliers" => $suppliers,
+                "search_keyword" => $search_keyword
+            ]);
+        } catch (\Exception $e) {
+            LogActivity::errorLog($e->getMessage());
+            Toastr::error('Operation failed');
+            return back();
+        }
+    }
+
+    public function vendorCustomer(Request $request)
+    {
+        try {
+            $search_keyword = null;
+            if ($request->input('search_keyword') != null) {
+                $search_keyword = $request->input('search_keyword');
+                $suppliers = $this->contactRepository->serachBasedSupplier($search_keyword);
+                $customers = $this->contactRepository->serachBasedCustomer($search_keyword);
+            } else {
+                $suppliers = $this->contactRepository->supplier();
+                $customers = $this->contactRepository->customer();
+            }
+
+            return view('contact::contact.vendor_customer', [
+                "suppliers" => $suppliers,
+                "customers" => $customers,
                 "search_keyword" => $search_keyword
             ]);
         } catch (Exception $e) {
             LogActivity::errorLog($e->getMessage());
             Toastr::error('Operation failed');
+            return back();
+        }
+    }
+
+    public function storeVendorCustomer(Request $request)
+    {
+        if (!$request->filled('name') && $request->filled('legal_name')) {
+            $request->merge(['name' => $request->input('legal_name')]);
+        }
+
+        $request->validate([
+            'name' => 'required|max:255',
+            'contact_type' => 'nullable|string',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $data = $request->all();
+
+            // Map registration type (save standardized capitalized type)
+            $type = $request->input('registration_type', $request->input('contact_type', 'Vendor'));
+            $data['contact_type'] = (strtolower($type) == 'customer') ? 'Customer' : 'Supplier';
+
+            // Code & Name
+            $data['name'] = $request->input('legal_name', $request->input('name'));
+            $data['business_name'] = $request->input('display_name', $request->input('business_name', $data['name']));
+            $data['contact_id'] = $request->input('contact_code', $request->input('contact_id', ($data['contact_type'] == 'customer' ? 'CUST-' : 'VND-') . rand(10000, 99999)));
+            $data['tax_number'] = $request->input('tax_number', $request->input('gstin', ''));
+
+            // Contact & Location
+            $data['email'] = $request->input('email');
+            $data['mobile'] = $request->input('mobile', $request->input('phone'));
+            $data['alternate_contact_no'] = $request->input('phone');
+            $data['address'] = $request->input('billing_address', $request->input('address'));
+            $data['city'] = $request->input('city');
+            $data['state'] = $request->input('state');
+            $data['country_id'] = 1;
+
+            // Financial & Commercial
+            $data['pay_term'] = $request->input('pay_term', 'Net 30');
+            $data['pay_term_condition'] = 'days';
+            $data['credit_limit'] = floatval(str_replace([',', ' '], '', $request->input('credit_limit', 0)));
+            $data['is_active'] = $request->input('status', 'Active') == 'Active' ? 1 : 0;
+
+            // Extra metadata stored as JSON in note
+            $extraMeta = [
+                'legal_name' => $request->input('legal_name'),
+                'display_name' => $request->input('display_name'),
+                'pan' => $request->input('pan'),
+                'entity_type' => $request->input('entity_type'),
+                'category' => $request->input('category'),
+                'status' => $request->input('status', 'Active'),
+                'registration_date' => $request->input('registration_date'),
+                'contact_person' => $request->input('contact_person'),
+                'website' => $request->input('website'),
+                'department' => $request->input('department'),
+                'designation' => $request->input('designation'),
+                'shipping_address' => $request->input('shipping_address'),
+                'pincode' => $request->input('pincode'),
+                'payment_terms' => $request->input('payment_terms', 'Net 30 Days'),
+                'currency' => $request->input('currency', 'INR (₹)'),
+                'price_list' => $request->input('price_list'),
+                'bank_name' => $request->input('bank_name'),
+                'account_number' => $request->input('account_number'),
+                'ifsc' => $request->input('ifsc'),
+                'payment_mode' => $request->input('payment_mode'),
+                'tds' => $request->input('tds'),
+                'gst_type' => $request->input('gst_type'),
+                'msme_type' => $request->input('msme_type'),
+                'kyc_status' => $request->input('kyc_status'),
+                'pan_verification' => $request->input('pan_verification'),
+                'territory' => $request->input('territory'),
+                'account_manager' => $request->input('account_manager'),
+                'linked_project' => $request->input('linked_project'),
+                'remarks' => $request->input('remarks'),
+                'internal_comments' => $request->input('internal_comments'),
+            ];
+            $data['note'] = json_encode($extraMeta);
+
+            if ($request->filled('id') && $request->id > 0) {
+                $contact = $this->contactRepository->update($data, $request->id);
+                $msg = 'Registration updated successfully!';
+            } else {
+                $contact = $this->contactRepository->create($data);
+                $msg = 'Registration created successfully!';
+            }
+            DB::commit();
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => $msg,
+                    'contact' => $contact,
+                    'meta' => $extraMeta
+                ]);
+            }
+
+            Toastr::success($msg);
+            return redirect()->route('master_data.vendor_customer');
+        } catch (Exception $e) {
+            DB::rollBack();
+            LogActivity::errorLog($e->getMessage());
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error saving registration: ' . $e->getMessage()
+                ], 500);
+            }
+            Toastr::error('Operation failed: ' . $e->getMessage());
             return back();
         }
     }
@@ -93,23 +227,39 @@ class ContactController extends Controller
         DB::beginTransaction();
         try {
             $contact = $this->contactRepository->create($request->except("_token"));
-
-            $created_by = Auth::user()->name;
-            $company = app('general_setting')->company_name;
-            $content = 'You Have Been added as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
-            $number = $contact->mobile;
-            $message = 'Congrats ! You Have Been added as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
-            $this->sendNotification($contact, $contact->email, $contact->contact_type . 'Added', $content, $number, $message, $contact->contact_type);
-
             DB::commit();
 
+            try {
+                $created_by = Auth::user() ? Auth::user()->name : 'System';
+                $company = app('general_setting')->company_name ?? 'KAN ERP';
+                $content = 'You Have Been added as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
+                $number = $contact->mobile;
+                $message = 'Congrats ! You Have Been added as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
+                $this->sendNotification($contact, $contact->email, $contact->contact_type . 'Added', $content, $number, $message, $contact->contact_type);
+            } catch (\Throwable $ne) {
+                LogActivity::errorLog('Notification error: ' . $ne->getMessage());
+            }
+
             LogActivity::successLog('Contact Added Successfully');
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => __('contact.Contact Added Successfully'),
+                    'contact' => $contact
+                ]);
+            }
             Toastr::success(__('contact.Contact Added Successfully'));
             return back();
         } catch (Exception $e) {
             DB::rollBack();
             LogActivity::errorLog($e->getMessage());
 
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('common.Something Went Wrong') . ': ' . $e->getMessage()
+                ], 422);
+            }
             Toastr::error(__('common.Something Went Wrong'));
             return back();
         }
@@ -175,19 +325,36 @@ class ContactController extends Controller
         try {
             $contact = $this->contactRepository->update($request->except("_token"), $id);
 
-            $created_by = Auth::user()->name;
-            $company = app('general_setting')->company_name;
-            $content = 'Your info has Been updated as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
-            $number = $contact->mobile;
-            $message = 'Your info Have Been updated as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
-            $this->sendNotification($contact, $contact->email, $contact->contact_type . 'Added', $content, $number, $message);
+            try {
+                $created_by = Auth::user() ? Auth::user()->name : 'System';
+                $company = app('general_setting')->company_name ?? 'KAN ERP';
+                $content = 'Your info has Been updated as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
+                $number = $contact->mobile;
+                $message = 'Your info Have Been updated as  ' . $contact->contact_type . ' by ' . $created_by . ' for ' . $company . ' ';
+                $this->sendNotification($contact, $contact->email, $contact->contact_type . 'Added', $content, $number, $message);
+            } catch (\Throwable $ne) {
+                LogActivity::errorLog('Notification error: ' . $ne->getMessage());
+            }
 
             LogActivity::successLog('Contact Updated Successfully');
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => __('contact.Contact Updated Successfully'),
+                    'contact' => $contact
+                ]);
+            }
             Toastr::success(__('contact.Contact Updated Successfully'));
             return back();
         } catch (Exception $e) {
-
             LogActivity::errorLog($e->getMessage());
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('common.Something Went Wrong') . ': ' . $e->getMessage()
+                ], 422);
+            }
             Toastr::error(__('common.Something Went Wrong'));
             return back();
         }

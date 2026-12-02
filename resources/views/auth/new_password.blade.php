@@ -19,7 +19,7 @@
 					<div class="form-wrap text-center">
 						<div class="logo-container">
 							<a href="#">
-								<img src="{{asset('public/backEnd/img/logo.png')}}" alt="">
+								<img src="{{asset('public/backEnd/img/logo.png')}}" alt="{{ app('general_setting')->company_name ?? 'KAN ERP Logo' }}" loading="lazy">
 							</a>
 						</div>
 						<h5 class="text-uppercase">Reset Password</h5>

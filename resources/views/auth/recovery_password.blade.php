@@ -56,7 +56,7 @@ $active_style = App\SmStyle::where('is_active', 1)->first();
 					<div class="form-wrap text-center">
 						<div class="logo-container">
 							<a href="{{url('/')}}">
-								<img src="{{asset($setting->logo)}}" alt="" class="logoimage">
+								<img src="{{asset($setting->logo)}}" alt="{{ $setting->company_name ?? 'KAN ERP Logo' }}" class="logoimage" loading="lazy">
 							</a>
 						</div>
 						<div class="text-center">

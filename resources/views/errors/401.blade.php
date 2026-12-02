@@ -7,7 +7,7 @@
 @section('content')
     <div class="max-w-sm m-8">
         <div class="text-black text-5xl md:text-15xl font-black">
-            <img src="{{asset('public/backEnd/img/401.png')}}" alt="" class="img img-fluid"></div>
+            <img src="{{asset('public/backEnd/img/401.png')}}" alt="Error 401 - Unauthorized Access" class="img img-fluid" loading="lazy"></div>
 
         <div class="w-16 h-1 bg-purple-light my-3 md:my-6"></div>
 

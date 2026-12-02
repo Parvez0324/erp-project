@@ -20,10 +20,15 @@ trait SendMail
                     'content' => $body
                 ];
         if (app('general_setting')->mail_protocol  == "smtp") {
-
+            try {
                 Mail::to($to)->send(new SendSmtpMail($attribute));
                 return true;
-
+            } catch (\Throwable $e) {
+                if (class_exists('\LogActivity')) {
+                    \LogActivity::errorLog('Mail send failed: ' . $e->getMessage());
+                }
+                return false;
+            }
         }elseif (app('general_setting')->mail_protocol  == "sendmail") {
 
             $message =  view("emails.sendmail",$attribute)->render();

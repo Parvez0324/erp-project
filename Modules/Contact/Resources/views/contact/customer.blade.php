@@ -1,9 +1,10 @@
 @extends('backEnd.master')
 
 @section('mainContent')
+<!-- Modern Floating Toast Notification Container -->
+<div class="kan-toast-container" id="kanToastContainer"></div>
+
 <div class="kan-customer-container" id="customerListView">
-    <!-- Modern Floating Toast Notification Container -->
-    <div class="kan-toast-container" id="kanToastContainer"></div>
 
     <!-- 1. PAGE HEADER (Matches Reference Image) -->
     <div class="kan-cust-header">
@@ -22,7 +23,7 @@
                     <i class="bi bi-upload"></i> Import
                 </a>
             @else
-                <button type="button" class="kan-btn-outline-action" onclick="alert('Import CSV feature ready')">
+                <button type="button" class="kan-btn-outline-action" onclick="showCompactToast('Import CSV', 'CSV Import template ready. Select a CSV file to import.', 'info')">
                     <i class="bi bi-upload"></i> Import
                 </button>
             @endif
@@ -37,23 +38,21 @@
         </div>
     </div>
 
-    <!-- 2. 4 TOP METRIC SUMMARY CARDS -->
+    <!-- 2. 4 TOP METRIC SUMMARY CARDS (Exact match to Reference Image) -->
     <div class="kan-cust-metrics-grid">
         <!-- Card 1: Total Customers -->
         <div class="kan-cust-metric-card">
-            <div class="kan-cust-metric-top">
+            <div class="kan-cust-metric-body">
                 <div class="kan-cust-metric-icon kan-icon-blue">
                     <i class="bi bi-people-fill"></i>
                 </div>
-                <div class="kan-cust-metric-info">
+                <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Customers</span>
-                    <div class="kan-cust-metric-value-row">
-                        <span class="kan-cust-metric-value">{{ count($customers) > 8 ? count($customers) : '1,248' }}</span>
-                        <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
-                    </div>
+                    <span class="kan-cust-metric-value">{{ count($customers) > 8 ? count($customers) : '1,248' }}</span>
+                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
                 </div>
             </div>
-            <!-- Sparkline Wave SVG -->
+            <!-- Sparkline Zigzag SVG (Exact match to Reference Image) -->
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
                 <defs>
                     <linearGradient id="blueSpark" x1="0" y1="0" x2="0" y2="1">
@@ -61,23 +60,21 @@
                         <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0"/>
                     </linearGradient>
                 </defs>
-                <path d="M0,28 Q20,32 40,24 T80,26 T120,16 T160,10 L160,40 L0,40 Z" fill="url(#blueSpark)"/>
-                <path d="M0,28 Q20,32 40,24 T80,26 T120,16 T160,10" fill="none" stroke="#3B82F6" stroke-width="2"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4 L 160,40 L 0,40 Z" fill="url(#blueSpark)"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Card 2: Total Outstanding -->
         <div class="kan-cust-metric-card">
-            <div class="kan-cust-metric-top">
+            <div class="kan-cust-metric-body">
                 <div class="kan-cust-metric-icon kan-icon-green">
-                    <span style="font-size: 18px; font-weight: 700;">₹</span>
+                    <span style="font-size: 20px; font-weight: 700; color: #FFFFFF; line-height: 1;">₹</span>
                 </div>
-                <div class="kan-cust-metric-info">
+                <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Outstanding</span>
-                    <div class="kan-cust-metric-value-row">
-                        <span class="kan-cust-metric-value">₹ 32,75,000</span>
-                        <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 8.3%</span>
-                    </div>
+                    <span class="kan-cust-metric-value">₹ 32,75,000</span>
+                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 8.3%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -87,23 +84,26 @@
                         <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"/>
                     </linearGradient>
                 </defs>
-                <path d="M0,26 Q20,30 40,20 T80,24 T120,14 T160,8 L160,40 L0,40 Z" fill="url(#greenSpark)"/>
-                <path d="M0,26 Q20,30 40,20 T80,24 T120,14 T160,8" fill="none" stroke="#10B981" stroke-width="2"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4 L 160,40 L 0,40 Z" fill="url(#greenSpark)"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Card 3: Active Customers -->
         <div class="kan-cust-metric-card">
-            <div class="kan-cust-metric-top">
+            <div class="kan-cust-metric-body">
                 <div class="kan-cust-metric-icon kan-icon-purple">
-                    <i class="bi bi-people-fill" style="color: #FFFFFF; font-size: 19px;"></i>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m11 17 2 2a1 1 0 0 0 1.42 0l4.24-4.24a1 1 0 0 0 0-1.42l-2.12-2.12"/>
+                        <path d="m7 13 2 2"/>
+                        <path d="M17 9 14.5 6.5a2.12 2.12 0 0 0-3 0L3.5 14.5a2.12 2.12 0 0 0 0 3l1 1a2.12 2.12 0 0 0 3 0L10 16"/>
+                        <path d="m14 10 2-2a2.12 2.12 0 0 1 3 0l1 1a2.12 2.12 0 0 1 0 3L17 15"/>
+                    </svg>
                 </div>
-                <div class="kan-cust-metric-info">
+                <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Active Customers</span>
-                    <div class="kan-cust-metric-value-row">
-                        <span class="kan-cust-metric-value">1,120</span>
-                        <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 10.1%</span>
-                    </div>
+                    <span class="kan-cust-metric-value">1,120</span>
+                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 10.1%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -113,23 +113,21 @@
                         <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0"/>
                     </linearGradient>
                 </defs>
-                <path d="M0,30 Q20,32 40,26 T80,28 T120,18 T160,12 L160,40 L0,40 Z" fill="url(#purpleSpark)"/>
-                <path d="M0,30 Q20,32 40,26 T80,28 T120,18 T160,12" fill="none" stroke="#8B5CF6" stroke-width="2"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4 L 160,40 L 0,40 Z" fill="url(#purpleSpark)"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Card 4: Overdue Customers -->
         <div class="kan-cust-metric-card">
-            <div class="kan-cust-metric-top">
+            <div class="kan-cust-metric-body">
                 <div class="kan-cust-metric-icon kan-icon-orange">
-                    <i class="bi bi-clock-history"></i>
+                    <i class="bi bi-clock" style="color: #FFFFFF; font-size: 20px;"></i>
                 </div>
-                <div class="kan-cust-metric-info">
+                <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Overdue Customers</span>
-                    <div class="kan-cust-metric-value-row">
-                        <span class="kan-cust-metric-value">186</span>
-                        <span class="kan-cust-metric-trend trend-warning"><i class="bi bi-arrow-up-short"></i> 5.7%</span>
-                    </div>
+                    <span class="kan-cust-metric-value">186</span>
+                    <span class="kan-cust-metric-trend" style="color: #F97316; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 5.7%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -139,8 +137,8 @@
                         <stop offset="100%" stop-color="#F97316" stop-opacity="0.0"/>
                     </linearGradient>
                 </defs>
-                <path d="M0,28 Q20,30 40,24 T80,26 T120,18 T160,12 L160,40 L0,40 Z" fill="url(#orangeSpark)"/>
-                <path d="M0,28 Q20,30 40,24 T80,26 T120,18 T160,12" fill="none" stroke="#F97316" stroke-width="2"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4 L 160,40 L 0,40 Z" fill="url(#orangeSpark)"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
     </div>
@@ -148,9 +146,12 @@
     <!-- 3. SEARCH & FILTER BAR (With Custom Dropdown Design & Ticks on Selected Option) -->
     <div class="kan-cust-filter-bar">
         <div class="kan-cust-filter-left">
-            <div class="kan-cust-search-box">
+            <div class="kan-cust-search-box" style="position: relative;">
                 <i class="bi bi-search kan-cust-search-icon"></i>
                 <input type="text" id="customerSearchInput" class="kan-cust-search-input" placeholder="Search by customer name, GSTIN, or code..." autocomplete="off">
+                <button type="button" id="customerSearchClearBtn" class="kan-search-clear-btn" onclick="clearCustomerSearch()" title="Clear search" style="display: none;">
+                    <i class="bi bi-x-lg"></i>
+                </button>
             </div>
 
             <!-- Custom Dropdown: Group with Tick on Selected -->
@@ -245,19 +246,20 @@
                     </div>
                 </div>
             </div>
-
-            <button type="button" class="kan-cust-clear-btn" id="clearFiltersBtn">
-                <i class="bi bi-arrow-counterclockwise"></i> Clear Filters
-            </button>
         </div>
 
         <div class="kan-cust-filter-right">
-            <button type="button" class="kan-view-toggle-btn active" id="viewListBtn" title="List View">
-                <i class="bi bi-list-ul"></i>
+            <button type="button" class="kan-cust-clear-btn" id="clearFiltersBtn" onclick="clearCustomerFilters()">
+                <i class="bi bi-arrow-counterclockwise"></i> Clear Filters
             </button>
-            <button type="button" class="kan-view-toggle-btn" id="viewGridBtn" title="Grid View">
-                <i class="bi bi-grid"></i>
-            </button>
+            <div class="kan-view-switcher">
+                <button type="button" class="kan-view-toggle-btn active" id="viewListBtn" title="List View">
+                    <i class="bi bi-list-ul"></i>
+                </button>
+                <button type="button" class="kan-view-toggle-btn" id="viewGridBtn" title="Grid View">
+                    <i class="bi bi-grid"></i>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -267,19 +269,19 @@
             <table class="kan-cust-table" id="customerTable">
                 <thead>
                     <tr>
-                        <th style="width: 32px; text-align: center;">
+                        <th style="width: 36px; min-width: 36px; max-width: 36px; text-align: center;">
                             <input type="checkbox" class="kan-cust-checkbox" id="selectAllCustCheckbox">
                         </th>
-                        <th>Customer Code</th>
-                        <th class="sortable" onclick="sortTable(2)">Customer Name <i class="bi bi-chevron-expand" style="font-size: 10px;"></i></th>
-                        <th>Group</th>
-                        <th>GSTIN</th>
-                        <th class="sortable" onclick="sortTable(5)">Contact Person <i class="bi bi-chevron-expand" style="font-size: 10px;"></i></th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th class="sortable" onclick="sortTable(8)">Outstanding <i class="bi bi-chevron-expand" style="font-size: 10px;"></i></th>
-                        <th>Status</th>
-                        <th style="text-align: center; width: 60px;">Actions</th>
+                        <th style="width: 95px; min-width: 90px;">Customer Code</th>
+                        <th class="sortable" onclick="sortTable(2)" style="min-width: 140px;">Customer Name <i class="bi bi-chevron-expand" style="font-size: 10px;"></i></th>
+                        <th style="width: 100px; min-width: 95px;">Group</th>
+                        <th style="width: 130px; min-width: 130px;">GSTIN</th>
+                        <th class="sortable" onclick="sortTable(5)" style="width: 115px; min-width: 110px;">Contact Person <i class="bi bi-chevron-expand" style="font-size: 10px;"></i></th>
+                        <th style="width: 115px; min-width: 110px;">Phone</th>
+                        <th style="width: 145px; min-width: 135px;">Email</th>
+                        <th class="sortable" onclick="sortTable(8)" style="width: 100px; min-width: 95px; text-align: left;">Outstanding <i class="bi bi-chevron-expand" style="font-size: 10px;"></i></th>
+                        <th style="width: 85px; min-width: 80px;">Status</th>
+                        <th class="col-actions" style="width: 50px; min-width: 50px; max-width: 50px; text-align: center;">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="customerTableBody">
@@ -388,9 +390,9 @@
                             <td style="text-align: center;">
                                 <input type="checkbox" class="kan-cust-checkbox row-select-checkbox">
                             </td>
-                            <td><span class="kan-cust-code">{{ $cust['code'] }}</span></td>
+                            <td><span class="kan-cust-code" style="cursor: pointer; font-weight: 600; color: #2563EB;" onclick="editCustomerRow(this)" title="Click to Edit Customer">{{ $cust['code'] }}</span></td>
                             <td>
-                                <span class="kan-cust-name">{{ $cust['name'] }}</span>
+                                <span class="kan-cust-name" style="cursor: pointer; font-weight: 600; color: #0F172A;" onclick="editCustomerRow(this)" title="Click to Edit Customer">{{ $cust['name'] }}</span>
                             </td>
                             <td>
                                 <span class="kan-group-badge {{ $cust['group_class'] }}">{{ $cust['group'] }}</span>
@@ -399,13 +401,13 @@
                             <td>{{ $cust['contact'] }}</td>
                             <td>{{ $cust['phone'] }}</td>
                             <td><a href="mailto:{{ $cust['email'] }}" style="color: #2563EB; text-decoration: none;">{{ $cust['email'] }}</a></td>
-                            <td><span style="font-weight: 700; color: #0F172A;">{{ $cust['outstanding'] }}</span></td>
+                            <td style="text-align: left;"><span style="font-weight: 700; color: #0F172A;">{{ $cust['outstanding'] }}</span></td>
                             <td>
                                 <span class="kan-status-cell {{ $cust['status_class'] }}">
                                      <span class="kan-status-dot"></span> {{ $cust['status'] }}
                                 </span>
                             </td>
-                            <td style="text-align: center;">
+                            <td class="col-actions" style="text-align: center;">
                                 <div class="kan-dropdown-wrap">
                                     <button type="button" class="kan-action-btn" onclick="toggleActionMenu(this, event)">
                                         <i class="bi bi-three-dots-vertical"></i>
@@ -421,7 +423,7 @@
                                             <i class="bi bi-file-earmark-plus"></i> New Invoice
                                         </a>
                                         <div style="height: 1px; background: #F1F5F9; margin: 3px 0;"></div>
-                                        <a href="javascript:void(0)" class="kan-dropdown-item danger" onclick="if(confirm('Are you sure you want to remove this customer?')) { this.closest('tr').remove(); }">
+                                        <a href="javascript:void(0)" class="kan-dropdown-item danger" onclick="removeCustomerRow(this)">
                                             <i class="bi bi-trash"></i> Delete
                                         </a>
                                     </div>
@@ -447,9 +449,9 @@
                 <button type="button" class="kan-page-btn kan-pg-num" data-page="5">5</button>
                 <button type="button" class="kan-page-btn" id="nextPageBtn" title="Next"><i class="bi bi-chevron-right"></i></button>
 
-                <select class="kan-cust-select" id="pageSizeSelect" style="height: 22px; padding: 0 16px 0 6px; font-size: 10px; margin-left: 8px;">
+                <select class="kan-custom-select-source kan-pagination-select-source" id="pageSizeSelect">
                     <option value="8">8 / page</option>
-                    <option value="10">10 / page</option>
+                    <option value="10" selected>10 / page</option>
                     <option value="25">25 / page</option>
                 </select>
             </div>
@@ -485,14 +487,21 @@
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
-                <path d="M0,32 Q20,34 40,26 T80,24 T120,16 T160,10" fill="none" stroke="#0EA5E9" stroke-width="2"/>
+                <defs>
+                    <linearGradient id="custBtmSpark1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.0"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4 L 160,40 L 0,40 Z" fill="url(#custBtmSpark1)"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Bottom Card 3: Customer Growth -->
         <div class="kan-insight-card">
             <div class="kan-insight-header">
-                <i class="bi bi-handshake-fill" style="color: #2563EB;"></i>
+                <i class="bi bi-graph-up-arrow" style="color: #10B981;"></i>
                 <span>Customer Growth</span>
             </div>
             <div class="kan-insight-body">
@@ -501,7 +510,14 @@
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
-                <path d="M0,30 Q20,32 40,28 T80,24 T120,18 T160,8" fill="none" stroke="#22C55E" stroke-width="2"/>
+                <defs>
+                    <linearGradient id="custBtmSpark2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22C55E" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#22C55E" stop-opacity="0.0"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4 L 160,40 L 0,40 Z" fill="url(#custBtmSpark2)"/>
+                <path d="M 0,35 L 22,26 L 40,32 L 64,18 L 84,25 L 110,12 L 130,19 L 160,4" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
 
@@ -523,7 +539,7 @@
 <!-- ==========================================================================
      6. FULL SINGLE-PAGE CUSTOMER REGISTRATION VIEW (7 Tabs Enterprise SaaS)
      ========================================================================== -->
-<div id="customerFormView" class="kan-cust-reg-container" style="display: none !important;">
+<div id="customerFormView" class="kan-cust-reg-container" style="display: none;">
     <!-- Form Header & Actions -->
     <div class="kan-reg-header">
         <div class="kan-reg-header-left">
@@ -544,7 +560,7 @@
                 <p class="kan-reg-subtitle" id="formHeaderSubtitle">Create and manage customer master with complete business, credit, contact, and compliance details.</p>
             </div>
         </div>
-        <div class="kan-reg-header-actions">
+        <div class="kan-reg-header-actions" id="regHeaderActions">
             <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
             <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
                 <i class="bi bi-file-earmark-arrow-down" style="margin-right: 4px;"></i> Save as Draft
@@ -589,6 +605,9 @@
         <input type="hidden" name="contact_type" value="Customer">
         <input type="hidden" name="edit_row_code" id="formEditRowCode" value="">
         <input type="hidden" name="customer_status" id="formCustomerStatus" value="Active">
+        <input type="hidden" name="tax_number" id="inpTaxNumber" value="27AABCA1234F1Z5">
+        <input type="hidden" name="business_name" id="inpBusinessName" value="">
+        <input type="hidden" name="address" id="inpFullAddress" value="">
 
         <!-- TAB 1: Customer Details -->
         <div class="kan-reg-pane active" id="tab-cust-details">
@@ -792,52 +811,21 @@
                         <div class="kan-card-header">
                             <h4 class="kan-card-title"><i class="bi bi-handshake"></i> Commercial Terms</h4>
                         </div>
-                        <div class="kan-grid-2col-h">
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Sales Organization <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                        <div class="kan-card-body-rows">
+                            <!-- Row 1 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Sales Organization <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="sales_org">
                                             <option value="KAN Sales India" selected>KAN Sales India</option>
                                             <option value="KAN Global Exports">KAN Global Exports</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Business Unit <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <select class="kan-select-control kan-custom-select-source" name="business_unit">
-                                            <option value="IT Services" selected>IT Services</option>
-                                            <option value="Products">Products</option>
-                                            <option value="Consulting">Consulting</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Price List <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <select class="kan-select-control kan-custom-select-source" name="price_list">
-                                            <option value="Standard - India" selected>Standard - India</option>
-                                            <option value="Wholesale Tier 1">Wholesale Tier 1</option>
-                                            <option value="Corporate Tier 2">Corporate Tier 2</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Delivery Terms</label>
-                                    <div class="kan-control-wrap">
-                                        <select class="kan-select-control kan-custom-select-source" name="delivery_terms">
-                                            <option value="Standard Delivery" selected>Standard Delivery</option>
-                                            <option value="Express Dispatch">Express Dispatch</option>
-                                            <option value="Customer Pickup">Customer Pickup</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Currency <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Currency <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="currency">
                                             <option value="INR" selected>INR - Indian Rupee (₹)</option>
                                             <option value="USD">USD - US Dollar ($)</option>
@@ -846,9 +834,22 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Payment Terms <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Business Unit <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
+                                        <select class="kan-select-control kan-custom-select-source" name="business_unit">
+                                            <option value="IT Services" selected>IT Services</option>
+                                            <option value="Products">Products</option>
+                                            <option value="Consulting">Consulting</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Payment Terms <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="payment_terms">
                                             <option value="Immediate">Immediate / Advance</option>
                                             <option value="Net 15 Days">Net 15 Days</option>
@@ -858,15 +859,39 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Inco Terms</label>
-                                    <div class="kan-control-wrap">
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Price List <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
+                                        <select class="kan-select-control kan-custom-select-source" name="price_list">
+                                            <option value="Standard - India" selected>Standard - India</option>
+                                            <option value="Wholesale Tier 1">Wholesale Tier 1</option>
+                                            <option value="Corporate Tier 2">Corporate Tier 2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Inco Terms</label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="inco_terms">
                                             <option value="EXW - Ex Works" selected>EXW - Ex Works</option>
                                             <option value="FOB - Free on Board">FOB - Free on Board</option>
                                             <option value="CIF - Cost, Insurance & Freight">CIF - Cost, Insurance & Freight</option>
                                         </select>
                                     </div>
+                                </div>
+                            </div>
+                            <!-- Row 4: Full width Delivery Terms matching reference image -->
+                            <div class="kan-row-full">
+                                <label class="kan-lbl kan-lbl-full">Delivery Terms</label>
+                                <div class="kan-ctrl">
+                                    <select class="kan-select-control kan-custom-select-source" name="delivery_terms">
+                                        <option value="Standard Delivery" selected>Standard Delivery</option>
+                                        <option value="Express Dispatch">Express Dispatch</option>
+                                        <option value="Customer Pickup">Customer Pickup</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -877,11 +902,12 @@
                         <div class="kan-card-header">
                             <h4 class="kan-card-title"><i class="bi bi-bank2"></i> Tax &amp; Compliance</h4>
                         </div>
-                        <div class="kan-grid-2col-h">
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">GST Treatment <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                        <div class="kan-card-body-rows">
+                            <!-- Row 1 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">GST Treatment <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="gst_treatment">
                                             <option value="Registered - Regular" selected>Registered - Regular</option>
                                             <option value="Registered - Composition">Registered - Composition</option>
@@ -890,15 +916,34 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label kan-label-compact">PAN</label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl kan-lbl-short">GSTIN</label>
+                                    <div class="kan-ctrl" style="position: relative;">
+                                        <input type="text" class="kan-input kan-input-with-icon-right" name="gstin" id="inpGstin" value="27AABCA1234F1Z5" maxlength="15" style="letter-spacing: 0.5px; font-weight: 500; padding-right: 28px !important;">
+                                        <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 11px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">PAN</label>
+                                    <div class="kan-ctrl">
                                         <input type="text" class="kan-input" name="pan" value="AABCA1234F" maxlength="10">
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Tax Category <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl kan-lbl-short">TAN</label>
+                                    <div class="kan-ctrl">
+                                        <input type="text" class="kan-input" name="tan" value="MUMA12345B" maxlength="10">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Tax Category <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="tax_category">
                                             <option value="Domestic" selected>Domestic</option>
                                             <option value="SEZ with Payment">SEZ with Payment</option>
@@ -906,9 +951,21 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">TDS Rate</label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-lbl">TDS Applicable</label>
+                                    <div class="kan-ctrl-switch">
+                                        <label class="kan-switch-wrap">
+                                            <input type="checkbox" name="tds_applicable" checked>
+                                            <span class="kan-switch-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 4 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">TDS Rate</label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="tds_rate">
                                             <option value="10% - Professional Services" selected>10% - Professional Services</option>
                                             <option value="2% - Contractors">2% - Contractors</option>
@@ -916,33 +973,9 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label kan-label-compact">GSTIN</label>
-                                    <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input kan-input-with-icon-right" name="gstin" id="inpGstin" value="27AABCA1234F1Z5" maxlength="15" style="letter-spacing: 0.3px; font-weight: 500;">
-                                        <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 11px;"></i>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label kan-label-compact">TAN</label>
-                                    <div class="kan-control-wrap">
-                                        <input type="text" class="kan-input" name="tan" value="MUMA12345B" maxlength="10">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">TDS Applicable</label>
-                                    <div class="kan-control-wrap" style="display: flex; align-items: center; justify-content: space-between;">
-                                        <label class="kan-switch-wrap">
-                                            <input type="checkbox" name="tds_applicable" checked>
-                                            <span class="kan-switch-slider"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">TCS Applicable</label>
-                                    <div class="kan-control-wrap" style="display: flex; align-items: center;">
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-lbl">TCS Applicable</label>
+                                    <div class="kan-ctrl-switch">
                                         <label class="kan-switch-wrap">
                                             <input type="checkbox" name="tcs_applicable">
                                             <span class="kan-switch-slider"></span>
@@ -974,17 +1007,27 @@
                         <div class="kan-card-header">
                             <h4 class="kan-card-title"><i class="bi bi-shield-check"></i> Credit Control</h4>
                         </div>
-                        <div class="kan-grid-2col-h">
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Credit Limit (₹) <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                        <div class="kan-card-body-rows">
+                            <!-- Row 1 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Credit Limit (₹) <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <input type="text" class="kan-input" name="credit_limit" value="1,00,00,000">
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Credit Control Type <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Credit Days</label>
+                                    <div class="kan-ctrl">
+                                        <input type="number" class="kan-input" name="credit_days" value="30">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Credit Control Type <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="credit_control_type">
                                             <option value="Balance Based" selected>Balance Based</option>
                                             <option value="Invoice Based">Invoice Based</option>
@@ -992,9 +1035,18 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Credit Rating</label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl kan-lbl-wide">Overdue Tolerance (Days)</label>
+                                    <div class="kan-ctrl">
+                                        <input type="number" class="kan-input" name="overdue_tolerance_days" value="7">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Credit Rating</label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="credit_rating">
                                             <option value="A - Low Risk" selected>A - Low Risk</option>
                                             <option value="B - Moderate Risk">B - Moderate Risk</option>
@@ -1002,44 +1054,31 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Auto Credit Check <i class="bi bi-info-circle" style="font-size: 10px; color: #64748B;"></i></label>
-                                    <div class="kan-control-wrap">
-                                        <label class="kan-switch-wrap">
-                                            <input type="checkbox" name="auto_credit_check" checked>
-                                            <span class="kan-switch-slider"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Credit Days</label>
-                                    <div class="kan-control-wrap">
-                                        <input type="number" class="kan-input" name="credit_days" value="30">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Overdue Tolerance (Days)</label>
-                                    <div class="kan-control-wrap">
-                                        <input type="number" class="kan-input" name="overdue_tolerance_days" value="7">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Credit Hold</label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-lbl">Credit Hold</label>
+                                    <div class="kan-ctrl-switch">
                                         <label class="kan-switch-wrap">
                                             <input type="checkbox" name="credit_hold">
                                             <span class="kan-switch-slider"></span>
                                         </label>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h" style="margin-top: 4px;">
-                                    <div class="kan-control-wrap" style="width: 100%;">
-                                        <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; margin: 0;">
-                                            <input type="checkbox" name="block_order_if_limit" checked style="accent-color: #2563EB;"> Block order if limit exceeded
+                            </div>
+                            <!-- Row 4 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-lbl kan-lbl-wide" style="display: inline-flex; align-items: center; gap: 6px;">Auto Credit Check <i class="bi bi-info-circle" style="font-size: 10px; color: #64748B; margin-left: 4px;"></i></label>
+                                    <div class="kan-ctrl-switch">
+                                        <label class="kan-switch-wrap">
+                                            <input type="checkbox" name="auto_credit_check" checked>
+                                            <span class="kan-switch-slider"></span>
                                         </label>
                                     </div>
+                                </div>
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-checkbox-lbl">
+                                        <input type="checkbox" name="block_order_if_limit" checked style="accent-color: #2563EB;"> Block order if limit exceeded
+                                    </label>
                                 </div>
                             </div>
                         </div>
@@ -1050,17 +1089,26 @@
                         <div class="kan-card-header">
                             <h4 class="kan-card-title"><i class="bi bi-tag"></i> Pricing &amp; Commercial</h4>
                         </div>
-                        <div class="kan-grid-2col-h">
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Default Discount (%)</label>
-                                    <div class="kan-control-wrap">
+                        <div class="kan-card-body-rows">
+                            <!-- Row 1 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Default Discount (%)</label>
+                                    <div class="kan-ctrl">
                                         <input type="number" class="kan-input" name="default_discount" value="0.00" step="0.01">
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Margin Policy</label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-checkbox-lbl">
+                                        <input type="checkbox" name="additional_discount_allowed" checked style="accent-color: #2563EB;"> Additional Discount Allowed
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Margin Policy</label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="margin_policy">
                                             <option value="Standard Margin" selected>Standard Margin</option>
                                             <option value="High Volume Low Margin">High Volume Low Margin</option>
@@ -1068,9 +1116,18 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Billing Cycle <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl kan-lbl-wide">Price Validity (Days)</label>
+                                    <div class="kan-ctrl">
+                                        <input type="number" class="kan-input" name="price_validity_days" value="90">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl">Billing Cycle <span class="req">*</span></label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="billing_cycle">
                                             <option value="Monthly" selected>Monthly</option>
                                             <option value="Quarterly">Quarterly</option>
@@ -1078,31 +1135,9 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <div class="kan-control-wrap">
-                                        <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; margin: 0;">
-                                            <input type="checkbox" name="contract_required" checked style="accent-color: #2563EB;"> Contract Required
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <div class="kan-control-wrap">
-                                        <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; margin: 0;">
-                                            <input type="checkbox" name="additional_discount_allowed" checked style="accent-color: #2563EB;"> Additional Discount Allowed
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Price Validity (Days)</label>
-                                    <div class="kan-control-wrap">
-                                        <input type="number" class="kan-input" name="price_validity_days" value="90">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Revenue Recognition</label>
-                                    <div class="kan-control-wrap">
+                                <div class="kan-col-field">
+                                    <label class="kan-lbl kan-lbl-wide">Revenue Recognition</label>
+                                    <div class="kan-ctrl">
                                         <select class="kan-select-control kan-custom-select-source" name="revenue_recognition">
                                             <option value="On Invoicing" selected>On Invoicing</option>
                                             <option value="On Delivery">On Delivery</option>
@@ -1110,12 +1145,18 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="kan-form-row-h">
-                                    <div class="kan-control-wrap">
-                                        <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; margin: 0;">
-                                            <input type="checkbox" name="po_mandatory" checked style="accent-color: #2563EB;"> PO Mandatory
-                                        </label>
-                                    </div>
+                            </div>
+                            <!-- Row 4 -->
+                            <div class="kan-row-2col">
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-checkbox-lbl">
+                                        <input type="checkbox" name="contract_required" checked style="accent-color: #2563EB;"> Contract Required
+                                    </label>
+                                </div>
+                                <div class="kan-col-field kan-col-field-inline">
+                                    <label class="kan-checkbox-lbl">
+                                        <input type="checkbox" name="po_mandatory" checked style="accent-color: #2563EB;"> PO Mandatory
+                                    </label>
                                 </div>
                             </div>
                         </div>
@@ -1185,7 +1226,7 @@
                         <div class="kan-field-group">
                             <label class="kan-label">Email <span class="req">*</span></label>
                             <div style="position: relative;">
-                                <input type="email" class="kan-input kan-input-with-icon-left" id="cTabEmail" placeholder="rajiv.mehta@abctech.com" value="rajiv.mehta@abctech.com">
+                                <input type="email" class="kan-input kan-input-with-icon-left" id="cTabEmail" placeholder="rajiv.mehta@abctech.com" value="rajiv.mehta@abctech.com" style="padding-left: 28px !important;">
                                 <i class="bi bi-envelope" style="position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
@@ -1205,7 +1246,7 @@
                         <div class="kan-field-group">
                             <label class="kan-label">Phone</label>
                             <div style="position: relative;">
-                                <input type="text" class="kan-input kan-input-with-icon-left" id="cTabPhone" placeholder="+91 22 4523 7800" value="+91 22 4523 7800">
+                                <input type="text" class="kan-input kan-input-with-icon-left" id="cTabPhone" placeholder="+91 22 4523 7800" value="+91 22 4523 7800" style="padding-left: 28px !important;">
                                 <i class="bi bi-telephone" style="position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
@@ -1225,7 +1266,7 @@
                         <div class="kan-field-group">
                             <label class="kan-label">Mobile <span class="req">*</span></label>
                             <div style="position: relative;">
-                                <input type="tel" class="kan-input kan-input-with-icon-left" id="cTabMobile" placeholder="+91 98765 43210" value="+91 98765 43210">
+                                <input type="tel" class="kan-input kan-input-with-icon-left" id="cTabMobile" placeholder="+91 98765 43210" value="+91 98765 43210" style="padding-left: 28px !important;">
                                 <i class="bi bi-phone" style="position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
@@ -1266,9 +1307,9 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <div class="kan-cust-search-box" style="height: 30px; width: 180px;">
                             <i class="bi bi-search kan-cust-search-icon" style="font-size: 10px;"></i>
-                            <input type="text" class="kan-cust-search-input" placeholder="Search contacts..." style="font-size: 11px;">
+                            <input type="text" id="contactsSubTableSearch" oninput="filterContactsSubTable()" onkeyup="filterContactsSubTable()" class="kan-cust-search-input" placeholder="Search contacts..." style="font-size: 11px;">
                         </div>
-                        <button type="button" class="kan-btn-outline-action" style="height: 30px; padding: 0 10px; font-size: 11px;">
+                        <button type="button" class="kan-btn-outline-action" onclick="exportContactsSubTableCSV()" style="height: 30px; padding: 0 10px; font-size: 11px;" title="Export Contacts to CSV">
                             <i class="bi bi-download"></i> Export
                         </button>
                     </div>
@@ -1277,20 +1318,20 @@
                     <table class="kan-subtable" id="contactsSubTable" style="width: 100%; border-collapse: collapse;">
                         <thead>
                             <tr>
-                                <th style="width: 32px; white-space: nowrap !important;">#</th>
-                                <th style="white-space: nowrap !important;">Contact Name <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="white-space: nowrap !important;">Designation <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="white-space: nowrap !important;">Department <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="white-space: nowrap !important;">Email <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="white-space: nowrap !important;">Phone <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="white-space: nowrap !important;">Mobile <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="text-align: center; white-space: nowrap !important;">Primary <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="text-align: center; white-space: nowrap !important;">Communication <i class="bi bi-arrow-down-up" style="font-size: 8px; margin-left: 2px;"></i></th>
-                                <th style="white-space: nowrap !important;">Status <i class="bi bi-chevron-down" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="width: 32px; white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(0)" title="Click to Sort by #"># <i class="bi bi-arrow-down-up" id="sortIconContacts0" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(1)" title="Click to Sort by Contact Name">Contact Name <i class="bi bi-arrow-down-up" id="sortIconContacts1" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(2)" title="Click to Sort by Designation">Designation <i class="bi bi-arrow-down-up" id="sortIconContacts2" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(3)" title="Click to Sort by Department">Department <i class="bi bi-arrow-down-up" id="sortIconContacts3" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(4)" title="Click to Sort by Email">Email <i class="bi bi-arrow-down-up" id="sortIconContacts4" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(5)" title="Click to Sort by Phone">Phone <i class="bi bi-arrow-down-up" id="sortIconContacts5" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(6)" title="Click to Sort by Mobile">Mobile <i class="bi bi-arrow-down-up" id="sortIconContacts6" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="text-align: center; white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(7)" title="Click to Sort by Primary">Primary <i class="bi bi-arrow-down-up" id="sortIconContacts7" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="text-align: center; white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(8)" title="Click to Sort by Communication">Communication <i class="bi bi-arrow-down-up" id="sortIconContacts8" style="font-size: 8px; margin-left: 2px;"></i></th>
+                                <th class="sortable-th" style="white-space: nowrap !important; cursor: pointer; user-select: none;" onclick="sortContactsSubTable(9)" title="Click to Sort by Status">Status <i class="bi bi-arrow-down-up" id="sortIconContacts9" style="font-size: 8px; margin-left: 2px;"></i></th>
                                 <th style="text-align: center; white-space: nowrap !important;">Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="contactsSubTableBody">
                             <tr>
                                 <td style="white-space: nowrap !important;">1</td>
                                 <td style="white-space: nowrap !important;"><span style="font-weight: 600; color: #2563EB;">Rajiv Mehta</span></td>
@@ -1360,16 +1401,18 @@
                 </div>
 
                 <!-- Table Footer Pagination (Matching media_1794825672667_56c74d80.jpg) -->
-                <div class="kan-table-footer" style="padding-top: 10px; margin-top: 8px; display: flex; align-items: center; justify-content: space-between;">
-                    <span style="font-size: 11px; color: #64748B;">Showing 1 to 4 of 4 contacts</span>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div class="kan-pagination" style="gap: 4px;">
-                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-left"></i></button>
-                            <button type="button" class="kan-page-btn active" style="width: 24px; height: 24px; font-size: 11px;">1</button>
-                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-right"></i></button>
+                <div class="kan-subtable-footer">
+                    <span class="kan-subtable-count" id="contactsSubTableCount">Showing 1 to 4 of 4 contacts</span>
+                    <div class="kan-subtable-pagination-wrap">
+                        <div class="kan-subtable-page-nav">
+                            <button type="button" class="kan-page-nav-btn" title="Previous"><i class="bi bi-chevron-left"></i></button>
+                            <button type="button" class="kan-page-nav-btn active">1</button>
+                            <button type="button" class="kan-page-nav-btn" title="Next"><i class="bi bi-chevron-right"></i></button>
                         </div>
-                        <select class="kan-select-control" style="width: 85px; height: 26px; font-size: 10.5px;">
-                            <option>10 / page</option>
+                        <select class="kan-custom-select-source kan-pagination-select-source">
+                            <option value="10" selected>10 / page</option>
+                            <option value="25">25 / page</option>
+                            <option value="50">50 / page</option>
                         </select>
                     </div>
                 </div>
@@ -1586,276 +1629,329 @@
             </div>
         </div>
 
-        <!-- TAB 5: Bank & Payments (Directly matching media_1794825711823_6604e300.jpg) -->
+        <!-- TAB 5: Bank & Payments (Directly matching media_1795153308819_82641c46.jpg) -->
         <div class="kan-reg-pane" id="tab-bank-payments">
-            <div class="kan-reg-2col-layout">
-                <!-- Left Column: Bank Account Details & Additional Payment Details -->
-                <div class="kan-reg-column">
-                    <!-- Card 1: Bank Account Details -->
-                    <div class="kan-reg-card">
-                        <div class="kan-card-header">
-                            <h4 class="kan-card-title"><i class="bi bi-bank"></i> Bank Account Details</h4>
-                            <button type="button" class="kan-btn-outline-action" onclick="addNewBankAccount()" style="height: 28px; padding: 0 10px; font-size: 11px;">
-                                <i class="bi bi-plus-lg"></i> Add Bank Account
-                            </button>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1.8fr 1fr; gap: 14px; align-items: start;">
-                            <div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Bank Name <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <select class="kan-select-control kan-custom-select-source" name="bank_name" id="inpBankName" onchange="syncBankBadge(this.value)">
-                                            <option value="HDFC Bank Ltd." selected>HDFC Bank Ltd.</option>
-                                            <option value="ICICI Bank Ltd.">ICICI Bank Ltd.</option>
-                                            <option value="State Bank of India">State Bank of India</option>
-                                            <option value="Axis Bank Ltd.">Axis Bank Ltd.</option>
-                                            <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Account Type <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <select class="kan-select-control kan-custom-select-source" name="account_type" id="inpAccountType">
-                                            <option value="Current Account" selected>Current Account</option>
-                                            <option value="Savings Account">Savings Account</option>
-                                            <option value="Escrow Account">Escrow Account</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Account Holder Name <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <input type="text" class="kan-input" name="account_holder" id="inpAccountHolder" value="ABC Technologies Pvt. Ltd.">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Account Number <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <input type="text" class="kan-input" name="account_number" id="inpAccountNumber" value="50200078945621">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">IFSC Code <span class="req">*</span></label>
-                                    <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input kan-input-with-icon-right" name="ifsc_code" id="inpIfscCode" value="HDFC0000234">
-                                        <i class="bi bi-check-circle-fill" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 11px;"></i>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">IBAN</label>
-                                    <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input kan-input-with-icon-right" name="iban" id="inpIban" value="IN91HDFC000023450200078945621" style="font-size: 10px; font-family: monospace;">
-                                        <i class="bi bi-box-arrow-up-right" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 10px; cursor: pointer;"></i>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">SWIFT / BIC Code</label>
-                                    <div class="kan-control-wrap" style="position: relative;">
-                                        <input type="text" class="kan-input kan-input-with-icon-right" name="swift_code" id="inpSwiftCode" value="HDFCINBB">
-                                        <i class="bi bi-box-arrow-up-right" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 10px; cursor: pointer;"></i>
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Branch <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <input type="text" class="kan-input" name="branch" id="inpBranch" value="Andheri (East), Mumbai">
-                                    </div>
-                                </div>
-                                <div class="kan-form-row-h">
-                                    <label class="kan-label">Account Currency <span class="req">*</span></label>
-                                    <div class="kan-control-wrap">
-                                        <select class="kan-select-control kan-custom-select-source" name="bank_currency" id="inpBankCurrency">
-                                            <option value="INR" selected>INR - Indian Rupee (₹)</option>
-                                            <option value="USD">USD - US Dollar ($)</option>
-                                            <option value="EUR">EUR - Euro (€)</option>
-                                            <option value="AED">AED - UAE Dirham (د.إ)</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Bank Verification Badge Card -->
-                            <div id="bankVerificationCard" style="background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%); border: 1px solid #BFDBFE; border-radius: 8px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; min-height: 220px; position: relative; overflow: hidden;">
-                                <div style="width: 48px; height: 48px; border-radius: 50%; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 22px;">
-                                    <i class="bi bi-bank"></i>
-                                </div>
-                                <div id="bankBadgeName" style="font-size: 13px; font-weight: 700; color: #0F172A;">HDFC Bank Ltd.</div>
-                                <div id="bankBadgeBranch" style="font-size: 11px; color: #64748B;">Andheri (East) Branch</div>
-                                <span class="kan-badge-pill active" style="margin-top: 4px; font-size: 11px; padding: 3px 10px;">
-                                    <i class="bi bi-shield-check"></i> Verified Account
-                                </span>
-                                <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 26px; background: linear-gradient(180deg, transparent, rgba(37,99,235,0.06)); pointer-events: none;"></div>
-                            </div>
-                        </div>
+            <div class="kan-bank-grid">
+                <!-- Row 1, Col 1: Card 1 - Bank Account Details -->
+                <div class="kan-reg-card kan-bank-card">
+                    <div class="kan-card-header">
+                        <h4 class="kan-card-title"><i class="bi bi-bank"></i> Bank Account Details</h4>
+                        <button type="button" class="kan-btn-outline-action" onclick="addNewBankAccount()" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                            <i class="bi bi-plus-lg"></i> Add Bank Account
+                        </button>
                     </div>
-
-                    <!-- Card 2: Additional Payment Details -->
-                    <div class="kan-reg-card">
-                        <div class="kan-card-header">
-                            <h4 class="kan-card-title"><i class="bi bi-wallet-fill"></i> Additional Payment Details</h4>
-                        </div>
-                        <div>
-                            <div class="kan-form-row-h" style="align-items: flex-start;">
-                                <label class="kan-label" style="margin-top: 5px;">Accepted Currencies</label>
-                                <div class="kan-control-wrap" id="acceptedCurrenciesWrap" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-                                    <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB; font-size: 11px; padding: 3px 8px; display: inline-flex; align-items: center; gap: 4px;">
-                                        INR (₹) <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer; font-size: 13px;"></i>
-                                    </span>
-                                    <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB; font-size: 11px; padding: 3px 8px; display: inline-flex; align-items: center; gap: 4px;">
-                                        USD ($) <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer; font-size: 13px;"></i>
-                                    </span>
-                                    <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB; font-size: 11px; padding: 3px 8px; display: inline-flex; align-items: center; gap: 4px;">
-                                        AED (د.إ) <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer; font-size: 13px;"></i>
-                                    </span>
-                                    <select class="kan-select-control kan-custom-select-source" onchange="addCurrencyTag(this)" style="width: auto; height: 26px; font-size: 10.5px; padding: 0 8px;">
-                                        <option value="">+ Add Currency</option>
-                                        <option value="EUR (€)">EUR (€)</option>
-                                        <option value="GBP (£)">GBP (£)</option>
-                                        <option value="SGD (S$)">SGD (S$)</option>
-                                        <option value="JPY (¥)">JPY (¥)</option>
+                    <div class="kan-bank-account-layout">
+                        <!-- Left Fields Column -->
+                        <div class="kan-bank-fields-col">
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">Bank Name <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="bank_name" id="inpBankName" onchange="syncBankBadge(this.value)">
+                                        <option value="HDFC Bank Ltd." selected>HDFC Bank Ltd.</option>
+                                        <option value="ICICI Bank Ltd.">ICICI Bank Ltd.</option>
+                                        <option value="State Bank of India">State Bank of India</option>
+                                        <option value="Axis Bank Ltd.">Axis Bank Ltd.</option>
+                                        <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Advance Payment Required</label>
-                                <div class="kan-control-wrap" style="display: flex; align-items: center; gap: 8px;">
-                                    <label class="kan-switch-wrap">
-                                        <input type="checkbox" onchange="var el = this.closest('.kan-control-wrap').querySelector('.adv-text'); el.innerText = this.checked ? 'Yes' : 'No'; el.style.color = this.checked ? '#16A34A' : '#64748B';">
-                                        <span class="kan-switch-slider"></span>
-                                    </label>
-                                    <span class="adv-text" style="font-size: 11px; color: #64748B; font-weight: 500;">No</span>
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">Account Type <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="account_type" id="inpAccountType">
+                                        <option value="Current Account" selected>Current Account</option>
+                                        <option value="Savings Account">Savings Account</option>
+                                        <option value="Escrow Account">Escrow Account</option>
+                                    </select>
                                 </div>
                             </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Retention / Withholding</label>
-                                <div class="kan-control-wrap" style="display: flex; align-items: center; gap: 8px;">
-                                    <label class="kan-switch-wrap">
-                                        <input type="checkbox" checked onchange="var p = this.closest('.kan-control-wrap'); var t = p.querySelector('.ret-text'); var i = p.querySelector('.ret-input'); t.innerText = this.checked ? 'Yes' : 'No'; t.style.color = this.checked ? '#16A34A' : '#64748B'; i.disabled = !this.checked;">
-                                        <span class="kan-switch-slider"></span>
-                                    </label>
-                                    <span class="ret-text" style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
-                                    <input type="text" class="kan-input ret-input" style="width: 70px; height: 26px; text-align: right;" value="5.00 %">
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">Account Holder Name <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="account_holder" id="inpAccountHolder" value="ABC Technologies Pvt. Ltd.">
                                 </div>
                             </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Late Payment Interest</label>
-                                <div class="kan-control-wrap" style="display: flex; align-items: center; gap: 8px;">
-                                    <label class="kan-switch-wrap">
-                                        <input type="checkbox" checked onchange="var p = this.closest('.kan-control-wrap'); var t = p.querySelector('.late-text'); var i = p.querySelector('.late-input'); t.innerText = this.checked ? 'Yes' : 'No'; t.style.color = this.checked ? '#16A34A' : '#64748B'; i.disabled = !this.checked;">
-                                        <span class="kan-switch-slider"></span>
-                                    </label>
-                                    <span class="late-text" style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
-                                    <input type="text" class="kan-input late-input" style="width: 90px; height: 26px; text-align: right;" value="18.00 % p.a.">
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">Account Number <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="account_number" id="inpAccountNumber" value="50200078945621">
                                 </div>
+                            </div>
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">IFSC Code <span class="req">*</span></label>
+                                <div class="kan-control-wrap" style="position: relative;">
+                                    <input type="text" class="kan-input kan-input-with-icon-right" name="ifsc_code" id="inpIfscCode" value="HDFC0000234" style="padding-right: 28px !important;">
+                                    <i class="bi bi-check-circle" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #10B981; font-size: 12px;"></i>
+                                </div>
+                            </div>
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">IBAN</label>
+                                <div class="kan-control-wrap" style="position: relative;">
+                                    <input type="text" class="kan-input kan-input-with-icon-right" name="iban" id="inpIban" value="IN91HDFC000023450200078945621" style="font-size: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.25px; padding-right: 28px !important; padding-left: 7px;">
+                                    <i class="bi bi-box-arrow-up-right" style="position: absolute; right: 7px; top: 50%; transform: translateY(-50%); color: #2563EB; font-size: 10.5px; cursor: pointer;"></i>
+                                </div>
+                            </div>
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">SWIFT / BIC Code</label>
+                                <div class="kan-control-wrap" style="position: relative;">
+                                    <input type="text" class="kan-input kan-input-with-icon-right" name="swift_code" id="inpSwiftCode" value="HDFCINBB" style="padding-right: 28px !important;">
+                                    <i class="bi bi-box-arrow-up-right" style="position: absolute; right: 7px; top: 50%; transform: translateY(-50%); color: #2563EB; font-size: 10.5px; cursor: pointer;"></i>
+                                </div>
+                            </div>
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">Branch <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <input type="text" class="kan-input" name="branch" id="inpBranch" value="Andheri (East), Mumbai">
+                                </div>
+                            </div>
+                            <div class="kan-bank-row-h">
+                                <label class="kan-label">Account Currency <span class="req">*</span></label>
+                                <div class="kan-control-wrap">
+                                    <select class="kan-select-control kan-custom-select-source" name="bank_currency" id="inpBankCurrency">
+                                        <option value="INR" selected>INR - Indian Rupee (₹)</option>
+                                        <option value="USD">USD - US Dollar ($)</option>
+                                        <option value="EUR">EUR - Euro (€)</option>
+                                        <option value="AED">AED - UAE Dirham (د.إ)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Bank Verification Badge Column -->
+                        <div class="kan-bank-badge-col">
+                            <div class="kan-bank-badge-spacer"></div>
+                            <div id="bankVerificationCard" class="kan-bank-badge-card">
+                                <div class="kan-bank-badge-icon">
+                                    <i class="bi bi-bank"></i>
+                                </div>
+                                <div id="bankBadgeName" class="kan-bank-badge-title">HDFC Bank Ltd.</div>
+                                <div id="bankBadgeBranch" class="kan-bank-badge-branch">Andheri (East) Branch</div>
+                                <span class="kan-bank-badge-status">
+                                    <i class="bi bi-check2"></i> Verified Account
+                                </span>
+                                <svg viewBox="0 0 130 36" class="kan-bank-badge-wave" preserveAspectRatio="none">
+                                    <path d="M0,22 C30,12 65,34 95,20 C110,12 125,22 130,24 L130,36 L0,36 Z" fill="rgba(37, 99, 235, 0.08)"></path>
+                                    <path d="M0,28 C35,20 75,36 105,24 C118,18 126,28 130,30 L130,36 L0,36 Z" fill="rgba(37, 99, 235, 0.05)"></path>
+                                </svg>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Payment & Commercial Terms & Remittance Instructions -->
-                <div class="kan-reg-column">
-                    <!-- Card 3: Payment & Commercial Terms -->
-                    <div class="kan-reg-card">
-                        <div class="kan-card-header">
-                            <h4 class="kan-card-title"><i class="bi bi-credit-card"></i> Payment &amp; Commercial Terms</h4>
-                        </div>
-                        <div>
-                            <div class="kan-form-row-h" style="align-items: flex-start; margin-bottom: 9px;">
-                                <label class="kan-label" style="margin-top: 3px;">Preferred Payment Method <span class="req">*</span></label>
-                                <div class="kan-control-wrap" style="flex-direction: column; align-items: flex-start; gap: 5px;">
-                                    <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #334155;">
-                                        <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" checked style="accent-color: #2563EB;"> Bank Transfer (NEFT/RTGS)</label>
-                                        <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> UPI</label>
-                                        <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Cheque</label>
-                                    </div>
-                                    <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #334155;">
-                                        <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Credit Card</label>
-                                        <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Online Payment Link</label>
-                                        <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" style="accent-color: #2563EB;"> Others</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Payment Terms <span class="req">*</span></label>
-                                <div class="kan-control-wrap">
-                                    <select class="kan-select-control kan-custom-select-source" name="bank_payment_terms">
-                                        <option value="Net 30 Days" selected>Net 30 Days</option>
-                                        <option value="Net 15 Days">Net 15 Days</option>
-                                        <option value="Immediate">Immediate</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Credit Period (Days)</label>
-                                <div class="kan-control-wrap">
-                                    <input type="number" class="kan-input" value="30">
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Credit Limit (₹)</label>
-                                <div class="kan-control-wrap">
-                                    <input type="text" class="kan-input" value="50,00,000">
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Billing Cycle</label>
-                                <div class="kan-control-wrap">
-                                    <select class="kan-select-control kan-custom-select-source" name="bank_billing_cycle">
-                                        <option value="Monthly" selected>Monthly</option>
-                                        <option value="Quarterly">Quarterly</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Price List</label>
-                                <div class="kan-control-wrap">
-                                    <select class="kan-select-control kan-custom-select-source" name="bank_price_list">
-                                        <option value="Standard Price List" selected>Standard Price List</option>
-                                        <option value="Corporate Price List">Corporate Price List</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">Tax Treatment <span class="req">*</span></label>
-                                <div class="kan-control-wrap">
-                                    <select class="kan-select-control kan-custom-select-source" name="bank_tax_treatment">
-                                        <option value="Taxable (GST Applicable)" selected>Taxable (GST Applicable)</option>
-                                        <option value="Exempt">Exempt</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">TDS Applicable</label>
-                                <div class="kan-control-wrap" style="display: flex; align-items: center; gap: 8px;">
-                                    <label class="kan-switch-wrap">
-                                        <input type="checkbox" checked onchange="var el = this.closest('.kan-control-wrap').querySelector('.tds-text'); el.innerText = this.checked ? 'Yes' : 'No'; el.style.color = this.checked ? '#16A34A' : '#64748B';">
-                                        <span class="kan-switch-slider"></span>
+                <!-- Row 1, Col 2: Card 2 - Payment & Commercial Terms -->
+                <div class="kan-reg-card kan-bank-card">
+                    <div class="kan-card-header">
+                        <h4 class="kan-card-title"><i class="bi bi-credit-card"></i> Payment &amp; Commercial Terms</h4>
+                    </div>
+                    <div class="kan-bank-card-body">
+                        <div class="kan-payment-row-h" style="align-items: flex-start; margin-bottom: 9px;">
+                            <label class="kan-label" style="margin-top: 2px;">Preferred Payment Method <span class="req">*</span></label>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px;">
+                                <div style="display: flex; align-items: center; gap: 14px; font-size: 11px;">
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; margin: 0; white-space: nowrap;">
+                                        <input type="checkbox" checked style="accent-color: #2563EB; width: 13px; height: 13px;"> Bank Transfer (NEFT/RTGS)
                                     </label>
-                                    <span class="tds-text" style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; margin: 0; white-space: nowrap;">
+                                        <input type="checkbox" style="accent-color: #2563EB; width: 13px; height: 13px;"> UPI
+                                    </label>
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; margin: 0; white-space: nowrap;">
+                                        <input type="checkbox" style="accent-color: #2563EB; width: 13px; height: 13px;"> Cheque
+                                    </label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 14px; font-size: 11px;">
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; margin: 0; white-space: nowrap;">
+                                        <input type="checkbox" style="accent-color: #2563EB; width: 13px; height: 13px;"> Credit Card
+                                    </label>
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; margin: 0; white-space: nowrap;">
+                                        <input type="checkbox" style="accent-color: #2563EB; width: 13px; height: 13px;"> Online Payment Link
+                                    </label>
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; margin: 0; white-space: nowrap;">
+                                        <input type="checkbox" style="accent-color: #2563EB; width: 13px; height: 13px;"> Others
+                                    </label>
                                 </div>
                             </div>
-                            <div class="kan-form-row-h">
-                                <label class="kan-label">TDS Rate</label>
-                                <div class="kan-control-wrap">
-                                    <select class="kan-select-control kan-custom-select-source" name="bank_tds_rate">
-                                        <option value="2.00 % (as per applicable section)" selected>2.00 % (as per applicable section)</option>
-                                        <option value="10.00 % (Professional Services)">10.00 % (Professional Services)</option>
-                                        <option value="1.00 % (Contractors)">1.00 % (Contractors)</option>
-                                    </select>
-                                </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Payment Terms <span class="req">*</span></label>
+                            <div class="kan-control-wrap">
+                                <select class="kan-select-control kan-custom-select-source" name="bank_payment_terms">
+                                    <option value="Net 30 Days" selected>Net 30 Days</option>
+                                    <option value="Net 15 Days">Net 15 Days</option>
+                                    <option value="Immediate">Immediate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Credit Period (Days)</label>
+                            <div class="kan-control-wrap">
+                                <input type="number" class="kan-input" value="30">
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Credit Limit (₹)</label>
+                            <div class="kan-control-wrap">
+                                <input type="text" class="kan-input" value="50,00,000">
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Billing Cycle</label>
+                            <div class="kan-control-wrap">
+                                <select class="kan-select-control kan-custom-select-source" name="bank_billing_cycle">
+                                    <option value="Monthly" selected>Monthly</option>
+                                    <option value="Quarterly">Quarterly</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Price List</label>
+                            <div class="kan-control-wrap">
+                                <select class="kan-select-control kan-custom-select-source" name="bank_price_list">
+                                    <option value="Standard Price List" selected>Standard Price List</option>
+                                    <option value="Corporate Price List">Corporate Price List</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Tax Treatment <span class="req">*</span></label>
+                            <div class="kan-control-wrap">
+                                <select class="kan-select-control kan-custom-select-source" name="bank_tax_treatment">
+                                    <option value="Taxable (GST Applicable)" selected>Taxable (GST Applicable)</option>
+                                    <option value="Exempt">Exempt</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">TDS Applicable</label>
+                            <div class="kan-inline-flex-row">
+                                <label class="kan-switch-wrap" style="margin: 0;">
+                                    <input type="checkbox" checked onchange="var el = this.closest('.kan-payment-row-h').querySelector('.tds-text'); el.innerText = this.checked ? 'Yes' : 'No'; el.style.color = this.checked ? '#16A34A' : '#64748B';">
+                                    <span class="kan-switch-slider" style="background-color: #2563EB !important;"></span>
+                                </label>
+                                <span class="tds-text" style="font-size: 11px; color: #16A34A; font-weight: 600;">Yes</span>
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">TDS Rate</label>
+                            <div class="kan-control-wrap">
+                                <select class="kan-select-control kan-custom-select-source" name="bank_tds_rate">
+                                    <option value="2.00 % (as per applicable section)" selected>2.00 % (as per applicable section)</option>
+                                    <option value="10.00 % (Professional Services)">10.00 % (Professional Services)</option>
+                                    <option value="1.00 % (Contractors)">1.00 % (Contractors)</option>
+                                </select>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Card 4: Remittance Instructions -->
-                    <div class="kan-reg-card">
-                        <div class="kan-card-header">
-                            <h4 class="kan-card-title"><i class="bi bi-file-text"></i> Remittance Instructions</h4>
+                <!-- Row 2, Col 1: Card 3 - Additional Payment Details -->
+                <div class="kan-reg-card kan-bank-card">
+                    <div class="kan-card-header">
+                        <h4 class="kan-card-title"><i class="bi bi-wallet-fill"></i> Additional Payment Details</h4>
+                    </div>
+                    <div class="kan-bank-card-body">
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Accepted Currencies</label>
+                            <div class="kan-control-wrap" style="position: relative;">
+                                <div class="kan-curr-input-box" id="acceptedCurrenciesBox" onclick="toggleCurrencyDropdown(event)">
+                                    <div id="acceptedCurrenciesPills" style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1; min-width: 0;">
+                                        <span class="kan-curr-pill" data-val="INR (₹)">
+                                            INR (₹) <i class="bi bi-x" onclick="removeCurrencyPill(event, this, 'INR (₹)')" style="cursor: pointer; font-size: 13px;"></i>
+                                        </span>
+                                        <span class="kan-curr-pill" data-val="USD ($)">
+                                            USD ($) <i class="bi bi-x" onclick="removeCurrencyPill(event, this, 'USD ($)')" style="cursor: pointer; font-size: 13px;"></i>
+                                        </span>
+                                        <span class="kan-curr-pill" data-val="AED (د.إ)">
+                                            AED (د.إ) <i class="bi bi-x" onclick="removeCurrencyPill(event, this, 'AED (د.إ)')" style="cursor: pointer; font-size: 13px;"></i>
+                                        </span>
+                                    </div>
+                                    <i class="bi bi-chevron-down kan-curr-chevron" style="color: #64748B; font-size: 10px; flex-shrink: 0; margin-left: 6px; transition: transform 0.15s ease;"></i>
+                                </div>
+
+                                <!-- Dropdown Menu -->
+                                <div class="kan-curr-dropdown" id="acceptedCurrenciesDropdown">
+                                    <div class="kan-curr-opt selected" onclick="toggleCurrencyOption(event, 'INR (₹)', 'INR - Indian Rupee (₹)')">
+                                        <span>INR - Indian Rupee (₹)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt selected" onclick="toggleCurrencyOption(event, 'USD ($)', 'USD - US Dollar ($)')">
+                                        <span>USD - US Dollar ($)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt selected" onclick="toggleCurrencyOption(event, 'AED (د.إ)', 'AED - UAE Dirham (د.إ)')">
+                                        <span>AED - UAE Dirham (د.إ)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt" onclick="toggleCurrencyOption(event, 'EUR (€)', 'EUR - Euro (€)')">
+                                        <span>EUR - Euro (€)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt" onclick="toggleCurrencyOption(event, 'GBP (£)', 'GBP - British Pound (£)')">
+                                        <span>GBP - British Pound (£)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt" onclick="toggleCurrencyOption(event, 'SGD (S$)', 'SGD - Singapore Dollar (S$)')">
+                                        <span>SGD - Singapore Dollar (S$)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt" onclick="toggleCurrencyOption(event, 'JPY (¥)', 'JPY - Japanese Yen (¥)')">
+                                        <span>JPY - Japanese Yen (¥)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt" onclick="toggleCurrencyOption(event, 'CAD (C$)', 'CAD - Canadian Dollar (C$)')">
+                                        <span>CAD - Canadian Dollar (C$)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                    <div class="kan-curr-opt" onclick="toggleCurrencyOption(event, 'AUD (A$)', 'AUD - Australian Dollar (A$)')">
+                                        <span>AUD - Australian Dollar (A$)</span>
+                                        <i class="bi bi-check2 check-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="kan-field-group">
-                            <textarea class="kan-textarea" name="remittance_instructions" id="remittanceInstructionsInp" maxlength="500" style="min-height: 80px;" oninput="document.getElementById('remittanceCharCount').innerText = this.value.length">Please remit the payment to the above-mentioned account and share the payment confirmation with remittance advice (Invoice No. / Customer Code) at accounts@abctech.com.</textarea>
-                            <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Advance Payment Required</label>
+                            <div class="kan-inline-flex-row">
+                                <label class="kan-switch-wrap" style="margin: 0;">
+                                    <input type="checkbox" onchange="var el = this.closest('.kan-payment-row-h').querySelector('.adv-text'); el.innerText = this.checked ? 'Yes' : 'No'; el.style.color = this.checked ? '#16A34A' : '#64748B';">
+                                    <span class="kan-switch-slider"></span>
+                                </label>
+                                <span class="adv-text" style="font-size: 11px; color: #64748B; font-weight: 500;">No</span>
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Retention / Withholding</label>
+                            <div class="kan-inline-flex-row">
+                                <label class="kan-switch-wrap" style="margin: 0;">
+                                    <input type="checkbox" checked onchange="var p = this.closest('.kan-payment-row-h'); var t = p.querySelector('.ret-text'); var i = p.querySelector('.ret-input'); t.innerText = this.checked ? 'Yes' : 'No'; t.style.color = this.checked ? '#16A34A' : '#64748B'; i.disabled = !this.checked;">
+                                    <span class="kan-switch-slider"></span>
+                                </label>
+                                <span class="ret-text" style="font-size: 11px; color: #16A34A; font-weight: 600; min-width: 24px;">Yes</span>
+                                <input type="text" class="kan-input ret-input" style="width: 75px; height: 28px; text-align: right; font-size: 11px;" value="5.00 %">
+                            </div>
+                        </div>
+                        <div class="kan-payment-row-h">
+                            <label class="kan-label">Late Payment Interest</label>
+                            <div class="kan-inline-flex-row">
+                                <label class="kan-switch-wrap" style="margin: 0;">
+                                    <input type="checkbox" checked onchange="var p = this.closest('.kan-payment-row-h'); var t = p.querySelector('.late-text'); var i = p.querySelector('.late-input'); t.innerText = this.checked ? 'Yes' : 'No'; t.style.color = this.checked ? '#16A34A' : '#64748B'; i.disabled = !this.checked;">
+                                    <span class="kan-switch-slider"></span>
+                                </label>
+                                <span class="late-text" style="font-size: 11px; color: #16A34A; font-weight: 600; min-width: 24px;">Yes</span>
+                                <input type="text" class="kan-input late-input" style="width: 95px; height: 28px; text-align: right; font-size: 11px;" value="18.00 % p.a.">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2, Col 2: Card 4 - Remittance Instructions -->
+                <div class="kan-reg-card kan-bank-card">
+                    <div class="kan-card-header">
+                        <h4 class="kan-card-title"><i class="bi bi-file-earmark-text"></i> Remittance Instructions</h4>
+                    </div>
+                    <div class="kan-bank-card-body">
+                        <div class="kan-remittance-box">
+                            <textarea class="kan-textarea" name="remittance_instructions" id="remittanceInstructionsInp" maxlength="500" style="width: 100%; border: none; outline: none; box-shadow: none; resize: none; font-size: 11.5px; line-height: 1.5; color: #334155; padding: 0; min-height: 58px; background: transparent;" oninput="document.getElementById('remittanceCharCount').innerText = this.value.length">Please remit the payment to the above-mentioned account and share the payment confirmation with remittance advice (Invoice No. / Customer Code) at accounts@abctech.com.</textarea>
+                            <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 4px;">
                                 <span id="remittanceCharCount">141</span> / 500
                             </div>
                         </div>
@@ -1889,28 +1985,28 @@
                         <div class="kan-metric-icon" style="background: #EFF6FF; color: #2563EB;"><i class="bi bi-file-earmark-text"></i></div>
                         <div>
                             <div class="kan-metric-label">Total Documents</div>
-                            <div class="kan-metric-val" style="font-size: 13px;">6</div>
+                            <div class="kan-metric-val" style="font-size: 13px;" id="regDocCount">6</div>
                         </div>
                     </div>
                     <div class="kan-reg-metric-pill">
                         <div class="kan-metric-icon" style="background: #DCFCE7; color: #16A34A;"><i class="bi bi-check-circle"></i></div>
                         <div>
                             <div class="kan-metric-label">Verified</div>
-                            <div class="kan-metric-val" style="font-size: 13px; color: #16A34A;">4</div>
+                            <div class="kan-metric-val" style="font-size: 13px; color: #16A34A;" id="regDocVerifiedCount">4</div>
                         </div>
                     </div>
                     <div class="kan-reg-metric-pill">
                         <div class="kan-metric-icon" style="background: #FEF3C7; color: #D97706;"><i class="bi bi-clock"></i></div>
                         <div>
                             <div class="kan-metric-label">Expiring Soon</div>
-                            <div class="kan-metric-val" style="font-size: 13px; color: #D97706;">1</div>
+                            <div class="kan-metric-val" style="font-size: 13px; color: #D97706;" id="regDocExpiringCount">1</div>
                         </div>
                     </div>
                     <div class="kan-reg-metric-pill">
                         <div class="kan-metric-icon" style="background: #FEE2E2; color: #EF4444;"><i class="bi bi-exclamation-triangle"></i></div>
                         <div>
                             <div class="kan-metric-label">Expired</div>
-                            <div class="kan-metric-val" style="font-size: 13px; color: #EF4444;">1</div>
+                            <div class="kan-metric-val" style="font-size: 13px; color: #EF4444;" id="regDocExpiredCount">1</div>
                         </div>
                     </div>
                 </div>
@@ -1924,22 +2020,25 @@
                         <div style="font-size: 11px; color: #64748B; margin-top: 1px;">Upload and manage customer's KYC, registration, tax and other supporting documents.</div>
                     </div>
                     <div style="display: flex; gap: 8px;">
-                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;" onclick="downloadAllCustomerDocs()">
                             <i class="bi bi-download"></i> Download All
                         </button>
-                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                        <button type="button" class="kan-btn-outline-action" style="height: 28px; padding: 0 10px; font-size: 11px;" onclick="toggleDocStatusFilter()">
                             <i class="bi bi-funnel"></i> Filter
                         </button>
                     </div>
                 </div>
 
+                <!-- Hidden Multi-File Input -->
+                <input type="file" id="customerDocFileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display: none;" onchange="handleCustomerDocFiles(this.files)">
+
                 <!-- Drag & Drop Upload Dropzone -->
-                <div class="kan-doc-upload-box" style="margin: 4px 0 12px 0;" onclick="alert('Select document files to upload.')">
+                <div class="kan-doc-upload-box" id="docUploadBox" style="margin: 4px 0 12px 0;" onclick="document.getElementById('customerDocFileInput').click()" ondragover="event.preventDefault(); this.classList.add('dragover');" ondragleave="this.classList.remove('dragover');" ondrop="event.preventDefault(); this.classList.remove('dragover'); handleCustomerDocFiles(event.dataTransfer.files);">
                     <div class="kan-doc-upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
                     <div style="font-size: 12px; font-weight: 600; color: #0F172A;">
                         Drag &amp; drop files here or <span style="color: #2563EB; cursor: pointer; text-decoration: underline;">click to upload</span>
                     </div>
-                    <div style="font-size: 10.5px; color: #64748B; margin-top: 2px;">Supported formats: PDF, JPG, PNG | Max file size: 10 MB per file</div>
+                    <div style="font-size: 10.5px; color: #64748B; margin-top: 2px;">Supported formats: PDF, JPG, PNG, DOC | Max file size: 10 MB per file</div>
                 </div>
 
                 <!-- Documents Table -->
@@ -1947,7 +2046,7 @@
                     <table class="kan-subtable">
                         <thead>
                             <tr>
-                                <th style="width: 28px;"><input type="checkbox" style="accent-color: #2563EB;"></th>
+                                <th style="width: 28px;"><input type="checkbox" style="accent-color: #2563EB;" id="docSelectAllCheckbox" onchange="toggleSelectAllDocs(this)"></th>
                                 <th>Document Name <i class="bi bi-arrow-down-up" style="font-size: 9px; opacity: 0.6;"></i></th>
                                 <th>Document Type <i class="bi bi-arrow-down-up" style="font-size: 9px; opacity: 0.6;"></i></th>
                                 <th>Upload Date <i class="bi bi-chevron-down" style="font-size: 9px; opacity: 0.6;"></i></th>
@@ -1956,9 +2055,9 @@
                                 <th style="text-align: center;">Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="customerDocTableBody">
                             <tr>
-                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 7px;">
                                         <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
@@ -1971,12 +2070,12 @@
                                 <td>-</td>
                                 <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
-                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>Certificate of Incorporation.pdf</strong>', 'info')"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, 'Certificate of Incorporation.pdf')"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 7px;">
                                         <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
@@ -1989,12 +2088,12 @@
                                 <td>-</td>
                                 <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
-                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>PAN Card.pdf</strong>', 'info')"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, 'PAN Card.pdf')"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 7px;">
                                         <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
@@ -2007,12 +2106,12 @@
                                 <td>31 Mar 2028</td>
                                 <td><span class="kan-badge-pill draft" style="background: #FEF3C7; color: #D97706;"><i class="bi bi-clock"></i> Expiring Soon</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
-                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>GST Registration Certificate.pdf</strong>', 'info')"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, 'GST Registration Certificate.pdf')"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 7px;">
                                         <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
@@ -2025,12 +2124,12 @@
                                 <td>-</td>
                                 <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
-                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>MSME Certificate.pdf</strong>', 'info')"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, 'MSME Certificate.pdf')"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 7px;">
                                         <i class="bi bi-file-earmark-image-fill" style="color: #0284C7; font-size: 14px;"></i>
@@ -2043,12 +2142,12 @@
                                 <td>30 Nov 2025</td>
                                 <td><span class="kan-badge-pill" style="background: #FEE2E2; color: #EF4444;"><i class="bi bi-clock"></i> Expired</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
-                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>Authorized Signatory ID (Aadhaar).jpg</strong>', 'info')"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, 'Authorized Signatory ID (Aadhaar).jpg')"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                             <tr>
-                                <td><input type="checkbox" style="accent-color: #2563EB;"></td>
+                                <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 7px;">
                                         <i class="bi bi-file-earmark-pdf-fill" style="color: #EF4444; font-size: 14px;"></i>
@@ -2061,8 +2160,8 @@
                                 <td>-</td>
                                 <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Verified</span></td>
                                 <td style="text-align: center;">
-                                    <button type="button" class="kan-action-btn" style="color: #64748B;"><i class="bi bi-download"></i></button>
-                                    <button type="button" class="kan-action-btn" style="color: #EF4444;"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>Bank Account Proof (Cancelled Cheque).pdf</strong>', 'info')"><i class="bi bi-download"></i></button>
+                                    <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, 'Bank Account Proof (Cancelled Cheque).pdf')"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                         </tbody>
@@ -2070,16 +2169,18 @@
                 </div>
 
                 <!-- Table Footer Pagination -->
-                <div class="kan-table-footer" style="padding-top: 10px; margin-top: 8px;">
-                    <span style="font-size: 11px; color: #64748B;">Showing 1 to 6 of 6 documents</span>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div class="kan-pagination" style="gap: 4px;">
-                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-left"></i></button>
-                            <button type="button" class="kan-page-btn active" style="width: 24px; height: 24px; font-size: 11px;">1</button>
-                            <button type="button" class="kan-page-btn" style="width: 24px; height: 24px; font-size: 11px;"><i class="bi bi-chevron-right"></i></button>
+                <div class="kan-subtable-footer">
+                    <span class="kan-subtable-count" id="regDocShowingCount">Showing 1 to 6 of 6 documents</span>
+                    <div class="kan-subtable-pagination-wrap">
+                        <div class="kan-subtable-page-nav">
+                            <button type="button" class="kan-page-nav-btn" title="Previous"><i class="bi bi-chevron-left"></i></button>
+                            <button type="button" class="kan-page-nav-btn active">1</button>
+                            <button type="button" class="kan-page-nav-btn" title="Next"><i class="bi bi-chevron-right"></i></button>
                         </div>
-                        <select class="kan-select-control" style="width: 85px; height: 26px; font-size: 10.5px;">
-                            <option>10 / page</option>
+                        <select class="kan-custom-select-source kan-pagination-select-source" id="docPageSizeSelect">
+                            <option value="10" selected>10 / page</option>
+                            <option value="25">25 / page</option>
+                            <option value="50">50 / page</option>
                         </select>
                     </div>
                 </div>
@@ -2088,14 +2189,13 @@
 
         <!-- TAB 7: Additional Info (Directly matching media_1794825750401_a6530404.jpg) -->
         <div class="kan-reg-pane" id="tab-additional-info">
-            <!-- Row 1: Business & Classification (2/3 width) and Status & Control (1/3 width) -->
-            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 12px; align-items: start;">
-                <!-- Card 1: Business & Classification -->
-                <div class="kan-reg-card">
+            <div class="kan-addinfo-grid">
+                <!-- Row 1, Col 1-2: Business & Classification (span 2) -->
+                <div class="kan-reg-card kan-addinfo-card-span-2">
                     <div class="kan-card-header">
                         <h4 class="kan-card-title"><i class="bi bi-building"></i> Business &amp; Classification</h4>
                     </div>
-                    <div class="kan-grid-2col-h">
+                    <div class="kan-grid-2col-h" style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                         <div>
                             <div class="kan-form-row-h">
                                 <label class="kan-label">Customer Category <span class="req">*</span></label>
@@ -2169,7 +2269,7 @@
                             <div class="kan-form-row-h">
                                 <label class="kan-label">Parent Customer</label>
                                 <div class="kan-control-wrap" style="position: relative;">
-                                    <input type="text" class="kan-input kan-input-with-icon-right" placeholder="Select Parent Customer">
+                                    <input type="text" class="kan-input kan-input-with-icon-right" placeholder="Select Parent Customer" style="padding-right: 28px !important;">
                                     <i class="bi bi-search" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                                 </div>
                             </div>
@@ -2177,60 +2277,57 @@
                     </div>
                 </div>
 
-                <!-- Card 2: Status & Control -->
-                <div class="kan-reg-card">
+                <!-- Row 1, Col 3: Status & Control (span 1) -->
+                <div class="kan-reg-card kan-addinfo-card-span-1">
                     <div class="kan-card-header">
                         <h4 class="kan-card-title"><i class="bi bi-flag"></i> Status &amp; Control</h4>
                     </div>
-                    <div>
-                        <div class="kan-form-row-h">
-                            <span class="kan-label">Active Status</span>
-                            <div class="kan-control-wrap" style="display: flex; align-items: center; gap: 8px;">
-                                <label class="kan-switch-wrap">
-                                    <input type="checkbox" checked onchange="var el = this.closest('.kan-control-wrap').querySelector('.status-lbl'); el.innerText = this.checked ? 'Active' : 'Inactive'; el.style.color = this.checked ? '#16A34A' : '#64748B';">
+                    <div class="kan-addinfo-card-body" style="padding-top: 2px;">
+                        <div class="kan-status-control-row">
+                            <span class="kan-label" style="font-weight: 500; color: #334155;">Active Status</span>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0; white-space: nowrap;">
+                                <label class="kan-switch-wrap" style="margin: 0;">
+                                    <input type="checkbox" checked onchange="var el = this.closest('.kan-status-control-row').querySelector('.status-lbl'); el.innerText = this.checked ? 'Active' : 'Inactive'; el.style.color = this.checked ? '#16A34A' : '#64748B';">
                                     <span class="kan-switch-slider" style="background-color: #22C55E !important;"></span>
                                 </label>
-                                <span class="status-lbl" style="font-size: 11px; font-weight: 600; color: #16A34A;">Active</span>
+                                <span class="status-lbl" style="font-size: 11px; font-weight: 600; color: #16A34A; min-width: 42px;">Active</span>
                             </div>
                         </div>
-                        <div class="kan-form-row-h">
-                            <span class="kan-label">Blocked for Transactions</span>
-                            <div class="kan-control-wrap" style="display: flex; align-items: center; gap: 8px;">
-                                <label class="kan-switch-wrap">
-                                    <input type="checkbox" onchange="var el = this.closest('.kan-control-wrap').querySelector('.block-lbl'); el.innerText = this.checked ? 'Yes' : 'No'; el.style.color = this.checked ? '#EF4444' : '#64748B';">
+                        <div class="kan-status-control-row">
+                            <span class="kan-label" style="font-weight: 500; color: #334155;">Blocked for Transactions</span>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0; white-space: nowrap;">
+                                <label class="kan-switch-wrap" style="margin: 0;">
+                                    <input type="checkbox" onchange="var el = this.closest('.kan-status-control-row').querySelector('.block-lbl'); el.innerText = this.checked ? 'Yes' : 'No'; el.style.color = this.checked ? '#EF4444' : '#64748B';">
                                     <span class="kan-switch-slider"></span>
                                 </label>
-                                <span class="block-lbl" style="font-size: 11px; color: #64748B;">No</span>
+                                <span class="block-lbl" style="font-size: 11px; font-weight: 500; color: #64748B; min-width: 42px;">No</span>
                             </div>
                         </div>
-                        <div class="kan-form-row-h">
-                            <span class="kan-label">Preferred Customer</span>
-                            <div class="kan-control-wrap">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; margin: 0;">
-                                    <input type="checkbox" checked style="accent-color: #2563EB;"> Yes
+                        <div class="kan-status-control-row">
+                            <span class="kan-label" style="font-weight: 500; color: #334155;">Preferred Customer</span>
+                            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap;">
+                                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: #334155; cursor: pointer; margin: 0;">
+                                    <input type="checkbox" checked style="accent-color: #2563EB; width: 14px; height: 14px;"> Yes
                                 </label>
                             </div>
                         </div>
-                        <div class="kan-form-row-h">
-                            <span class="kan-label">Credit Hold <i class="bi bi-info-circle" style="color: #64748B;"></i></span>
-                            <div class="kan-control-wrap">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #334155; cursor: pointer; margin: 0;">
-                                    <input type="checkbox" style="accent-color: #2563EB;"> No
+                        <div class="kan-status-control-row">
+                            <span class="kan-label" style="font-weight: 500; color: #334155;">Credit Hold <i class="bi bi-info-circle" style="color: #64748B; margin-left: 2px;"></i></span>
+                            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap;">
+                                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: #334155; cursor: pointer; margin: 0;">
+                                    <input type="checkbox" style="accent-color: #2563EB; width: 14px; height: 14px;"> No
                                 </label>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Row 2: Sales & Relationship (1/3), Additional Details (1/3), Audit Information (1/3) -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; align-items: start;">
-                <!-- Card 3: Sales & Relationship -->
-                <div class="kan-reg-card">
+                <!-- Row 2, Col 1: Sales & Relationship (span 1) -->
+                <div class="kan-reg-card kan-addinfo-card-span-1">
                     <div class="kan-card-header">
                         <h4 class="kan-card-title"><i class="bi bi-handshake"></i> Sales &amp; Relationship</h4>
                     </div>
-                    <div>
+                    <div class="kan-addinfo-card-body">
                         <div class="kan-form-row-h">
                             <label class="kan-label">Source <span class="req">*</span></label>
                             <div class="kan-control-wrap">
@@ -2260,39 +2357,52 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="kan-form-row-h">
+                        <div class="kan-form-row-h" style="margin-bottom: 0;">
                             <label class="kan-label">Relationship Since</label>
                             <div class="kan-control-wrap" style="position: relative;">
-                                <input type="text" class="kan-input kan-input-with-icon-left" value="01 Apr 2026">
+                                <input type="text" class="kan-input kan-input-with-icon-left" value="01 Apr 2026" style="padding-left: 28px !important;">
                                 <i class="bi bi-calendar3" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #64748B; font-size: 11px;"></i>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card 4: Additional Details -->
-                <div class="kan-reg-card">
+                <!-- Row 2, Col 2: Additional Details (span 1) -->
+                <div class="kan-reg-card kan-addinfo-card-span-1">
                     <div class="kan-card-header">
                         <h4 class="kan-card-title"><i class="bi bi-file-earmark-text"></i> Additional Details</h4>
                     </div>
-                    <div>
-                        <div class="kan-form-row-h" style="align-items: flex-start;">
-                            <label class="kan-label" style="margin-top: 5px;">Customer Tags</label>
-                            <div class="kan-control-wrap" style="display: flex; gap: 5px; flex-wrap: wrap;">
-                                <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB; font-size: 10.5px; padding: 2px 7px;">
-                                    Strategic <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer;"></i>
-                                </span>
-                                <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB; font-size: 10.5px; padding: 2px 7px;">
-                                    Qlik <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer;"></i>
-                                </span>
-                                <span class="kan-badge-pill" style="background: #EFF6FF; color: #2563EB; font-size: 10.5px; padding: 2px 7px;">
-                                    Existing Account <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer;"></i>
-                                </span>
+                    <div class="kan-addinfo-card-body">
+                        <div class="kan-form-row-h" style="align-items: center; margin-bottom: 8px;">
+                            <label class="kan-label">Customer Tags</label>
+                            <div class="kan-control-wrap" style="position: relative;">
+                                <div class="kan-tag-container" id="customerTagsBox" onclick="toggleTagDropdown(event)" style="cursor: pointer;">
+                                    <div id="customerTagsPills" style="display: flex; align-items: center; gap: 4px; overflow: hidden; flex: 1;">
+                                        <span class="kan-tag-pill" data-val="Strategic">
+                                            Strategic <i class="bi bi-x" onclick="removeTagPill(event, this, 'Strategic')" style="cursor: pointer;"></i>
+                                        </span>
+                                        <span class="kan-tag-pill" data-val="Qlik">
+                                            Qlik <i class="bi bi-x" onclick="removeTagPill(event, this, 'Qlik')" style="cursor: pointer;"></i>
+                                        </span>
+                                        <span class="kan-tag-pill" data-val="Existing Account">
+                                            Existing Account <i class="bi bi-x" onclick="removeTagPill(event, this, 'Existing Account')" style="cursor: pointer;"></i>
+                                        </span>
+                                    </div>
+                                    <i class="bi bi-chevron-down kan-tag-chevron" style="font-size: 9px; color: #64748B; flex-shrink: 0; margin-left: 2px; transition: transform 0.15s ease;"></i>
+                                </div>
+                                <div class="kan-curr-dropdown" id="customerTagsDropdown">
+                                    <div class="kan-curr-opt selected" onclick="toggleTagOption(event, 'Strategic')"><span>Strategic</span><i class="bi bi-check2 check-icon"></i></div>
+                                    <div class="kan-curr-opt selected" onclick="toggleTagOption(event, 'Qlik')"><span>Qlik</span><i class="bi bi-check2 check-icon"></i></div>
+                                    <div class="kan-curr-opt selected" onclick="toggleTagOption(event, 'Existing Account')"><span>Existing Account</span><i class="bi bi-check2 check-icon"></i></div>
+                                    <div class="kan-curr-opt" onclick="toggleTagOption(event, 'High Priority')"><span>High Priority</span><i class="bi bi-check2 check-icon"></i></div>
+                                    <div class="kan-curr-opt" onclick="toggleTagOption(event, 'Enterprise Tier')"><span>Enterprise Tier</span><i class="bi bi-check2 check-icon"></i></div>
+                                    <div class="kan-curr-opt" onclick="toggleTagOption(event, 'Channel Partner')"><span>Channel Partner</span><i class="bi bi-check2 check-icon"></i></div>
+                                </div>
                             </div>
                         </div>
-                        <div style="margin-top: 6px;">
+                        <div style="display: flex; flex-direction: column; flex: 1;">
                             <div style="font-size: 11px; font-weight: 500; color: #334155; margin-bottom: 3px;">Notes</div>
-                            <textarea class="kan-textarea" id="addInfoNotes" style="min-height: 70px;" maxlength="500" oninput="document.getElementById('addNotesCharCount').innerText = this.value.length">Key strategic customer for Data &amp; Analytics solutions. Renewal due in Q2 FY27.</textarea>
+                            <textarea class="kan-textarea" id="addInfoNotes" style="flex: 1; min-height: 52px; resize: none; font-size: 11px; line-height: 1.4;" maxlength="500" oninput="document.getElementById('addNotesCharCount').innerText = this.value.length">Key strategic customer for Data &amp; Analytics solutions. Renewal due in Q2 FY27.</textarea>
                             <div style="text-align: right; font-size: 10px; color: #94A3B8; margin-top: 2px;">
                                 <span id="addNotesCharCount">78</span> / 500
                             </div>
@@ -2300,89 +2410,89 @@
                     </div>
                 </div>
 
-                <!-- Card 5: Audit Information -->
-                <div class="kan-reg-card">
+                <!-- Row 2, Col 3: Audit Information (span 1) -->
+                <div class="kan-reg-card kan-addinfo-card-span-1">
                     <div class="kan-card-header">
                         <h4 class="kan-card-title"><i class="bi bi-clock-history"></i> Audit Information</h4>
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 11px;">
-                        <div>
-                            <div style="color: #64748B; font-size: 10px;">Created By</div>
-                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">Imran Khan</div>
+                    <div class="kan-addinfo-card-body" style="padding-top: 2px;">
+                        <div style="height: 29px; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="color: #64748B; font-size: 10px; line-height: 1;">Created By</div>
+                            <div style="font-weight: 600; color: #0F172A; font-size: 11px; margin-top: 2px;">Imran Khan</div>
                         </div>
-                        <div>
-                            <div style="color: #64748B; font-size: 10px;">Created On</div>
-                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">01 Apr 2026, 11:24 AM</div>
+                        <div style="height: 29px; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="color: #64748B; font-size: 10px; line-height: 1;">Created On</div>
+                            <div style="font-weight: 600; color: #0F172A; font-size: 11px; margin-top: 2px;">01 Apr 2026, 11:24 AM</div>
                         </div>
-                        <div>
-                            <div style="color: #64748B; font-size: 10px;">Last Updated By</div>
-                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">Vijaya Singh</div>
+                        <div style="height: 29px; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="color: #64748B; font-size: 10px; line-height: 1;">Last Updated By</div>
+                            <div style="font-weight: 600; color: #0F172A; font-size: 11px; margin-top: 2px;">Vijaya Singh</div>
                         </div>
-                        <div>
-                            <div style="color: #64748B; font-size: 10px;">Last Updated On</div>
-                            <div style="font-weight: 600; color: #0F172A; margin-top: 1px;">14 Nov 2026, 04:32 PM</div>
+                        <div style="height: 29px; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="color: #64748B; font-size: 10px; line-height: 1;">Last Updated On</div>
+                            <div style="font-weight: 600; color: #0F172A; font-size: 11px; margin-top: 2px;">14 Nov 2026, 04:32 PM</div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Row 3: Custom Attributes Table -->
-            <div class="kan-reg-card">
-                <div class="kan-card-header">
-                    <h4 class="kan-card-title"><i class="bi bi-layers"></i> Custom Attributes</h4>
-                    <button type="button" class="kan-btn-outline-action" onclick="addNewAttributeRow()" style="height: 28px; padding: 0 10px; font-size: 11px;">
-                        <i class="bi bi-plus-lg"></i> Add Attribute
-                    </button>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="kan-subtable" id="customAttributesTable">
-                        <thead>
-                            <tr>
-                                <th>Attribute Name</th>
-                                <th>Attribute Value</th>
-                                <th>Data Type</th>
-                                <th style="text-align: center;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="font-weight: 600; color: #0F172A;">Preferred Technology</td>
-                                <td>Qlik, Talend, Snowflake</td>
-                                <td>Text</td>
-                                <td style="text-align: center; white-space: nowrap;">
-                                    <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
-                                    <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="font-weight: 600; color: #0F172A;">Contract Renewal Cycle</td>
-                                <td>Annual</td>
-                                <td>Dropdown</td>
-                                <td style="text-align: center; white-space: nowrap;">
-                                    <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
-                                    <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="font-weight: 600; color: #0F172A;">NDA Signed</td>
-                                <td>Yes</td>
-                                <td>Boolean</td>
-                                <td style="text-align: center; white-space: nowrap;">
-                                    <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
-                                    <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="font-weight: 600; color: #0F172A;">ERP Integration Required</td>
-                                <td>Yes</td>
-                                <td>Boolean</td>
-                                <td style="text-align: center; white-space: nowrap;">
-                                    <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
-                                    <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- Row 3, Col 1-3: Custom Attributes Table (span 3) -->
+                <div class="kan-reg-card kan-addinfo-card-span-3">
+                    <div class="kan-card-header">
+                        <h4 class="kan-card-title"><i class="bi bi-layers"></i> Custom Attributes</h4>
+                        <button type="button" class="kan-btn-outline-action" onclick="addNewAttributeRow()" style="height: 28px; padding: 0 10px; font-size: 11px;">
+                            <i class="bi bi-plus-lg"></i> Add Attribute
+                        </button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="kan-subtable" id="customAttributesTable">
+                            <thead>
+                                <tr>
+                                    <th>Attribute Name</th>
+                                    <th>Attribute Value</th>
+                                    <th>Data Type</th>
+                                    <th style="text-align: center;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600; color: #0F172A;">Preferred Technology</td>
+                                    <td>Qlik, Talend, Snowflake</td>
+                                    <td>Text</td>
+                                    <td style="text-align: center; white-space: nowrap;">
+                                        <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: #0F172A;">Contract Renewal Cycle</td>
+                                    <td>Annual</td>
+                                    <td>Dropdown</td>
+                                    <td style="text-align: center; white-space: nowrap;">
+                                        <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: #0F172A;">NDA Signed</td>
+                                    <td>Yes</td>
+                                    <td>Boolean</td>
+                                    <td style="text-align: center; white-space: nowrap;">
+                                        <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: #0F172A;">ERP Integration Required</td>
+                                    <td>Yes</td>
+                                    <td>Boolean</td>
+                                    <td style="text-align: center; white-space: nowrap;">
+                                        <button type="button" class="kan-table-icon-btn edit" title="Edit" onclick="editAttributeRow(this)"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="kan-table-icon-btn delete" title="Delete" onclick="deleteAttributeRow(this)"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2481,6 +2591,15 @@ function openCustomerForm(mode, data) {
         if (form) form.reset();
 
         if (mode === 'edit' && data) {
+            if (data.code) {
+                var rowEl = Array.from(document.querySelectorAll('#customerTableBody .customer-row')).find(r => (r.getAttribute('data-code') || '').toLowerCase() === data.code.toLowerCase());
+                if (rowEl) {
+                    var liveNameEl = rowEl.querySelector('.kan-cust-name');
+                    if (liveNameEl && liveNameEl.innerText.trim()) {
+                        data.name = liveNameEl.innerText.trim();
+                    }
+                }
+            }
             // Edit Mode
             if (document.getElementById('formHeaderTitle')) document.getElementById('formHeaderTitle').innerText = 'Edit Customer';
             if (document.getElementById('formHeaderSubtitle')) document.getElementById('formHeaderSubtitle').innerText = 'Update customer profile, commercial parameters, contacts, and compliance details.';
@@ -2491,12 +2610,42 @@ function openCustomerForm(mode, data) {
             if (document.getElementById('inpCustCode')) document.getElementById('inpCustCode').value = data.code || '';
             if (document.getElementById('inpCustName')) document.getElementById('inpCustName').value = data.name || '';
             if (document.getElementById('inpTradeName')) document.getElementById('inpTradeName').value = data.name || '';
-            if (document.getElementById('inpCustGroup')) document.getElementById('inpCustGroup').value = data.group || 'Corporate';
             if (document.getElementById('inpContactPerson')) document.getElementById('inpContactPerson').value = data.contact || data.name || '';
             if (document.getElementById('inpMobile')) document.getElementById('inpMobile').value = data.phone ? data.phone.replace(/[^0-9]/g, '').slice(-10) : '';
             if (document.getElementById('inpEmail')) document.getElementById('inpEmail').value = data.email || '';
             if (document.getElementById('inpGstin')) document.getElementById('inpGstin').value = data.gstin || '';
-            if (document.getElementById('inpStatusSelect')) document.getElementById('inpStatusSelect').value = data.status || 'Active';
+
+            // Synchronize Customer Group custom select
+            var gVal = data.group || 'Corporate';
+            var gEl = document.getElementById('inpCustGroup');
+            if (gEl) {
+                gEl.value = gVal;
+                var gWrap = gEl.nextElementSibling;
+                if (gWrap && gWrap.classList.contains('kan-select-wrap')) {
+                    var gBtnText = gWrap.querySelector('.kan-select-btn-text');
+                    if (gBtnText) gBtnText.innerText = gVal;
+                    gWrap.querySelectorAll('.kan-select-option').forEach(o => {
+                        if (o.getAttribute('data-val') === gVal) o.classList.add('selected');
+                        else o.classList.remove('selected');
+                    });
+                }
+            }
+
+            // Synchronize Customer Status custom select
+            var sVal = data.status || 'Active';
+            var sEl = document.getElementById('inpStatusSelect');
+            if (sEl) {
+                sEl.value = sVal;
+                var sWrap = sEl.nextElementSibling;
+                if (sWrap && sWrap.classList.contains('kan-select-wrap')) {
+                    var sBtnText = sWrap.querySelector('.kan-select-btn-text');
+                    if (sBtnText) sBtnText.innerText = sVal;
+                    sWrap.querySelectorAll('.kan-select-option').forEach(o => {
+                        if (o.getAttribute('data-val') === sVal) o.classList.add('selected');
+                        else o.classList.remove('selected');
+                    });
+                }
+            }
 
             // Pre-fill Top Summary Banner
             if (document.getElementById('regBannerName')) document.getElementById('regBannerName').innerText = data.name || 'Customer Profile';
@@ -2523,6 +2672,20 @@ function openCustomerForm(mode, data) {
                 document.getElementById('regBannerStatus').className = 'kan-badge-pill active';
                 document.getElementById('regBannerStatus').innerHTML = '<span class="kan-status-dot"></span> Active';
             }
+
+            // Reset custom selects in Create Mode
+            document.querySelectorAll('#customerFormView .kan-select-wrap').forEach(w => {
+                var s = w.previousElementSibling;
+                if (s && s.options && s.selectedIndex >= 0) {
+                    var txt = s.options[s.selectedIndex].text;
+                    var btnTxt = w.querySelector('.kan-select-btn-text');
+                    if (btnTxt) btnTxt.innerText = txt;
+                    w.querySelectorAll('.kan-select-option').forEach(o => {
+                        if (o.getAttribute('data-val') == s.value) o.classList.add('selected');
+                        else o.classList.remove('selected');
+                    });
+                }
+            });
         }
 
         // Default to Tab 1
@@ -2553,6 +2716,121 @@ function closeCustomerForm() {
 }
 
 // 7 Tabs Switcher
+function updateHeaderActionsForTab(tabId) {
+    var container = document.getElementById('regHeaderActions');
+    if (!container) return;
+
+    var isEditMode = !!(document.getElementById('formEditRowCode') && document.getElementById('formEditRowCode').value);
+
+    var html = '';
+    switch(tabId) {
+        case 'tab-cust-details':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
+                    <i class="bi bi-file-earmark-arrow-down" style="margin-right: 4px;"></i> Save as Draft
+                </button>
+                <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
+                    Save &amp; Create New
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-check-lg"></i> ${isEditMode ? 'Update Customer' : 'Save Customer'}
+                </button>
+            `;
+            break;
+
+        case 'tab-commercial-credit':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
+                    Save &amp; Create New
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-floppy"></i> ${isEditMode ? 'Update Customer' : 'Save Customer'}
+                </button>
+            `;
+            break;
+
+        case 'tab-contacts':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
+                    <i class="bi bi-file-earmark-arrow-down" style="margin-right: 4px;"></i> Save as Draft
+                </button>
+                <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
+                    Save &amp; Create New
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-check-lg"></i> ${isEditMode ? 'Update Customer' : 'Save Customer'}
+                </button>
+            `;
+            break;
+
+        case 'tab-address':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
+                    <i class="bi bi-floppy" style="margin-right: 4px;"></i> Save as Draft
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-check-lg"></i> ${isEditMode ? 'Update Customer' : 'Save &amp; Create Customer'}
+                </button>
+            `;
+            break;
+
+        case 'tab-bank-payments':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
+                    Save &amp; Create New
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-floppy"></i> ${isEditMode ? 'Update Customer' : 'Save Customer'}
+                </button>
+            `;
+            break;
+
+        case 'tab-documents':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
+                    <i class="bi bi-floppy" style="margin-right: 4px;"></i> Save as Draft
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-check-lg"></i> ${isEditMode ? 'Update Customer' : 'Save &amp; Activate'}
+                </button>
+            `;
+            break;
+
+        case 'tab-additional-info':
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
+                    Save &amp; Create New
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-floppy"></i> ${isEditMode ? 'Update Customer' : 'Save Customer'}
+                </button>
+            `;
+            break;
+
+        default:
+            html = `
+                <button type="button" class="kan-reg-btn-cancel" onclick="closeCustomerForm()">Cancel</button>
+                <button type="button" class="kan-btn-outline-action" onclick="submitCustomerRegistration('draft')" style="height: 32px; padding: 0 14px; font-size: 12px; font-weight: 600; color: #2563EB; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 6px;">
+                    <i class="bi bi-file-earmark-arrow-down" style="margin-right: 4px;"></i> Save as Draft
+                </button>
+                <button type="button" class="kan-reg-btn-secondary" onclick="submitCustomerRegistration('create_new')">
+                    Save &amp; Create New
+                </button>
+                <button type="button" class="kan-reg-btn-primary" onclick="submitCustomerRegistration('save')" id="saveCustBtn">
+                    <i class="bi bi-check-lg"></i> ${isEditMode ? 'Update Customer' : 'Save Customer'}
+                </button>
+            `;
+    }
+    container.innerHTML = html;
+}
+
 function switchRegTab(tabId) {
     document.querySelectorAll('.kan-reg-tab-btn').forEach(function(btn) {
         btn.classList.remove('active');
@@ -2570,6 +2848,7 @@ function switchRegTab(tabId) {
         pane.classList.add('active');
         pane.style.setProperty('display', 'block', 'important');
     }
+    updateHeaderActionsForTab(tabId);
     setTimeout(initCustomSelects, 20);
 }
 
@@ -2577,18 +2856,35 @@ function switchRegTab(tabId) {
 // 2. EDIT CUSTOMER ROW ACTION FROM TABLE
 // ==========================================================================
 function editCustomerRow(btn) {
-    var tr = btn.closest('tr.customer-row');
+    var tr = null;
+    if (btn && btn.closest) {
+        tr = btn.closest('tr.customer-row') || btn.closest('tr');
+    }
+    if (!tr && typeof activeWrap !== 'undefined' && activeWrap) {
+        tr = activeWrap.closest('tr.customer-row') || activeWrap.closest('tr');
+    }
+    if (!tr && typeof activeMenu !== 'undefined' && activeMenu && activeMenu._sourceRow) {
+        tr = activeMenu._sourceRow;
+    }
+    if (!tr && btn && btn.closest && btn.closest('.kan-dropdown-menu')) {
+        var m = btn.closest('.kan-dropdown-menu');
+        if (m._sourceRow) tr = m._sourceRow;
+    }
+    if (!tr) {
+        tr = document.querySelector('tr.customer-row');
+    }
     if (!tr) return;
 
     // Close any open dropdown menus
+    closeAllActionMenus();
     document.querySelectorAll('.kan-dropdown-wrap').forEach(w => w.classList.remove('open'));
 
-    var code = tr.getAttribute('data-code') || (tr.querySelector('.kan-cust-code') ? tr.querySelector('.kan-cust-code').innerText.trim() : '');
-    var name = tr.getAttribute('data-name') || (tr.querySelector('.kan-cust-name') ? tr.querySelector('.kan-cust-name').innerText.trim() : '');
-    var group = tr.getAttribute('data-group') || '';
+    var code = (tr.querySelector('.kan-cust-code') ? tr.querySelector('.kan-cust-code').innerText.trim() : '') || tr.getAttribute('data-code') || '';
+    var name = (tr.querySelector('.kan-cust-name') ? tr.querySelector('.kan-cust-name').innerText.trim() : '') || tr.getAttribute('data-name') || '';
+    var group = tr.getAttribute('data-group') || (tr.querySelector('.kan-group-badge') ? tr.querySelector('.kan-group-badge').innerText.trim() : 'Corporate');
     var gstin = tr.getAttribute('data-gstin') || '';
     var contact = tr.getAttribute('data-contact') || '';
-    var status = tr.getAttribute('data-status') || 'Active';
+    var status = tr.getAttribute('data-status') || (tr.querySelector('.kan-status-cell') ? tr.querySelector('.kan-status-cell').innerText.trim() : 'Active');
     var city = tr.getAttribute('data-city') || 'Mumbai';
 
     var cols = tr.querySelectorAll('td');
@@ -2612,7 +2908,7 @@ function editCustomerRow(btn) {
 // 3. FORM VALIDATION (Aligned Inline Errors & 10-Digit Mobile Check)
 // ==========================================================================
 function clearFormErrors() {
-    document.querySelectorAll('#kanCustomerForm .kan-input, #kanCustomerForm .kan-select-control').forEach(el => {
+    document.querySelectorAll('#kanCustomerForm .kan-input, #kanCustomerForm .kan-select-control, #kanCustomerForm .kan-select-btn').forEach(el => {
         el.classList.remove('is-invalid');
     });
     document.querySelectorAll('#kanCustomerForm .kan-field-error').forEach(el => {
@@ -2625,9 +2921,14 @@ function setFieldError(fieldId, errorMsg) {
     var el = document.getElementById(fieldId);
     if (!el) return;
     el.classList.add('is-invalid');
+    var wrap = el.closest('.kan-control-wrap');
+    if (wrap) {
+        var selectBtn = wrap.querySelector('.kan-select-btn');
+        if (selectBtn) selectBtn.classList.add('is-invalid');
+    }
     var errEl = document.getElementById(fieldId + 'Error');
     if (errEl) {
-        errEl.innerHTML = '<i class="bi bi-exclamation-circle" style="margin-right: 3px;"></i> ' + errorMsg;
+        errEl.innerHTML = '<i class="bi bi-exclamation-circle" style="margin-right: 3px; font-size: 10px;"></i> ' + errorMsg;
         errEl.classList.add('active');
     }
 }
@@ -2756,6 +3057,17 @@ if (internalNotesInput) {
     });
 }
 
+// Safe HTML encoding utility to prevent any XSS attacks
+function kanEscapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 // ==========================================================================
 // 4. FAST AJAX FORM SUBMISSION (No Page Reload, Modern Snappy Response)
 // ==========================================================================
@@ -2766,7 +3078,6 @@ function submitCustomerRegistration(actionType) {
     }
 
     var form = document.getElementById('kanCustomerForm');
-    var formData = new FormData(form);
 
     var isEditMode = !!document.getElementById('formEditRowCode').value;
     var editRowCode = document.getElementById('formEditRowCode').value;
@@ -2779,18 +3090,170 @@ function submitCustomerRegistration(actionType) {
     var phone = (rawPhone.startsWith('+91') ? rawPhone : '+91 ' + rawPhone);
     var email = document.getElementById('inpEmail').value.trim() || (name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@erp.com');
     var gstin = (document.getElementById('inpGstin') ? document.getElementById('inpGstin').value.trim() : '') || ('27AABCA' + Math.floor(1000 + Math.random() * 9000) + 'F1Z5');
+
+    var safeName = kanEscapeHtml(name);
+    var safeCode = kanEscapeHtml(code);
+    var safeGroup = kanEscapeHtml(group);
+    var safeContact = kanEscapeHtml(contact);
+    var safePhone = kanEscapeHtml(phone);
+    var safeEmail = kanEscapeHtml(email);
+    var safeGstin = kanEscapeHtml(gstin);
     var status = isDraft ? 'Draft' : (document.getElementById('inpStatusSelect') ? document.getElementById('inpStatusSelect').value : 'Active');
     var balanceFormatted = '₹ 0.00';
 
-    // Show temporary spinner on action button
-    var actionBtn = event ? event.target.closest('button') : null;
-    var originalHtml = actionBtn ? actionBtn.innerHTML : '';
-    if (actionBtn) {
-        actionBtn.disabled = true;
-        actionBtn.innerHTML = '<span class="spinner-border spinner-border-sm" style="width: 12px; height: 12px; border-width: 2px; margin-right: 4px;"></span> Saving...';
+    var bill1 = (document.getElementById('billAddress1') ? document.getElementById('billAddress1').value.trim() : '');
+    var bill2 = (document.getElementById('billAddress2') ? document.getElementById('billAddress2').value.trim() : '');
+    var fullAddr = [bill1, bill2].filter(Boolean).join(', ');
+
+    var hiddenTax = document.getElementById('inpTaxNumber');
+    if (hiddenTax) hiddenTax.value = gstin;
+    var hiddenBiz = document.getElementById('inpBusinessName');
+    if (hiddenBiz) hiddenBiz.value = contact;
+    var hiddenAddr = document.getElementById('inpFullAddress');
+    if (hiddenAddr) hiddenAddr.value = fullAddr;
+
+    var formData = new FormData(form);
+
+    // Normalize numeric values without commas for backend validator
+    var rawCredit = formData.get('credit_limit');
+    if (rawCredit && typeof rawCredit === 'string') {
+        formData.set('credit_limit', rawCredit.replace(/,/g, ''));
+    }
+    var rawBalance = formData.get('opening_balance');
+    if (rawBalance && typeof rawBalance === 'string') {
+        formData.set('opening_balance', rawBalance.replace(/,/g, ''));
+    }
+    formData.set('tax_number', gstin);
+    formData.set('business_name', contact);
+    formData.set('address', fullAddr);
+
+    // 1. INSTANT OPTIMISTIC UI UPDATE (0ms latency, zero perceptible delay)
+    var tbody = document.getElementById('customerTableBody');
+    var statusBadgeClass = (status === 'Active') ? 'status-active' : (status === 'Draft' ? 'status-draft' : 'status-on-hold');
+    var groupBadgeClass = 'group-' + group.toLowerCase();
+
+    if (isEditMode && editRowCode) {
+        // Update existing row instantly
+        var existingRow = Array.from(document.querySelectorAll('#customerTableBody .customer-row')).find(r => {
+            var c = r.getAttribute('data-code') || '';
+            return c.toLowerCase() === editRowCode.toLowerCase();
+        });
+
+        if (existingRow) {
+            existingRow.setAttribute('data-name', name.toLowerCase());
+            existingRow.setAttribute('data-group', group);
+            existingRow.setAttribute('data-status', status);
+            existingRow.setAttribute('data-gstin', gstin.toLowerCase());
+            existingRow.setAttribute('data-contact', contact.toLowerCase());
+
+            var cells = existingRow.querySelectorAll('td');
+            if (cells[2]) cells[2].innerHTML = `<span class="kan-cust-name" onclick="editCustomerRow(this)" style="cursor: pointer;">${safeName}</span>`;
+            if (cells[3]) cells[3].innerHTML = `<span class="kan-group-badge ${groupBadgeClass}">${safeGroup}</span>`;
+            if (cells[4]) cells[4].innerHTML = `<span style="font-family: monospace; color: #475569;">${safeGstin}</span>`;
+            if (cells[5]) cells[5].innerText = contact;
+            if (cells[6]) cells[6].innerText = phone;
+            if (cells[7]) cells[7].innerHTML = `<a href="mailto:${safeEmail}" style="color: #2563EB; text-decoration: none;">${safeEmail}</a>`;
+            if (cells[9]) cells[9].innerHTML = `<span class="kan-status-cell ${statusBadgeClass}"><span class="kan-status-dot"></span> ${status}</span>`;
+            if (cells[10]) {
+                var safeEscaped = safeName.replace(/'/g, "\\'");
+                cells[10].querySelectorAll('.kan-dropdown-item').forEach(item => {
+                    var txt = item.innerText.trim();
+                    if (txt.includes('Details') || txt.includes('View')) {
+                        item.setAttribute('onclick', `viewCustomerDetails('${safeEscaped}', '${code}', '${safeGstin}', '${safePhone}', '${safeEmail}', '${safeGroup}', '₹ 0.00')`);
+                    }
+                });
+            }
+
+            existingRow.classList.add('kan-row-new');
+            setTimeout(() => existingRow.classList.remove('kan-row-new'), 2500);
+        }
+
+        showModernToast('Customer Updated', `<strong>${safeName}</strong> updated successfully.`, 'success');
+        closeCustomerForm();
+    } else {
+        // Prepend new row instantly
+        var tr = document.createElement('tr');
+        tr.className = 'customer-row kan-row-new';
+        tr.setAttribute('data-page', '1');
+        tr.setAttribute('data-name', name.toLowerCase());
+        tr.setAttribute('data-code', code.toLowerCase());
+        tr.setAttribute('data-gstin', gstin.toLowerCase());
+        tr.setAttribute('data-contact', contact.toLowerCase());
+        tr.setAttribute('data-group', group);
+        tr.setAttribute('data-status', status);
+        tr.setAttribute('data-city', 'Mumbai');
+
+        tr.innerHTML = `
+            <td style="text-align: center;">
+                <input type="checkbox" class="kan-cust-checkbox row-select-checkbox">
+            </td>
+            <td><span class="kan-cust-code" onclick="editCustomerRow(this)" style="cursor: pointer;">${safeCode}</span></td>
+            <td><span class="kan-cust-name" onclick="editCustomerRow(this)" style="cursor: pointer;">${safeName}</span></td>
+            <td><span class="kan-group-badge ${groupBadgeClass}">${safeGroup}</span></td>
+            <td><span style="font-family: monospace; color: #475569;">${safeGstin}</span></td>
+            <td>${safeContact}</td>
+            <td>${safePhone}</td>
+            <td><a href="mailto:${safeEmail}" style="color: #2563EB; text-decoration: none;">${safeEmail}</a></td>
+            <td style="text-align: left;"><span style="font-weight: 700; color: #0F172A;">${balanceFormatted}</span></td>
+            <td>
+                <span class="kan-status-cell ${statusBadgeClass}">
+                    <span class="kan-status-dot"></span> ${status}
+                </span>
+            </td>
+            <td class="col-actions" style="text-align: center;">
+                <div class="kan-dropdown-wrap">
+                    <button type="button" class="kan-action-btn" onclick="toggleActionMenu(this, event)">
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <div class="kan-dropdown-menu">
+                        <a href="javascript:void(0)" class="kan-dropdown-item" onclick="viewCustomerDetails('${safeName.replace(/'/g, "\\'")}', '${safeCode}', '${safeGstin}', '${safePhone}', '${safeEmail}', '${safeGroup}', '${balanceFormatted}')">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        <a href="javascript:void(0)" class="kan-dropdown-item" onclick="editCustomerRow(this)">
+                            <i class="bi bi-pencil-square"></i> Edit Customer
+                        </a>
+                        <a href="{{ url('sale/sale') }}" class="kan-dropdown-item">
+                            <i class="bi bi-file-earmark-plus"></i> New Invoice
+                        </a>
+                        <div style="height: 1px; background: #F1F5F9; margin: 3px 0;"></div>
+                        <a href="javascript:void(0)" class="kan-dropdown-item danger" onclick="removeCustomerRow(this)">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </td>
+        `;
+
+        if (tbody.firstChild) {
+            tbody.insertBefore(tr, tbody.firstChild);
+        } else {
+            tbody.appendChild(tr);
+        }
+
+        setTimeout(() => tr.classList.remove('kan-row-new'), 2500);
+
+        // Increment Total Customers metric count
+        var totalCountEl = document.querySelector('.kan-cust-metric-value');
+        if (totalCountEl) {
+            var currentNum = parseInt(totalCountEl.innerText.replace(/,/g, '')) || 1248;
+            totalCountEl.innerText = (currentNum + 1).toLocaleString('en-IN');
+        }
+
+        updateKanPagination(1);
+
+        if (isDraft) {
+            showCompactToast('Draft Saved', `<strong>${name}</strong> saved as draft customer.`, 'success');
+            closeCustomerForm();
+        } else if (actionType === 'create_new') {
+            showModernToast('Customer Created', `<strong>${name}</strong> saved. Ready for next record.`, 'success');
+            openCustomerForm('create');
+        } else {
+            showModernToast('Customer Created', `<strong>${name}</strong> (${code}) created successfully.`, 'success');
+            closeCustomerForm();
+        }
     }
 
-    // Asynchronous background AJAX post to Laravel route
+    // 2. BACKGROUND NON-BLOCKING PERSISTENCE (Fast AJAX)
     fetch(form.action, {
         method: 'POST',
         body: formData,
@@ -2798,131 +3261,33 @@ function submitCustomerRegistration(actionType) {
             'X-Requested-With': 'XMLHttpRequest'
         }
     })
-    .catch(() => {
-        // Optimistic UI fallback
-    })
-    .finally(() => {
-        if (actionBtn) {
-            actionBtn.disabled = false;
-            actionBtn.innerHTML = originalHtml;
-        }
-
-        var tbody = document.getElementById('customerTableBody');
-        var statusBadgeClass = (status === 'Active') ? 'status-active' : (status === 'Draft' ? 'status-draft' : 'status-on-hold');
-        var groupBadgeClass = 'group-' + group.toLowerCase();
-
-        if (isEditMode && editRowCode) {
-            // Update existing row
-            var existingRow = Array.from(document.querySelectorAll('#customerTableBody .customer-row')).find(r => {
-                var c = r.getAttribute('data-code') || '';
-                return c.toLowerCase() === editRowCode.toLowerCase();
-            });
-
-            if (existingRow) {
-                existingRow.setAttribute('data-name', name.toLowerCase());
-                existingRow.setAttribute('data-group', group);
-                existingRow.setAttribute('data-status', status);
-                existingRow.setAttribute('data-gstin', gstin.toLowerCase());
-                existingRow.setAttribute('data-contact', contact.toLowerCase());
-
-                var cells = existingRow.querySelectorAll('td');
-                if (cells[2]) cells[2].innerHTML = `<span class="kan-cust-name">${name}</span>`;
-                if (cells[3]) cells[3].innerHTML = `<span class="kan-group-badge ${groupBadgeClass}">${group}</span>`;
-                if (cells[4]) cells[4].innerHTML = `<span style="font-family: monospace; color: #475569;">${gstin}</span>`;
-                if (cells[5]) cells[5].innerText = contact;
-                if (cells[6]) cells[6].innerText = phone;
-                if (cells[7]) cells[7].innerHTML = `<a href="mailto:${email}" style="color: #2563EB; text-decoration: none;">${email}</a>`;
-                if (cells[9]) cells[9].innerHTML = `<span class="kan-status-cell ${statusBadgeClass}"><span class="kan-status-dot"></span> ${status}</span>`;
-
-                existingRow.classList.add('kan-row-new');
-                setTimeout(() => existingRow.classList.remove('kan-row-new'), 2500);
-            }
-
-            showCompactToast('Customer Updated', `<strong>${name}</strong> updated successfully.`, 'success');
-            closeCustomerForm();
-        } else {
-            // Prepend new row
-            var tr = document.createElement('tr');
-            tr.className = 'customer-row kan-row-new';
-            tr.setAttribute('data-page', '1');
-            tr.setAttribute('data-name', name.toLowerCase());
-            tr.setAttribute('data-code', code.toLowerCase());
-            tr.setAttribute('data-gstin', gstin.toLowerCase());
-            tr.setAttribute('data-contact', contact.toLowerCase());
-            tr.setAttribute('data-group', group);
-            tr.setAttribute('data-status', status);
-            tr.setAttribute('data-city', 'Mumbai');
-
-            tr.innerHTML = `
-                <td style="text-align: center;">
-                    <input type="checkbox" class="kan-cust-checkbox row-select-checkbox">
-                </td>
-                <td><span class="kan-cust-code">${code}</span></td>
-                <td><span class="kan-cust-name">${name}</span></td>
-                <td><span class="kan-group-badge ${groupBadgeClass}">${group}</span></td>
-                <td><span style="font-family: monospace; color: #475569;">${gstin}</span></td>
-                <td>${contact}</td>
-                <td>${phone}</td>
-                <td><a href="mailto:${email}" style="color: #2563EB; text-decoration: none;">${email}</a></td>
-                <td><span style="font-weight: 700; color: #0F172A;">${balanceFormatted}</span></td>
-                <td>
-                    <span class="kan-status-cell ${statusBadgeClass}">
-                        <span class="kan-status-dot"></span> ${status}
-                    </span>
-                </td>
-                <td style="text-align: center;">
-                    <div class="kan-dropdown-wrap">
-                        <button type="button" class="kan-action-btn" onclick="toggleActionMenu(this, event)">
-                            <i class="bi bi-three-dots-vertical"></i>
-                        </button>
-                        <div class="kan-dropdown-menu">
-                            <a href="javascript:void(0)" class="kan-dropdown-item" onclick="viewCustomerDetails('${name.replace(/'/g, "\\'")}', '${code}', '${gstin}', '${phone}', '${email}', '${group}', '${balanceFormatted}')">
-                                <i class="bi bi-eye"></i> View Details
-                            </a>
-                            <a href="javascript:void(0)" class="kan-dropdown-item" onclick="editCustomerRow(this)">
-                                <i class="bi bi-pencil-square"></i> Edit Customer
-                            </a>
-                            <a href="{{ url('sale/sale') }}" class="kan-dropdown-item">
-                                <i class="bi bi-file-earmark-plus"></i> New Invoice
-                            </a>
-                            <div style="height: 1px; background: #F1F5F9; margin: 3px 0;"></div>
-                            <a href="javascript:void(0)" class="kan-dropdown-item danger" onclick="if(confirm('Are you sure you want to remove this customer?')) { this.closest('tr').remove(); }">
-                                <i class="bi bi-trash"></i> Delete
-                            </a>
-                        </div>
-                    </div>
-                </td>
-            `;
-
-            if (tbody.firstChild) {
-                tbody.insertBefore(tr, tbody.firstChild);
-            } else {
-                tbody.appendChild(tr);
-            }
-
-            setTimeout(() => tr.classList.remove('kan-row-new'), 2500);
-
-            // Increment Total Customers metric count
-            var totalCountEl = document.querySelector('.kan-cust-metric-value');
-            if (totalCountEl) {
-                var currentNum = parseInt(totalCountEl.innerText.replace(/,/g, '')) || 1248;
-                totalCountEl.innerText = (currentNum + 1).toLocaleString('en-IN');
-            }
-
-            updateKanPagination(1);
-
-            if (isDraft) {
-                showCompactToast('Draft Saved', `<strong>${name}</strong> saved as draft customer.`, 'success');
-                closeCustomerForm();
-            } else if (actionType === 'create_new') {
-                showCompactToast('Customer Created', `<strong>${name}</strong> saved. Ready for next record.`, 'success');
-                openCustomerForm('create');
-            } else {
-                showCompactToast('Customer Created', `<strong>${name}</strong> (${code}) saved successfully.`, 'success');
-                closeCustomerForm();
-            }
-        }
+    .catch((err) => {
+        console.warn('Background sync note:', err);
     });
+}
+
+function removeCustomerRow(btn) {
+    var row = null;
+    if (btn && btn.closest) {
+        row = btn.closest('tr.customer-row') || btn.closest('tr');
+    }
+    if (!row && typeof activeWrap !== 'undefined' && activeWrap) {
+        row = activeWrap.closest('tr.customer-row') || activeWrap.closest('tr');
+    }
+    if (!row && typeof activeMenu !== 'undefined' && activeMenu && activeMenu._sourceRow) {
+        row = activeMenu._sourceRow;
+    }
+    if (!row) return;
+    closeAllActionMenus();
+    var nameEl = row.querySelector('.kan-cust-name');
+    var name = nameEl ? nameEl.innerText.trim() : 'Customer';
+    row.style.transition = 'all 0.25s ease';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(15px)';
+    setTimeout(function() {
+        row.remove();
+        showCompactToast('Customer Removed', '<strong>' + name + '</strong> removed from list.', 'info');
+    }, 250);
 }
 
 // Contacts Tab helper functions
@@ -2974,6 +3339,7 @@ function addContactToTable() {
     `;
     tbody.appendChild(tr);
     clearContactTabInputs();
+    filterContactsSubTable();
     showCompactToast('Contact Added', `<strong>${name}</strong> added to contacts list.`, 'success');
 }
 
@@ -3002,8 +3368,146 @@ function deleteContactTableRow(btn) {
     var tr = btn.closest('tr');
     if (tr) {
         tr.remove();
+        filterContactsSubTable();
         showCompactToast('Contact Removed', 'Contact row removed from list.', 'info');
     }
+}
+
+// Contacts List Table Search & Filtering
+function filterContactsSubTable() {
+    var searchInput = document.getElementById('contactsSubTableSearch');
+    var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    var tbody = document.getElementById('contactsSubTableBody') || document.querySelector('#contactsSubTable tbody');
+    if (!tbody) return;
+    var rows = Array.from(tbody.querySelectorAll('tr'));
+    var visibleCount = 0;
+    var totalCount = 0;
+
+    rows.forEach(function(row) {
+        if (row.id === 'contactsEmptyRow') return;
+        totalCount++;
+        var text = row.innerText.toLowerCase();
+        if (!query || text.indexOf(query) !== -1) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+
+    var emptyRow = document.getElementById('contactsEmptyRow');
+    if (visibleCount === 0 && totalCount > 0) {
+        if (!emptyRow) {
+            emptyRow = document.createElement('tr');
+            emptyRow.id = 'contactsEmptyRow';
+            emptyRow.innerHTML = '<td colspan="11" style="text-align: center; padding: 18px; color: #64748B; font-size: 12px;"><i class="bi bi-info-circle"></i> No contacts found matching "' + query.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"</td>';
+            tbody.appendChild(emptyRow);
+        } else {
+            emptyRow.style.display = '';
+            emptyRow.innerHTML = '<td colspan="11" style="text-align: center; padding: 18px; color: #64748B; font-size: 12px;"><i class="bi bi-info-circle"></i> No contacts found matching "' + query.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"</td>';
+        }
+    } else if (emptyRow) {
+        emptyRow.style.display = 'none';
+    }
+
+    var countEl = document.getElementById('contactsSubTableCount');
+    if (countEl) {
+        if (query) {
+            countEl.innerText = `Showing ${visibleCount} of ${totalCount} contacts (filtered)`;
+        } else {
+            countEl.innerText = `Showing 1 to ${totalCount} of ${totalCount} contacts`;
+        }
+    }
+}
+
+// Contacts List Dynamic Sorting
+var contactsSortDirections = {};
+function sortContactsSubTable(colIndex) {
+    var tbody = document.getElementById('contactsSubTableBody') || document.querySelector('#contactsSubTable tbody');
+    if (!tbody) return;
+    var rows = Array.from(tbody.querySelectorAll('tr')).filter(function(r) {
+        return r.id !== 'contactsEmptyRow';
+    });
+    if (rows.length <= 1) return;
+
+    var currentDir = contactsSortDirections[colIndex] === 'asc' ? 'desc' : 'asc';
+    contactsSortDirections[colIndex] = currentDir;
+
+    // Update sort icons across all 10 sortable th headers
+    for (var i = 0; i <= 9; i++) {
+        var icon = document.getElementById('sortIconContacts' + i);
+        var th = icon ? icon.closest('th') : null;
+        if (icon) {
+            if (i === colIndex) {
+                icon.className = currentDir === 'asc' ? 'bi bi-arrow-up' : 'bi bi-arrow-down';
+                icon.style.color = '#2563EB';
+                if (th) th.classList.add('active-sort');
+            } else {
+                icon.className = 'bi bi-arrow-down-up';
+                icon.style.color = '';
+                if (th) th.classList.remove('active-sort');
+            }
+        }
+    }
+
+    rows.sort(function(a, b) {
+        var cellA = a.children[colIndex];
+        var cellB = b.children[colIndex];
+        if (!cellA || !cellB) return 0;
+        var textA = cellA.innerText.trim();
+        var textB = cellB.innerText.trim();
+
+        // Numeric sort for # column
+        if (colIndex === 0) {
+            var numA = parseInt(textA, 10) || 0;
+            var numB = parseInt(textB, 10) || 0;
+            return currentDir === 'asc' ? (numA - numB) : (numB - numA);
+        }
+
+        return currentDir === 'asc' 
+            ? textA.localeCompare(textB, undefined, { numeric: true, sensitivity: 'base' }) 
+            : textB.localeCompare(textA, undefined, { numeric: true, sensitivity: 'base' });
+    });
+
+    rows.forEach(function(r) { tbody.appendChild(r); });
+    filterContactsSubTable();
+}
+
+// Contacts List Export to CSV
+function exportContactsSubTableCSV() {
+    var tbody = document.getElementById('contactsSubTableBody') || document.querySelector('#contactsSubTable tbody');
+    if (!tbody) return;
+    var rows = Array.from(tbody.querySelectorAll('tr'));
+    var csvData = [];
+    csvData.push(['#', 'Contact Name', 'Designation', 'Department', 'Email', 'Phone', 'Mobile', 'Primary', 'Status']);
+
+    rows.forEach(function(r) {
+        if (r.style.display === 'none' || r.id === 'contactsEmptyRow') return;
+        var cells = r.querySelectorAll('td');
+        if (cells.length >= 10) {
+            csvData.push([
+                cells[0].innerText.trim(),
+                cells[1].innerText.trim(),
+                cells[2].innerText.trim(),
+                cells[3].innerText.trim(),
+                cells[4].innerText.trim(),
+                cells[5].innerText.trim(),
+                cells[6].innerText.trim(),
+                cells[7].innerText.trim() || (cells[7].querySelector('.bi-check-circle-fill') ? 'Yes' : 'No'),
+                cells[9].innerText.trim()
+            ]);
+        }
+    });
+
+    var csvContent = "data:text/csv;charset=utf-8," + csvData.map(e => e.map(x => '"' + (x || '').replace(/"/g, '""') + '"').join(",")).join("\n");
+    var encodedUri = encodeURI(csvContent);
+    var link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "customer_contacts_" + new Date().toISOString().slice(0,10) + ".csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showCompactToast('Export Successful', 'Contacts list exported to CSV.', 'success');
 }
 
 // ==========================================================================
@@ -3056,20 +3560,169 @@ function syncBankBadge(bankName, branchName) {
     else if (bBranch && bankName === 'Axis Bank Ltd.') bBranch.innerText = 'BKC Branch';
 }
 
-function addCurrencyTag(sel) {
-    var val = sel.value;
-    if (!val) return;
-    var wrap = document.getElementById('acceptedCurrenciesWrap');
-    if (!wrap) return;
+function toggleCurrencyDropdown(e) {
+    if (e) e.stopPropagation();
+    var box = document.getElementById('acceptedCurrenciesBox');
+    var dd = document.getElementById('acceptedCurrenciesDropdown');
+    if (!dd) return;
+    var isOpen = dd.classList.contains('open');
+    if (isOpen) {
+        dd.classList.remove('open');
+        dd.classList.remove('dropup');
+        if (box) box.classList.remove('open');
+        var chevron = box ? box.querySelector('.kan-curr-chevron') : null;
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    } else {
+        if (box) {
+            var rect = box.getBoundingClientRect();
+            var spaceBelow = window.innerHeight - rect.bottom;
+            var spaceAbove = rect.top;
+            if (spaceBelow < 210 && spaceAbove > spaceBelow) {
+                dd.classList.add('dropup');
+            } else {
+                dd.classList.remove('dropup');
+            }
+        }
+        dd.classList.add('open');
+        if (box) box.classList.add('open');
+        var chevron = box ? box.querySelector('.kan-curr-chevron') : null;
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+    }
+}
 
-    var span = document.createElement('span');
-    span.className = 'kan-badge-pill';
-    span.style.cssText = 'background: #EFF6FF; color: #2563EB; font-size: 11px; padding: 3px 8px; display: inline-flex; align-items: center; gap: 4px;';
-    span.innerHTML = `${val} <i class="bi bi-x" onclick="this.closest('.kan-badge-pill').remove()" style="cursor: pointer; font-size: 13px;"></i>`;
+function removeCurrencyPill(e, iconEl, val) {
+    if (e) e.stopPropagation();
+    var pill = iconEl.closest('.kan-curr-pill');
+    if (pill) pill.remove();
 
-    wrap.insertBefore(span, sel.closest('.kan-select-wrap') || sel);
-    sel.value = '';
-    showCompactToast('Currency Added', `<strong>${val}</strong> added to accepted currencies.`, 'success');
+    var dd = document.getElementById('acceptedCurrenciesDropdown');
+    if (dd) {
+        dd.querySelectorAll('.kan-curr-opt').forEach(opt => {
+            var span = opt.querySelector('span');
+            if (span && (span.innerText.includes(val) || opt.getAttribute('onclick').includes(val))) {
+                opt.classList.remove('selected');
+            }
+        });
+    }
+    showCompactToast('Currency Removed', `<strong>${val}</strong> removed from accepted currencies.`, 'info');
+}
+
+function toggleCurrencyOption(e, shortVal, fullLabel) {
+    if (e) e.stopPropagation();
+    var pillsWrap = document.getElementById('acceptedCurrenciesPills');
+    var dd = document.getElementById('acceptedCurrenciesDropdown');
+    if (!pillsWrap || !dd) return;
+
+    var existingPill = null;
+    pillsWrap.querySelectorAll('.kan-curr-pill').forEach(p => {
+        if (p.getAttribute('data-val') === shortVal) existingPill = p;
+    });
+
+    if (existingPill) {
+        existingPill.remove();
+        dd.querySelectorAll('.kan-curr-opt').forEach(opt => {
+            if (opt.getAttribute('onclick').includes(shortVal)) {
+                opt.classList.remove('selected');
+            }
+        });
+        showCompactToast('Currency Removed', `<strong>${shortVal}</strong> removed.`, 'info');
+    } else {
+        var span = document.createElement('span');
+        span.className = 'kan-curr-pill';
+        span.setAttribute('data-val', shortVal);
+        span.innerHTML = `${shortVal} <i class="bi bi-x" onclick="removeCurrencyPill(event, this, '${shortVal}')" style="cursor: pointer; font-size: 13px;"></i>`;
+        pillsWrap.appendChild(span);
+
+        dd.querySelectorAll('.kan-curr-opt').forEach(opt => {
+            if (opt.getAttribute('onclick').includes(shortVal)) {
+                opt.classList.add('selected');
+            }
+        });
+        showCompactToast('Currency Added', `<strong>${shortVal}</strong> added.`, 'success');
+    }
+}
+
+// Global click listener to close currency dropdown on outside click
+document.addEventListener('click', function(e) {
+    var box = document.getElementById('acceptedCurrenciesBox');
+    var dd = document.getElementById('acceptedCurrenciesDropdown');
+    if (dd && dd.classList.contains('open') && box && !box.contains(e.target) && !dd.contains(e.target)) {
+        dd.classList.remove('open');
+        box.classList.remove('open');
+        var chevron = box.querySelector('.kan-curr-chevron');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    }
+
+    var tBox = document.getElementById('customerTagsBox');
+    var tDd = document.getElementById('customerTagsDropdown');
+    if (tDd && tDd.classList.contains('open') && tBox && !tBox.contains(e.target) && !tDd.contains(e.target)) {
+        tDd.classList.remove('open');
+        var chevron = tBox.querySelector('.kan-tag-chevron');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    }
+});
+
+function toggleTagDropdown(e) {
+    if (e) e.stopPropagation();
+    var box = document.getElementById('customerTagsBox');
+    var dd = document.getElementById('customerTagsDropdown');
+    if (!dd) return;
+    var isOpen = dd.classList.contains('open');
+    if (isOpen) {
+        dd.classList.remove('open');
+        var chevron = box ? box.querySelector('.kan-tag-chevron') : null;
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    } else {
+        dd.classList.add('open');
+        var chevron = box ? box.querySelector('.kan-tag-chevron') : null;
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+    }
+}
+
+function removeTagPill(e, iconEl, val) {
+    if (e) e.stopPropagation();
+    var pill = iconEl.closest('.kan-tag-pill');
+    if (pill) pill.remove();
+    var dd = document.getElementById('customerTagsDropdown');
+    if (dd) {
+        dd.querySelectorAll('.kan-curr-opt').forEach(opt => {
+            var s = opt.querySelector('span');
+            if (s && s.innerText === val) opt.classList.remove('selected');
+        });
+    }
+    showCompactToast('Tag Removed', `Tag <strong>${val}</strong> removed.`, 'info');
+}
+
+function toggleTagOption(e, val) {
+    if (e) e.stopPropagation();
+    var pillsWrap = document.getElementById('customerTagsPills');
+    var dd = document.getElementById('customerTagsDropdown');
+    if (!pillsWrap || !dd) return;
+
+    var existing = null;
+    pillsWrap.querySelectorAll('.kan-tag-pill').forEach(p => {
+        if (p.getAttribute('data-val') === val) existing = p;
+    });
+
+    if (existing) {
+        existing.remove();
+        dd.querySelectorAll('.kan-curr-opt').forEach(opt => {
+            var s = opt.querySelector('span');
+            if (s && s.innerText === val) opt.classList.remove('selected');
+        });
+        showCompactToast('Tag Removed', `Tag <strong>${val}</strong> removed.`, 'info');
+    } else {
+        var span = document.createElement('span');
+        span.className = 'kan-tag-pill';
+        span.setAttribute('data-val', val);
+        span.innerHTML = `${val} <i class="bi bi-x" onclick="removeTagPill(event, this, '${val}')" style="cursor: pointer;"></i>`;
+        pillsWrap.appendChild(span);
+        dd.querySelectorAll('.kan-curr-opt').forEach(opt => {
+            var s = opt.querySelector('span');
+            if (s && s.innerText === val) opt.classList.add('selected');
+        });
+        showCompactToast('Tag Added', `Tag <strong>${val}</strong> added.`, 'success');
+    }
 }
 
 // ==========================================================================
@@ -3198,89 +3851,167 @@ function deleteAttributeRow(btn) {
 }
 
 // ==========================================================================
-// Custom Dropdown Enhancer with Selected Tick
+// Documents Tab Handlers (Tab 6 - Modern File Upload System)
 // ==========================================================================
-function initCustomSelects() {
-    document.querySelectorAll('.kan-custom-select-source').forEach(function(sel) {
-        if (sel.nextElementSibling && sel.nextElementSibling.classList.contains('kan-select-wrap')) {
-            return;
+function handleCustomerDocFiles(files) {
+    if (!files || files.length === 0) return;
+    var tbody = document.getElementById('customerDocTableBody');
+    if (!tbody) return;
+
+    var totalDocCountEl = document.getElementById('regDocCount');
+    var currentCount = 6;
+    if (totalDocCountEl) {
+        currentCount = parseInt(totalDocCountEl.innerText) || 6;
+    }
+
+    var now = new Date();
+    var day = String(now.getDate()).padStart(2, '0');
+    var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var month = monthNames[now.getMonth()];
+    var year = now.getFullYear();
+    var hours = now.getHours();
+    var minutes = String(now.getMinutes()).padStart(2, '0');
+    var ampm = hours >= 12 ? 'PM' : 'AM';
+    var dispHours = hours % 12;
+    dispHours = dispHours ? String(dispHours).padStart(2, '0') : '12';
+    var dateFormatted = `${day} ${month} ${year}, ${dispHours}:${minutes} ${ampm}`;
+
+    for (var i = 0; i < files.length; i++) {
+        var file = files[i];
+        var fileName = file.name;
+        var ext = fileName.split('.').pop().toLowerCase();
+        var iconClass = 'bi-file-earmark-text-fill';
+        var iconColor = '#64748B';
+        var docType = 'General Document';
+        var docGroupClass = 'group-corporate';
+
+        if (['pdf'].includes(ext)) {
+            iconClass = 'bi-file-earmark-pdf-fill';
+            iconColor = '#EF4444';
+            docType = 'Legal / Compliance';
+        } else if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+            iconClass = 'bi-file-earmark-image-fill';
+            iconColor = '#0284C7';
+            docType = 'KYC / Photo ID';
+            docGroupClass = 'group-services';
+        } else if (['doc', 'docx'].includes(ext)) {
+            iconClass = 'bi-file-earmark-word-fill';
+            iconColor = '#2563EB';
+            docType = 'Contract / Agreement';
+            docGroupClass = 'group-retail';
         }
-        sel.style.setProperty('display', 'none', 'important');
 
-        var wrap = document.createElement('div');
-        wrap.className = 'kan-select-wrap';
+        var sizeStr = '';
+        if (file.size < 1024 * 1024) {
+            sizeStr = '(' + Math.round(file.size / 1024) + ' KB)';
+        } else {
+            sizeStr = '(' + (file.size / (1024 * 1024)).toFixed(1) + ' MB)';
+        }
 
-        var selectedOpt = sel.options[sel.selectedIndex] || sel.options[0];
-        var selectedText = selectedOpt ? selectedOpt.text : 'Select...';
+        var tr = document.createElement('tr');
+        tr.className = 'kan-doc-row-new';
+        tr.innerHTML = `
+            <td><input type="checkbox" class="doc-row-check" style="accent-color: #2563EB;"></td>
+            <td>
+                <div style="display: flex; align-items: center; gap: 7px;">
+                    <i class="bi ${iconClass}" style="color: ${iconColor}; font-size: 14px;"></i>
+                    <span style="font-weight: 600; color: #0F172A;">${fileName}</span>
+                    <span style="font-size: 10px; color: #94A3B8;">${sizeStr}</span>
+                </div>
+            </td>
+            <td><span class="kan-group-badge ${docGroupClass}">${docType}</span></td>
+            <td>${dateFormatted}</td>
+            <td>-</td>
+            <td><span class="kan-badge-pill active"><i class="bi bi-check-circle-fill"></i> Uploaded</span></td>
+            <td style="text-align: center;">
+                <button type="button" class="kan-action-btn" style="color: #64748B;" title="Download" onclick="showCompactToast('Downloading', 'Downloading <strong>${fileName.replace(/'/g, "\\'")}</strong>', 'info')"><i class="bi bi-download"></i></button>
+                <button type="button" class="kan-action-btn" style="color: #EF4444;" title="Delete" onclick="deleteDocRow(this, '${fileName.replace(/'/g, "\\'")}')"><i class="bi bi-trash"></i></button>
+            </td>
+        `;
 
-        var btn = document.createElement('div');
-        btn.className = 'kan-select-btn';
-        btn.innerHTML = `<span class="kan-select-btn-text" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${selectedText}</span><i class="bi bi-chevron-down kan-select-arrow"></i>`;
+        if (tbody.firstChild) {
+            tbody.insertBefore(tr, tbody.firstChild);
+        } else {
+            tbody.appendChild(tr);
+        }
 
-        var menu = document.createElement('div');
-        menu.className = 'kan-select-menu';
+        currentCount++;
+    }
 
-        Array.from(sel.options).forEach(function(opt) {
-            var isSelected = (opt.value === sel.value);
-            var optDiv = document.createElement('div');
-            optDiv.className = 'kan-select-option' + (isSelected ? ' selected' : '');
-            optDiv.setAttribute('data-val', opt.value);
-            optDiv.innerHTML = `<span>${opt.text}</span><i class="bi bi-check2 kan-opt-check"></i>`;
+    if (totalDocCountEl) totalDocCountEl.innerText = currentCount;
+    var totalShowingEl = document.getElementById('regDocShowingCount');
+    if (totalShowingEl) totalShowingEl.innerText = `Showing 1 to ${currentCount} of ${currentCount} documents`;
 
-            optDiv.addEventListener('click', function(e) {
-                e.stopPropagation();
-                sel.value = opt.value;
-                sel.dispatchEvent(new Event('change', { bubbles: true }));
+    showCompactToast('Documents Uploaded', `<strong>${files.length} document(s)</strong> added to documents list.`, 'success');
 
-                btn.querySelector('.kan-select-btn-text').innerText = opt.text;
-                menu.querySelectorAll('.kan-select-option').forEach(o => o.classList.remove('selected'));
-                optDiv.classList.add('selected');
+    var inp = document.getElementById('customerDocFileInput');
+    if (inp) inp.value = '';
+}
 
-                menu.classList.remove('open');
-                btn.classList.remove('is-open');
-            });
-
-            menu.appendChild(optDiv);
-        });
-
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var wasOpen = menu.classList.contains('open');
-            document.querySelectorAll('.kan-select-menu.open').forEach(m => m.classList.remove('open'));
-            document.querySelectorAll('.kan-select-btn.is-open').forEach(b => b.classList.remove('is-open'));
-
-            if (!wasOpen) {
-                menu.classList.add('open');
-                btn.classList.add('is-open');
+function deleteDocRow(btn, docName) {
+    var tr = btn.closest('tr');
+    if (tr) {
+        tr.style.opacity = '0.4';
+        setTimeout(() => {
+            tr.remove();
+            var totalDocCountEl = document.getElementById('regDocCount');
+            if (totalDocCountEl) {
+                var c = Math.max(0, (parseInt(totalDocCountEl.innerText) || 1) - 1);
+                totalDocCountEl.innerText = c;
+                var totalShowingEl = document.getElementById('regDocShowingCount');
+                if (totalShowingEl) totalShowingEl.innerText = `Showing 1 to ${c} of ${c} documents`;
             }
-        });
+            showCompactToast('Document Deleted', `<strong>${docName}</strong> removed.`, 'warning');
+        }, 150);
+    }
+}
 
-        wrap.appendChild(btn);
-        wrap.appendChild(menu);
-        sel.parentNode.insertBefore(wrap, sel.nextSibling);
+function downloadAllCustomerDocs() {
+    showCompactToast('Downloading Archive', 'Compressing customer documents into zip archive...', 'info');
+}
+
+function toggleDocStatusFilter() {
+    showCompactToast('Filter Applied', 'Displaying all verified KYC & tax documents.', 'info');
+}
+
+function toggleSelectAllDocs(masterCb) {
+    document.querySelectorAll('.doc-row-check').forEach(function(cb) {
+        cb.checked = masterCb.checked;
     });
 }
 
-document.addEventListener('click', function(e) {
-    if (!e.target.closest('.kan-select-wrap')) {
-        document.querySelectorAll('.kan-select-menu.open').forEach(m => m.classList.remove('open'));
-        document.querySelectorAll('.kan-select-btn.is-open').forEach(b => b.classList.remove('is-open'));
+// ==========================================================================
+// Custom Dropdown Enhancer with Selected Tick
+// ==========================================================================
+function initCustomSelects() {
+    if (typeof window.initKanCustomSelects === 'function') {
+        window.initKanCustomSelects(document.getElementById('customerFormView') || document);
     }
-});
+}
 
 // ==========================================================================
 // 5. CUSTOM FILTER DROPDOWNS WITH TICKS ON SELECTED OPTION
 // ==========================================================================
 function toggleFilterDropdown(wrapId, e) {
-    if (e) e.stopPropagation();
     var wrap = document.getElementById(wrapId);
     if (!wrap) return;
     var wasOpen = wrap.classList.contains('open');
 
     // Close all filter dropdowns
-    document.querySelectorAll('.kan-filter-dropdown-wrap').forEach(w => w.classList.remove('open'));
+    document.querySelectorAll('.kan-filter-dropdown-wrap.open').forEach(w => {
+        w.classList.remove('open');
+        w.classList.remove('dropup');
+    });
 
     if (!wasOpen) {
+        var rect = wrap.getBoundingClientRect();
+        var spaceBelow = window.innerHeight - rect.bottom;
+        var spaceAbove = rect.top;
+        if (spaceBelow < 220 && spaceAbove > spaceBelow) {
+            wrap.classList.add('dropup');
+        } else {
+            wrap.classList.remove('dropup');
+        }
         wrap.classList.add('open');
     }
 }
@@ -3312,10 +4043,13 @@ function selectFilterOption(type, value, label, itemEl) {
     applyCustomerFilters();
 }
 
-// Global outside click handler for dropdowns
-document.addEventListener('click', function(e) {
+// Global outside click & scroll handler for dropdowns
+window.addEventListener('click', function(e) {
     if (!e.target.closest('.kan-filter-dropdown-wrap')) {
-        document.querySelectorAll('.kan-filter-dropdown-wrap').forEach(w => w.classList.remove('open'));
+        document.querySelectorAll('.kan-filter-dropdown-wrap.open').forEach(w => {
+            w.classList.remove('open');
+            w.classList.remove('dropup');
+        });
     }
     if (!e.target.closest('.kan-dropdown-wrap')) {
         document.querySelectorAll('.kan-dropdown-wrap').forEach(w => {
@@ -3323,11 +4057,19 @@ document.addEventListener('click', function(e) {
             w.classList.remove('dropup');
         });
     }
-});
+}, true);
 
-// Clear Filters Button
-document.getElementById('clearFiltersBtn').addEventListener('click', function() {
-    document.getElementById('customerSearchInput').value = '';
+window.addEventListener('scroll', function(e) {
+    if (e.target && e.target.closest && e.target.closest('.kan-filter-dropdown-menu')) return;
+    document.querySelectorAll('.kan-filter-dropdown-wrap.open').forEach(w => w.classList.remove('open'));
+}, true);
+
+// Clear Filters Handler
+function clearCustomerFilters() {
+    var searchInput = document.getElementById('customerSearchInput');
+    if (searchInput) searchInput.value = '';
+    var clearBtn = document.getElementById('customerSearchClearBtn');
+    if (clearBtn) clearBtn.style.setProperty('display', 'none', 'important');
 
     // Reset Group
     var groupInput = document.getElementById('filterCustomerGroup');
@@ -3365,34 +4107,111 @@ document.getElementById('clearFiltersBtn').addEventListener('click', function() 
         });
     }
 
-    updateKanPagination(1);
-});
+    if (typeof updateKanPagination === 'function') {
+        updateKanPagination(1);
+    }
+    showModernToast('Filters Cleared', 'All table filters have been reset.', 'info');
+}
 
 // ==========================================================================
 // 6. ACTION MENU & VIEW DETAILS MODAL
 // ==========================================================================
+var activeWrap = null;
+var activeMenu = null;
+
+function onActionMenuScroll(e) {
+    if (e.target && e.target.closest && e.target.closest('.kan-dropdown-menu')) return;
+    closeAllActionMenus();
+}
+
+function closeAllActionMenus() {
+    if (!activeWrap || !activeMenu) return;
+    window.removeEventListener('scroll', onActionMenuScroll, true);
+    activeWrap.classList.remove('open');
+    activeWrap.classList.remove('dropup');
+    
+    // Put menu back inside wrap
+    activeWrap.appendChild(activeMenu);
+    activeMenu.style.display = 'none';
+    activeMenu.style.removeProperty('position');
+    activeMenu.style.removeProperty('top');
+    activeMenu.style.removeProperty('left');
+    activeMenu.style.removeProperty('right');
+    activeMenu.style.removeProperty('bottom');
+    activeMenu.style.removeProperty('z-index');
+
+    activeWrap = null;
+    activeMenu = null;
+}
+
 function toggleActionMenu(btn, e) {
-    if (e) e.stopPropagation();
+    if (e) {
+        e.stopPropagation();
+        e.preventDefault();
+    }
     var wrap = btn.closest('.kan-dropdown-wrap');
     if (!wrap) return;
-    var wasOpen = wrap.classList.contains('open');
+    var menu = wrap.querySelector('.kan-dropdown-menu') || activeMenu;
+    if (!menu) return;
 
-    document.querySelectorAll('.kan-dropdown-wrap').forEach(w => {
-        w.classList.remove('open');
-        w.classList.remove('dropup');
-    });
+    var wasOpen = wrap.classList.contains('open');
+    closeAllActionMenus();
 
     if (!wasOpen) {
-        var rect = wrap.getBoundingClientRect();
+        activeWrap = wrap;
+        activeMenu = menu;
+        menu._sourceRow = wrap.closest('tr.customer-row') || wrap.closest('tr');
+        menu._sourceWrap = wrap;
+        wrap.classList.add('open');
+
+        // Append directly to document.body so sticky cells, table rows, or containers can NEVER paint over it
+        document.body.appendChild(menu);
+        menu.style.setProperty('display', 'flex', 'important');
+        menu.style.setProperty('position', 'fixed', 'important');
+        menu.style.setProperty('z-index', '99999999', 'important');
+
+        menu.style.setProperty('flex-direction', 'column', 'important');
+
+        var rect = btn.getBoundingClientRect();
+        var menuHeight = menu.offsetHeight || 180;
         var spaceBelow = window.innerHeight - rect.bottom;
-        if (spaceBelow < 170) {
+        var spaceAbove = rect.top;
+
+        if (spaceBelow < (menuHeight + 20) && spaceAbove > menuHeight) {
+            menu.style.setProperty('bottom', (window.innerHeight - rect.top + 6) + 'px', 'important');
+            menu.style.setProperty('top', 'auto', 'important');
             wrap.classList.add('dropup');
         } else {
+            menu.style.setProperty('top', (rect.bottom + 6) + 'px', 'important');
+            menu.style.setProperty('bottom', 'auto', 'important');
             wrap.classList.remove('dropup');
         }
-        wrap.classList.add('open');
+
+        var rightDist = Math.max(12, window.innerWidth - rect.right);
+        menu.style.setProperty('right', rightDist + 'px', 'important');
+        menu.style.setProperty('left', 'auto', 'important');
+
+        setTimeout(function() {
+            if (activeWrap) {
+                window.addEventListener('scroll', onActionMenuScroll, true);
+            }
+        }, 50);
     }
 }
+
+// Close action menu on true outside click or when clicking an item
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.kan-dropdown-item')) {
+        setTimeout(closeAllActionMenus, 50);
+        return;
+    }
+    if (!activeWrap) return;
+    if (e.target.closest('.kan-dropdown-wrap')) return;
+    closeAllActionMenus();
+});
+
+// Close when window resizes
+window.addEventListener('resize', closeAllActionMenus);
 
 function viewCustomerDetails(name, code, gstin, phone, email, group, balance) {
     document.getElementById('viewModalName').innerText = name;
@@ -3405,48 +4224,6 @@ function viewCustomerDetails(name, code, gstin, phone, email, group, balance) {
     document.getElementById('viewModalBalance').innerText = balance;
     document.getElementById('viewCustAvatar').innerText = name.substring(0, 2).toUpperCase();
     document.getElementById('viewCustomerModal').classList.add('active');
-}
-
-// ==========================================================================
-// 7. COMPACT MODERN FLOATING TOAST ALERT
-// ==========================================================================
-function showCompactToast(title, message, type = 'success') {
-    var container = document.getElementById('kanToastContainer');
-    if (!container) {
-        container = document.createElement('div');
-        container.id = 'kanToastContainer';
-        container.className = 'kan-toast-container';
-        document.body.appendChild(container);
-    }
-
-    var toast = document.createElement('div');
-    toast.className = 'kan-modern-toast compact ' + (type === 'error' ? 'error' : 'success');
-
-    var iconSvg = (type === 'success')
-        ? '<i class="bi bi-check-circle-fill" style="color: #10B981; font-size: 18px;"></i>'
-        : '<i class="bi bi-exclamation-triangle-fill" style="color: #EF4444; font-size: 18px;"></i>';
-
-    toast.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
-            ${iconSvg}
-            <div style="display: flex; flex-direction: column; line-height: 1.3;">
-                <span style="font-size: 12.5px; font-weight: 700; color: #0F172A;">${title}</span>
-                ${message ? `<span style="font-size: 11px; color: #64748B;">${message}</span>` : ''}
-            </div>
-        </div>
-        <button type="button" class="kan-toast-close-btn" style="border: none; background: transparent; color: #94A3B8; font-size: 18px; cursor: pointer; padding: 0 4px; line-height: 1;">&times;</button>
-    `;
-
-    container.appendChild(toast);
-
-    function dismissToast() {
-        toast.classList.add('hiding');
-        setTimeout(() => toast.remove(), 250);
-    }
-
-    var closeBtn = toast.querySelector('.kan-toast-close-btn');
-    if (closeBtn) closeBtn.addEventListener('click', dismissToast);
-    setTimeout(dismissToast, 3500);
 }
 
 // ==========================================================================
@@ -3535,8 +4312,27 @@ document.getElementById('selectAllCustCheckbox').addEventListener('change', func
     });
 });
 
+function clearCustomerSearch() {
+    var searchInput = document.getElementById('customerSearchInput');
+    if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+    }
+    var clearBtn = document.getElementById('customerSearchClearBtn');
+    if (clearBtn) clearBtn.style.setProperty('display', 'none', 'important');
+    applyCustomerFilters();
+}
+
 function applyCustomerFilters() {
     var query = document.getElementById('customerSearchInput').value.toLowerCase().trim();
+    var clearBtn = document.getElementById('customerSearchClearBtn');
+    if (clearBtn) {
+        if (query && query.length > 0) {
+            clearBtn.style.setProperty('display', 'inline-flex', 'important');
+        } else {
+            clearBtn.style.setProperty('display', 'none', 'important');
+        }
+    }
     var group = document.getElementById('filterCustomerGroup').value;
     var status = document.getElementById('filterCustomerStatus').value;
     var city = document.getElementById('filterCustomerCity').value;

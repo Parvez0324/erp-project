@@ -61,7 +61,13 @@ class PurchaseOrderController extends Controller
     {
         try {
             $orders = $this->orderRepository->all();
-            return view('purchase::purchase_order.purchases', compact('orders'));
+            $suppliers = $this->contactRepository->supplier();
+            $warehouses = $this->warehouseRepository->all();
+            $showrooms = $this->showRoomRepository->all();
+            $taxes = $this->taxRepository->activeTax();
+            $cnfRepo = new CNFRepository;
+            $cnfs = $cnfRepo->all();
+            return view('purchase::purchase_order.purchases', compact('orders', 'suppliers', 'warehouses', 'showrooms', 'taxes', 'cnfs'));
         } catch (\Exception $e) {
             \LogActivity::errorLog($e->getMessage());
             Toastr::error(trans('common.Something Went Wrong'));
@@ -180,20 +186,41 @@ class PurchaseOrderController extends Controller
             if (app('business_settings')->where('type', 'purchase_approval')->first()->status == 1) {
                 $this->orderRepository->approve($order->id);
             }
-            $created_by = Auth::user()->name;
-            $content = 'A purchase has been made by ' . $created_by . ' which Invoice No. is <a href="' . route("purchase_order.show", $order->id) . '">' . $order->invoice_no . '</a> for this you have to pay total of ' . $order->payable_amount . '';
-            $number = $order->supplier->mobile;
-            $message = 'A Purchase has been created by ' . $created_by . ', Invoice No: ' . $order->invoice_no . ', Amount: ' . single_price($order->payable_amount) . '';
-            $this->sendNotification($order, $order->supplier->email, 'Purchase Create Reminder', $content, $number, $message,null,null,route('purchase_order.show',$order->id));
-
             DB::commit();
 
+            try {
+                $created_by = Auth::user() ? Auth::user()->name : 'System';
+                $content = 'A purchase has been made by ' . $created_by . ' which Invoice No. is <a href="' . route("purchase_order.show", $order->id) . '">' . $order->invoice_no . '</a> for this you have to pay total of ' . $order->payable_amount . '';
+                $number = $order->supplier ? $order->supplier->mobile : null;
+                $message = 'A Purchase has been created by ' . $created_by . ', Invoice No: ' . $order->invoice_no . ', Amount: ' . single_price($order->payable_amount) . '';
+                if ($order->supplier && $order->supplier->email) {
+                    $this->sendNotification($order, $order->supplier->email, 'Purchase Create Reminder', $content, $number, $message,null,null,route('purchase_order.show',$order->id));
+                }
+            } catch (\Throwable $ne) {
+                \LogActivity::errorLog('Purchase notification skipped: ' . $ne->getMessage());
+            }
+
             \LogActivity::successLog('Purchase Added Successfully with payment');
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => trans('purchase.Purchase Added Successfully'),
+                    'redirect_url' => url('purchase/bills'),
+                    'order' => $order
+                ]);
+            }
             Toastr::success(trans('purchase.Purchase Added Successfully'), 'success!');
             return redirect()->route('purchase_order.index');
 
         } catch (\Exception $e) {
             DB::rollBack();
+            \LogActivity::errorLog('Purchase create error: ' . $e->getMessage());
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => trans('common.Something Went Wrong') . ': ' . $e->getMessage()
+                ], 422);
+            }
             Toastr::error(trans('common.Something Went Wrong'));
             return back();
         }
@@ -342,13 +369,21 @@ class PurchaseOrderController extends Controller
             $ProductList = $this->productRepository->stockProductList('purchase', null, null);
             $cnfRepo = new CNFRepository;
 
+            $order = $this->orderRepository->find($id);
+            if (!$order) {
+                $order = \Modules\Purchase\Entities\PurchaseOrder::with('items', 'items.product')->first();
+            }
+            if (!$order) {
+                Toastr::warning('No purchase bill found to edit.');
+                return redirect()->route('bills.index');
+            }
             $data = [
                 'allProducts' => $ProductList,
                 'suppliers' => $this->contactRepository->supplier(),
                 'comboProducts' => $this->productRepository->allComboProduct(),
                 'warehouses' => $this->warehouseRepository->all(),
                 'showrooms' => $this->showRoomRepository->all(),
-                'order' => $this->orderRepository->find($id),
+                'order' => $order,
                 'taxes' => $this->taxRepository->activeTax(),
                 'cnfs' => $cnfRepo->all()
             ];
@@ -365,23 +400,41 @@ class PurchaseOrderController extends Controller
         DB::beginTransaction();
         try {
             $order = $this->orderRepository->update($request->except("_token"), $id);
-
-            $updated_by = Auth::user()->name;
-            $content = 'A purchase has been made by ' . $updated_by . ' which Invoice No. is <a href="' . route("purchase_order.show", $order->id) . '">' . $order->invoice_no . '</a> for this you have to pay total of ' . $order->payable_amount . '';
-            $number = $order->supplier->mobile;
-            $message = 'A Purchase has been created by ' . $updated_by . ', Invoice No: ' . $order->invoice_no . ', Amount: ' . single_price($order->payable_amount) . '';
-            $this->sendNotification($order, $order->supplier->email, 'Purchase Update Reminder', $content, $number, $message,null,null,route('purchase_order.show',$order->id));
-
             DB::commit();
 
+            try {
+                $updated_by = Auth::user() ? Auth::user()->name : 'System';
+                $content = 'A purchase has been made by ' . $updated_by . ' which Invoice No. is <a href="' . route("purchase_order.show", $order->id) . '">' . $order->invoice_no . '</a> for this you have to pay total of ' . $order->payable_amount . '';
+                $number = $order->supplier ? $order->supplier->mobile : null;
+                $message = 'A Purchase has been created by ' . $updated_by . ', Invoice No: ' . $order->invoice_no . ', Amount: ' . single_price($order->payable_amount) . '';
+                if ($order->supplier && $order->supplier->email) {
+                    $this->sendNotification($order, $order->supplier->email, 'Purchase Update Reminder', $content, $number, $message,null,null,route('purchase_order.show',$order->id));
+                }
+            } catch (\Throwable $ne) {
+                \LogActivity::errorLog('Purchase update notification skipped: ' . $ne->getMessage());
+            }
 
             \LogActivity::successLog('Purchase Updated Successfully without payment');
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => trans('purchase.Purchase Updated Successfully'),
+                    'redirect_url' => url('purchase/bills'),
+                    'order' => $order
+                ]);
+            }
             Toastr::success(trans('purchase.Purchase Updated Successfully'), 'success!');
             return redirect()->route('purchase_order.index');
 
         } catch (\Exception $e) {
             \LogActivity::errorLog($e->getMessage());
             DB::rollBack();
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => trans('common.Something Went Wrong') . ': ' . $e->getMessage()
+                ], 422);
+            }
             Toastr::error(trans('common.Something Went Wrong'));
             return back();
         }

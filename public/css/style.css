@@ -13792,7 +13792,7 @@ table.dataTable tbody tr {
 
 /* line 282, G:/laragon/www/383-infixpm_lv/public/scss/_sidebar.scss */
 #sidebar ul li ul {
-  background: #415094;
+  background: transparent;
   opacity: 1;
 }
 
@@ -14895,7 +14895,7 @@ ul#sidebar_menu2 > li:last-child {
 #sidebar ul li ul li a {
   font-size: 11px;
   padding-left: 55px;
-  background: #29356d;
+  background: transparent;
   color: #ffffff;
 }
 

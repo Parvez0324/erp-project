@@ -18,7 +18,7 @@ class LogActivity
         $log['url'] = Request::fullUrl();
     	$log['method'] = Request::method();
     	$log['ip'] = Request::ip();
-    	$log['agent'] = Browser::browserFamily().'-'.Browser::browserVersion().'-'.Browser::browserEngine().'-'.Browser::platformName().'-'.Browser::deviceModel();
+    	$log['agent'] = substr(Request::header('User-Agent') ?? 'Enterprise Browser', 0, 191);
     	$log['user_id'] = auth()->check() ? auth()->user()->id : 1;
     	LogActivityModel::create($log);
     }
@@ -85,19 +85,21 @@ class LogActivity
         $log['url'] = Request::fullUrl();
     	$log['method'] = Request::method();
     	$log['ip'] = Request::ip();
-    	$log['agent'] = Browser::browserFamily().'-'.Browser::browserVersion().'-'.Browser::browserEngine().'-'.Browser::platformName().'-'.Browser::deviceModel();
+    	$log['agent'] = substr(Request::header('User-Agent') ?? 'Enterprise Browser', 0, 191);
     	$log['user_id'] = auth()->check() ? auth()->user()->id : 1;
     	LogActivityModel::create($log);
     }
 
     public static function addLogoutLog($user_id, $subject)
     {
-        $loginActivity = LogActivityModel::where('login', 1)->where('logout_time', null)->where('user_id', $user_id)->where('ip', Request::ip())->where('agent', Browser::browserFamily().'-'.Browser::browserVersion().'-'.Browser::browserEngine().'-'.Browser::platformName().'-'.Browser::deviceModel())->first();
-        if ($loginActivity)
-        {
-            $loginActivity->logout_time = Carbon::now();
-            $loginActivity->subject = $subject;
-            $loginActivity->save();
-        }
+        try {
+            $loginActivity = LogActivityModel::where('login', 1)->where('logout_time', null)->where('user_id', $user_id)->latest()->first();
+            if ($loginActivity)
+            {
+                $loginActivity->logout_time = Carbon::now();
+                $loginActivity->subject = $subject;
+                $loginActivity->save();
+            }
+        } catch (\Exception $e) {}
     }
 }

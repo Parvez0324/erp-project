@@ -141,10 +141,14 @@
 <div class="container-fluid a4_width">
     <div class="invoice_heading">
         <div class="invoice_logo">
-            @if ($setting->logo)
-                <img src="{{asset($setting->logo)}}" width="100px" alt="">
-            @else
-                <img src="{{asset('public/frontend/')}}/img/logo.png" width="100px" alt="">
+            @php
+                $pdfLogoPath = public_path('images/kan-logo-normal.png');
+                $pdfLogoBase64 = file_exists($pdfLogoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($pdfLogoPath)) : '';
+            @endphp
+            @if ($pdfLogoBase64)
+                <img src="{{ $pdfLogoBase64 }}" width="110px" alt="KAN Logo">
+            @elseif ($setting->logo && file_exists(public_path($setting->logo)))
+                <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path($setting->logo))) }}" width="100px" alt="">
             @endif
         </div>
         <div class="invoice_no">
@@ -432,24 +436,24 @@
 </div>
 <footer class="invoice_footer">
     <div class="invoice_info_footer">
+        @php
+            $sigPath = public_path('frontend/img/signature.png');
+            $sigBase64 = file_exists($sigPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($sigPath)) : '';
+        @endphp
         <div class="invoice_logo text-center">
-            <img src="{{ asset('public/frontend/img/signature.png') }}" alt="">
+            @if($sigBase64)<img src="{{ $sigBase64 }}" alt="">@endif
             <p>--------------------------</p>
             <p style="margin-bottom:0; line-height:14px;">{{__('sale.Customer')}}</p>
             <p>{{__('sale.Signature')}}</p>
         </div>
         <div class="invoice_logo text-center">
-            <img
-                src="{{ $data->creator->signature ? asset($data->creator->signature) : asset('public/frontend/img/signature.png') }}"
-                alt="">
+            @if($sigBase64)<img src="{{ $sigBase64 }}" alt="">@endif
             <p>--------------------------</p>
             <p style="margin-bottom:0; line-height:14px;">{{__('sale.Accountant')}}</p>
             <p>{{__('sale.Signature')}}</p>
         </div>
         <div class="invoice_logo text-center">
-            <img
-                src="{{ $data->updater->signature ? asset($data->updater->signature) : asset('public/frontend/img/signature.png') }}"
-                alt="">
+            @if($sigBase64)<img src="{{ $sigBase64 }}" alt="">@endif
             <p>--------------------------</p>
             <p style="margin-bottom:0; line-height:14px;">{{__('sale.Authorized')}}</p>
             <p>{{__('sale.Signature')}}</p>

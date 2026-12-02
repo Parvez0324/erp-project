@@ -41,6 +41,19 @@ class ContactRepository implements ContactRepositoriesInterface
 
     public function create(array $data)
     {
+        if (isset($data['gstin']) && (!isset($data['tax_number']) || empty($data['tax_number']))) {
+            $data['tax_number'] = $data['gstin'];
+        }
+        if (isset($data['contact_person']) && (!isset($data['business_name']) || empty($data['business_name']))) {
+            $data['business_name'] = $data['contact_person'];
+        }
+        if (isset($data['credit_limit']) && is_string($data['credit_limit'])) {
+            $data['credit_limit'] = str_replace(',', '', $data['credit_limit']);
+        }
+        if (isset($data['opening_balance']) && is_string($data['opening_balance'])) {
+            $data['opening_balance'] = str_replace(',', '', $data['opening_balance']);
+        }
+
         $contact = new ContactModel();
         if (isset($data['file'])) {
             $data = Arr::add($data, 'avatar', $this->saveAvatar($data['file']));
@@ -127,6 +140,18 @@ class ContactRepository implements ContactRepositoriesInterface
 
     public function update(array $data, $id)
     {
+        if (isset($data['gstin']) && (!isset($data['tax_number']) || empty($data['tax_number']))) {
+            $data['tax_number'] = $data['gstin'];
+        }
+        if (isset($data['contact_person']) && (!isset($data['business_name']) || empty($data['business_name']))) {
+            $data['business_name'] = $data['contact_person'];
+        }
+        if (isset($data['credit_limit']) && is_string($data['credit_limit'])) {
+            $data['credit_limit'] = str_replace(',', '', $data['credit_limit']);
+        }
+        if (isset($data['opening_balance']) && is_string($data['opening_balance'])) {
+            $data['opening_balance'] = str_replace(',', '', $data['opening_balance']);
+        }
 
         $contact = ContactModel::findOrFail($id);
         if (isset($data['file'])) {

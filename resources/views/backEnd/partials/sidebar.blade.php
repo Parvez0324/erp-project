@@ -2,8 +2,14 @@
 <nav id="sidebar" class="kan-sidebar">
     <!-- Brand / Official KAN Logo from ats.kaninfos.com -->
     <div class="kan-sidebar-header">
+        @php
+            $sbSetting = app('general_setting');
+            $sbLogo = (!empty($sbSetting->logo) && strpos($sbSetting->logo, 'branding/') !== false && file_exists(base_path($sbSetting->logo)))
+                ? asset($sbSetting->logo)
+                : asset('public/images/kan-logo-white.png');
+        @endphp
         <a href="{{ route('home') }}" class="kan-sidebar-brand" title="KAN ERP">
-            <img src="{{ asset('public/images/kan-logo-white.png') }}" onerror="this.onerror=null; this.src='https://ats.kaninfos.com/images/logo-white.png';" alt="KAN ERP" class="kan-brand-logo-img">
+            <img src="{{ $sbLogo }}" onerror="this.onerror=null; this.src='{{ asset('public/images/kan-logo-white.png') }}';" alt="KAN ERP" style="height: 24px; width: auto; max-width: 120px; object-fit: contain;" class="kan-brand-logo-img">
             <span class="kan-brand-tag">ERP</span>
         </a>
     </div>
@@ -27,9 +33,11 @@
             <li class="kan-nav-group-label">Core</li>
 
             @php
-                $isCustomer = request()->routeIs('customer*') || request()->is('contact/customer*');
-                $isSale = request()->is('sale*') || request()->is('quotation*') || $isCustomer;
-                $isHome = (request()->routeIs('home') || request()->is('home') || request()->is('/')) && !$isSale;
+                $isCustomer = request()->routeIs('customer*') || request()->is('contact/customer*') || request()->is('sale/customers*');
+                $isSale = (request()->is('sale*') || request()->is('quotation*') || $isCustomer) && !request()->is('purchase*') && !request()->is('contact/supplier*') && !request()->is('purchase/vendors*');
+                $isMasterData = request()->is('master-data*');
+                $isPurchase = (request()->is('purchase*') || request()->is('bill*') || request()->is('contact/supplier*')) && !$isMasterData;
+                $isHome = (request()->routeIs('home') || request()->is('home') || request()->is('/')) && !$isSale && !$isPurchase && !$isMasterData;
             @endphp
 
             <!-- 1. Dashboard -->
@@ -63,37 +71,37 @@
                 </a>
                 <ul class="kan-nav-submenu">
                     <li class="kan-subnav-item">
-                        <a href="{{ url('sale/sale') }}" class="kan-subnav-link {{ request()->is('sale/sale') && !$isCustomer ? 'active' : '' }}">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
                             <span class="kan-subnav-bullet"></span>
                             Sales Dashboard
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="{{ url('sale/sale') }}" class="kan-subnav-link">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
                             <span class="kan-subnav-bullet"></span>
                             Sales Orders
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="{{ url('quotation/quotation') }}" class="kan-subnav-link {{ request()->is('quotation*') ? 'active' : '' }}">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
                             <span class="kan-subnav-bullet"></span>
                             Quotations
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="{{ url('sale/sale') }}" class="kan-subnav-link">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('sale/invoices') }}" class="kan-subnav-link {{ (request()->is('sale/invoices*') || request()->is('sale/invoice*') || request()->is('sale')) && !request()->is('sale/sale*') && !$isCustomer ? 'active' : '' }}">
+                            <span class="kan-subnav-bullet {{ (request()->is('sale/invoices*') || request()->is('sale/invoice*') || request()->is('sale')) && !request()->is('sale/sale*') && !$isCustomer ? 'active-dot' : '' }}"></span>
                             Invoices
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="{{ url('sale/sale-return-create') }}" class="kan-subnav-link">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
                             <span class="kan-subnav-bullet"></span>
                             Credit Notes
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="{{ route('customer') }}" class="kan-subnav-link {{ $isCustomer ? 'active' : '' }}">
+                        <a href="{{ url('sale/customers') }}" class="kan-subnav-link {{ $isCustomer ? 'active' : '' }}">
                             <span class="kan-subnav-bullet {{ $isCustomer ? 'active-dot' : '' }}"></span>
                             Customers
                         </a>
@@ -101,36 +109,183 @@
                 </ul>
             </li>
 
-            <!-- 4. Purchase -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Purchase">
-                    <span class="kan-nav-icon-wrap"><i class="bi bi-cart3"></i></span>
+            <!-- 4. Purchase (Expandable Submenu matching Reference Image) -->
+            <li class="kan-nav-item has-submenu {{ $isPurchase ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Purchase">
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-bag-check"></i></span>
                     <span class="kan-nav-text">Purchase</span>
-                    <span class="kan-nav-badge badge-blue">8</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
+                            <span class="kan-subnav-bullet"></span>
+                            Purchase Dashboard
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
+                            <span class="kan-subnav-bullet"></span>
+                            Purchase Orders
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
+                            <span class="kan-subnav-bullet"></span>
+                            Purchase Receipts
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('purchase/vendors') }}" class="kan-subnav-link {{ (request()->is('purchase/vendors*') || request()->is('contact/supplier*')) && !$isMasterData ? 'active' : '' }}">
+                            <span class="kan-subnav-bullet {{ (request()->is('purchase/vendors*') || request()->is('contact/supplier*')) && !$isMasterData ? 'active-dot' : '' }}"></span>
+                            Vendors
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('purchase/bills') }}" class="kan-subnav-link {{ (request()->is('purchase/bills*') || request()->is('bill*')) && !$isMasterData ? 'active' : '' }}">
+                            <span class="kan-subnav-bullet {{ (request()->is('purchase/bills*') || request()->is('bill*')) && !$isMasterData ? 'active-dot' : '' }}"></span>
+                            Bills
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
+                            <span class="kan-subnav-bullet"></span>
+                            Payments
+                        </a>
+                    </li>
+                </ul>
             </li>
 
             <!-- SECTION 2: OPERATIONS -->
             <li class="kan-nav-group-label">Operations</li>
 
-            <!-- 5. Inventory -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Inventory">
+            @php
+                $isInventory = request()->is('inventory*');
+                $isFinance = request()->is('finance*') || request()->is('account*');
+            @endphp
+
+            <!-- 5. Inventory (Expandable Submenu matching Reference Image) -->
+            <li class="kan-nav-item has-submenu {{ $isInventory ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Inventory">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-box-seam"></i></span>
                     <span class="kan-nav-text">Inventory</span>
                     <span class="kan-nav-badge badge-amber">6</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Inventory Dashboard
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Items / SKUs
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Stock Management
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Stock Movements
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Stock Adjustments
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Warehouses
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Reports
+                        </a>
+                    </li>
+                </ul>
             </li>
 
-            <!-- 6. Finance -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Finance">
+            <!-- 6. Finance (Expandable Submenu matching Reference Image) -->
+            <li class="kan-nav-item has-submenu {{ $isFinance ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Finance">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-cash-stack"></i></span>
                     <span class="kan-nav-text">Finance</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Finance Dashboard
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Accounts Payable
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Accounts Receivable
+                        </a>
+                    </li>
+                    <!-- General Ledger Nested Submenu -->
+                    <li class="kan-subnav-item kan-subnav-nested-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link kan-subnav-nested-toggle" onclick="toggleKanNestedSubmenu(this, event)">
+                            <span style="display:flex; align-items:center;">
+                                <span class="kan-subnav-bullet"></span>
+                                General Ledger
+                            </span>
+                            <i class="bi bi-chevron-right kan-subnav-nested-arrow"></i>
+                        </a>
+                        <ul class="kan-subnav-nested-list">
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Chart of Accounts</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Journal Entries</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Trial Balance</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Opening Balances</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Reports</a></li>
+                        </ul>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Bank &amp; Cash
+                        </a>
+                    </li>
+                    <!-- Budget & Forecast Nested Submenu -->
+                    <li class="kan-subnav-item kan-subnav-nested-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link kan-subnav-nested-toggle" onclick="toggleKanNestedSubmenu(this, event)">
+                            <span style="display:flex; align-items:center;">
+                                <span class="kan-subnav-bullet"></span>
+                                Budget &amp; Forecast
+                            </span>
+                            <i class="bi bi-chevron-right kan-subnav-nested-arrow"></i>
+                        </a>
+                        <ul class="kan-subnav-nested-list">
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Overview</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Budgets</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Forecasts</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Comparisons</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Scenario Planning</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Reports</a></li>
+                        </ul>
+                    </li>
+                </ul>
             </li>
 
             <!-- 7. Manufacturing -->
@@ -163,12 +318,121 @@
                 </a>
             </li>
 
-            <!-- 10. Reports -->
-            <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="Reports">
+            @php
+                $isReports = request()->is('reports*') || request()->is('report*');
+            @endphp
+            <!-- 10. Reports (Expandable Submenu matching Reference Image) -->
+            <li class="kan-nav-item has-submenu {{ $isReports ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Reports">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-bar-chart-line-fill"></i></span>
                     <span class="kan-nav-text">Reports</span>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
                 </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            All Reports
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            My Reports
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Scheduled Reports
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Report Builder
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Favorites
+                        </a>
+                    </li>
+                    <!-- Financial Reports Nested Submenu -->
+                    <li class="kan-subnav-item kan-subnav-nested-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link kan-subnav-nested-toggle" onclick="toggleKanNestedSubmenu(this, event)">
+                            <span style="display:flex; align-items:center;">
+                                <span class="kan-subnav-bullet"></span>
+                                Financial Reports
+                            </span>
+                            <i class="bi bi-chevron-right kan-subnav-nested-arrow"></i>
+                        </a>
+                        <ul class="kan-subnav-nested-list">
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>P&amp;L Statement</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Balance Sheet</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Cash Flow Statement</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Budget vs Actual</a></li>
+                            <li><a href="javascript:void(0)" class="kan-subnav-link"><span class="kan-subnav-bullet"></span>Forecast vs Actual</a></li>
+                        </ul>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Operational Reports
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link">
+                            <span class="kan-subnav-bullet"></span>
+                            Management Reports
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- 11. Master Data (Vendor & Customer Registration - Matches Reference Mockup) -->
+            @php
+                $isVendorCustomer = request()->is('master-data/vendor-customer*');
+            @endphp
+            <li class="kan-nav-item has-submenu {{ $isMasterData ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Master Data">
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-stack"></i></span>
+                    <span class="kan-nav-text">Master Data</span>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('master-data/vendor-customer') }}" class="kan-subnav-link {{ $isVendorCustomer ? 'active' : '' }}" title="Vendor & Customer Registration">
+                            <span class="kan-subnav-bullet {{ $isVendorCustomer ? 'active-dot' : '' }}"></span>
+                            Vendor &amp; Customer
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Item Master">
+                            <span class="kan-subnav-bullet"></span>
+                            Item Master
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Price List / Rate Type">
+                            <span class="kan-subnav-bullet"></span>
+                            Price List / Rate Type
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="Tax & Charges">
+                            <span class="kan-subnav-bullet"></span>
+                            Tax &amp; Charges
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="javascript:void(0)" class="kan-subnav-link" title="UOM / Categories">
+                            <span class="kan-subnav-bullet"></span>
+                            UOM / Categories
+                        </a>
+                    </li>
+                </ul>
             </li>
 
             <!-- 11. Integrations -->
@@ -185,6 +449,40 @@
                     <span class="kan-nav-icon-wrap"><i class="bi bi-sliders2"></i></span>
                     <span class="kan-nav-text">Settings</span>
                 </a>
+            </li>
+
+            <!-- SECTION 4: ADMINISTRATION -->
+            <li class="kan-nav-group-label">Administration</li>
+
+            @php
+                $isAdmin = request()->is('admin*');
+            @endphp
+            <li class="kan-nav-item has-submenu {{ $isAdmin ? 'active open' : '' }}">
+                <a href="javascript:void(0)" class="kan-nav-link kan-submenu-toggle" onclick="toggleKanSubmenu(this, event)" title="Administration">
+                    <span class="kan-nav-icon-wrap"><i class="bi bi-shield-lock-fill"></i></span>
+                    <span class="kan-nav-text">Administration</span>
+                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                </a>
+                <ul class="kan-nav-submenu">
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('admin/users') }}" class="kan-subnav-link {{ request()->is('admin/users*') ? 'active' : '' }}" title="User & Roles Management">
+                            <span class="kan-subnav-bullet {{ request()->is('admin/users*') ? 'active-dot' : '' }}"></span>
+                            Users &amp; Roles
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('admin/roles') }}" class="kan-subnav-link {{ request()->is('admin/roles*') ? 'active' : '' }}" title="Roles & Permissions Matrix">
+                            <span class="kan-subnav-bullet {{ request()->is('admin/roles*') ? 'active-dot' : '' }}"></span>
+                            Roles &amp; Permissions
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
+                        <a href="{{ url('admin/branding') }}" class="kan-subnav-link {{ request()->is('admin/branding*') ? 'active' : '' }}" title="Company Logos & Signatures">
+                            <span class="kan-subnav-bullet {{ request()->is('admin/branding*') ? 'active-dot' : '' }}"></span>
+                            Company &amp; Branding
+                        </a>
+                    </li>
+                </ul>
             </li>
         </ul>
     </div>
@@ -212,28 +510,64 @@
         document.body.classList.add('sidebar-collapsed');
     }
 
-    var trigger = document.getElementById('sidebarCollapseTrigger');
-    if (trigger) {
-        trigger.addEventListener('click', function() {
+    // Global delegated collapse click
+    document.addEventListener('click', function(e) {
+        var trigger = e.target.closest('#sidebarCollapseTrigger');
+        if (trigger) {
             document.body.classList.toggle('sidebar-collapsed');
             if (document.body.classList.contains('sidebar-collapsed')) {
                 localStorage.setItem('kan_sidebar_collapsed', '1');
             } else {
                 localStorage.setItem('kan_sidebar_collapsed', '0');
             }
-        });
-    }
+        }
+    });
 
-    // Global Submenu click toggle (Only fires once per click)
+    // Global Submenu click toggle (Only fires once per click, Accordion: closes other menus)
     window.toggleKanSubmenu = function(el, e) {
         if (e) {
             e.preventDefault();
             e.stopPropagation();
         }
         var parent = el.closest('.kan-nav-item');
-        if (parent) {
-            parent.classList.toggle('open');
+        if (!parent) return;
+
+        // If sidebar is collapsed, clicking an item expands the sidebar and opens the menu
+        if (document.body.classList.contains('sidebar-collapsed')) {
+            document.body.classList.remove('sidebar-collapsed');
+            localStorage.setItem('kan_sidebar_collapsed', '0');
+            document.querySelectorAll('.kan-sidebar .kan-nav-item.has-submenu.open').forEach(function(item) {
+                if (item !== parent) item.classList.remove('open');
+            });
+            parent.classList.add('open');
+            return;
         }
+
+        var wasOpen = parent.classList.contains('open');
+
+        // Close all other open submenus across sidebar
+        document.querySelectorAll('.kan-sidebar .kan-nav-item.has-submenu.open').forEach(function(item) {
+            if (item !== parent) {
+                item.classList.remove('open');
+            }
+        });
+
+        if (wasOpen) {
+            parent.classList.remove('open');
+        } else {
+            parent.classList.add('open');
+        }
+    };
+
+    // Global Nested Submenu click toggle (Accordion for 2nd-level submenus)
+    window.toggleKanNestedSubmenu = function(el, e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        var item = el.closest('.kan-subnav-nested-item');
+        if (!item) return;
+        item.classList.toggle('open');
     };
 })();
 </script>

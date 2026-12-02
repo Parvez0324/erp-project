@@ -192,7 +192,6 @@ class LoginController extends Controller
             // User Log
             if (loginPermit()) {
                 LogActivity::loginLog(Auth::user()->name . ' - logged in at : ' . Carbon::now());
-                Artisan::call('cache:clear');
                 return $this->sendLoginResponse($request);
             } else {
                 $inactive = 'inactive';
@@ -380,10 +379,22 @@ class LoginController extends Controller
     //user logout method
     public function logout(Request $request,$type = null)
     {
-        \LogActivity::logoutLog(Auth::user()->id, Auth::user()->name.' - logged out at : '. Carbon::now());
+        try {
+            if (Auth::check()) {
+                \LogActivity::logoutLog(Auth::user()->id, Auth::user()->name.' - logged out at : '. Carbon::now());
+            }
+        } catch (\Exception $e) {}
+
         Auth::logout();
         session(['role_id' => '']);
         Session::flush();
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Logged out successfully',
+                'redirect' => route('login')
+            ]);
+        }
         if (!empty($type))
         {
             Toastr::error(trans('common.You have Been Disabled'), 'Error!');

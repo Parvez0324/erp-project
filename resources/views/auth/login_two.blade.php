@@ -10,7 +10,7 @@
                 <div class="form-wrap text-center">
                     <div class="logo-container">
                         <a href="{{url('/')}}">
-                            <img src="{{ app('general_setting')->logo }}" alt="" class="logoimage">
+                            <img src="{{ app('general_setting')->logo }}" alt="{{ app('general_setting')->company_name ?? 'KAN ERP Logo' }}" class="logoimage" loading="lazy">
                         </a>
                     </div>
                     <h5 class="text-uppercase">{{ __('common.Login Details') }}</h5>

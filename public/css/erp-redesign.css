@@ -1,12 +1,12 @@
-/* ============================================================
-   KAN ERP — COMPLETE REDESIGN (erp-redesign.css)
+﻿/* ============================================================
+   KAN ERP â€” COMPLETE REDESIGN (erp-redesign.css)
    Exact Typography & Look from https://ats.kaninfos.com/
    Full-width touching header, Zero-scroll sidebar with bottom collapse,
    Interactive on-hover chart popup with crosshair, pixel-accurate cards.
    Dynamic flex layout: Fills viewport 100% with NO bottom blank space and NO scroll.
    ============================================================ */
 
-/* 1. TYPOGRAPHY & RESET — EXACT MATCH TO ats.kaninfos.com */
+/* 1. TYPOGRAPHY & RESET â€” EXACT MATCH TO ats.kaninfos.com */
 :root {
   --kan-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --sidebar-w: 220px;
@@ -242,12 +242,36 @@ header.kan-header {
   background: #F8FAFC !important;
   border: 1px solid var(--card-border) !important;
   border-radius: 6px !important;
-  padding: 2px 8px 2px 24px !important;
+  padding: 2px 22px 2px 24px !important;
   font-size: 11px !important;
   color: var(--text-dark) !important;
   outline: none !important;
   box-sizing: border-box !important;
   transition: all 0.15s ease !important;
+}
+
+.kan-header-search-clear-btn {
+  position: absolute !important;
+  right: 6px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #94A3B8 !important;
+  cursor: pointer !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11.5px !important;
+  line-height: 1 !important;
+  z-index: 5 !important;
+  transition: color 0.15s ease !important;
+}
+
+.kan-header-search-clear-btn:hover {
+  color: #475569 !important;
 }
 
 .kan-search-input:focus {
@@ -422,7 +446,9 @@ header.kan-header {
 /* Organization Popover Menu */
 .kan-org-menu {
   left: 0 !important;
-  width: 240px !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: min(300px, calc(100vw - 32px)) !important;
 }
 
 .kan-org-item {
@@ -497,18 +523,21 @@ header.kan-header {
 /* Location Popover Menu */
 .kan-loc-menu {
   left: 0 !important;
-  width: 190px !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: min(240px, calc(100vw - 32px)) !important;
 }
 
 .kan-loc-item {
   display: flex !important;
   align-items: center !important;
-  gap: 7px !important;
-  padding: 5px 12px !important;
+  gap: 10px !important;
+  padding: 5px 10px !important;
   font-size: 11px !important;
   color: var(--text-dark) !important;
   cursor: pointer !important;
   transition: background 0.12s ease !important;
+  white-space: nowrap !important;
 }
 
 .kan-loc-item:hover, .kan-loc-item.active {
@@ -558,6 +587,8 @@ header.kan-header {
 .kan-notif-list {
   max-height: 200px !important;
   overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
 }
 
 .kan-notif-item {
@@ -623,7 +654,9 @@ header.kan-header {
 /* User Profile Popover Menu */
 .kan-user-menu {
   right: 0 !important;
-  width: 215px !important;
+  width: max-content !important;
+  min-width: 180px !important;
+  max-width: min(260px, calc(100vw - 32px)) !important;
 }
 
 .kan-user-card-header {
@@ -1128,6 +1161,12 @@ body.sidebar-collapsed #sidebar.kan-sidebar {
   min-width: var(--sidebar-collapsed-w) !important;
   max-width: var(--sidebar-collapsed-w) !important;
   flex: 0 0 var(--sidebar-collapsed-w) !important;
+  overflow: visible !important;
+}
+
+body.sidebar-collapsed #sidebar .kan-sidebar-menu {
+  overflow: visible !important;
+  padding: 4px 0 !important;
 }
 
 body.sidebar-collapsed #main-content {
@@ -1150,10 +1189,10 @@ body.sidebar-collapsed .kan-collapse-label {
 }
 
 body.sidebar-collapsed .kan-brand-logo-img {
-  width: 48px !important;
-  max-width: 48px !important;
+  width: 36px !important;
+  max-width: 36px !important;
   height: auto !important;
-  max-height: 23px !important;
+  max-height: 18px !important;
   object-fit: contain !important;
   object-position: center !important;
   display: block !important;
@@ -1165,7 +1204,7 @@ body.sidebar-collapsed .kan-sidebar-header {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  padding: 9px 4px !important;
+  padding: 8px 4px 6px 4px !important;
   text-align: center !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -1180,24 +1219,126 @@ body.sidebar-collapsed .kan-sidebar-brand {
   text-align: center !important;
 }
 
-body.sidebar-collapsed .kan-nav-link {
+body.sidebar-collapsed .kan-nav-item {
+  display: flex !important;
   justify-content: center !important;
-  padding: 4px 0 !important;
+  width: 100% !important;
+  margin-bottom: 2px !important;
+  position: relative !important;
+}
+
+body.sidebar-collapsed .kan-nav-link {
+  width: 32px !important;
+  height: 26px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 6px !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+  transition: all 0.12s ease !important;
 }
 
 body.sidebar-collapsed .kan-nav-icon,
 body.sidebar-collapsed .kan-nav-icon-wrap {
-  margin: 0 auto !important;
-  font-size: 13.5px !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body.sidebar-collapsed .kan-nav-item.active .kan-nav-link {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35) !important;
+}
+
+body.sidebar-collapsed .kan-nav-item:not(.active) .kan-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+/* Hide all inline submenus when collapsed so they never squeeze into the 64px width */
+body.sidebar-collapsed #sidebar .kan-nav-submenu,
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu > .kan-nav-submenu,
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu.open > .kan-nav-submenu {
+  display: none !important;
+}
+
+/* Sleek Flyout Popover on Hover */
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu:hover > .kan-nav-submenu {
+  display: flex !important;
+  flex-direction: column !important;
+  position: absolute !important;
+  left: calc(100% + 4px) !important;
+  top: 0 !important;
+  width: 184px !important;
+  min-width: 184px !important;
+  background: #090E23 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  padding: 6px 4px !important;
+  z-index: 99999 !important;
+  margin: 0 !important;
+}
+
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu:hover > .kan-nav-submenu::before {
+  display: none !important;
+}
+
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu:hover > .kan-nav-submenu .kan-subnav-item {
+  width: 100% !important;
+  margin-bottom: 2px !important;
+}
+
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu:hover > .kan-nav-submenu .kan-subnav-link {
+  padding: 6px 10px !important;
+  font-size: 11px !important;
+  color: #94A3B8 !important;
+  border-radius: 5px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  height: auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: all 0.12s ease !important;
+}
+
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu:hover > .kan-nav-submenu .kan-subnav-link:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  transform: translateX(2px) !important;
+}
+
+body.sidebar-collapsed #sidebar .kan-nav-item.has-submenu:hover > .kan-nav-submenu .kan-subnav-link.active {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
 }
 
 body.sidebar-collapsed .kan-collapse-trigger {
+  width: 32px !important;
+  height: 26px !important;
+  margin: 4px auto !important;
   justify-content: center !important;
-  padding: 6px 0 !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
 }
 
 body.sidebar-collapsed .kan-collapse-icon {
   transform: rotate(180deg) !important;
+  font-size: 11px !important;
 }
 
 /* ============================================================
@@ -1471,6 +1612,8 @@ body.sidebar-collapsed .kan-collapse-icon {
   flex-direction: column !important;
   justify-content: space-between !important;
   overflow: hidden !important;
+  position: relative !important;
+  margin-bottom: 0 !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 
@@ -2115,11 +2258,132 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 /* Neutralize all legacy styles from style.css or infix.css */
-#sidebar ul li ul li a,
+#sidebar ul.kan-nav-submenu li a,
+#sidebar .kan-nav-submenu li a,
 #sidebar .kan-subnav-link,
 .kan-subnav-link {
   display: flex !important;
   align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 8px !important;
+}
+
+/* ==========================================================================
+   NESTED SECOND-LEVEL SUBMENUS (General Ledger, Budget & Forecast, Financial Reports)
+   ========================================================================== */
+#sidebar .kan-subnav-nested-toggle,
+.kan-subnav-nested-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  cursor: pointer !important;
+}
+
+.kan-subnav-nested-arrow {
+  font-size: 10px !important;
+  color: #94A3B8 !important;
+  margin-left: auto !important;
+  padding-right: 14px !important;
+  transition: transform 0.2s ease !important;
+}
+
+.kan-subnav-nested-item.open > .kan-subnav-link .kan-subnav-nested-arrow {
+  transform: rotate(90deg) !important;
+  color: #FFFFFF !important;
+}
+
+/* Ensure completely transparent background with high specificity overriding #sidebar ul li ul (#415094) */
+#sidebar .kan-subnav-nested-list,
+.kan-subnav-nested-list,
+#sidebar ul.kan-nav-submenu ul,
+#sidebar .kan-nav-submenu ul,
+#sidebar ul li ul li ul,
+#sidebar ul li ul {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#sidebar .kan-subnav-nested-list,
+.kan-subnav-nested-list,
+#sidebar ul.kan-nav-submenu ul,
+#sidebar .kan-nav-submenu ul,
+#sidebar ul li ul li ul {
+  display: none !important;
+  list-style: none !important;
+  padding: 2px 0 4px 0 !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+.kan-subnav-nested-item.open > .kan-subnav-nested-list,
+#sidebar .kan-subnav-nested-item.open > .kan-subnav-nested-list,
+#sidebar ul li.kan-subnav-nested-item.open > ul {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#sidebar .kan-subnav-nested-list::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 32px !important;
+  top: 2px !important;
+  bottom: 4px !important;
+  width: 1px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+#sidebar .kan-subnav-nested-list li,
+.kan-subnav-nested-list li,
+#sidebar ul.kan-nav-submenu ul li,
+#sidebar ul li ul li ul li {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#sidebar .kan-subnav-nested-list a,
+#sidebar .kan-subnav-nested-list .kan-subnav-link,
+.kan-subnav-nested-list .kan-subnav-link,
+#sidebar ul li ul li ul li a {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  padding: 4px 10px 4px 44px !important;
+  color: #94A3B8 !important;
+}
+
+#sidebar .kan-subnav-nested-list a:hover,
+#sidebar .kan-subnav-nested-list .kan-subnav-link:hover,
+.kan-subnav-nested-list .kan-subnav-link:hover,
+#sidebar ul li ul li ul li a:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #FFFFFF !important;
+}
+
+.kan-subnav-nested-list .kan-subnav-bullet {
+  width: 4px !important;
+  height: 4px !important;
+  left: 31px !important;
+}
+#sidebar .kan-subnav-link,
+.kan-subnav-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
   padding: 5px 10px 5px 28px !important;
   font-size: 11px !important;
   font-weight: 500 !important;
@@ -2135,6 +2399,9 @@ body.sidebar-collapsed .kan-collapse-icon {
   line-height: 1.3 !important;
   position: relative !important;
   margin: 1px 4px !important;
+  gap: 8px !important;
+  width: calc(100% - 8px) !important;
+  box-sizing: border-box !important;
 }
 
 #sidebar ul li ul li a:hover,
@@ -2191,7 +2458,7 @@ body.sidebar-collapsed .kan-collapse-icon {
    ========================================================================== */
 .kan-customer-container {
   display: block !important;
-  padding: 12px 18px 24px 18px !important;
+  padding: 12px 18px 20px 18px !important;
   background: #F8FAFC !important;
   min-height: auto !important;
   box-sizing: border-box !important;
@@ -2307,33 +2574,37 @@ body.sidebar-collapsed .kan-collapse-icon {
   box-shadow: 0 3px 6px rgba(37, 99, 235, 0.35) !important;
 }
 
-/* 4 Metric Summary Cards Grid */
+/* 4 Metric Summary Cards Grid (Exact match to Reference Mockup) */
 .kan-cust-metrics-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
-  gap: 12px !important;
-  margin-bottom: 10px !important;
+  gap: 16px !important;
+  margin-bottom: 16px !important;
 }
 
 .kan-cust-metric-card {
   background: #FFFFFF !important;
   border: 1px solid #E2E8F0 !important;
-  border-radius: 10px !important;
-  padding: 10px 14px 8px 14px !important;
+  border-radius: 12px !important;
+  padding: 14px 18px !important;
   position: relative !important;
   overflow: hidden !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
   display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  min-height: 76px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 84px !important;
+  height: 84px !important;
+  box-sizing: border-box !important;
 }
 
-.kan-cust-metric-top {
+.kan-cust-metric-top,
+.kan-cust-metric-body {
   display: flex !important;
-  align-items: flex-start !important;
-  gap: 10px !important;
+  align-items: center !important;
+  gap: 14px !important;
   z-index: 2 !important;
+  position: relative !important;
 }
 
 .kan-cust-metric-icon {
@@ -2343,68 +2614,79 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 18px !important;
+  font-size: 20px !important;
   flex-shrink: 0 !important;
+  z-index: 2 !important;
 }
 
 .kan-icon-blue   { background: #2563EB !important; color: #FFFFFF !important; }
 .kan-icon-green  { background: #10B981 !important; color: #FFFFFF !important; }
 .kan-icon-purple { background: #8B5CF6 !important; color: #FFFFFF !important; }
 .kan-icon-orange { background: #F97316 !important; color: #FFFFFF !important; }
+.kan-icon-amber  { background: #F97316 !important; color: #FFFFFF !important; }
 
-.kan-cust-metric-info {
+.kan-cust-metric-info,
+.kan-cust-metric-content {
   display: flex !important;
   flex-direction: column !important;
-  flex-grow: 1 !important;
+  z-index: 2 !important;
+  position: relative !important;
 }
 
 .kan-cust-metric-label {
-  font-size: 11px !important;
+  font-size: 12px !important;
   color: #64748B !important;
   font-weight: 500 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2px !important;
+  white-space: nowrap !important;
 }
 
 .kan-cust-metric-value-row {
   display: flex !important;
-  align-items: baseline !important;
-  gap: 8px !important;
-  margin-top: 4px !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
   z-index: 2 !important;
   position: relative !important;
 }
 
 .kan-cust-metric-value {
-  font-size: 18px !important;
+  font-size: 22px !important;
   font-weight: 700 !important;
   color: #0F172A !important;
-  letter-spacing: -0.3px !important;
-  line-height: 1 !important;
+  letter-spacing: -0.4px !important;
+  line-height: 1.15 !important;
   white-space: nowrap !important;
 }
 
 .kan-cust-metric-trend {
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 2px !important;
+  margin-top: 2px !important;
+  line-height: 1 !important;
   white-space: nowrap !important;
 }
 
-.trend-up { color: #16A34A !important; }
-.trend-warning { color: #EA580C !important; }
+.trend-up { color: #10B981 !important; }
+.trend-warning { color: #F97316 !important; }
+.trend-down,
+.trend-danger { color: #EF4444 !important; }
 
-/* Keep sparkline strictly on the right */
+/* Keep sparkline strictly on the right without touching numbers or text */
 .kan-cust-metric-sparkline {
   position: absolute !important;
-  bottom: 6px !important;
-  right: 12px !important;
-  width: 90px !important;
-  height: 30px !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  width: 92px !important;
+  height: 28px !important;
   left: auto !important;
   pointer-events: none !important;
-  opacity: 0.85 !important;
   z-index: 1 !important;
+  opacity: 0.9 !important;
 }
 
 /* Filter Bar (Zero Outer Box / No Outer Border - Exactly matches Reference Image) */
@@ -2419,69 +2701,120 @@ body.sidebar-collapsed .kan-collapse-icon {
   justify-content: space-between !important;
   flex-wrap: wrap !important;
   gap: 10px !important;
-  margin-bottom: 12px !important;
+  margin-bottom: 14px !important;
   height: auto !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 120 !important;
+  overflow: visible !important;
 }
 
 .kan-cust-filter-left {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
-  flex-grow: 1 !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   flex-wrap: wrap !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 125 !important;
+}
+.kan-cust-filter-left::-webkit-scrollbar {
+  display: none !important;
 }
 
 .kan-cust-search-box {
   position: relative !important;
-  min-width: 280px !important;
-  flex-grow: 1 !important;
-  max-width: 380px !important;
+  width: 280px !important;
+  min-width: 220px !important;
+  max-width: 340px !important;
+  height: 32px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
 .kan-cust-search-icon {
   position: absolute !important;
-  left: 12px !important;
+  left: 10px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   color: #64748B !important;
   font-size: 13px !important;
   pointer-events: none !important;
+  line-height: 1 !important;
+  z-index: 2 !important;
 }
 
 .kan-cust-search-input {
   width: 100% !important;
-  height: 36px !important;
-  padding: 0 12px 0 34px !important;
-  border: 1px solid #E2E8F0 !important;
-  border-radius: 8px !important;
-  font-size: 12px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 28px 0 32px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
   background: #FFFFFF !important;
   color: #0F172A !important;
   outline: none !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
   transition: all 0.15s ease !important;
+}
+
+.kan-search-clear-btn {
+  position: absolute !important;
+  right: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #94A3B8 !important;
+  cursor: pointer !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  z-index: 5 !important;
+  transition: color 0.15s ease, transform 0.15s ease !important;
+}
+
+.kan-search-clear-btn:hover {
+  color: #475569 !important;
+  transform: translateY(-50%) scale(1.12) !important;
 }
 
 .kan-cust-search-input::placeholder {
   color: #94A3B8 !important;
+  font-size: 11.5px !important;
 }
 
 .kan-cust-search-input:focus {
   border-color: #2563EB !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
 }
 
 .kan-cust-select {
-  height: 36px !important;
-  padding: 0 28px 0 12px !important;
-  border: 1px solid #E2E8F0 !important;
-  border-radius: 8px !important;
-  font-size: 12px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 26px 0 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
   font-weight: 500 !important;
   background-color: #FFFFFF !important;
   color: #0F172A !important;
   cursor: pointer !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
   transition: all 0.15s ease !important;
 }
 
@@ -2490,60 +2823,106 @@ body.sidebar-collapsed .kan-collapse-icon {
   outline: none !important;
 }
 
-.kan-cust-filter-right {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
 .kan-cust-clear-btn {
   background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
-  border-radius: 8px !important;
-  padding: 0 14px !important;
-  font-size: 12px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  padding: 0 12px !important;
+  font-size: 11.5px !important;
   font-weight: 500 !important;
   color: #0F172A !important;
   cursor: pointer !important;
-  height: 36px !important;
-  display: inline-flex !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 30px !important;
+  display: inline-flex;
   align-items: center !important;
   gap: 6px !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
   transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+
+.kan-cust-clear-btn.visible,
+.kan-cust-clear-btn.active {
+  display: inline-flex !important;
 }
 
 .kan-cust-clear-btn:hover {
   background: #F8FAFC !important;
-  border-color: #CBD5E1 !important;
+  border-color: #94A3B8 !important;
   color: #0F172A !important;
 }
 
-.kan-view-toggle-btn {
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 8px !important;
-  border: 1px solid #E2E8F0 !important;
+.kan-cust-filter-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-view-switcher {
+  display: inline-flex !important;
+  align-items: center !important;
   background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.kan-view-switcher .kan-view-toggle-btn,
+.kan-cust-filter-right .kan-view-toggle-btn,
+.kan-view-toggle-btn {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  border-radius: 4px !important;
+  border: none !important;
+  background: transparent !important;
   color: #64748B !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  font-size: 14px !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
   transition: all 0.15s ease !important;
 }
 
+.kan-view-switcher .kan-view-toggle-btn:hover:not(.active),
+.kan-cust-filter-right .kan-view-toggle-btn:hover:not(.active),
+.kan-view-toggle-btn:hover:not(.active) {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+.kan-view-switcher .kan-view-toggle-btn.active,
+.kan-cust-filter-right .kan-view-toggle-btn.active,
 .kan-view-toggle-btn.active {
   background: #2563EB !important;
   color: #FFFFFF !important;
-  border-color: #2563EB !important;
-  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25) !important;
-}
-  background: #2563EB !important;
-  color: #FFFFFF !important;
-  border-color: #2563EB !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25) !important;
 }
 
 /* Customer Data Table Card & Wrap */
@@ -2560,25 +2939,40 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-cust-table-wrap,
 .kan-cust-table-card .kan-table-responsive {
   width: 100% !important;
-  overflow-x: hidden !important;
+  overflow-x: auto !important;
   overflow-y: visible !important;
   display: block !important;
   flex: none !important;
   max-height: none !important;
   padding: 0 !important;
   margin: 0 !important;
+  border-top-left-radius: 9px !important;
+  border-top-right-radius: 9px !important;
+  scrollbar-width: auto !important;
+  scrollbar-color: #94A3B8 #F1F5F9 !important;
 }
 
-@media (max-width: 1100px) {
-  .kan-cust-table-wrap,
-  .kan-cust-table-card .kan-table-responsive {
-    overflow-x: auto !important;
-  }
+.kan-cust-table-wrap::-webkit-scrollbar {
+  height: 11px !important;
+}
+.kan-cust-table-wrap::-webkit-scrollbar-track {
+  background: #F1F5F9 !important;
+  border-radius: 6px !important;
+}
+.kan-cust-table-wrap::-webkit-scrollbar-thumb {
+  background: #94A3B8 !important;
+  border-radius: 6px !important;
+  border: 2px solid #F1F5F9 !important;
+}
+.kan-cust-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: #64748B !important;
 }
 
 .kan-cust-table {
   width: 100% !important;
-  border-collapse: collapse !important;
+  min-width: 1060px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
   font-size: 11px !important;
   margin: 0 !important;
 }
@@ -2588,11 +2982,19 @@ body.sidebar-collapsed .kan-collapse-icon {
   color: #475569 !important;
   font-weight: 600 !important;
   font-size: 11px !important;
-  padding: 8px 12px !important;
+  padding: 8px 9px !important;
   border-bottom: 1px solid #E2E8F0 !important;
-  text-align: left !important;
+  text-align: left;
   white-space: nowrap !important;
   user-select: none !important;
+}
+
+.kan-cust-table thead tr:first-child th:first-child {
+  border-top-left-radius: 9px !important;
+}
+
+.kan-cust-table thead tr:first-child th:last-child {
+  border-top-right-radius: 9px !important;
 }
 
 .kan-cust-table th.sortable {
@@ -2604,16 +3006,45 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-cust-table td {
-  padding: 7px 12px !important;
+  padding: 7px 9px !important;
   color: #334155 !important;
   border-bottom: 1px solid #F1F5F9 !important;
   vertical-align: middle !important;
   white-space: nowrap !important;
   font-size: 11px !important;
   line-height: 1.35 !important;
+  background: #FFFFFF;
 }
 
 .kan-cust-table tr:hover td {
+  background: #F8FAFC !important;
+}
+
+/* Sticky Action Column so it NEVER gets cut off */
+.kan-cust-table th.col-actions,
+.kan-cust-table td.col-actions {
+  position: sticky !important;
+  right: 0 !important;
+  width: 50px !important;
+  min-width: 50px !important;
+  max-width: 50px !important;
+  text-align: center !important;
+  padding: 6px 4px !important;
+}
+
+.kan-cust-table th.col-actions {
+  background: #F8FAFC !important;
+  z-index: 4 !important;
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+.kan-cust-table td.col-actions {
+  background: #FFFFFF !important;
+  z-index: 2 !important;
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+.kan-cust-table tr:hover td.col-actions {
   background: #F8FAFC !important;
 }
 
@@ -2685,25 +3116,30 @@ body.sidebar-collapsed .kan-collapse-icon {
   color: #D97706 !important;
 }
 
-/* Three dots action dropdown */
-.kan-action-btn {
+/* Three dots action dropdown (scoped so Dashboard .kan-action-card .kan-action-btn View buttons keep their style) */
+.kan-dropdown-wrap .kan-action-btn,
+.kan-cust-table .kan-action-btn {
   background: transparent !important;
-  border: none !important;
+  border: 1px solid transparent !important;
   color: #64748B !important;
   font-size: 14px !important;
   cursor: pointer !important;
-  width: 24px !important;
-  height: 24px !important;
+  width: 26px !important;
+  height: 26px !important;
   border-radius: 4px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   transition: all 0.15s ease !important;
+  outline: none !important;
 }
 
-.kan-action-btn:hover {
+.kan-dropdown-wrap .kan-action-btn:hover,
+.kan-cust-table .kan-action-btn:hover,
+.kan-dropdown-wrap.open .kan-action-btn {
   background: #E2E8F0 !important;
   color: #0F172A !important;
+  border-color: #CBD5E1 !important;
 }
 
 /* Table Footer / Pagination */
@@ -2757,13 +3193,14 @@ body.sidebar-collapsed .kan-collapse-icon {
   font-weight: 600 !important;
 }
 
-/* 4 Bottom Insight Cards Grid */
+/* 4 Bottom Insight Cards Grid (Compact & Sleek, Zero Wasted Height) */
 .kan-cust-insights-grid {
   display: grid !important;
-  grid-template-columns: 1.1fr 1fr 1fr 1.3fr !important;
-  gap: 12px !important;
-  margin-top: 10px !important;
-  margin-bottom: 20px !important;
+  grid-template-columns: 1.05fr 1fr 1fr 1.35fr !important;
+  gap: 14px !important;
+  margin-top: 14px !important;
+  margin-bottom: 14px !important;
+  align-items: stretch !important;
 }
 
 .kan-insight-card {
@@ -2776,8 +3213,11 @@ body.sidebar-collapsed .kan-collapse-icon {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
-  min-height: 72px !important;
+  justify-content: center !important;
+  min-height: 74px !important;
+  height: 74px !important;
+  max-height: 74px !important;
+  box-sizing: border-box !important;
 }
 
 .kan-insight-header {
@@ -2787,31 +3227,51 @@ body.sidebar-collapsed .kan-collapse-icon {
   font-size: 11px !important;
   color: #64748B !important;
   font-weight: 500 !important;
+  margin-bottom: 3px !important;
+  line-height: 1.2 !important;
 }
 
 .kan-insight-body {
   display: flex !important;
-  align-items: baseline !important;
+  align-items: center !important;
   justify-content: space-between !important;
-  margin-top: 4px !important;
   z-index: 2 !important;
+  position: relative !important;
 }
 
 .kan-insight-main-text {
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   font-weight: 700 !important;
   color: #0F172A !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
 }
 
 .kan-insight-sub-text {
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  color: #0F172A !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #64748B !important;
+  line-height: 1.2 !important;
 }
 
 .kan-insight-trophy {
-  font-size: 24px !important;
+  font-size: 20px !important;
   line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-insight-card .kan-cust-metric-sparkline {
+  position: absolute !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  width: 85px !important;
+  height: 24px !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  opacity: 0.85 !important;
 }
 
 /* Upgrade Card */
@@ -2819,49 +3279,72 @@ body.sidebar-collapsed .kan-collapse-icon {
   background: #FFFFFF !important;
   border: 1px solid #DBEAFE !important;
   border-radius: 10px !important;
-  padding: 10px 14px !important;
+  padding: 8px 14px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 10px !important;
+  gap: 8px !important;
   box-shadow: 0 1px 3px rgba(37, 99, 235, 0.05) !important;
-  min-height: 72px !important;
+  min-height: 74px !important;
+  height: 74px !important;
+  max-height: 74px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
 }
 
 .kan-upgrade-content {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
 }
 
 .kan-upgrade-rocket {
-  font-size: 22px !important;
+  font-size: 20px !important;
   line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-upgrade-texts {
+  min-width: 0 !important;
+  overflow: hidden !important;
 }
 
 .kan-upgrade-texts h4 {
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   font-weight: 700 !important;
   color: #0F172A !important;
   margin: 0 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 .kan-upgrade-texts p {
-  font-size: 10px !important;
+  font-size: 9.5px !important;
   color: #64748B !important;
   margin: 2px 0 0 0 !important;
+  line-height: 1.25 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
 }
 
 .kan-upgrade-action-btn {
   background: #2563EB !important;
   color: #FFFFFF !important;
-  padding: 5px 12px !important;
+  padding: 5px 10px !important;
   border-radius: 6px !important;
-  font-size: 11px !important;
+  font-size: 10.5px !important;
   font-weight: 600 !important;
   text-decoration: none !important;
   white-space: nowrap !important;
+  flex-shrink: 0 !important;
   transition: all 0.15s ease !important;
+  line-height: 1.3 !important;
 }
 
 .kan-upgrade-action-btn:hover {
@@ -3087,27 +3570,30 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-dropdown-menu {
-  position: absolute !important;
-  right: 0 !important;
-  top: 100% !important;
-  margin-top: 2px !important;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 2px;
   background: #FFFFFF !important;
   border: 1px solid #E2E8F0 !important;
-  border-radius: 6px !important;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
-  min-width: 140px !important;
-  z-index: 9999 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  width: max-content !important;
+  min-width: auto !important;
+  max-width: min(260px, calc(100vw - 32px)) !important;
+  z-index: 9999999 !important;
   display: none;
   flex-direction: column !important;
   padding: 4px !important;
+  box-sizing: border-box !important;
 }
 
-/* Smart Dropup: pops up instead of down on bottom rows so it NEVER creates empty space or scrollbars */
+/* Smart Dropup: pops up instead of down on bottom rows */
 .kan-dropdown-wrap.dropup .kan-dropdown-menu {
-  top: auto !important;
-  bottom: calc(100% + 2px) !important;
-  margin-top: 0 !important;
-  box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.12), 0 -4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  top: auto;
+  bottom: calc(100% + 2px);
+  margin-top: 0;
+  box-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.15), 0 -8px 10px -6px rgba(0, 0, 0, 0.08) !important;
 }
 
 .kan-dropdown-wrap.open .kan-dropdown-menu {
@@ -3124,6 +3610,9 @@ body.sidebar-collapsed .kan-collapse-icon {
   text-decoration: none !important;
   border-radius: 4px !important;
   transition: all 0.12s ease !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  box-sizing: border-box !important;
 }
 
 .kan-dropdown-item:hover {
@@ -3147,35 +3636,55 @@ body.sidebar-collapsed .kan-collapse-icon {
   position: fixed !important;
   top: 22px !important;
   right: 24px !important;
-  z-index: 999999 !important;
+  z-index: 2147483647 !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 10px !important;
   pointer-events: none !important;
 }
 
-.kan-modern-toast {
+.kan-modern-toast,
+.kan-toast-toast,
+.kan-toast {
   pointer-events: auto !important;
   display: flex !important;
-  align-items: flex-start !important;
+  align-items: center !important;
   gap: 12px !important;
-  min-width: 340px !important;
+  min-width: 300px !important;
   max-width: 440px !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
   border-left: 4px solid #10B981 !important;
-  border-radius: 10px !important;
-  padding: 12px 14px 14px 14px !important;
-  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.12), 0 6px 12px -3px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(16, 185, 129, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.15), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
   position: relative !important;
   overflow: hidden !important;
   animation: kanToastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
   box-sizing: border-box !important;
 }
 
-.kan-modern-toast.hiding {
+.kan-modern-toast.error,
+.kan-toast-toast.error,
+.kan-toast.error {
+  border-left-color: #EF4444 !important;
+}
+
+.kan-modern-toast.info,
+.kan-toast-toast.info,
+.kan-toast.info {
+  border-left-color: #2563EB !important;
+}
+
+.kan-modern-toast.warning,
+.kan-toast-toast.warning,
+.kan-toast.warning {
+  border-left-color: #F59E0B !important;
+}
+
+.kan-modern-toast.hiding,
+.kan-toast-toast.hiding,
+.kan-toast.hiding {
   animation: kanToastSlideOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards !important;
 }
 
@@ -3222,6 +3731,24 @@ body.sidebar-collapsed .kan-collapse-icon {
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
+@keyframes kanPulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes kanPulseBlue {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+  70% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+@keyframes kanPulseYellow {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  70% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
 .kan-toast-content {
   flex-grow: 1 !important;
   display: flex !important;
@@ -3244,25 +3771,29 @@ body.sidebar-collapsed .kan-collapse-icon {
   margin: 0 !important;
 }
 
-.kan-toast-close-btn {
+.kan-toast-close-btn,
+.kan-toast-close {
   position: absolute !important;
-  top: 10px !important;
-  right: 10px !important;
+  top: 8px !important;
+  right: 8px !important;
   background: transparent !important;
   border: none !important;
   color: #94A3B8 !important;
   font-size: 16px !important;
   cursor: pointer !important;
-  width: 20px !important;
-  height: 20px !important;
+  width: 22px !important;
+  height: 22px !important;
   border-radius: 4px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   transition: all 0.15s ease !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
-.kan-toast-close-btn:hover {
+.kan-toast-close-btn:hover,
+.kan-toast-close:hover {
   background: #F1F5F9 !important;
   color: #0F172A !important;
 }
@@ -3289,30 +3820,85 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 /* ==========================================================================
-   KAN ERP: COMPACT MODERN TOAST NOTIFICATION (Sleek, Non-Intrusive Alert)
+   KAN ERP: MODERN TOAST NOTIFICATION
    ========================================================================== */
-.kan-modern-toast.compact {
-  min-width: 290px !important;
-  max-width: 380px !important;
-  padding: 8px 12px 10px 12px !important;
-  border-radius: 8px !important;
+
+/* Toastr Global Modern Redesign Styling */
+#toast-container {
+  top: 22px !important;
+  right: 24px !important;
+  z-index: 9999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
   gap: 10px !important;
 }
 
-.kan-modern-toast.compact .kan-toast-icon-wrap {
-  width: 26px !important;
-  height: 26px !important;
-  font-size: 14px !important;
+#toast-container > div.toast {
+  opacity: 1 !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0 !important;
+  border-left: 4px solid #10B981 !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.15), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+  min-width: 300px !important;
+  max-width: 440px !important;
+  font-family: inherit !important;
+  animation: kanToastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
 
-.kan-modern-toast.compact .kan-toast-title {
-  font-size: 12px !important;
+#toast-container > div.toast-success {
+  border-left-color: #10B981 !important;
+}
+
+#toast-container > div.toast-error {
+  border-left-color: #EF4444 !important;
+}
+
+#toast-container > div.toast-info {
+  border-left-color: #2563EB !important;
+}
+
+#toast-container > div.toast-warning {
+  border-left-color: #F59E0B !important;
+}
+
+#toast-container .toast-title {
+  font-size: 13px !important;
   font-weight: 700 !important;
+  color: #0F172A !important;
+  line-height: 1.3 !important;
+  margin-bottom: 2px !important;
 }
 
-.kan-modern-toast.compact .kan-toast-msg {
-  font-size: 10.5px !important;
+#toast-container .toast-message {
+  font-size: 11px !important;
   color: #475569 !important;
+  line-height: 1.4 !important;
+}
+
+#toast-container .toast-close-button {
+  color: #94A3B8 !important;
+  font-size: 18px !important;
+  opacity: 1 !important;
+  top: -2px !important;
+  right: -2px !important;
+}
+
+#toast-container .toast-progress {
+  height: 3px !important;
+  opacity: 0.9 !important;
+  background: #10B981 !important;
+}
+#toast-container .toast-error .toast-progress {
+  background: #EF4444 !important;
+}
+#toast-container .toast-info .toast-progress {
+  background: #2563EB !important;
+}
+#toast-container .toast-warning .toast-progress {
+  background: #F59E0B !important;
 }
 
 /* ==========================================================================
@@ -3321,44 +3907,72 @@ body.sidebar-collapsed .kan-collapse-icon {
 .kan-filter-dropdown-wrap {
   position: relative !important;
   display: inline-block !important;
+  z-index: 70 !important;
+}
+
+.kan-filter-dropdown-wrap.open {
+  z-index: 999999 !important;
 }
 
 .kan-filter-dropdown-btn {
-  height: 36px !important;
-  padding: 0 12px !important;
-  border: 1px solid #E2E8F0 !important;
-  border-radius: 8px !important;
-  font-size: 12px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
   font-weight: 500 !important;
   background-color: #FFFFFF !important;
   color: #0F172A !important;
   cursor: pointer !important;
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: space-between !important;
   gap: 8px !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
   transition: all 0.15s ease !important;
   white-space: nowrap !important;
+  user-select: none !important;
 }
 
 .kan-filter-dropdown-btn:hover {
   background-color: #F8FAFC !important;
-  border-color: #CBD5E1 !important;
+  border-color: #94A3B8 !important;
 }
 
 .kan-filter-dropdown-menu {
   position: absolute !important;
-  top: calc(100% + 4px) !important;
+  top: calc(100% + 3px) !important;
   left: 0 !important;
   background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
-  border-radius: 8px !important;
-  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
-  min-width: 175px !important;
-  z-index: 9999 !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: min(280px, calc(100vw - 32px)) !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
+  z-index: 9999999 !important;
   display: none;
   flex-direction: column !important;
-  padding: 4px !important;
+  padding: 3px !important;
+  box-sizing: border-box !important;
+}
+
+.kan-filter-dropdown-menu::-webkit-scrollbar {
+  width: 5px !important;
+  height: 0px !important;
+}
+
+.kan-filter-dropdown-menu::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border-radius: 4px !important;
 }
 
 .kan-filter-dropdown-wrap.open .kan-filter-dropdown-menu {
@@ -3369,13 +3983,24 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 6px 10px !important;
-  font-size: 11.5px !important;
+  gap: 12px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
   color: #334155 !important;
-  border-radius: 5px !important;
+  border-radius: 4px !important;
   cursor: pointer !important;
-  transition: all 0.12s ease !important;
+  transition: all 0.1s ease !important;
   text-decoration: none !important;
+  min-height: 25px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  min-width: 100% !important;
+}
+
+.kan-filter-dropdown-item span {
+  white-space: nowrap !important;
+  flex: 1 1 auto !important;
 }
 
 .kan-filter-dropdown-item:hover {
@@ -3391,12 +4016,14 @@ body.sidebar-collapsed .kan-collapse-icon {
 
 .kan-filter-dropdown-item .kan-check-tick {
   color: #2563EB !important;
-  font-size: 13px !important;
-  display: none;
+  font-size: 12px !important;
+  visibility: hidden;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
 }
 
 .kan-filter-dropdown-item.selected .kan-check-tick {
-  display: inline-block !important;
+  visibility: visible !important;
 }
 
 /* ==========================================================================
@@ -3833,13 +4460,13 @@ body.sidebar-collapsed .kan-collapse-icon {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* 2-Column Independent Layouts (Zero bottom-touching, Natural Content Height) */
+/* 2-Column Equal-Height Layouts */
 .kan-reg-2col-layout,
 .kan-reg-grid-2col {
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
   gap: 12px !important;
-  align-items: start !important;
+  align-items: stretch !important;
   margin-bottom: 10px !important;
 }
 
@@ -3847,6 +4474,10 @@ body.sidebar-collapsed .kan-collapse-icon {
   display: flex !important;
   flex-direction: column !important;
   gap: 12px !important;
+}
+
+.kan-reg-2col-layout > .kan-reg-column > .kan-reg-card:last-child {
+  flex: 1 1 auto !important;
 }
 
 .kan-reg-card {
@@ -3859,6 +4490,8 @@ body.sidebar-collapsed .kan-collapse-icon {
   flex-direction: column !important;
   gap: 9px !important;
   box-sizing: border-box !important;
+  overflow: visible !important;
+  position: relative !important;
 }
 
 .kan-card-header {
@@ -3974,21 +4607,29 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-input.is-invalid,
+.kan-select-btn.is-invalid,
 .kan-select-control.is-invalid {
   border-color: #EF4444 !important;
   background-color: #FEF2F2 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.12) !important;
 }
 
 .kan-field-error {
   font-size: 10px !important;
   color: #EF4444 !important;
   font-weight: 500 !important;
-  margin-top: 1px !important;
+  margin-top: 3px !important;
+  margin-bottom: 2px !important;
   display: none;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  width: 100% !important;
 }
 
 .kan-field-error.active {
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
 }
 
 .kan-textarea {
@@ -4105,6 +4746,22 @@ body.sidebar-collapsed .kan-collapse-icon {
   white-space: nowrap !important;
 }
 
+.kan-subtable th.sortable-th {
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.kan-subtable th.sortable-th:hover {
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+}
+
+.kan-subtable th.sortable-th.active-sort {
+  color: #2563EB !important;
+  background: #EFF6FF !important;
+}
+
 .kan-subtable td {
   padding: 8px 12px !important;
   color: #334155 !important;
@@ -4164,7 +4821,7 @@ body.sidebar-collapsed .kan-collapse-icon {
 /* Horizontal Field Rows (Label on Left, Field on Right matching Reference Mockup) */
 .kan-form-row-h {
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-start !important;
   justify-content: space-between !important;
   gap: 10px !important;
   margin-bottom: 7px !important;
@@ -4175,6 +4832,8 @@ body.sidebar-collapsed .kan-collapse-icon {
   min-width: 135px !important;
   max-width: 145px !important;
   margin: 0 !important;
+  height: 28px !important;
+  line-height: 28px !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   color: #334155 !important;
@@ -4184,23 +4843,29 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-grid-2col-h .kan-form-row-h > .kan-label {
-  width: 110px !important;
-  min-width: 110px !important;
-  max-width: 115px !important;
+  width: 100px !important;
+  min-width: 100px !important;
+  max-width: 105px !important;
+  height: 28px !important;
+  line-height: 28px !important;
   font-size: 10.5px !important;
 }
 
 .kan-form-row-h > .kan-label.kan-label-compact {
-  width: 50px !important;
-  min-width: 50px !important;
-  max-width: 55px !important;
+  width: 100px !important;
+  min-width: 100px !important;
+  max-width: 105px !important;
+  height: 28px !important;
+  line-height: 28px !important;
 }
 
 .kan-form-row-h > .kan-control-wrap {
   flex: 1 !important;
   position: relative !important;
   display: flex !important;
-  align-items: center !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
   min-width: 0 !important;
 }
 
@@ -4224,11 +4889,11 @@ body.sidebar-collapsed .kan-collapse-icon {
 
 .kan-select-btn {
   width: 100% !important;
-  height: 29px !important;
+  height: 28px !important;
   background: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
   border-radius: 5px !important;
-  padding: 0 10px !important;
+  padding: 0 8px !important;
   gap: 6px !important;
   font-size: 11px !important;
   color: #0F172A !important;
@@ -4239,10 +4904,12 @@ body.sidebar-collapsed .kan-collapse-icon {
   box-sizing: border-box !important;
   transition: all 0.15s ease !important;
   text-align: left !important;
+  user-select: none !important;
 }
 
 .kan-select-btn:hover {
   border-color: #94A3B8 !important;
+  background-color: #F8FAFC !important;
 }
 
 .kan-select-btn.is-open {
@@ -4251,13 +4918,34 @@ body.sidebar-collapsed .kan-collapse-icon {
 }
 
 .kan-select-btn .kan-select-arrow {
-  font-size: 9px !important;
+  font-size: 8px !important;
   color: #64748B !important;
   transition: transform 0.2s ease !important;
+  flex-shrink: 0 !important;
 }
 
 .kan-select-btn.is-open .kan-select-arrow {
   transform: rotate(180deg) !important;
+}
+
+/* Stacking Context Elevation: Ensures open dropdown menu always sits on top of all subsequent rows and cards */
+.kan-select-wrap.is-elevated,
+.kan-select-wrap:has(.kan-select-menu.open),
+.kan-control-wrap:has(.kan-select-menu.open),
+.kan-form-group:has(.kan-select-menu.open),
+.kan-form-row-h:has(.kan-select-menu.open),
+.kan-clean-select-wrap:has(.kan-select-menu.open),
+.kan-card:has(.kan-select-menu.open),
+.kan-vc-card:has(.kan-select-menu.open),
+.kan-vc-split-row:has(.kan-select-menu.open),
+.kan-reg-card:has(.kan-select-menu.open) {
+  position: relative !important;
+  z-index: 9999999 !important;
+}
+
+.kan-select-wrap.is-elevated .kan-select-menu,
+.kan-select-wrap:has(.kan-select-menu.open) .kan-select-menu {
+  z-index: 9999999 !important;
 }
 
 .kan-select-menu {
@@ -4265,19 +4953,39 @@ body.sidebar-collapsed .kan-collapse-icon {
   position: absolute !important;
   top: calc(100% + 2px) !important;
   left: 0 !important;
-  right: 0 !important;
+  right: auto !important;
+  min-width: 100% !important;
+  width: max-content !important;
+  max-width: 320px !important;
   background: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
   border-radius: 6px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !important;
   max-height: 190px !important;
+  overflow-x: hidden !important;
   overflow-y: auto !important;
-  z-index: 1050 !important;
-  padding: 3px !important;
+  z-index: 9999999 !important;
+  padding: 4px !important;
+  box-sizing: border-box !important;
+}
+
+.kan-select-wrap.dropup .kan-select-menu,
+.kan-select-menu.dropup {
+  top: auto !important;
+  bottom: calc(100% + 2px) !important;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+.kan-filter-dropdown-wrap.dropup .kan-filter-dropdown-menu,
+.kan-filter-dropdown-menu.dropup {
+  top: auto !important;
+  bottom: calc(100% + 4px) !important;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12) !important;
 }
 
 .kan-select-menu.open {
-  display: block !important;
+  display: flex !important;
+  flex-direction: column !important;
   animation: kanFadeIn 0.12s ease !important;
 }
 
@@ -4291,6 +4999,28 @@ body.sidebar-collapsed .kan-collapse-icon {
   border-radius: 4px !important;
   cursor: pointer !important;
   transition: background 0.1s ease !important;
+  white-space: nowrap !important;
+  min-height: 26px !important;
+  box-sizing: border-box !important;
+  gap: 12px !important;
+}
+
+.kan-select-option span {
+  flex: 1 !important;
+  white-space: nowrap !important;
+}
+
+.kan-select-option .kan-opt-check {
+  font-size: 11px !important;
+  color: #2563EB !important;
+  flex-shrink: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.kan-select-option.selected .kan-opt-check {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .kan-select-option:hover {
@@ -4309,8 +5039,4402 @@ body.sidebar-collapsed .kan-collapse-icon {
   color: #2563EB !important;
   font-size: 12px !important;
   font-weight: 700 !important;
+  margin-left: 6px !important;
+  flex-shrink: 0 !important;
 }
 
 .kan-select-option.selected .kan-opt-check {
   display: inline-block !important;
 }
+
+/* ==========================================================================
+   COMMERCIAL & FINANCIAL TERMS TAB: CLEAN 4-ROW CARD SYSTEM (Matching Mockup)
+   ========================================================================== */
+.kan-card-body-rows {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+}
+
+.kan-row-2col {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  column-gap: 20px !important;
+  row-gap: 8px !important;
+  align-items: center !important;
+  min-height: 29px !important;
+}
+
+.kan-row-full {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 29px !important;
+  margin-top: 1px !important;
+}
+
+.kan-col-field {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+
+.kan-col-field.kan-col-field-inline {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-height: 29px !important;
+}
+
+.kan-col-field > .kan-lbl,
+.kan-row-full > .kan-lbl {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  width: 105px !important;
+  min-width: 105px !important;
+  line-height: 29px !important;
+  height: 29px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Shorter labels (e.g. GSTIN, PAN, TAN, Credit Hold) to give inputs ample width */
+.kan-col-field > .kan-lbl.kan-lbl-short {
+  width: 50px !important;
+  min-width: 50px !important;
+}
+
+/* Wider labels (e.g. Overdue Tolerance, Auto Credit Check, Price Validity, Revenue Recognition) */
+.kan-col-field > .kan-lbl.kan-lbl-wide {
+  width: 135px !important;
+  min-width: 135px !important;
+}
+
+.kan-row-full > .kan-lbl.kan-lbl-full {
+  width: 105px !important;
+  min-width: 105px !important;
+}
+
+.kan-col-field > .kan-ctrl,
+.kan-row-full > .kan-ctrl {
+  flex: 1 !important;
+  min-width: 0 !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+
+.kan-col-field > .kan-ctrl > .kan-input,
+.kan-row-full > .kan-ctrl > .kan-input {
+  width: 100% !important;
+  height: 29px !important;
+  font-size: 11px !important;
+  padding: 0 8px !important;
+}
+
+.kan-col-field > .kan-ctrl > .kan-select-wrap,
+.kan-row-full > .kan-ctrl > .kan-select-wrap {
+  width: 100% !important;
+}
+
+.kan-ctrl-switch {
+  display: flex !important;
+  align-items: center !important;
+  height: 29px !important;
+}
+
+.kan-checkbox-lbl {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  font-weight: 500 !important;
+  height: 29px !important;
+  white-space: nowrap !important;
+}
+
+/* Sub-table Pagination Footer (Documents, Contacts, etc.) */
+.kan-subtable-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-top: 12px !important;
+  margin-top: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-subtable-count {
+  font-size: 11.5px !important;
+  color: #64748B !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+}
+
+.kan-subtable-pagination-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.kan-subtable-page-nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.kan-page-nav-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11.5px !important;
+  color: #64748B !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  transition: all 0.15s ease !important;
+}
+
+.kan-page-nav-btn:hover:not(.active) {
+  border-color: #CBD5E1 !important;
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.kan-page-nav-btn.active {
+  border-color: #2563EB !important;
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+.kan-subtable-page-size {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  height: 28px !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 6px !important;
+  background-color: #FFFFFF !important;
+  font-size: 11.5px !important;
+  color: #1E293B !important;
+  font-weight: 500 !important;
+  padding: 0 24px 0 10px !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 8px center !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.kan-subtable-page-size:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Compact Pagination Custom Select with Tick Design */
+.kan-pagination-select-wrap.kan-select-wrap {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  position: relative !important;
+  display: inline-block !important;
+}
+
+.kan-pagination-select-wrap .kan-select-btn {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 8px 0 10px !important;
+  font-size: 11.5px !important;
+  border-radius: 6px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+.kan-pagination-select-wrap .kan-select-btn:hover {
+  border-color: #CBD5E1 !important;
+  background: #F8FAFC !important;
+}
+
+.kan-pagination-select-wrap .kan-select-menu {
+  min-width: 96px !important;
+  width: 96px !important;
+  bottom: calc(100% + 4px) !important;
+  top: auto !important;
+  border-radius: 6px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
+  z-index: 1050 !important;
+  padding: 4px !important;
+}
+
+.kan-pagination-select-wrap .kan-select-option {
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.kan-pagination-select-wrap .kan-select-option .kan-opt-check {
+  font-size: 12px !important;
+  color: #2563EB !important;
+}
+
+/* ==========================================================================
+   TAB 7: ADDITIONAL INFO - UNIFIED 3-COLUMN EQUAL-SPACE GRID
+   ========================================================================== */
+.kan-addinfo-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 14px !important;
+  margin-bottom: 14px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-addinfo-card-span-2 {
+  grid-column: span 2 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-bottom: 0 !important;
+}
+
+.kan-addinfo-card-span-1 {
+  grid-column: span 1 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-bottom: 0 !important;
+}
+
+.kan-addinfo-card-span-3 {
+  grid-column: span 3 !important;
+  width: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+.kan-addinfo-card-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.kan-addinfo-row-h {
+  display: flex !important;
+  align-items: center !important;
+  height: 29px !important;
+  min-height: 29px !important;
+  margin-bottom: 8px !important;
+}
+
+.kan-addinfo-row-h:last-child {
+  margin-bottom: 0 !important;
+}
+
+.kan-status-control-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 29px !important;
+  min-height: 29px !important;
+  padding: 0 4px !important;
+}
+
+.kan-tag-container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  padding: 0 6px !important;
+  height: 29px !important;
+  background: #FFFFFF !important;
+  flex: 1 !important;
+  overflow: hidden !important;
+  justify-content: space-between !important;
+}
+
+.kan-tag-pill {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   TAB 5: BANK & PAYMENTS - 2x2 UNIFIED EQUAL-SPACE GRID
+   ========================================================================== */
+.kan-bank-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-bottom: 14px !important;
+}
+
+.kan-bank-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bank-card-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.kan-bank-account-layout {
+  display: grid !important;
+  grid-template-columns: 1fr 130px !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+  flex: 1 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: 100% !important;
+}
+
+.kan-bank-fields-col {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+}
+
+.kan-bank-row-h {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  min-height: 28px !important;
+  margin-bottom: 6px !important;
+}
+
+.kan-bank-row-h:last-child {
+  margin-bottom: 0 !important;
+}
+
+.kan-bank-row-h > .kan-label {
+  width: 118px !important;
+  min-width: 118px !important;
+  max-width: 122px !important;
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  text-align: left !important;
+}
+
+.kan-bank-row-h > .kan-control-wrap {
+  flex: 1 !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+
+.kan-bank-row-h > .kan-control-wrap > .kan-input,
+.kan-bank-row-h > .kan-control-wrap > .kan-select-control,
+.kan-bank-row-h > .kan-control-wrap > .kan-select-wrap,
+.kan-payment-row-h > .kan-control-wrap > .kan-input,
+.kan-payment-row-h > .kan-control-wrap > .kan-select-control,
+.kan-payment-row-h > .kan-control-wrap > .kan-select-wrap {
+  width: 100% !important;
+}
+
+.kan-bank-badge-col {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 130px !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bank-badge-spacer {
+  height: 68px !important;
+  min-height: 68px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-bank-badge-card {
+  flex: 1 !important;
+  height: calc(100% - 68px) !important;
+  background: linear-gradient(180deg, #F0F6FF 0%, #E6F0FD 100%) !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 10px !important;
+  padding: 16px 8px 14px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 7px !important;
+  width: 130px !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.05) !important;
+  margin: 0 !important;
+}
+
+.kan-bank-badge-wave {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 36px !important;
+  pointer-events: none !important;
+}
+
+.kan-bank-badge-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #93C5FD !important;
+  color: #2563EB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 20px !important;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.08) !important;
+}
+
+.kan-bank-badge-title {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  line-height: 1.2 !important;
+}
+
+.kan-bank-badge-branch {
+  font-size: 10.5px !important;
+  color: #64748B !important;
+  line-height: 1.2 !important;
+}
+
+.kan-bank-badge-status {
+  background: #DCFCE7 !important;
+  color: #15803D !important;
+  border: 1px solid #BBF7D0 !important;
+  border-radius: 12px !important;
+  padding: 3px 9px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+}
+
+.kan-payment-row-h {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  min-height: 28px !important;
+  margin-bottom: 6px !important;
+}
+
+.kan-payment-row-h:last-child {
+  margin-bottom: 0 !important;
+}
+
+.kan-payment-row-h > .kan-label {
+  width: 155px !important;
+  min-width: 155px !important;
+  max-width: 160px !important;
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  text-align: left !important;
+}
+
+.kan-payment-row-h > .kan-control-wrap {
+  flex: 1 !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+
+.kan-inline-flex-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  flex: 1 !important;
+  min-height: 28px !important;
+}
+
+.kan-curr-input-box {
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+  background: #FFFFFF !important;
+  min-height: 29px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.kan-curr-input-box:hover,
+.kan-curr-input-box.open {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1) !important;
+}
+
+.kan-curr-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
+  z-index: 999999 !important;
+  max-height: 180px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 4px 0 !important;
+}
+
+.kan-curr-dropdown.dropup {
+  top: auto !important;
+  bottom: calc(100% + 4px) !important;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+.kan-curr-dropdown.open {
+  display: block !important;
+}
+
+.kan-curr-opt {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 10px !important;
+  font-size: 11px !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  transition: background 0.12s ease !important;
+}
+
+.kan-curr-opt:hover {
+  background: #F1F5F9 !important;
+}
+
+.kan-curr-opt.selected {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  font-weight: 600 !important;
+}
+
+.kan-curr-opt .check-icon {
+  font-size: 12px !important;
+  color: #2563EB !important;
+  display: none !important;
+}
+
+.kan-curr-opt.selected .check-icon {
+  display: inline-block !important;
+}
+
+/* ==========================================================================
+   BILLS TABLE VIEW & CREATE BILL (PURCHASE)
+   ========================================================================== */
+.kan-bills-layout {
+  display: grid !important;
+  grid-template-columns: 1fr 310px !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bill-table-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+
+.kan-bill-sidebar-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.kan-bill-widget-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+
+.kan-bill-widget-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+}
+
+.kan-bill-widget-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  margin: 0 !important;
+}
+
+.kan-bill-widget-link {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #2563EB !important;
+  text-decoration: none !important;
+}
+
+.kan-bill-widget-link:hover {
+  text-decoration: underline !important;
+}
+
+/* Donut Chart Visual */
+.kan-donut-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+}
+
+.kan-donut-container {
+  position: relative !important;
+  width: 100px !important;
+  height: 100px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-donut-center-text {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+  line-height: 1.1 !important;
+}
+
+.kan-donut-legend {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  flex: 1 !important;
+}
+
+.kan-donut-legend-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 11px !important;
+}
+
+.kan-donut-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  margin-right: 6px !important;
+}
+
+/* Top Vendors list */
+.kan-vendor-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 7px 0 !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  font-size: 11.5px !important;
+}
+
+.kan-vendor-row:last-child {
+  border-bottom: none !important;
+}
+
+/* Activity Feed */
+.kan-activity-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+}
+
+.kan-activity-item:last-child {
+  border-bottom: none !important;
+}
+
+.kan-activity-icon {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ==========================================================================
+   CREATE BILL 2-COLUMN LAYOUT
+   ========================================================================== */
+.kan-create-bill-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 340px !important;
+  gap: 8px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bill-form-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.kan-bill-sidebar-form-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* Tighten gaps and remove excess card margins in Invoice and Bill forms */
+.kan-invoice-form-page .kan-card,
+.kan-bill-form-page .kan-card {
+  margin-bottom: 0 !important;
+  padding: 8px 12px !important;
+}
+
+.kan-invoice-form-page .kan-card-header,
+.kan-bill-form-page .kan-card-header {
+  margin-bottom: 6px !important;
+}
+
+.kan-totals-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 11px !important;
+}
+
+.kan-totals-table td {
+  padding: 5px 0 !important;
+  color: #334155 !important;
+}
+
+.kan-totals-table .val {
+  text-align: right !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+}
+
+.kan-grand-total-banner {
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin: 10px 0 !important;
+}
+
+/* ==========================================================================
+   CREATE INVOICE & LIVE PREVIEW DOCUMENT PANE
+   ========================================================================== */
+.kan-create-invoice-grid {
+  display: grid !important;
+  grid-template-columns: 1.55fr 1fr !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-invoice-doc-sheet {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+  font-size: 11px !important;
+  color: #334155 !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.kan-invoice-doc-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 14px 0 !important;
+}
+
+.kan-invoice-doc-table th {
+  background: #F8FAFC !important;
+  padding: 8px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #1E293B !important;
+  border-top: 1px solid #E2E8F0 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.kan-invoice-doc-table td {
+  padding: 8px 10px !important;
+  font-size: 11px !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+}
+
+.kan-invoice-doc-total-box {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  margin-top: 8px !important;
+}
+
+.kan-doc-stamp {
+  width: 68px !important;
+  height: 68px !important;
+  border: 2px dashed #2563EB !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  color: #2563EB !important;
+  font-size: 7.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  transform: rotate(-10deg) !important;
+  background: rgba(37, 99, 235, 0.03) !important;
+  line-height: 1.1 !important;
+}
+
+.kan-curr-pill {
+  background: #EFF6FF !important;
+  color: #1E40AF !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+}
+
+.kan-remittance-box {
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  padding: 10px 12px !important;
+  background: #FFFFFF !important;
+  flex: 1 !important;
+  min-height: 80px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   ENTERPRISE REDESIGN: BILLS, CREATE BILL, AND CREATE INVOICE (PIXEL-PERFECT)
+   ========================================================================== */
+
+/* Main outer page container */
+.kan-page-container {
+  display: block;
+  width: 100% !important;
+  padding: 12px 18px 20px 18px !important;
+  background: #F8FAFC !important;
+  min-height: auto !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  color: #0F172A !important;
+}
+
+/* SPA Single-Page View Switching (Ensures Forms are strictly hidden until opened) */
+#billsFormView,
+#invoiceFormView,
+#customerFormView,
+#vendorFormView,
+#vendorListView.kan-view-hidden,
+.kan-view-hidden {
+  display: none !important;
+}
+
+#billsFormView.active,
+#invoiceFormView.active,
+#customerFormView.active,
+#vendorFormView.active {
+  display: block !important;
+}
+
+/* Back button */
+.kan-cust-back-btn,
+.kan-btn-icon-back {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #2563EB !important;
+  font-size: 15px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+  transition: all 0.15s ease !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-cust-back-btn:hover,
+.kan-btn-icon-back:hover {
+  background: #EFF6FF !important;
+  border-color: #BFDBFE !important;
+  color: #1D4ED8 !important;
+  transform: translateX(-1px) !important;
+}
+
+/* Header bar */
+.kan-page-header-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 14px !important;
+  margin-bottom: 14px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-page-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.kan-page-breadcrumbs {
+  font-size: 11px !important;
+  color: #64748B !important;
+  margin-bottom: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.kan-page-breadcrumbs a {
+  color: #64748B !important;
+  text-decoration: none !important;
+}
+
+.kan-page-breadcrumbs a:hover {
+  color: #2563EB !important;
+}
+
+.kan-page-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.kan-page-subtitle {
+  font-size: 11.5px !important;
+  color: #64748B !important;
+  margin: 2px 0 0 0 !important;
+  line-height: 1.2 !important;
+}
+
+.kan-page-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Standard Form Cards (Scoped strictly to Form/Page containers so Dashboard is 100% untouched) */
+.kan-page-container .kan-card,
+.kan-cust-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  box-sizing: border-box !important;
+  margin-bottom: 14px !important;
+}
+
+.kan-page-container .kan-card-header,
+.kan-cust-card-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.kan-page-container .kan-card-title,
+.kan-cust-card-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* ==========================================================================
+   DASHBOARD CARD INTEGRITY PROTECTION (Strict Zero-Overlap Guaranteed)
+   ========================================================================== */
+.kan-dashboard-container .kan-card {
+  padding: 8px 12px !important;
+  margin-bottom: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+.kan-dashboard-container .kan-card-header {
+  margin-bottom: 4px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-dashboard-container .kan-middle-grid {
+  display: grid !important;
+  grid-template-columns: 1.75fr 1.15fr !important;
+  gap: 8px !important;
+  height: 175px !important;
+  min-height: 175px !important;
+  box-sizing: border-box !important;
+}
+
+.kan-dashboard-container .kan-bottom-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1.6fr !important;
+  gap: 8px !important;
+  height: 165px !important;
+  min-height: 165px !important;
+  margin-bottom: 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* Form Groups & Inputs */
+.kan-form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-bottom: 0 !important;
+}
+
+.kan-label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+}
+
+.kan-label .required {
+  color: #EF4444 !important;
+  font-weight: 700 !important;
+}
+
+.kan-input,
+.kan-select-control {
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 26px !important;
+  padding: 0 8px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  font-size: 10.5px !important;
+  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: all 0.15s ease !important;
+  width: 100% !important;
+}
+
+.kan-input:focus,
+.kan-select-control:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
+}
+
+.kan-textarea {
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  padding: 6px 8px !important;
+  font-size: 10.5px !important;
+  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  width: 100% !important;
+  resize: vertical !important;
+  font-family: inherit !important;
+}
+
+.kan-textarea:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Form Date Picker Wrap - Exact 28px matching normal form inputs */
+.kan-date-picker-wrap {
+  position: relative !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 26px !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.kan-date-picker-wrap > div {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 26px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  background: #FFFFFF !important;
+  padding: 0 6px !important;
+  gap: 4px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease !important;
+  pointer-events: none !important;
+}
+
+.kan-date-picker-wrap:hover > div {
+  border-color: #2563EB !important;
+}
+
+.kan-date-picker-wrap input[type="date"] {
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 0 !important;
+  width: 100% !important;
+  height: 28px !important;
+  cursor: pointer !important;
+  z-index: 5 !important;
+  box-sizing: border-box !important;
+}
+
+.kan-date-picker-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+}
+
+/* Universal Input Date Normalization across Chrome/Safari/Edge/Firefox */
+input[type="date"],
+input[type="date"].kan-input,
+.kan-input[type="date"] {
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 26px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  font-size: 11px !important;
+  height: 14px !important;
+  width: 14px !important;
+  opacity: 0.6 !important;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1 !important;
+}
+
+/* Filter bar date picker - Exactly 32px matching other filter controls */
+.kan-date-filter-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  padding: 0 10px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 30px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease !important;
+}
+
+.kan-date-filter-box input[type="date"],
+.kan-date-filter-box .kan-filter-date-input {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  line-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Input with icon inside - Exact 28px height */
+.kan-input-with-icon {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-input-with-icon input,
+.kan-input-with-icon .kan-input {
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 26px !important;
+  font-size: 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.kan-input-with-icon.right input {
+  padding-right: 22px !important;
+}
+
+.kan-input-with-icon.left input {
+  padding-left: 22px !important;
+}
+
+.kan-input-with-icon .icon {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #64748B !important;
+  font-size: 11px !important;
+  pointer-events: none !important;
+  line-height: 1 !important;
+  z-index: 2 !important;
+}
+
+.kan-input-with-icon.right .icon {
+  right: 6px !important;
+}
+
+.kan-input-with-icon.left .icon {
+  left: 6px !important;
+}
+
+/* All form card elements guaranteed 28px */
+.kan-card .kan-input,
+.kan-card .kan-select-control,
+.kan-card .kan-select-btn,
+.kan-card .kan-clean-select,
+.kan-card .kan-clean-select-wrap,
+.kan-card .kan-clean-select-wrap.h-28,
+.kan-card .kan-filter-dropdown-btn {
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 26px !important;
+  font-size: 10.5px !important;
+  border-radius: 5px !important;
+  box-sizing: border-box !important;
+}
+
+/* Hide HTML5 number spinner arrows globally in redesign */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none !important; 
+  margin: 0 !important; 
+}
+input[type=number] {
+  -moz-appearance: textfield !important;
+}
+
+/* ==========================================================================
+   BILLS TABLE PAGE (Single-Row Filter Bar & Clean Grid)
+   ========================================================================== */
+.kan-bills-filter-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 14px !important;
+  box-shadow: none !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bills-filter-bar .kan-search-wrap {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-width: 200px !important;
+}
+
+.kan-bills-filter-bar .kan-search-wrap input {
+  width: 100% !important;
+  height: 32px !important;
+  padding: 0 10px 0 32px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
+  color: #0F172A !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bills-filter-bar .kan-search-wrap i {
+  position: absolute !important;
+  left: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #94A3B8 !important;
+  font-size: 13px !important;
+  pointer-events: none !important;
+}
+
+/* Prevent nice-select expanding */
+.kan-bills-filter-bar .nice-select,
+.kan-bills-filter-bar select {
+  width: 125px !important;
+  flex: 0 0 125px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 22px 0 8px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+  float: none !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bills-filter-bar .kan-date-wrap {
+  position: relative !important;
+  flex: 0 0 190px !important;
+  width: 190px !important;
+}
+
+.kan-bills-filter-bar .kan-date-wrap input {
+  width: 100% !important;
+  height: 32px !important;
+  padding: 0 8px 0 28px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  color: #0F172A !important;
+  box-sizing: border-box !important;
+}
+
+.kan-bills-filter-bar .kan-date-wrap i {
+  position: absolute !important;
+  left: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #94A3B8 !important;
+  font-size: 12px !important;
+  pointer-events: none !important;
+}
+
+.kan-bills-filter-bar .kan-clear-btn {
+  height: 32px !important;
+  padding: 0 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  color: #475569 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-bills-filter-bar .kan-view-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-bills-filter-bar .kan-view-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #64748B !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+}
+
+.kan-bills-filter-bar .kan-view-btn.active {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+/* Bills Layout: Table + Sidebar */
+.kan-bills-grid-wrap {
+  display: grid !important;
+  grid-template-columns: 1fr 310px !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   CREATE INVOICE & CREATE BILL 2-COLUMN GRIDS
+   ========================================================================== */
+.kan-create-invoice-container {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.6fr) minmax(370px, 1fr) !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kan-create-bill-container {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr) !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Qty and unit inside table row */
+.inv-qty-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  justify-content: center !important;
+}
+
+.inv-qty-group .inv-qty-input {
+  width: 48px !important;
+  height: 28px !important;
+  text-align: center !important;
+  padding: 0 4px !important;
+  font-size: 11px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 4px !important;
+  box-sizing: border-box !important;
+}
+
+.inv-qty-group select,
+.inv-qty-group .nice-select {
+  width: 56px !important;
+  height: 28px !important;
+  line-height: 26px !important;
+  padding: 0 16px 0 6px !important;
+  font-size: 10.5px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 4px !important;
+  float: none !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+}
+
+/* Document Sheet */
+.kan-invoice-doc-sheet {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  padding: 16px 18px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  font-size: 10px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.kan-invoice-doc-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 10px 0 !important;
+}
+
+.kan-invoice-doc-table th {
+  background: #F8FAFC !important;
+  border-bottom: 1.5px solid #E2E8F0 !important;
+  padding: 6px 6px !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  white-space: nowrap !important;
+}
+
+.kan-invoice-doc-table td {
+  padding: 6px 6px !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  font-size: 10px !important;
+  color: #1E293B !important;
+  vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   VIEWPORT FIT & NO HORIZONTAL OVERFLOW SYSTEM
+   ========================================================================== */
+
+#main-content {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+}
+
+.kan-page-container {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 18px 20px 18px !important;
+  min-height: auto !important;
+}
+
+/* Donut container fix */
+.kan-donut-container,
+.kan-donut-wrap {
+  position: relative !important;
+  width: 90px !important;
+  height: 90px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-donut-center-text {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+  line-height: 1.1 !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   CLEAN NATIVE SELECT COMPONENT (Zero niceSelect glitches, custom vector arrow)
+   ========================================================================== */
+.kan-clean-select-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+  height: 32px !important;
+  max-height: 32px !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+  background: #FFFFFF !important;
+}
+
+.kan-clean-select-wrap:has(.kan-select-wrap),
+.kan-clean-select-wrap.has-custom-select {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  background: transparent !important;
+}
+
+.kan-clean-select-wrap.h-28,
+.kan-clean-select-wrap.sm {
+  height: 28px !important;
+  max-height: 28px !important;
+}
+
+.kan-clean-select-wrap select {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.kan-clean-select {
+  height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 24px 0 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #0F172A !important;
+  background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+}
+
+.kan-clean-select:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Force Table Cells to fit naturally without breaking layout */
+.kan-compact-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 11px !important;
+}
+
+.kan-compact-table th {
+  padding: 7px 6px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  background: #F8FAFC !important;
+  border-bottom: 1.5px solid #E2E8F0 !important;
+  white-space: nowrap !important;
+}
+
+.kan-compact-table td {
+  padding: 6px 6px !important;
+  font-size: 11px !important;
+  color: #1E293B !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  vertical-align: middle !important;
+}
+
+.kan-compact-badge {
+  display: inline-block !important;
+  padding: 2.5px 8px !important;
+  border-radius: 12px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+.kan-compact-badge.status-paid {
+  background: #DCFCE7 !important;
+  color: #16A34A !important;
+}
+
+.kan-compact-badge.status-partially {
+  background: #FEF3C7 !important;
+  color: #D97706 !important;
+}
+
+.kan-compact-badge.status-pending {
+  background: #FEE2E2 !important;
+  color: #DC2626 !important;
+}
+
+.kan-compact-badge.status-draft {
+  background: #DCFCE7 !important;
+  color: #16A34A !important;
+}
+
+/* Discount row in totals table */
+.kan-totals-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 4px 0 !important;
+  font-size: 11px !important;
+}
+
+.kan-totals-row .label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  color: #475569 !important;
+}
+
+.kan-totals-row .value {
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  text-align: right !important;
+}
+
+/* ==========================================================================
+   INVOICE / BILL QTY GROUP (Combined Pill with Zero Glitches)
+   ========================================================================== */
+.inv-qty-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  height: 24px !important;
+  width: 78px !important;
+  box-sizing: border-box !important;
+}
+
+.inv-qty-group .inv-qty-input {
+  width: 32px !important;
+  height: 22px !important;
+  border: none !important;
+  border-right: 1px solid #E2E8F0 !important;
+  text-align: center !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  padding: 0 !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+.inv-qty-group .inv-qty-unit-select {
+  width: 46px !important;
+  height: 22px !important;
+  border: none !important;
+  background: #F8FAFC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 3px center !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  padding: 0 12px 0 3px !important;
+  font-size: 9.5px !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  display: inline-block !important;
+}
+
+/* ==========================================================================
+   COMPLETE ERADICATION OF NICE-SELECT GLITCHES & FLOATING CHEVRONS
+   ========================================================================== */
+.kan-page-container .nice-select,
+.kan-clean-select + .nice-select,
+.inv-qty-unit-select + .nice-select,
+div.nice-select.kan-clean-select,
+.kan-bills-filter-bar .nice-select,
+.kan-bills-filter-bar div.nice-select {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  pointer-events: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.kan-page-container .nice-select:after,
+.kan-page-container .nice-select::after,
+.kan-clean-select ~ .nice-select:after,
+.kan-clean-select ~ .nice-select::after,
+div.nice-select.kan-clean-select:after,
+div.nice-select.kan-clean-select::after,
+.kan-bills-filter-bar .nice-select:after,
+.kan-bills-filter-bar .nice-select::after {
+  content: none !important;
+  display: none !important;
+  border: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+select.kan-clean-select,
+select.inv-qty-unit-select {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+}
+
+select.kan-clean-select[style*="display: none"],
+select.kan-clean-select[style*="display:none"],
+select.inv-qty-unit-select[style*="display: none"],
+select.inv-qty-unit-select[style*="display:none"] {
+  display: inline-block !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES & MOBILE/TABLET OPTIMIZATIONS
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .kan-cust-filter-bar, .kan-bills-filter-bar {
+    gap: 8px !important;
+  }
+  .kan-bills-grid-wrap, 
+  div[style*="grid-template-columns: minmax(0, 1fr) 260px"], 
+  div[style*="grid-template-columns: minmax(0, 1fr) 305px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .kan-invoice-top-cards {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .kan-cust-filter-left {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+  .kan-cust-search-box {
+    max-width: 100% !important;
+    min-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+  .kan-cust-metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .kan-page-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .kan-header-actions {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+  .kan-cust-metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .kan-cust-filter-bar, .kan-bills-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .kan-filter-dropdown-wrap {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+  .kan-filter-dropdown-btn {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  .kan-cust-table-footer {
+    flex-direction: column !important;
+    gap: 10px !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* Dynamic Date Filter Input Box */
+/* ==========================================================================
+   KAN ERP: ROLES & PERMISSION MATRIX (High-Density Enterprise Table)
+   ========================================================================== */
+.kan-role-ribbon {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px 10px 2px !important;
+  margin-bottom: 10px !important;
+  scrollbar-width: thin !important;
+}
+
+.kan-role-ribbon::-webkit-scrollbar {
+  height: 4px !important;
+}
+
+.kan-role-ribbon::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border-radius: 4px !important;
+}
+
+.kan-role-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 12px !important;
+  border-radius: 7px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.kan-role-pill:hover {
+  background: #F8FAFC !important;
+  border-color: #94A3B8 !important;
+  color: #0F172A !important;
+}
+
+.kan-role-pill.active {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25) !important;
+}
+
+.kan-role-pill .kan-role-count {
+  font-size: 10px !important;
+  padding: 1px 6px !important;
+  border-radius: 10px !important;
+  background: #F1F5F9 !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+
+.kan-role-pill.active .kan-role-count {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Permission Matrix Table */
+.kan-matrix-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 11px !important;
+}
+
+.kan-matrix-table th {
+  text-align: center !important;
+  padding: 7px 6px !important;
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  white-space: nowrap !important;
+}
+
+.kan-matrix-table th:first-child {
+  text-align: left !important;
+  padding-left: 12px !important;
+}
+
+.kan-matrix-table td {
+  padding: 6px 8px !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  color: #334155 !important;
+}
+
+.kan-matrix-table td.col-center {
+  text-align: center !important;
+}
+
+.kan-matrix-group-row td {
+  background: #F8FAFC !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  border-top: 1px solid #E2E8F0 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  font-size: 11.5px !important;
+  padding: 7px 12px !important;
+}
+
+.kan-matrix-chk {
+  width: 15px !important;
+  height: 15px !important;
+  accent-color: #2563EB !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  margin: 0 !important;
+}
+
+.kan-action-chips-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  align-items: center !important;
+}
+
+.kan-action-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2px 7px !important;
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.12s ease !important;
+  line-height: 1.4 !important;
+}
+
+.kan-action-chip:hover {
+  background: #EFF6FF !important;
+  border-color: #BFDBFE !important;
+  color: #1D4ED8 !important;
+}
+
+.kan-action-chip input[type="checkbox"] {
+  width: 13px !important;
+  height: 13px !important;
+  accent-color: #2563EB !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+
+.kan-action-chip.checked {
+  background: #EFF6FF !important;
+  border-color: #93C5FD !important;
+  color: #1D4ED8 !important;
+  font-weight: 600 !important;
+}
+
+.kan-matrix-feature-name {
+  font-weight: 600 !important;
+  color: #1E293B !important;
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.kan-matrix-feature-name i {
+  color: #94A3B8 !important;
+  font-size: 11px !important;
+}
+
+.kan-matrix-toolbar {
+  padding: 8px 12px !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+/* ==========================================================================
+   MODULE SEGMENTED NAVIGATION TABS (Zero-Scroll Module Matrix)
+   ========================================================================== */
+.kan-mod-pills-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  overflow-x: auto !important;
+  padding: 6px 10px !important;
+  background: #F8FAFC !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  scrollbar-width: thin !important;
+}
+
+.kan-mod-pills-bar::-webkit-scrollbar {
+  height: 3px !important;
+}
+
+.kan-mod-pills-bar::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border-radius: 3px !important;
+}
+
+.kan-mod-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #475569 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.15s ease !important;
+  user-select: none !important;
+}
+
+.kan-mod-pill:hover {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+.kan-mod-pill.active {
+  background: #1E293B !important;
+  border-color: #1E293B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2) !important;
+}
+
+.kan-mod-pill .kan-mod-count {
+  font-size: 9.5px !important;
+  padding: 1px 5px !important;
+  border-radius: 8px !important;
+  background: #F1F5F9 !important;
+  color: #64748B !important;
+  font-weight: 700 !important;
+}
+
+.kan-mod-pill.active .kan-mod-count {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Accordion Rotate Icon */
+.kan-acc-chevron {
+  transition: transform 0.2s ease !important;
+  display: inline-block !important;
+}
+
+.kan-matrix-group-row.collapsed .kan-acc-chevron {
+  transform: rotate(-90deg) !important;
+}
+
+/* Sticky Matrix Table Header */
+.kan-matrix-table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ==========================================================================
+   USER DATA TABLE: 100% CONTAINER FIT & ZERO HORIZONTAL SCROLLBAR
+   ========================================================================== */
+#adminUsersTable {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+
+#adminUsersTable th,
+#adminUsersTable td {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#adminUsersTable {
+  min-width: 0 !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+#adminUsersTable .col-actions {
+  text-align: center !important;
+  padding: 6px 4px !important;
+  white-space: nowrap !important;
+  width: 65px !important;
+}
+
+#adminUsersView .kan-cust-table-wrap {
+  overflow: visible !important;
+  width: 100% !important;
+}
+
+/* ==========================================================================
+   WORLD-CLASS ENTERPRISE USER MODAL (Next-Gen Elevated Design)
+   ========================================================================== */
+.kan-luxury-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999999 !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  animation: kanFadeIn 0.2s ease-out !important;
+}
+
+.kan-luxury-modal-overlay.open {
+  display: flex !important;
+}
+
+@keyframes kanFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kanSlideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.kan-luxury-modal {
+  background: #FFFFFF !important;
+  border-radius: 14px !important;
+  width: 100% !important;
+  max-width: 580px !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid #E2E8F0 !important;
+  overflow: hidden !important;
+  animation: kanSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.kan-luxury-modal-header {
+  padding: 16px 20px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.kan-modal-icon-badge {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25) !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-modal-close-btn {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #64748B !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.kan-modal-close-btn:hover {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+.kan-luxury-modal-body {
+  padding: 18px 20px !important;
+  max-height: 80vh !important;
+  overflow-y: auto !important;
+}
+
+.kan-form-input-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.kan-input-lead-icon {
+  position: absolute !important;
+  left: 10px !important;
+  color: #94A3B8 !important;
+  font-size: 13px !important;
+  pointer-events: none !important;
+  transition: color 0.15s ease !important;
+}
+
+.kan-luxury-input {
+  width: 100% !important;
+  height: 34px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 7px !important;
+  padding: 0 10px 0 32px !important;
+  font-size: 12px !important;
+  color: #0F172A !important;
+  background: #F8FAFC !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease !important;
+  font-family: inherit !important;
+}
+
+.kan-luxury-input:focus {
+  background: #FFFFFF !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.kan-luxury-input:focus + .kan-input-lead-icon,
+.kan-form-input-wrap:focus-within .kan-input-lead-icon {
+  color: #2563EB !important;
+}
+
+select#userRoleSelect,
+select.kan-luxury-select,
+.kan-luxury-select {
+  width: 100% !important;
+  height: 34px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 7px !important;
+  padding: 0 12px 0 32px !important;
+  font-size: 12px !important;
+  color: #0F172A !important;
+  background: #F8FAFC !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  font-family: inherit !important;
+}
+
+select#userRoleSelect::-ms-expand,
+select.kan-luxury-select::-ms-expand {
+  display: none !important;
+}
+
+.kan-luxury-select:focus {
+  background-color: #FFFFFF !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Dropzone Upload Cards */
+.kan-dropzone-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+.kan-dropzone-box {
+  border: 1.5px dashed #CBD5E1 !important;
+  border-radius: 9px !important;
+  background: #F8FAFC !important;
+  padding: 12px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  position: relative !important;
+}
+
+.kan-dropzone-box:hover {
+  background: #EFF6FF !important;
+  border-color: #93C5FD !important;
+}
+
+.kan-dropzone-avatar-preview {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #2563EB !important;
+  margin: 0 auto 6px auto !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2) !important;
+}
+
+.kan-dropzone-sig-preview {
+  height: 38px !important;
+  max-width: 120px !important;
+  object-fit: contain !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  padding: 3px !important;
+  margin: 0 auto 6px auto !important;
+}
+
+/* Custom iOS/ERP Status Switch */
+.kan-status-switch-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 16px !important;
+}
+
+.kan-switch {
+  position: relative !important;
+  display: inline-block !important;
+  width: 38px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-switch input {
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.kan-switch-slider {
+  position: absolute !important;
+  cursor: pointer !important;
+  inset: 0 !important;
+  background-color: #CBD5E1 !important;
+  transition: 0.2s !important;
+  border-radius: 20px !important;
+}
+
+.kan-switch-slider:before {
+  position: absolute !important;
+  content: "" !important;
+  height: 14px !important;
+  width: 14px !important;
+  left: 3px !important;
+  bottom: 3px !important;
+  background-color: #FFFFFF !important;
+  transition: 0.2s !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+
+.kan-switch input:checked + .kan-switch-slider {
+  background-color: #10B981 !important;
+}
+
+.kan-switch input:checked + .kan-switch-slider:before {
+  transform: translateX(18px) !important;
+}
+
+/* Luxury Modal Footer */
+.kan-luxury-modal-footer {
+  padding: 12px 20px !important;
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+
+.kan-date-filter-box:focus-within {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+}
+
+.kan-filter-date-input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  font-family: inherit !important;
+  width: 105px !important;
+}
+
+.kan-filter-date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer !important;
+  opacity: 0.65 !important;
+  transition: opacity 0.15s ease !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.kan-filter-date-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   GLOBAL ICON-INPUT PADDING GUARDS (High-specificity overrides)
+   Prevents text from overlapping icons across Customer, Bills, and Invoice forms
+   ========================================================================== */
+.kan-input.kan-input-with-icon-left,
+input.kan-input.kan-input-with-icon-left,
+.kan-input-with-icon.left input,
+.kan-input-with-icon.left .kan-input,
+.kan-input-with-icon.left input.kan-input,
+div > input.kan-input-with-icon-left,
+.kan-card .kan-input.kan-input-with-icon-left,
+.kan-field-group input.kan-input-with-icon-left,
+.kan-control-wrap input.kan-input-with-icon-left,
+.kan-form-row-h input.kan-input-with-icon-left {
+  padding-left: 28px !important;
+}
+
+.kan-input.kan-input-with-icon-right,
+input.kan-input.kan-input-with-icon-right,
+.kan-input-with-icon.right input,
+.kan-input-with-icon.right .kan-input,
+.kan-input-with-icon.right input.kan-input,
+div > input.kan-input-with-icon-right,
+.kan-card .kan-input.kan-input-with-icon-right,
+.kan-field-group input.kan-input-with-icon-right,
+.kan-control-wrap input.kan-input-with-icon-right,
+.kan-form-row-h input.kan-input-with-icon-right {
+  padding-right: 28px !important;
+}
+
+.kan-input.kan-input-with-icon-left.kan-input-with-icon-right,
+input.kan-input-with-icon-left.kan-input-with-icon-right {
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+}
+
+/* Ensure icons inside inputs are precisely centered vertically */
+.kan-input-with-icon-left + i,
+div:has(> input.kan-input-with-icon-left) > i,
+.kan-input-with-icon.left > i.icon,
+.kan-input-with-icon.left > i {
+  position: absolute !important;
+  left: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #64748B !important;
+  font-size: 11px !important;
+  pointer-events: none !important;
+}
+
+.kan-input-with-icon-right + i,
+div:has(> input.kan-input-with-icon-right) > i,
+.kan-input-with-icon.right > i.icon,
+.kan-input-with-icon.right > i {
+  position: absolute !important;
+  right: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #64748B !important;
+  font-size: 11px !important;
+  pointer-events: none !important;
+}
+
+
+
+/* ==========================================================================
+   KAN TURBO INSTANT SPA NAVIGATION BAR (Zero-Reload Transitions)
+   ========================================================================== */
+.kan-top-progress-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 2.5px !important;
+  width: 0% !important;
+  background: linear-gradient(90deg, #2563EB, #3B82F6, #60A5FA) !important;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.7) !important;
+  z-index: 999999999 !important;
+  opacity: 0;
+  transition: width 0.25s ease, opacity 0.2s ease !important;
+  pointer-events: none !important;
+}
+
+#main-content.kan-page-transitioning {
+  opacity: 0.94;
+  transition: opacity 0.12s ease;
+}
+
+
+/* ==========================================================================
+   VENDOR & CUSTOMER REGISTRATION MODULE (Matching Reference Mockup Exactly)
+   ========================================================================== */
+
+/* Tab Switcher Bar */
+.kan-vc-tabs-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+.kan-vc-tab-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 6px !important;
+  padding: 3px 12px !important;
+  height: 26px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.15s ease !important;
+  box-sizing: border-box !important;
+}
+
+.kan-vc-tab-btn:hover {
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+.kan-vc-tab-btn.active {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* Master Tiered Grid Layout (Guarantees Perfect Card-to-Card Alignment) */
+.kan-vc-form-tiers {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.kan-vc-row-tier {
+  display: grid !important;
+  grid-template-columns: 1fr 272px !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+.kan-vc-tier-left {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  height: 100% !important;
+}
+
+.kan-vc-tier-middle .kan-vc-tier-left > .kan-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.kan-vc-tier-bottom .kan-vc-tier-left > .kan-vc-split-row {
+  height: 100% !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+
+.kan-vc-tier-bottom .kan-vc-split-row > .kan-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.kan-vc-tier-right {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  height: 100% !important;
+}
+
+.kan-vc-tier-right > .kan-vc-side-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+/* Tier 1 Right: Registration Summary */
+.kan-vc-tier-upper .kan-vc-tier-right > .kan-vc-side-card .kan-vc-summary-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+/* Tier 2 Right: Checklist (Matches Commercial & Payment Details exactly) */
+.kan-vc-tier-middle .kan-vc-tier-right > .kan-vc-side-card .kan-vc-checklist-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 4px 0 !important;
+}
+
+/* Tier 3 Right: Workflow / Approval Route (Matches Split Row exactly) */
+.kan-vc-tier-bottom .kan-vc-tier-right > .kan-vc-side-card .kan-vc-workflow-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+/* Master Two-Column Grid Layout (Fallback / Legacy) */
+.kan-vc-layout-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 272px !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+.kan-vc-main-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.kan-vc-side-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  height: 100% !important;
+  min-width: 0 !important;
+}
+
+.kan-vc-side-col > .kan-vc-side-card:first-child {
+  /* Registration Summary */
+  flex: 0 0 auto !important;
+}
+
+.kan-vc-side-col > .kan-vc-side-card:nth-child(2) {
+  /* Checklist */
+  flex: 0 0 auto !important;
+}
+
+.kan-vc-side-col > .kan-vc-side-card:last-child {
+  /* Workflow / Approval Route - stretches to flush match split-row at bottom */
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 140px !important;
+}
+
+.kan-vc-side-col > .kan-vc-side-card:last-child .kan-vc-workflow-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+/* Cards (High Density Matching User Reference Mockup) */
+.kan-page-container .kan-vc-card,
+.kan-page-container .kan-vc-side-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-sizing: border-box !important;
+  margin-bottom: 0 !important;
+}
+
+.kan-page-container .kan-vc-card .kan-card-header,
+.kan-page-container .kan-vc-side-card .kan-card-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 5px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.kan-page-container .kan-vc-card .kan-card-title,
+.kan-page-container .kan-vc-side-card .kan-card-title {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  line-height: 1.2 !important;
+}
+
+.kan-page-container .kan-vc-card .kan-card-title .bi,
+.kan-page-container .kan-vc-side-card .kan-card-title .bi {
+  font-size: 11px !important;
+}
+
+/* Column Grids inside Form */
+.kan-grid-2col {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 4px 6px !important;
+}
+
+.kan-grid-3col {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 4px 6px !important;
+}
+
+.kan-grid-4col {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 4px 6px !important;
+}
+
+.kan-grid-5col {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 4px 6px !important;
+}
+
+.kan-vc-split-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+
+/* Compact Form Controls inside Vendor Customer Form */
+#vendorFormView .kan-form-group {
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+#vendorFormView .kan-label {
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 2px !important;
+  line-height: 1.15 !important;
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#vendorFormView .kan-input,
+#vendorFormView .kan-select-control {
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  font-size: 9.5px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  border: 1px solid #CBD5E1 !important;
+  box-sizing: border-box !important;
+}
+
+#vendorFormView .kan-select-wrap .kan-select-btn {
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  font-size: 9.5px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  border: 1px solid #CBD5E1 !important;
+  box-sizing: border-box !important;
+}
+
+#vendorFormView .kan-select-wrap .kan-select-btn-text {
+  font-size: 9.5px !important;
+}
+
+#vendorFormView .kan-date-picker-wrap {
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  box-sizing: border-box !important;
+}
+
+#vendorFormView .kan-date-picker-wrap > div {
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  font-size: 9.5px !important;
+}
+
+#vendorFormView .kan-date-picker-wrap input[type="date"] {
+  height: 24px !important;
+}
+
+#vendorFormView .kan-input-with-icon.left .kan-input {
+  padding-left: 20px !important;
+}
+
+#vendorFormView .kan-input-with-icon.left .bi {
+  font-size: 10px !important;
+  left: 6px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #64748B !important;
+}
+
+#vendorFormView .kan-textarea {
+  min-height: 28px !important;
+  height: 28px !important;
+  font-size: 9.5px !important;
+  padding: 3px 6px !important;
+  border-radius: 4px !important;
+  line-height: 1.25 !important;
+  border: 1px solid #CBD5E1 !important;
+  box-sizing: border-box !important;
+  resize: none !important;
+}
+
+#vendorFormView #inpBillingAddress,
+#vendorFormView #inpShippingAddress {
+  min-height: 36px !important;
+  height: 36px !important;
+}
+
+/* Attachments Dropzone & Upload Pills */
+.kan-vc-attach-sub {
+  font-size: 8px !important;
+  color: #64748B !important;
+  margin: 0 0 3px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.kan-vc-dropzone {
+  border: 1px dashed #CBD5E1 !important;
+  border-radius: 5px !important;
+  padding: 4px 6px !important;
+  text-align: center !important;
+  background: #F8FAFC !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.kan-vc-dropzone:hover {
+  border-color: #2563EB !important;
+  background: #EFF6FF !important;
+}
+
+.kan-vc-dropzone .bi-cloud-arrow-up {
+  font-size: 15px !important;
+}
+
+.kan-vc-drop-text {
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  margin-top: 1px !important;
+  line-height: 1.15 !important;
+}
+
+.kan-vc-drop-sub {
+  font-size: 7.5px !important;
+  color: #64748B !important;
+  margin-top: 1px !important;
+  line-height: 1.15 !important;
+}
+
+.kan-vc-file-pills-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  align-items: center !important;
+  margin-top: 4px !important;
+}
+
+.kan-vc-file-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 4px !important;
+  padding: 2px 5px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.kan-vc-file-info {
+  display: flex !important;
+  flex-direction: column !important;
+  line-height: 1.15 !important;
+}
+
+.kan-vc-file-name {
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  white-space: nowrap !important;
+  max-width: 80px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.kan-vc-file-size {
+  font-size: 7.5px !important;
+  color: #64748B !important;
+}
+
+.kan-vc-file-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+.kan-vc-file-btn {
+  color: #64748B !important;
+  font-size: 9px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  padding: 0 1px !important;
+}
+
+.kan-vc-file-btn:hover {
+  color: #2563EB !important;
+}
+
+.kan-vc-file-btn.delete:hover {
+  color: #EF4444 !important;
+}
+
+.kan-vc-more-pill {
+  background: #F1F5F9 !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 4px !important;
+  padding: 2px 5px !important;
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.kan-vc-more-pill:hover {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+.kan-vc-char-counter {
+  font-size: 7.5px !important;
+  color: #94A3B8 !important;
+  text-align: right !important;
+  margin-top: 1px !important;
+  line-height: 1 !important;
+}
+
+/* Right Side Column Cards */
+.kan-page-container .kan-vc-side-card {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.kan-vc-summary-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+}
+
+.kan-vc-summary-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 3.5px 0 !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+}
+
+.kan-vc-summary-row:last-child {
+  border-bottom: none !important;
+}
+
+.kan-vc-summary-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 9.5px !important;
+  color: #64748B !important;
+}
+
+.kan-vc-summary-label .bi {
+  font-size: 10px !important;
+}
+
+.kan-vc-summary-val {
+  font-size: 9.5px !important;
+  color: #0F172A !important;
+  text-align: right !important;
+  font-weight: 500 !important;
+}
+
+.kan-vc-summary-val.font-semibold {
+  font-weight: 600 !important;
+}
+
+/* Checklist Card */
+.kan-vc-checklist-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.kan-vc-check-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 9.5px !important;
+  color: #334155 !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  padding: 2px 0 !important;
+}
+
+.kan-vc-check-item .bi {
+  font-size: 12px !important;
+  color: #16A34A !important;
+}
+
+/* Workflow / Approval Route */
+.kan-vc-route-flow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  padding: 6px 0 8px 0 !important;
+}
+
+.kan-vc-route-node {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  flex: 1 !important;
+}
+
+.kan-vc-node-avatar {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  margin-bottom: 3px !important;
+}
+
+.kan-vc-node-title {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  line-height: 1.15 !important;
+}
+
+.kan-vc-node-user {
+  font-size: 8px !important;
+  color: #64748B !important;
+  line-height: 1.15 !important;
+  margin-top: 1px !important;
+}
+
+.kan-vc-route-arrow {
+  color: #94A3B8 !important;
+  font-size: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+.kan-vc-route-notice {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 4px !important;
+  padding: 4px 6px !important;
+  font-size: 8.5px !important;
+  color: #475569 !important;
+  line-height: 1.25 !important;
+  margin-top: 4px !important;
+}
+
+.kan-vc-route-notice .bi {
+  font-size: 10px !important;
+}
+
+/* Workflow Metadata & Policy Box */
+.kan-vc-wf-meta-box {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 5px !important;
+  padding: 4px 6px !important;
+  margin: 3px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2.5px !important;
+}
+
+.kan-vc-wf-meta-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+}
+
+.kan-vc-wf-meta-label {
+  color: #64748B !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.kan-vc-wf-meta-val {
+  color: #0F172A !important;
+}
+
+.kan-badge-tier {
+  background: #FEF3C7 !important;
+  color: #D97706 !important;
+  border: 1px solid #FDE68A !important;
+  border-radius: 3px !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  padding: 1px 5px !important;
+  letter-spacing: 0.2px !important;
+}
+
+/* Workflow Stage Steps List */
+.kan-vc-wf-steps-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin: 3px 0 !important;
+}
+
+.kan-vc-wf-step-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  padding: 4px 6px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #F1F5F9 !important;
+  border-radius: 5px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.kan-vc-wf-step-badge {
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0 !important;
+  margin-top: 1px !important;
+}
+
+.kan-vc-wf-step-badge.step-init {
+  background: #DCFCE7 !important;
+  color: #16A34A !important;
+}
+
+.kan-vc-wf-step-badge.step-pending {
+  background: #FEF3C7 !important;
+  color: #D97706 !important;
+}
+
+.kan-vc-wf-step-badge.step-final {
+  background: #F1F5F9 !important;
+  color: #64748B !important;
+}
+
+.kan-vc-wf-step-content {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.kan-vc-wf-step-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+}
+
+.kan-vc-wf-step-name {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  line-height: 1.15 !important;
+}
+
+.kan-vc-wf-step-sub {
+  font-size: 8px !important;
+  color: #64748B !important;
+  margin-top: 1px !important;
+  line-height: 1.2 !important;
+}
+
+/* Workflow Submission Options */
+.kan-vc-wf-options {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  margin: 3px 0 !important;
+  padding: 4px 6px !important;
+  background: #F8FAFC !important;
+  border-radius: 4px !important;
+}
+
+.kan-vc-wf-checkbox-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 8.5px !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+
+.kan-vc-wf-checkbox-label input[type="checkbox"] {
+  width: 11px !important;
+  height: 11px !important;
+  accent-color: #2563EB !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+
+/* Master Table Styling */
+.kan-entity-cell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.kan-entity-name {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+}
+
+.kan-entity-sub {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.kan-type-pill {
+  display: inline-block !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+}
+
+.kan-type-pill.pill-vendor {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  border: 1px solid #BFDBFE !important;
+}
+
+.kan-type-pill.pill-customer {
+  background: #F0FDF4 !important;
+  color: #16A34A !important;
+  border: 1px solid #BBF7D0 !important;
+}
+
+.kan-display-tag {
+  font-size: 10px !important;
+  color: #64748B !important;
+}
+
+.kan-cat-badge {
+  background: #F1F5F9 !important;
+  color: #334155 !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  white-space: nowrap !important;
+}
+
+.kan-gstin-cell {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  white-space: nowrap !important;
+}
+
+.kan-contact-cell,
+.kan-loc-cell,
+.kan-pay-cell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  line-height: 1.25 !important;
+}
+
+.kan-contact-name,
+.kan-city,
+.kan-terms {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+}
+
+.kan-contact-email,
+.kan-contact-phone,
+.kan-state,
+.kan-credit {
+  font-size: 9.5px !important;
+  color: #64748B !important;
+}
+
+.kan-table-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+}
+
+.kan-action-icon-btn {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 5px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #2563EB !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.kan-action-icon-btn:hover {
+  background: #EFF6FF !important;
+  border-color: #2563EB !important;
+  color: #1D4ED8 !important;
+}
+
+.kan-action-icon-btn.delete {
+  color: #64748B !important;
+}
+
+.kan-action-icon-btn.delete:hover {
+  background: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  color: #DC2626 !important;
+}
+
+@media (max-width: 768px) {
+  .kan-vc-layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .kan-vc-split-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Tightly pack Invoice Form view container without dead void below cards */
+.kan-invoice-form-page,
+#invoiceFormView {
+  padding-bottom: 6px !important;
+  margin-bottom: 0 !important;
+}
+
+/* High-precision sizing for Invoice Items table to eliminate horizontal overflow */
+#invItemsTable {
+  width: 100% !important;
+  table-layout: auto !important;
+}
+
+#invItemsTable th,
+#invItemsTable td {
+  padding: 6px 3px !important;
+  box-sizing: border-box !important;
+}
+
+#invItemsTable .inv-item-tax {
+  width: 36px !important;
+  height: 24px !important;
+  font-size: 10px !important;
+  text-align: center !important;
+  padding: 0 1px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  box-sizing: border-box !important;
+}
+
+#invItemsTable .inv-item-disc {
+  width: 40px !important;
+  height: 24px !important;
+  font-size: 10px !important;
+  text-align: center !important;
+  padding: 0 1px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  box-sizing: border-box !important;
+}
+
+#invItemsTable .inv-item-price {
+  width: 58px !important;
+  height: 24px !important;
+  font-size: 10px !important;
+  text-align: right !important;
+  padding: 0 3px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   INVOICE FORM - ULTRA-COMPACT MOCKUP-MATCHING CARD SYSTEM & SPACING
+   ========================================================================== */
+#invoiceFormView .kan-card,
+.kan-invoice-form-page .kan-card,
+#billsFormView .kan-card,
+.kan-bill-form-page .kan-card {
+  margin-bottom: 0 !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+}
+
+#invoiceFormView .kan-card-header,
+.kan-invoice-form-page .kan-card-header,
+#billsFormView .kan-card-header,
+.kan-bill-form-page .kan-card-header {
+  margin-bottom: 3px !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#invoiceFormView .kan-invoice-top-cards,
+.kan-invoice-form-page .kan-invoice-top-cards {
+  display: grid !important;
+  grid-template-columns: 1fr 2.2fr 0.9fr !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  align-items: stretch !important;
+}
+
+#invoiceFormView .kan-invoice-top-cards > .kan-card,
+.kan-invoice-form-page .kan-invoice-top-cards > .kan-card {
+  height: auto !important;
+  min-height: 112px !important;
+}
+
+#invoiceFormView .kan-invoice-items-card,
+.kan-invoice-form-page .kan-invoice-items-card {
+  margin-bottom: 8px !important;
+  padding: 8px 12px !important;
+}
+
+#invoiceFormView .kan-invoice-bottom-cards,
+.kan-invoice-form-page .kan-invoice-bottom-cards {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  align-items: stretch !important;
+}
+
+#invoiceFormView .kan-invoice-bottom-cards > .kan-card,
+.kan-invoice-form-page .kan-invoice-bottom-cards > .kan-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+/* Bill Form Compact Layout (Zero Excess Gap) */
+#billsFormView,
+.kan-bill-form-page {
+  padding-bottom: 6px !important;
+  margin-bottom: 0 !important;
+}
+
+#billsFormView .kan-bill-form-col,
+.kan-bill-form-page .kan-bill-form-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#billsFormView .kan-bill-sidebar-form-col,
+.kan-bill-form-page .kan-bill-sidebar-form-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* ==========================================================================
+   KAN ERP: COMPACT WIDESCREEN USER MODAL (Interactive, Zero-Scroll)
+   ========================================================================== */
+.kan-compact-user-modal {
+  max-width: 800px !important;
+  width: 95% !important;
+  border-radius: 12px !important;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
+  overflow: visible !important;
+  background: #FFFFFF !important;
+  animation: kanSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+}
+
+.kan-compact-user-modal .kan-luxury-modal-header {
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+}
+
+.kan-compact-user-modal .kan-luxury-modal-footer {
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+}
+
+.kan-compact-user-modal .kan-luxury-modal-header {
+  padding: 12px 20px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.kan-compact-user-modal .kan-modal-icon-badge {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  font-size: 16px !important;
+}
+
+.kan-badge-rbac {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  border: 1px solid #BFDBFE !important;
+  letter-spacing: 0.5px !important;
+}
+
+.kan-user-modal-split-body {
+  display: grid !important;
+  grid-template-columns: 1fr 270px !important;
+  gap: 18px !important;
+  padding: 16px 20px !important;
+  max-height: calc(85vh - 100px) !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+.kan-user-form-left-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.kan-user-form-right-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  border-left: 1px solid #F1F5F9 !important;
+  padding-left: 18px !important;
+}
+
+.kan-form-sec-title {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #64748B !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 2px !important;
+}
+
+.kan-form-row-2col {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+
+.kan-form-label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 3px !important;
+  line-height: 1.2 !important;
+}
+
+.kan-form-label .req-star {
+  color: #EF4444 !important;
+  font-weight: 700 !important;
+}
+
+.kan-form-label .kan-opt-hint {
+  font-size: 9.5px !important;
+  color: #94A3B8 !important;
+  font-weight: 400 !important;
+}
+
+.kan-pwd-hint {
+  font-size: 9px !important;
+  color: #64748B !important;
+  font-weight: 400 !important;
+  display: none;
+}
+
+.kan-pwd-eye-btn {
+  position: absolute !important;
+  right: 8px !important;
+  background: none !important;
+  border: none !important;
+  color: #94A3B8 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: color 0.15s ease !important;
+}
+
+.kan-pwd-eye-btn:hover {
+  color: #2563EB !important;
+}
+
+/* Compact Digital Assets Cards */
+.kan-assets-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  height: 100% !important;
+  justify-content: flex-start !important;
+}
+
+.kan-asset-drop-card {
+  border: 1.5px dashed #CBD5E1 !important;
+  border-radius: 9px !important;
+  background: #F8FAFC !important;
+  padding: 9px 12px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  position: relative !important;
+}
+
+.kan-asset-drop-card:hover {
+  background: #EFF6FF !important;
+  border-color: #3B82F6 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08) !important;
+}
+
+.kan-asset-thumb-box {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+}
+
+.kan-asset-icon-badge {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+}
+
+.kan-asset-icon-badge.blue {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  border: 1px solid #BFDBFE !important;
+}
+
+.kan-asset-icon-badge.purple {
+  background: #F5F3FF !important;
+  color: #7C3AED !important;
+  border: 1px solid #DDD6FE !important;
+}
+
+.kan-asset-title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  line-height: 1.2 !important;
+}
+
+.kan-asset-hint {
+  font-size: 9.5px !important;
+  color: #64748B !important;
+  margin-top: 1px !important;
+}
+
+.kan-asset-upload-btn {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #64748B !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 10.5px !important;
+  flex-shrink: 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+.kan-asset-drop-card:hover .kan-asset-upload-btn {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+.kan-asset-drop-card .kan-dropzone-avatar-preview {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 1.5px solid #2563EB !important;
+  margin: 0 !important;
+}
+
+.kan-asset-drop-card .kan-dropzone-sig-preview {
+  max-height: 32px !important;
+  max-width: 80px !important;
+  object-fit: contain !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 4px !important;
+  background: #FFFFFF !important;
+  padding: 2px !important;
+  margin: 0 !important;
+}
+
+.kan-status-pill-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #F0FDF4 !important;
+  border: 1px solid #BBF7D0 !important;
+  border-radius: 9px !important;
+  padding: 8px 12px !important;
+  margin-top: auto !important;
+}
+
+.kan-status-icon-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #16A34A !important;
+  box-shadow: 0 0 6px rgba(22, 163, 74, 0.6) !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-status-main-text {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #166534 !important;
+  line-height: 1.2 !important;
+}
+
+.kan-status-sub-text {
+  font-size: 9.5px !important;
+  color: #15803D !important;
+}
+
+.kan-compact-user-modal .kan-luxury-modal-footer {
+  padding: 10px 20px !important;
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+.kan-compact-user-modal .kan-luxury-input,
+.kan-compact-user-modal .kan-luxury-select {
+  height: 32px !important;
+  font-size: 11.5px !important;
+  padding-left: 28px !important;
+}
+
+.kan-compact-user-modal .kan-input-lead-icon {
+  left: 9px !important;
+  font-size: 12px !important;
+}
+
+/* ==========================================================================
+   KAN ERP: 3-DOT ACTIONS POPUP MENU (Users & Enterprise Tables)
+   ========================================================================== */
+.kan-cust-table .kan-dropdown-wrap {
+  position: relative !important;
+  display: inline-block !important;
+}
+
+.kan-cust-table .kan-action-btn {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #64748B !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  outline: none !important;
+  padding: 0 !important;
+}
+
+.kan-cust-table .kan-action-btn:hover,
+.kan-cust-table .kan-dropdown-wrap.open .kan-action-btn {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Ensure open action dropdown elevated above all rows with top stacking context */
+.kan-cust-table td.col-actions:has(.kan-dropdown-wrap.open),
+.kan-cust-table tr.has-open-dropdown td.col-actions,
+.kan-cust-table td.col-actions.dropdown-open {
+  z-index: 1000 !important;
+}
+
+.kan-cust-table tr.has-open-dropdown,
+.kan-cust-table tr:has(.kan-dropdown-wrap.open) {
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.kan-dropdown-wrap.open {
+  position: relative !important;
+  z-index: 1001 !important;
+}
+
+.kan-cust-table .kan-dropdown-menu {
+  position: absolute !important;
+  right: 0 !important;
+  top: calc(100% + 4px) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 14px 30px -4px rgba(15, 23, 42, 0.22), 0 4px 10px -2px rgba(15, 23, 42, 0.08) !important;
+  width: max-content !important;
+  min-width: auto !important;
+  max-width: min(240px, calc(100vw - 32px)) !important;
+  padding: 4px !important;
+  z-index: 9999999 !important;
+  display: none !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.kan-cust-table .kan-dropdown-wrap.dropup .kan-dropdown-menu {
+  top: auto !important;
+  bottom: calc(100% + 4px) !important;
+  box-shadow: 0 -14px 30px -4px rgba(15, 23, 42, 0.22), 0 -4px 10px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+.kan-cust-table .kan-dropdown-wrap.open .kan-dropdown-menu {
+  display: flex !important;
+}
+
+.kan-dd-header {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  color: #94A3B8 !important;
+  padding: 3px 8px 4px 8px !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  margin-bottom: 3px !important;
+  text-align: left !important;
+}
+
+.kan-dropdown-divider {
+  height: 1px !important;
+  background: #F1F5F9 !important;
+  margin: 3px 2px !important;
+}
+
+.kan-cust-table .kan-dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 5px 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  border-radius: 5px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.12s ease !important;
+  white-space: nowrap !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+}
+
+.kan-cust-table .kan-dropdown-item:hover {
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.kan-cust-table .kan-dropdown-item.danger {
+  color: #DC2626 !important;
+}
+
+.kan-cust-table .kan-dropdown-item.danger:hover {
+  background: #FEF2F2 !important;
+  color: #B91C1C !important;
+}
+
+/* ==========================================================================
+   KAN ERP: CUSTOM LUXURY SELECT COMPONENT (Zero Native OS Select)
+   ========================================================================== */
+.kan-custom-select-wrap {
+  position: relative !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.kan-custom-select-trigger {
+  width: 100% !important;
+  height: 32px !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 7px !important;
+  padding: 0 10px !important;
+  font-size: 11.5px !important;
+  color: #0F172A !important;
+  background: #F8FAFC !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  transition: all 0.15s ease !important;
+  font-family: inherit !important;
+  text-align: left !important;
+}
+
+.kan-custom-select-trigger:hover {
+  background: #FFFFFF !important;
+  border-color: #94A3B8 !important;
+}
+
+.kan-custom-select-wrap.open .kan-custom-select-trigger,
+.kan-custom-select-trigger:focus {
+  background: #FFFFFF !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.kan-select-value-text {
+  flex: 1 1 auto !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: #0F172A !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.kan-select-chevron {
+  font-size: 10px !important;
+  color: #64748B !important;
+  margin-left: 6px !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.kan-custom-select-wrap.open .kan-select-chevron {
+  transform: rotate(180deg) !important;
+  color: #2563EB !important;
+}
+
+.kan-custom-select-menu {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(100% + 4px) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.18), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+  padding: 4px !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  z-index: 99999999 !important;
+  display: none !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  scrollbar-width: thin !important;
+  animation: kanFadeIn 0.15s ease-out !important;
+}
+
+.kan-custom-select-wrap.dropup .kan-custom-select-menu {
+  top: auto !important;
+  bottom: calc(100% + 4px) !important;
+  box-shadow: 0 -12px 28px -4px rgba(15, 23, 42, 0.18), 0 -4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.kan-custom-select-wrap.open .kan-custom-select-menu {
+  display: flex !important;
+}
+
+.kan-custom-select-option {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 10px !important;
+  border-radius: 5px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  transition: all 0.12s ease !important;
+  user-select: none !important;
+}
+
+.kan-custom-select-option:hover {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+.kan-custom-select-option.selected {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  font-weight: 600 !important;
+}
+
+.kan-custom-select-option .kan-option-tick {
+  visibility: hidden;
+  font-size: 13px !important;
+  color: #2563EB !important;
+  font-weight: 700 !important;
+  margin-left: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+.kan-custom-select-option.selected .kan-option-tick {
+  visibility: visible !important;
+}
+
+/* ==========================================================================
+   GLOBAL RESPONSIVE DROPDOWN FIT: SIZED STRICTLY AS PER TEXT CONTENT
+   (Zero artificial min-width, zero dead space, perfect content wrap)
+   ========================================================================== */
+.kan-dropdown-menu,
+.kan-cust-table .kan-dropdown-menu,
+.kan-filter-dropdown-menu,
+.kan-popover-menu,
+.kan-loc-menu,
+.kan-org-menu {
+  width: max-content !important;
+  box-sizing: border-box !important;
+}
+
+/* Button-anchored dropdowns expand smoothly to fit text but remain at least 100% of trigger */
+.kan-filter-dropdown-menu,
+.kan-loc-menu,
+.kan-org-menu {
+  min-width: 100% !important;
+}
+
+/* Standalone floating action menus wrap tightly around text without arbitrary min-widths */
+.kan-dropdown-menu,
+.kan-cust-table .kan-dropdown-menu {
+  min-width: auto !important;
+}
+
+/* Prevent text clipping or awkward wrapping while preventing viewport overflow */
+.kan-dropdown-item,
+.kan-cust-table .kan-dropdown-item,
+.kan-filter-dropdown-item,
+.kan-loc-item,
+.kan-org-item {
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+/* Compact padding so items snugly cover text with balanced breathing room */
+.kan-filter-dropdown-item {
+  gap: 12px !important;
+}
+
+.kan-cust-table .kan-dropdown-item,
+.kan-dropdown-item {
+  gap: 6px !important;
+  padding: 4px 7px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  border-radius: 4px !important;
+  margin: 0 !important;
+}
+
+.kan-dropdown-menu,
+.kan-cust-table .kan-dropdown-menu {
+  padding: 3px !important;
+  border-radius: 7px !important;
+  min-width: 0 !important;
+}
+
+.kan-dropdown-menu > div[style*="height: 1px"],
+.kan-dropdown-divider {
+  margin: 2px 0 !important;
+}
+
+.kan-dd-header {
+  padding: 2px 7px 3px 7px !important;
+  margin-bottom: 2px !important;
+}
+
+/* Next-Gen Instant SPA Navigation Progress Bar */
+#kan-spa-progress-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 2.5px !important;
+  width: 0% !important;
+  background: linear-gradient(90deg, #2563EB, #3B82F6, #60A5FA) !important;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.7) !important;
+  z-index: 2147483647 !important;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+#kan-spa-progress-bar.active {
+  opacity: 1 !important;
+}
+
+
+
+

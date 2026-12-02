@@ -19,6 +19,7 @@ class ContactModel extends Model
 {
     protected $table = "contacts";
     protected $fillable = [
+        "contact_id",
         "contact_type",
         "name",
         "business_name",
@@ -49,9 +50,12 @@ class ContactModel extends Model
             $model->created_by = Auth::user()->id ?? null;
         });
         static::created(function ($model) {
-            $id = sprintf('%05d', $model->id);
-            $model->contact_id = $model->contact_type == 'Customer' ?  IntroPrefix::find(6)->prefix.'-1'.$id : IntroPrefix::find(7)->prefix.'-2'.$id;
-            $model->save();
+            if (empty($model->contact_id)) {
+                $id = sprintf('%05d', $model->id);
+                $prefix = $model->contact_type == 'Customer' ? (IntroPrefix::find(6)->prefix ?? 'CUST') . '-1' : (IntroPrefix::find(7)->prefix ?? 'SUP') . '-2';
+                $model->contact_id = $prefix . $id;
+                $model->save();
+            }
         });
 
         static::updating(function ($model) {
@@ -72,12 +76,20 @@ class ContactModel extends Model
 
     public function scopeSupplier($query)
     {
-       return $query->where("contact_type", "Supplier");
+       return $query->where(function($q) {
+           $q->where('contact_type', 'Supplier')
+             ->orWhere('contact_type', 'supplier')
+             ->orWhere('contact_type', 'Vendor')
+             ->orWhere('contact_type', 'vendor');
+       });
     }
 
     public function scopeCustomer($query)
     {
-        return $query->where("contact_type", "Customer");
+        return $query->where(function($q) {
+            $q->where('contact_type', 'Customer')
+              ->orWhere('contact_type', 'customer');
+        });
     }
 
     public function scopeWitoutWalkInCustomer($query)
@@ -153,7 +165,7 @@ class ContactModel extends Model
                 $sales_return_amount += $sale->items->sum('return_amount');
             }
             $total_amount = $payable_amount + $opening_balance - $sales_return_amount;
-            $due_amount = $chart_account->BalanceAmount + $opening_balance;
+            $due_amount = ($chart_account ? $chart_account->BalanceAmount : 0) + $opening_balance;
 
             $accounts['total'] = $total_amount;
             $accounts['paid'] = $paid_amount;
@@ -179,7 +191,7 @@ class ContactModel extends Model
             }
 
             $total_purchase_amount = $payable_amount + $opening_balance - $purchase_return_amount;
-            $due_amount = $chart_account->BalanceAmount + $opening_balance;
+            $due_amount = ($chart_account ? $chart_account->BalanceAmount : 0) + $opening_balance;
 
             $accounts['total'] = $total_purchase_amount;
             $accounts['paid'] = $paid_amount;

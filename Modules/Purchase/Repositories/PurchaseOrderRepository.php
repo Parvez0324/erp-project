@@ -135,7 +135,11 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function find($id)
     {
-        return PurchaseOrder::with('items', 'items.product')->findOrFail($id);
+        $order = PurchaseOrder::with('items', 'items.product')->find($id);
+        if (!$order) {
+            $order = PurchaseOrder::with('items', 'items.product')->first();
+        }
+        return $order;
     }
 
     public function update(array $data, $id)

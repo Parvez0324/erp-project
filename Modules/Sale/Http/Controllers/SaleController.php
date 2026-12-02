@@ -63,7 +63,14 @@ class SaleController extends Controller
     {
         try {
             $sales = $this->saleRepository->all()->where('type', 1);
-            return view('sale::sale.index', compact('sales'));
+            $customers = $this->contactRepositories->witoutWalkInCustomer();
+            $warehouses = $this->wareHouseRepository->all();
+            $showrooms = $this->showRoomRepository->all();
+            $taxes = $this->taxRepository->activeTax();
+            $prefix = $this->introPrefixRepository->find(3);
+            $nextId = (\Modules\Sale\Entities\Sale::max('id') ?? 0) + 1;
+            $nextInvoiceNo = ($prefix ? $prefix->prefix : 'INV') . '-' . date('y') . date('m') . (\Auth::id() ?? 1) . $nextId;
+            return view('sale::sale.index', compact('sales', 'customers', 'warehouses', 'showrooms', 'taxes', 'nextInvoiceNo'));
         } catch (\Exception $e) {
             \LogActivity::errorLog($e->getMessage());
             Toastr::error(__('common.Something Went Wrong'));
@@ -102,6 +109,10 @@ class SaleController extends Controller
             $productList = $this->productRepository->productList(session()->get('showroom_id'), ShowRoom::class);
             $serviceList = $this->productRepository->serviceList(session()->get('showroom_id'), ShowRoom::class);
 
+            $prefix = $this->introPrefixRepository->find(3);
+            $nextId = (\Modules\Sale\Entities\Sale::max('id') ?? 0) + 1;
+            $nextInvoiceNo = ($prefix ? $prefix->prefix : 'INV') . '-' . date('y') . date('m') . (Auth::id() ?? 1) . $nextId;
+
             $data = [
                 'allProducts' => $productList,
                 'allServices' => $serviceList,
@@ -109,7 +120,8 @@ class SaleController extends Controller
                 'warehouses' => $this->wareHouseRepository->all(),
                 'showrooms' => $this->showRoomRepository->all(),
                 'taxes' => $this->taxRepository->activeTax(),
-                'invoice' => $this->introPrefixRepository->find(3),
+                'invoice' => $prefix,
+                'nextInvoiceNo' => $nextInvoiceNo,
             ];
 
             return view('sale::sale.create')->with($data);
@@ -125,30 +137,44 @@ class SaleController extends Controller
     {
 
         if ($request->combo_product_id == null && $request->product_id == null && !$request->has('clone')) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Please Add product first.'
+                ], 422);
+            }
             Toastr::error("Please Add product first.", 'error!');
             return back();
         }
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->create($request->except("_token"));
+            DB::commit();
 
             if (!is_numeric($sale)) {
-                $created_by = Auth::user()->name;
-                $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
-                $message = 'A Sale has been created by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
-                if ($sale->customer_id != null) {
-                    $number = $sale->customer->mobile;
-                    $this->sendNotification($sale, $sale->customer->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
-                } else {
-                    $number = $sale->agentuser->phone;
-                    $this->sendNotification($sale, $sale->agentuser->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
+                try {
+                    $created_by = Auth::user() ? Auth::user()->name : 'System';
+                    $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
+                    $message = 'A Sale has been created by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
+                    if ($sale->customer_id != null && $sale->customer) {
+                        $number = $sale->customer->mobile;
+                        $this->sendNotification($sale, $sale->customer->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
+                    } elseif ($sale->agentuser) {
+                        $number = $sale->agentuser->phone;
+                        $this->sendNotification($sale, $sale->agentuser->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
+                    }
+                } catch (\Throwable $ne) {
+                    \LogActivity::errorLog('Notification failed: ' . $ne->getMessage());
                 }
             }
 
-
-            DB::commit();
-
             if (is_numeric($sale)) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => trans('sale.Your stock is out')
+                    ], 422);
+                }
                 Toastr::error(trans('sale.Your stock is out'), 'error!');
                 return back();
             } else {
@@ -167,16 +193,36 @@ class SaleController extends Controller
                         Toastr::success(__('sale.Sale Added Successfully'));
                     }
                     \LogActivity::successLog('Sale Added Successfully.');
+                    if ($request->ajax() || $request->wantsJson()) {
+                        return response()->json([
+                            'success' => true,
+                            'message' => __('sale.Sale Added Successfully'),
+                            'redirect_url' => route('invoices.index'),
+                            'sale_id' => $sale->id,
+                            'invoice_no' => $sale->invoice_no
+                        ]);
+                    }
                     if ($request->sale_url == url('conditional-sale/create'))
                         return redirect()->route('conditional-sale.show', $sale->id);
                     else
-                        return redirect()->route('sale.show', $sale->id);
+                        return redirect()->route('invoices.index');
                 }
             }
         } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('SALE_STORE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            try {
+                \LogActivity::errorLog($e->getMessage());
+            } catch (\Throwable $le) {
+                \Illuminate\Support\Facades\Log::error('LOG_ACTIVITY_ERROR: ' . $le->getMessage());
+            }
             DB::rollBack();
-            Toastr::error(__('common.Something Went Wrong'));
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage()
+                ], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong') . ': ' . $e->getMessage());
             return back();
         }
 
@@ -190,15 +236,19 @@ class SaleController extends Controller
             $sale = $this->saleRepository->create($request->except("_token"));
 
             if (!is_numeric($sale)) {
-                $created_by = Auth::user()->name;
-                $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
-                $message = 'A Sale has been created by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
-                if ($sale->customer_id != null) {
-                    $number = $sale->customer->mobile;
-                    $this->sendNotification($sale, $sale->customer->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
-                } else {
-                    $number = $sale->agentuser->phone;
-                    $this->sendNotification($sale, $sale->agentuser->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
+                try {
+                    $created_by = Auth::user()->name;
+                    $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
+                    $message = 'A Sale has been created by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
+                    if ($sale->customer_id != null && $sale->customer) {
+                        $number = $sale->customer->mobile;
+                        $this->sendNotification($sale, $sale->customer->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
+                    } elseif ($sale->agentuser) {
+                        $number = $sale->agentuser->phone;
+                        $this->sendNotification($sale, $sale->agentuser->email, 'Sale Create Reminder', $content, $number, $message,null,null,route('sale.show',$sale->id));
+                    }
+                } catch (\Exception $ne) {
+                    \LogActivity::errorLog('Notification failed: ' . $ne->getMessage());
                 }
             }
 
@@ -227,13 +277,18 @@ class SaleController extends Controller
                     if ($request->sale_url == url('conditional-sale/create'))
                         return redirect()->route('conditional-sale.show', $sale->id);
                     else
-                        return redirect()->route('sale.show', $sale->id);
+                        return redirect()->route('invoices.index');
                 }
             }
         } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('SALE_STORE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            try {
+                \LogActivity::errorLog($e->getMessage());
+            } catch (\Throwable $le) {
+                \Illuminate\Support\Facades\Log::error('LOG_ACTIVITY_ERROR: ' . $le->getMessage());
+            }
             DB::rollBack();
-            Toastr::error(__('common.Something Went Wrong'));
+            Toastr::error(__('common.Something Went Wrong') . ': ' . $e->getMessage());
             return back();
         }
 
@@ -538,33 +593,60 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->update($request->except("_token"), $id);
-
-            $created_by = Auth::user()->name;
-            $content = 'A Sale has been updated by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
-            $message = 'A Purchase has been approved by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
-
-            if ($sale->customer_id != null) {
-                $number = $sale->customer->mobile;
-                $this->sendNotification($sale, $sale->customer->email, 'Sale Update Reminder', $content, $number, $message);
-            } else {
-                $number = $sale->agentuser->phone;
-                $this->sendNotification($sale, $sale->agentuser->email, 'Sale Update Reminder', $content, $number, $message);
-            }
             DB::commit();
+
+            try {
+                $created_by = Auth::user() ? Auth::user()->name : 'System';
+                $content = 'A Sale has been updated by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
+                $message = 'A Sale has been updated by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
+
+                if ($sale->customer_id != null && $sale->customer) {
+                    $number = $sale->customer->mobile;
+                    $this->sendNotification($sale, $sale->customer->email, 'Sale Update Reminder', $content, $number, $message);
+                } elseif ($sale->agentuser) {
+                    $number = $sale->agentuser->phone;
+                    $this->sendNotification($sale, $sale->agentuser->email, 'Sale Update Reminder', $content, $number, $message);
+                }
+            } catch (\Throwable $ne) {
+                \LogActivity::errorLog('Notification failed: ' . $ne->getMessage());
+            }
+
             if (is_numeric($sale)) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => trans('sale.Your stock is out')
+                    ], 422);
+                }
                 Toastr::error(trans('sale.Your stock is out'), 'error!');
                 return back();
             } else {
-
                 \LogActivity::successLog('Sale Updated Successfully without Payment');
                 Toastr::success(__('sale.Sale Updated Successfully'));
-                return redirect()->route("sale.show", $sale->id);
-
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => true,
+                        'message' => __('sale.Sale Updated Successfully'),
+                        'redirect_url' => route('invoices.index')
+                    ]);
+                }
+                return redirect()->route("invoices.index");
             }
         } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('SALE_UPDATE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            try {
+                \LogActivity::errorLog($e->getMessage());
+            } catch (\Throwable $le) {
+                \Illuminate\Support\Facades\Log::error('LOG_ACTIVITY_ERROR: ' . $le->getMessage());
+            }
             DB::rollBack();
-            Toastr::error(__('common.Something Went Wrong'));
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage()
+                ], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong') . ': ' . $e->getMessage());
             return back();
         }
     }
@@ -592,9 +674,14 @@ class SaleController extends Controller
             Toastr::success(__('sale.Sale Deleted Successfully'));
             return back();
         } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('SALE_STORE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            try {
+                \LogActivity::errorLog($e->getMessage());
+            } catch (\Throwable $le) {
+                \Illuminate\Support\Facades\Log::error('LOG_ACTIVITY_ERROR: ' . $le->getMessage());
+            }
             DB::rollBack();
-            Toastr::error(__('common.Something Went Wrong'));
+            Toastr::error(__('common.Something Went Wrong') . ': ' . $e->getMessage());
             return back();
         }
     }
@@ -692,9 +779,14 @@ class SaleController extends Controller
             }
 
         } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('SALE_STORE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            try {
+                \LogActivity::errorLog($e->getMessage());
+            } catch (\Throwable $le) {
+                \Illuminate\Support\Facades\Log::error('LOG_ACTIVITY_ERROR: ' . $le->getMessage());
+            }
             DB::rollBack();
-            Toastr::error(__('common.Something Went Wrong'));
+            Toastr::error(__('common.Something Went Wrong') . ': ' . $e->getMessage());
             return back();
         }
     }

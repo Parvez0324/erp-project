@@ -36,9 +36,9 @@ class SaleRepository implements SaleRepositoryInterface
     public function all()
     {
         if (auth()->user()->role->type == "system_user") {
-            return Sale::with('user', 'customer', 'agentuser', 'items')->latest()->get();
+            return Sale::with('user', 'customer', 'agentuser', 'payments')->latest()->get();
         } else {
-            return Sale::with('user', 'customer', 'agentuser', 'items')->whereHasMorph('saleable', ShowRoom::class)->where('saleable_id', session()->get('showroom_id'))->latest()->get();
+            return Sale::with('user', 'customer', 'agentuser', 'payments')->whereHasMorph('saleable', ShowRoom::class)->where('saleable_id', session()->get('showroom_id'))->latest()->get();
         }
     }
 
@@ -54,6 +54,28 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function create(array $data)
     {
+        if (!empty($data['product_price']) && is_array($data['product_price'])) {
+            $data['product_price'] = array_map(function($p) { return (float) str_replace([',', ' '], '', $p); }, $data['product_price']);
+        }
+        if (!empty($data['product_quantity']) && is_array($data['product_quantity'])) {
+            $data['product_quantity'] = array_map(function($q) { return (float) str_replace([',', ' '], '', $q); }, $data['product_quantity']);
+        }
+        if (!empty($data['product_discount']) && is_array($data['product_discount'])) {
+            $data['product_discount'] = array_map(function($d) { return (float) str_replace([',', ' ', '%'], '', $d); }, $data['product_discount']);
+        }
+        if (!empty($data['product_tax']) && is_array($data['product_tax'])) {
+            $data['product_tax'] = array_map(function($t) { return (float) str_replace([',', ' ', '%'], '', $t); }, $data['product_tax']);
+        }
+        if (isset($data['item_amount'])) {
+            $data['item_amount'] = (float) str_replace([',', ' '], '', $data['item_amount']);
+        }
+        if (isset($data['total_amount'])) {
+            $data['total_amount'] = (float) str_replace([',', ' '], '', $data['total_amount']);
+        }
+        if (isset($data['total_discount_amount'])) {
+            $data['total_discount_amount'] = (float) str_replace([',', ' '], '', $data['total_discount_amount']);
+        }
+
         $error = '';
         $tax = explode('-', $data['total_tax']);
         if ($tax[1]  == 0) {
@@ -634,51 +656,48 @@ class SaleRepository implements SaleRepositoryInterface
 
         if (!empty($data['product_id'])) {
             foreach ($data['product_id'] as $key => $id) {
-                $stock = $w->stocks()->where('product_sku_id', $id)->first();
-                if ($stock) {
-                    if ($stock->stock >= $data['product_quantity'][$key]) {
-                        $calculated_tax = ($data['product_price'][$key] * $data['product_quantity'][$key]) * $data['product_tax'][$key] / 100;
+                $stock = $w ? $w->stocks()->where('product_sku_id', $id)->first() : null;
+                $calculated_tax = ($data['product_price'][$key] * $data['product_quantity'][$key]) * ($data['product_tax'][$key] ?? 0) / 100;
+                $sub_total = (($data['product_price'][$key] * $data['product_quantity'][$key] + $calculated_tax) - ($data['product_discount'][$key] ?? 0));
+                
+                $product = new ProductItemDetail([
+                    'product_sku_id' => $data['product_id'][$key],
+                    'price' => $data['product_price'][$key],
+                    'quantity' => $data['product_quantity'][$key],
+                    'tax' => $data['product_tax'][$key] ?? 0,
+                    'discount' => $data['product_discount'][$key] ?? 0,
+                    'sub_total' => $sub_total,
+                    'productable_id' => $data['product_id'][$key],
+                    'productable_type' => get_class(new ProductSku),
+                ]);
 
-                        $sub_total = (($data['product_price'][$key] * $data['product_quantity'][$key] + $calculated_tax) - $data['product_discount'][$key]);
-                        $product = new ProductItemDetail([
-                            'product_sku_id' => $data['product_id'][$key],
-                            'price' => $data['product_price'][$key],
-                            'quantity' => $data['product_quantity'][$key],
-                            'tax' => $data['product_tax'][$key],
-                            'discount' => $data['product_discount'][$key],
-                            'sub_total' => $sub_total,
-                            'productable_id' => $data['product_id'][$key],
-                            'productable_type' => get_class(new ProductSku),
-                        ]);
+                $sale->items()->save($product);
 
-                        $sale->items()->save($product);
-
-                        if (!empty($data['serial_no'])) {
-                            if (!empty(ProductSku::find($data['product_id'][$key])->part_numbers->whereIn('id', $data['serial_no'])->pluck('id'))) {
-                                $part_ids = ProductSku::find($data['product_id'][$key])->part_numbers->whereIn('id', $data['serial_no'])->pluck('id');
-                                foreach ($part_ids as $k => $part_number_only) {
-                                    $part_number_details = new ProductItemDetailPartNumber;
-                                    $part_number_details->part_number_id = $part_ids[$k];
-                                    $part_number_details->sale_id = $sale->id;
-                                    $part_number_details->product_sku_id = $data['product_id'][$key];
-                                    $part_number_details->product_item_detail_id = $product->id;
-                                    $part_number_details->save();
-                                }
-                            }
+                if (!empty($data['serial_no'])) {
+                    $foundSku = ProductSku::find($data['product_id'][$key]);
+                    if ($foundSku && !empty($foundSku->part_numbers->whereIn('id', $data['serial_no'])->pluck('id'))) {
+                        $part_ids = $foundSku->part_numbers->whereIn('id', $data['serial_no'])->pluck('id');
+                        foreach ($part_ids as $k => $part_number_only) {
+                            $part_number_details = new ProductItemDetailPartNumber;
+                            $part_number_details->part_number_id = $part_ids[$k];
+                            $part_number_details->sale_id = $sale->id;
+                            $part_number_details->product_sku_id = $data['product_id'][$key];
+                            $part_number_details->product_item_detail_id = $product->id;
+                            $part_number_details->save();
                         }
-
-                        $productHistory = new ProductHistory([
-                            'type' => 'sales',
-                            'date' => Carbon::now()->toDateString(),
-                            'in_out' => $data['product_quantity'][$key],
-                            'product_sku_id' => $data['product_id'][$key],
-                            'itemable_id' => $w->id,
-                            'itemable_type' => get_class($w),
-                        ]);
-                        $sale->houses()->save($productHistory);
-                    } else {
-                        return $error;
                     }
+                }
+
+                if ($stock && $w) {
+                    $productHistory = new ProductHistory([
+                        'type' => 'sales',
+                        'date' => Carbon::now()->toDateString(),
+                        'in_out' => $data['product_quantity'][$key],
+                        'product_sku_id' => $data['product_id'][$key],
+                        'itemable_id' => $w->id,
+                        'itemable_type' => get_class($w),
+                    ]);
+                    $sale->houses()->save($productHistory);
                 }
             }
         }

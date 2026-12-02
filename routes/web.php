@@ -18,7 +18,36 @@ Route::group(['middleware' => ['auth']], function(){
     Route::view('project-html', 'project');
     Route::get('/home', 'HomeController@index')->name('home');
     Route::get('/dashboard', 'HomeController@index')->name('dashboard');
+    Route::get('/master-data/vendor-customer', '\Modules\Contact\Http\Controllers\ContactController@vendorCustomer')->name('master_data.vendor_customer');
+    Route::post('/master-data/vendor-customer/store', '\Modules\Contact\Http\Controllers\ContactController@storeVendorCustomer')->name('master_data.vendor_customer.store');
+    Route::get('/purchase/vendors', '\Modules\Contact\Http\Controllers\ContactController@supplier')->name('purchase.vendors');
+    Route::get('/sale/customers', '\Modules\Contact\Http\Controllers\ContactController@customer')->name('sale.customers');
+    Route::get('/contact/supplier', function() { return redirect('/purchase/vendors'); });
+    Route::get('/contact/customer', function() { return redirect('/sale/customers'); });
     Route::post('/menu-search', 'HomeController@menuSearch')->name('menu.search');
+
+    /* =========================================================================
+       ADMINISTRATION SUITE (Users, Roles & Permissions, Branding & Signatures)
+       ========================================================================= */
+    Route::prefix('admin')->name('admin.')->group(function() {
+        // Users
+        Route::get('/users', 'AdministrationController@usersIndex')->name('users.index');
+        Route::post('/users/store', 'AdministrationController@userStore')->name('users.store');
+        Route::post('/users/{id}/update', 'AdministrationController@userUpdate')->name('users.update');
+        Route::post('/users/{id}/toggle-status', 'AdministrationController@userToggleStatus')->name('users.toggle_status');
+        Route::post('/users/{id}/delete', 'AdministrationController@userDestroy')->name('users.destroy');
+
+        // Roles & Permissions
+        Route::get('/roles', 'AdministrationController@rolesIndex')->name('roles.index');
+        Route::post('/roles/store', 'AdministrationController@roleStore')->name('roles.store');
+        Route::post('/roles/{id}/update', 'AdministrationController@roleUpdate')->name('roles.update');
+        Route::post('/roles/{id}/permissions', 'AdministrationController@roleUpdatePermissions')->name('roles.update_permissions');
+        Route::post('/roles/{id}/delete', 'AdministrationController@roleDestroy')->name('roles.destroy');
+
+        // Company & Branding (Logos & Signatures)
+        Route::get('/branding', 'AdministrationController@brandingIndex')->name('branding.index');
+        Route::post('/branding/update', 'AdministrationController@brandingUpdate')->name('branding.update');
+    });
 
     Route::middleware('permission')->prefix('hr')->group(function(){
         Route::resource('staffs', 'StaffController')->except('destroy');

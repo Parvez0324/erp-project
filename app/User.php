@@ -31,7 +31,7 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array
      */
     protected $fillable = [
-        'name', 'username' , 'email','role_id', 'password','avatar', 'email_verified_at'
+        'name', 'username', 'email', 'phone', 'designation', 'department', 'role_id', 'password', 'avatar', 'photo', 'signature', 'is_active', 'email_verified_at', 'current_workspace_id'
     ];
 
     /**

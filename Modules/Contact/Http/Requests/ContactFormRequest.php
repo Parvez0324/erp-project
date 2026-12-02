@@ -9,6 +9,31 @@ use Modules\Contact\Entities\ContactModel;
 class ContactFormRequest extends FormRequest
 {
     /**
+     * Prepare the data for validation.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        $merge = [];
+        if ($this->has('credit_limit') && is_string($this->credit_limit)) {
+            $merge['credit_limit'] = str_replace(',', '', $this->credit_limit);
+        }
+        if ($this->has('opening_balance') && is_string($this->opening_balance)) {
+            $merge['opening_balance'] = str_replace(',', '', $this->opening_balance);
+        }
+        if ($this->filled('gstin') && !$this->filled('tax_number')) {
+            $merge['tax_number'] = $this->gstin;
+        }
+        if ($this->filled('contact_person') && !$this->filled('business_name')) {
+            $merge['business_name'] = $this->contact_person;
+        }
+        if (!empty($merge)) {
+            $this->merge($merge);
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array

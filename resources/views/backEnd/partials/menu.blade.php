@@ -93,7 +93,7 @@
             </div>
         </div>
 
-        <!-- Search Bar -->
+        <!-- Search Bar with Live Clear Cross Button -->
         <div class="kan-header-search" id="serching">
             <i class="bi bi-search kan-search-icon"></i>
             <input type="text" 
@@ -101,6 +101,9 @@
                    id="kanSearchInput" 
                    placeholder="Search anything..." 
                    autocomplete="off">
+            <button type="button" id="kanHeaderSearchClearBtn" class="kan-header-search-clear-btn" onclick="clearHeaderSearchInput()" title="Clear search" style="display: none;">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
             <div id="livesearch" class="kan-livesearch-box"></div>
         </div>
     </div>
@@ -168,8 +171,9 @@
             @endphp
             <div class="kan-user-avatar-wrap" id="profileDropdownBtn" title="Account Menu">
                 <img src="{{ asset($avatarPath) }}" 
-                     alt="{{ Auth::user()->name ?? 'User' }}" 
+                     alt="{{ Auth::user()->name ?? 'User Avatar' }}" 
                      class="kan-user-avatar" 
+                     width="32" height="32" loading="lazy"
                      onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Imran&background=2563EB&color=fff&size=64';">
                 <span class="kan-user-online-dot"></span>
             </div>
@@ -178,8 +182,9 @@
             <div class="kan-popover-menu kan-user-menu" id="profileMenu">
                 <div class="kan-user-card-header">
                     <img src="{{ asset($avatarPath) }}" 
-                         alt="{{ Auth::user()->name ?? 'User' }}" 
+                         alt="{{ Auth::user()->name ?? 'User Profile' }}" 
                          class="kan-user-menu-avatar" 
+                         width="40" height="40" loading="lazy"
                          onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Imran&background=2563EB&color=fff&size=64';">
                     <div class="kan-user-card-details">
                         <span class="kan-user-card-name">{{ Auth::user()->name ?? 'Imran Khan' }}</span>
@@ -226,12 +231,41 @@
 
                 <a href="{{ route('logout') }}" 
                    class="kan-menu-link kan-logout-link"
-                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                   onclick="kanInstantLogout(event, this);">
                     <i class="bi bi-box-arrow-right"></i> <span>Log Out</span>
                 </a>
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                     @csrf
                 </form>
+                <script>
+                function kanInstantLogout(e, btn) {
+                    if (e) e.preventDefault();
+                    if (btn) {
+                        var span = btn.querySelector('span');
+                        if (span) span.innerText = 'Logging out...';
+                        btn.style.opacity = '0.6';
+                        btn.style.pointerEvents = 'none';
+                    }
+                    if (typeof window.showModernToast === 'function') {
+                        window.showModernToast('Signing Out', 'Logging out of enterprise session...', 'info');
+                    }
+                    fetch("{{ route('logout') }}", {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        }
+                    }).then(function(r) {
+                        return r.json().catch(function(){ return {}; });
+                    }).then(function(data) {
+                        var target = (data && data.redirect) ? data.redirect : "{{ route('login') }}";
+                        window.location.replace(target);
+                    }).catch(function() {
+                        window.location.replace("{{ route('login') }}");
+                    });
+                }
+                </script>
             </div>
         </div>
     </div>
@@ -315,5 +349,24 @@
             closeAllHeaderPopovers();
         });
     });
+
+    // 5. Header Search Clear Button Handler
+    var headerSearchInput = document.getElementById('kanSearchInput');
+    var headerClearBtn = document.getElementById('kanHeaderSearchClearBtn');
+    if (headerSearchInput && headerClearBtn) {
+        headerSearchInput.addEventListener('input', function() {
+            headerClearBtn.style.display = this.value.trim().length > 0 ? 'inline-flex' : 'none';
+        });
+    }
+
+    window.clearHeaderSearchInput = function() {
+        if (headerSearchInput) {
+            headerSearchInput.value = '';
+            headerSearchInput.focus();
+        }
+        if (headerClearBtn) headerClearBtn.style.display = 'none';
+        var ls = document.getElementById('livesearch');
+        if (ls) { ls.innerHTML = ''; ls.style.display = 'none'; }
+    };
 })();
 </script>

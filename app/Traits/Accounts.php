@@ -73,12 +73,36 @@ trait Accounts
 
     public function AccountFind($contactable_id, $contactable_type)
     {
-        return ChartAccount::where('contactable_id', $contactable_id)->where('contactable_type', $contactable_type)->first();
+        $account = ChartAccount::where('contactable_id', $contactable_id)->where('contactable_type', $contactable_type)->first();
+        if (!$account && $contactable_type == 'Modules\Contact\Entities\ContactModel') {
+            $contact = \Modules\Contact\Entities\ContactModel::find($contactable_id);
+            if ($contact) {
+                $chart_account = new ChartAccount;
+                $chart_account->level = 2;
+                $chart_account->is_group = 0;
+                $chart_account->name = $contact->name;
+                $chart_account->status = 1;
+                if ($contact->contact_type == "Supplier") {
+                    $chart_account->parent_id = 8;
+                    $chart_account->type = 2;
+                } else {
+                    $chart_account->parent_id = 3;
+                    $chart_account->type = 1;
+                }
+                $chart_account->contactable_type = "Modules\Contact\Entities\ContactModel";
+                $chart_account->contactable_id = $contact->id;
+                $chart_account->save();
+                $chart_account->update(['code' => '0' . $chart_account->type . '-' . sprintf("%02d", $chart_account->parent_id) . '-' . $chart_account->id]);
+                return $chart_account;
+            }
+        }
+        return $account;
     }
 
     public function GetAccountId($contactable_id, $contactable_type)
     {
-        return ChartAccount::where('contactable_id', $contactable_id)->where('contactable_type', $contactable_type)->first()->id;
+        $account = $this->AccountFind($contactable_id, $contactable_type);
+        return $account ? $account->id : null;
     }
 
     public function defaultRetailEarningProfitAccount()
