@@ -300,7 +300,8 @@ class AdministrationController extends Controller
                 $q->select('id')->from('permissions')->whereIn('parent_id', $allowedMainIds);
             })
             ->orderBy('id', 'asc')
-            ->get();
+            ->get()
+            ->unique('id');
 
         $mainMenus = $allPermissions->where('type', 1)->sortBy(function($m) use ($allowedMainIds) {
             return array_search($m->id, $allowedMainIds);
@@ -549,10 +550,14 @@ class AdministrationController extends Controller
     /**
      * Ensure the official ERP business module permissions (Dashboard + 1010-1060)
      * and standard ERP roles (Manager, Accountant, Sales Executive, etc.) exist
-     * in the database on fresh or live environments.
+     * without duplicates on fresh or live environments.
      */
     private function ensureErpPermissionsSeeded(): void
     {
+        // Clean up any duplicate rows (e.g. if live table lacks a primary key on id)
+        $this->deduplicateTableById('permissions');
+        $this->deduplicateTableById('roles');
+
         $hasAllModules = Permission::whereIn('id', [1, 1010, 1020, 1030, 1040, 1050, 1060])->count() >= 7;
         $hasFullTree = Permission::where('id', '>=', 1000)->count() >= 200;
         $hasAllRoles = Role::count() >= 8;
@@ -572,15 +577,39 @@ class AdministrationController extends Controller
         }
 
         if (!empty($data['roles']) && is_array($data['roles'])) {
-            foreach (array_chunk($data['roles'], 20) as $chunk) {
-                DB::table('roles')->insertOrIgnore($chunk);
+            $existingRoleIds = DB::table('roles')->pluck('id')->flip()->toArray();
+            $missingRoles = array_values(array_filter($data['roles'], function ($row) use ($existingRoleIds) {
+                return isset($row['id']) && !isset($existingRoleIds[$row['id']]);
+            }));
+            foreach (array_chunk($missingRoles, 20) as $chunk) {
+                DB::table('roles')->insert($chunk);
             }
         }
 
         if (!empty($data['permissions']) && is_array($data['permissions'])) {
-            foreach (array_chunk($data['permissions'], 50) as $chunk) {
-                DB::table('permissions')->insertOrIgnore($chunk);
+            $existingPermIds = DB::table('permissions')->pluck('id')->flip()->toArray();
+            $missingPerms = array_values(array_filter($data['permissions'], function ($row) use ($existingPermIds) {
+                return isset($row['id']) && !isset($existingPermIds[$row['id']]);
+            }));
+            foreach (array_chunk($missingPerms, 50) as $chunk) {
+                DB::table('permissions')->insert($chunk);
             }
+        }
+    }
+
+    /**
+     * Remove duplicate rows sharing the same `id` while preserving one row per `id`.
+     */
+    private function deduplicateTableById(string $table): void
+    {
+        $dups = DB::table($table)
+            ->select('id', DB::raw('COUNT(*) as cnt'))
+            ->groupBy('id')
+            ->havingRaw('COUNT(*) > 1')
+            ->get();
+
+        foreach ($dups as $dup) {
+            DB::table($table)->where('id', $dup->id)->limit((int) $dup->cnt - 1)->delete();
         }
     }
 }
