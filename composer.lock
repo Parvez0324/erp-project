@@ -4339,16 +4339,13 @@
         {
             "name": "spondonit/biz-service",
             "version": "v1.0.6",
-            "source": {
-                "type": "git",
-                "url": "https://gitlab.com/spn4/biz-service.git",
+            "dist": {
+                "type": "path",
+                "url": "packages/spondonit/biz-service",
                 "reference": "7f93af2902b70146bb4bae48e8ef4eb24ec11dce"
             },
-            "dist": {
-                "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/spn4%2Fbiz-service/repository/archive.zip?sha=7f93af2902b70146bb4bae48e8ef4eb24ec11dce",
-                "reference": "7f93af2902b70146bb4bae48e8ef4eb24ec11dce",
-                "shasum": ""
+            "transport-options": {
+                "symlink": false
             },
             "require": {
                 "spondonit/service": "dev-master"
@@ -4385,16 +4382,13 @@
         {
             "name": "spondonit/service",
             "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://gitlab.com/spn4/service.git",
+            "dist": {
+                "type": "path",
+                "url": "packages/spondonit/service",
                 "reference": "96ee34d6e1013a5ce087755a5de852d4dcbd81e9"
             },
-            "dist": {
-                "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/spn4%2Fservice/repository/archive.zip?sha=96ee34d6e1013a5ce087755a5de852d4dcbd81e9",
-                "reference": "96ee34d6e1013a5ce087755a5de852d4dcbd81e9",
-                "shasum": ""
+            "transport-options": {
+                "symlink": false
             },
             "default-branch": true,
             "type": "library",
