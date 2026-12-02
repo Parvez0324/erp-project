@@ -25,6 +25,8 @@ class AdministrationController extends Controller
 
     public function usersIndex(Request $request)
     {
+        $this->ensureErpPermissionsSeeded();
+
         // Always load all enterprise users for instant 0ms zero-reload client-side filtering & RBAC management
         $users = User::with('role')->orderBy('id', 'asc')->get();
         $roles = Role::all();
@@ -545,13 +547,17 @@ class AdministrationController extends Controller
     }
 
     /**
-     * Ensure the official ERP business module permissions (1010-1060 and children)
-     * exist in the database on fresh or live environments.
+     * Ensure the official ERP business module permissions (Dashboard + 1010-1060)
+     * and standard ERP roles (Manager, Accountant, Sales Executive, etc.) exist
+     * in the database on fresh or live environments.
      */
     private function ensureErpPermissionsSeeded(): void
     {
-        $allowedMainIds = [1010, 1020, 1030, 1040, 1050, 1060];
-        if (Permission::whereIn('id', $allowedMainIds)->count() >= count($allowedMainIds)) {
+        $hasAllModules = Permission::whereIn('id', [1, 1010, 1020, 1030, 1040, 1050, 1060])->count() >= 7;
+        $hasFullTree = Permission::where('id', '>=', 1000)->count() >= 200;
+        $hasAllRoles = Role::count() >= 8;
+
+        if ($hasAllModules && $hasFullTree && $hasAllRoles) {
             return;
         }
 
@@ -560,13 +566,21 @@ class AdministrationController extends Controller
             return;
         }
 
-        $rows = json_decode(File::get($jsonPath), true);
-        if (!is_array($rows) || empty($rows)) {
+        $data = json_decode(File::get($jsonPath), true);
+        if (!is_array($data)) {
             return;
         }
 
-        foreach (array_chunk($rows, 50) as $chunk) {
-            DB::table('permissions')->insertOrIgnore($chunk);
+        if (!empty($data['roles']) && is_array($data['roles'])) {
+            foreach (array_chunk($data['roles'], 20) as $chunk) {
+                DB::table('roles')->insertOrIgnore($chunk);
+            }
+        }
+
+        if (!empty($data['permissions']) && is_array($data['permissions'])) {
+            foreach (array_chunk($data['permissions'], 50) as $chunk) {
+                DB::table('permissions')->insertOrIgnore($chunk);
+            }
         }
     }
 }
