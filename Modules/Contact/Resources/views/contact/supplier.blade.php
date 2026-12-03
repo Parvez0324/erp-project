@@ -2167,9 +2167,10 @@ if (document.readyState !== 'loading') {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 .kan-vendor-table-col .kan-cust-table-wrap {
+    flex: 1 1 auto !important;
     overflow-x: auto !important;
     width: 100% !important;
     flex: 1 1 auto;
