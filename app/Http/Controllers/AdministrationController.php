@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -25,6 +27,7 @@ class AdministrationController extends Controller
 
     public function usersIndex(Request $request)
     {
+        $this->ensureAdminSchemaReady();
         $this->ensureErpPermissionsSeeded();
 
         // Always load all enterprise users for instant 0ms zero-reload client-side filtering & RBAC management
@@ -44,6 +47,8 @@ class AdministrationController extends Controller
 
     public function userStore(Request $request)
     {
+        $this->ensureAdminSchemaReady();
+
         $request->validate([
             'name' => 'required|string|max:191',
             'email' => 'required|email|max:191|unique:users,email',
@@ -129,6 +134,8 @@ class AdministrationController extends Controller
 
     public function userUpdate(Request $request, $id)
     {
+        $this->ensureAdminSchemaReady();
+
         $user = User::findOrFail($id);
 
         $request->validate([
@@ -458,12 +465,15 @@ class AdministrationController extends Controller
 
     public function brandingIndex()
     {
+        $this->ensureAdminSchemaReady();
         $settings = DB::table('general_settings')->first();
         return view('backEnd.administration.branding', compact('settings'));
     }
 
     public function brandingUpdate(Request $request)
     {
+        $this->ensureAdminSchemaReady();
+
         $request->validate([
             'company_name' => 'required|string|max:191',
             'email' => 'nullable|email|max:191',
@@ -610,6 +620,53 @@ class AdministrationController extends Controller
 
         foreach ($dups as $dup) {
             DB::table($table)->where('id', $dup->id)->limit((int) $dup->cnt - 1)->delete();
+        }
+    }
+
+    /**
+     * Ensure new Administration Suite columns exist on live databases where
+     * `php artisan migrate` is not run automatically during Git deploy.
+     */
+    private function ensureAdminSchemaReady(): void
+    {
+        if (
+            !Schema::hasColumn('users', 'phone') ||
+            !Schema::hasColumn('users', 'designation') ||
+            !Schema::hasColumn('users', 'department')
+        ) {
+            Schema::table('users', function (Blueprint $table) {
+                if (!Schema::hasColumn('users', 'phone')) {
+                    $table->string('phone', 50)->nullable()->after('email');
+                }
+                if (!Schema::hasColumn('users', 'designation')) {
+                    $table->string('designation', 100)->nullable()->after('phone');
+                }
+                if (!Schema::hasColumn('users', 'department')) {
+                    $table->string('department', 100)->nullable()->after('designation');
+                }
+            });
+        }
+
+        if (
+            !Schema::hasColumn('general_settings', 'invoice_logo') ||
+            !Schema::hasColumn('general_settings', 'signature_image') ||
+            !Schema::hasColumn('general_settings', 'stamp_image') ||
+            !Schema::hasColumn('general_settings', 'gstin')
+        ) {
+            Schema::table('general_settings', function (Blueprint $table) {
+                if (!Schema::hasColumn('general_settings', 'invoice_logo')) {
+                    $table->string('invoice_logo', 255)->nullable()->after('logo');
+                }
+                if (!Schema::hasColumn('general_settings', 'signature_image')) {
+                    $table->string('signature_image', 255)->nullable()->after('invoice_logo');
+                }
+                if (!Schema::hasColumn('general_settings', 'stamp_image')) {
+                    $table->string('stamp_image', 255)->nullable()->after('signature_image');
+                }
+                if (!Schema::hasColumn('general_settings', 'gstin')) {
+                    $table->string('gstin', 50)->nullable()->after('vat_number');
+                }
+            });
         }
     }
 }
