@@ -100,7 +100,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        margin: auto 0;
+        margin: 34px 0 auto;
     }
 
     .kan-hero-main {
@@ -113,7 +113,7 @@
         letter-spacing: 1.8px;
         text-transform: uppercase;
         color: #94A3B8;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
 
     .kan-hero-title {
@@ -121,7 +121,7 @@
         font-weight: 800;
         line-height: 1.14;
         letter-spacing: -0.02em;
-        margin: 0 0 12px 0;
+        margin: 0 0 16px 0;
         color: #FFFFFF;
     }
 
@@ -135,9 +135,9 @@
 
     .kan-hero-subtitle {
         font-size: 13px;
-        line-height: 1.55;
+        line-height: 1.6;
         color: #94A3B8;
-        margin: 0 0 22px 0;
+        margin: 0 0 28px 0;
         max-width: 490px;
     }
 
@@ -145,8 +145,8 @@
     .kan-hero-features {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px 18px;
-        margin-bottom: 24px;
+        gap: 20px 22px;
+        margin-bottom: 30px;
     }
 
     .kan-hero-feat {
@@ -188,9 +188,39 @@
     .kan-hero-stats {
         display: flex;
         align-items: center;
-        gap: 32px;
-        padding-top: 16px;
+        gap: 36px;
+        padding-top: 22px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .kan-hero-trust-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 11px;
+        color: #94A3B8;
+    }
+
+    .kan-hero-trust-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        color: #CBD5E1;
+        font-size: 10.5px;
+        font-weight: 500;
+    }
+
+    .kan-hero-trust-pill i {
+        color: #38BDF8;
+        font-size: 11px;
     }
 
     .kan-hero-stat-val {
@@ -733,6 +763,12 @@
                         <div class="kan-hero-stat-val">99.9%</div>
                         <div class="kan-hero-stat-lbl">Platform Uptime</div>
                     </div>
+                </div>
+
+                <div class="kan-hero-trust-strip">
+                    <span class="kan-hero-trust-pill"><i class="bi bi-shield-check"></i> Role-Based Access Control</span>
+                    <span class="kan-hero-trust-pill"><i class="bi bi-file-earmark-check"></i> GST &amp; Audit Ready</span>
+                    <span class="kan-hero-trust-pill"><i class="bi bi-cloud-check"></i> Real-Time Multi-Branch Sync</span>
                 </div>
             </div>
 

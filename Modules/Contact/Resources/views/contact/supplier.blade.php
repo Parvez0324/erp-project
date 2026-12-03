@@ -485,48 +485,48 @@
                         <div class="kan-donut-chart-container" id="vendorDonutContainer">
                             <svg class="kan-donut-svg" viewBox="0 0 120 120">
                                 <!-- Background Circle -->
-                                <circle cx="60" cy="60" r="45" fill="none" stroke="#F1F5F9" stroke-width="14"/>
-                                <!-- Segment 1: Raw Materials 40% (Blue #2563EB) -->
-                                <circle class="kan-donut-seg" data-cat="Raw Materials" data-pct="40%" data-count="98" data-color="#2563EB"
-                                        cx="60" cy="60" r="45" fill="none" stroke="#2563EB" stroke-width="14"
-                                        stroke-dasharray="113.1 282.7" stroke-dashoffset="70.7" stroke-linecap="round"/>
-                                <!-- Segment 2: Consumables 35% (Teal #06B6D4) -->
-                                <circle class="kan-donut-seg" data-cat="Consumables" data-pct="35%" data-count="86" data-color="#06B6D4"
-                                        cx="60" cy="60" r="45" fill="none" stroke="#06B6D4" stroke-width="14"
-                                        stroke-dasharray="98.9 282.7" stroke-dashoffset="-42.4" stroke-linecap="round"/>
-                                <!-- Segment 3: Capital Goods 15% (Orange #F59E0B) -->
-                                <circle class="kan-donut-seg" data-cat="Capital Goods" data-pct="15%" data-count="37" data-color="#F59E0B"
-                                        cx="60" cy="60" r="45" fill="none" stroke="#F59E0B" stroke-width="14"
-                                        stroke-dasharray="42.4 282.7" stroke-dashoffset="-141.3" stroke-linecap="round"/>
-                                <!-- Segment 4: Others 10% (Purple #8B5CF6) -->
-                                <circle class="kan-donut-seg" data-cat="Others" data-pct="10%" data-count="24" data-color="#8B5CF6"
-                                        cx="60" cy="60" r="45" fill="none" stroke="#8B5CF6" stroke-width="14"
-                                        stroke-dasharray="28.3 282.7" stroke-dashoffset="-183.7" stroke-linecap="round"/>
+                                <circle cx="60" cy="60" r="45" fill="none" stroke="#F1F5F9" stroke-width="18"/>
+                                <!-- Segment 1: Raw Materials 40% (Blue #0066FF) -->
+                                <circle class="kan-donut-seg" data-cat="Raw Materials" data-pct="40%" data-count="98" data-color="#0066FF"
+                                        cx="60" cy="60" r="45" fill="none" stroke="#0066FF" stroke-width="18"
+                                        stroke-dasharray="110.6 282.74" stroke-dashoffset="0" stroke-linecap="butt"/>
+                                <!-- Segment 2: Consumables 35% (Green #00C48C) -->
+                                <circle class="kan-donut-seg" data-cat="Consumables" data-pct="35%" data-count="86" data-color="#00C48C"
+                                        cx="60" cy="60" r="45" fill="none" stroke="#00C48C" stroke-width="18"
+                                        stroke-dasharray="96.5 282.74" stroke-dashoffset="-113.1" stroke-linecap="butt"/>
+                                <!-- Segment 3: Capital Goods 15% (Orange #FF9F1C) -->
+                                <circle class="kan-donut-seg" data-cat="Capital Goods" data-pct="15%" data-count="37" data-color="#FF9F1C"
+                                        cx="60" cy="60" r="45" fill="none" stroke="#FF9F1C" stroke-width="18"
+                                        stroke-dasharray="39.9 282.74" stroke-dashoffset="-212.06" stroke-linecap="butt"/>
+                                <!-- Segment 4: Others 10% (Purple #7C3AED) -->
+                                <circle class="kan-donut-seg" data-cat="Others" data-pct="10%" data-count="24" data-color="#7C3AED"
+                                        cx="60" cy="60" r="45" fill="none" stroke="#7C3AED" stroke-width="18"
+                                        stroke-dasharray="25.8 282.74" stroke-dashoffset="-254.47" stroke-linecap="butt"/>
                                 <!-- Dynamic Center Text -->
-                                <text id="vendorDonutCenterVal" x="60" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">245</text>
-                                <text id="vendorDonutCenterLbl" x="60" y="70" text-anchor="middle" font-size="9.5" font-weight="500" fill="#64748B">Vendors</text>
+                                <text id="vendorDonutCenterVal" x="60" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">245</text>
+                                <text id="vendorDonutCenterLbl" x="60" y="71" text-anchor="middle" font-size="10" font-weight="500" fill="#64748B">Vendors</text>
                             </svg>
                         </div>
 
                         <!-- Interactive Legend List -->
                         <div class="kan-donut-legend">
-                            <div class="kan-legend-item" data-cat="Raw Materials" data-pct="40%" data-count="98" data-color="#2563EB">
-                                <span class="kan-legend-dot" style="background-color: #2563EB;"></span>
+                            <div class="kan-legend-item" data-cat="Raw Materials" data-pct="40%" data-count="98" data-color="#0066FF">
+                                <span class="kan-legend-dot" style="background-color: #0066FF;"></span>
                                 <span class="kan-legend-name">Raw Materials</span>
                                 <span class="kan-legend-pct">40%</span>
                             </div>
-                            <div class="kan-legend-item" data-cat="Consumables" data-pct="35%" data-count="86" data-color="#06B6D4">
-                                <span class="kan-legend-dot" style="background-color: #06B6D4;"></span>
+                            <div class="kan-legend-item" data-cat="Consumables" data-pct="35%" data-count="86" data-color="#00C48C">
+                                <span class="kan-legend-dot" style="background-color: #00C48C;"></span>
                                 <span class="kan-legend-name">Consumables</span>
                                 <span class="kan-legend-pct">35%</span>
                             </div>
-                            <div class="kan-legend-item" data-cat="Capital Goods" data-pct="15%" data-count="37" data-color="#F59E0B">
-                                <span class="kan-legend-dot" style="background-color: #F59E0B;"></span>
+                            <div class="kan-legend-item" data-cat="Capital Goods" data-pct="15%" data-count="37" data-color="#FF9F1C">
+                                <span class="kan-legend-dot" style="background-color: #FF9F1C;"></span>
                                 <span class="kan-legend-name">Capital Goods</span>
                                 <span class="kan-legend-pct">15%</span>
                             </div>
-                            <div class="kan-legend-item" data-cat="Others" data-pct="10%" data-count="24" data-color="#8B5CF6">
-                                <span class="kan-legend-dot" style="background-color: #8B5CF6;"></span>
+                            <div class="kan-legend-item" data-cat="Others" data-pct="10%" data-count="24" data-color="#7C3AED">
+                                <span class="kan-legend-dot" style="background-color: #7C3AED;"></span>
                                 <span class="kan-legend-name">Others</span>
                                 <span class="kan-legend-pct">10%</span>
                             </div>
@@ -2131,26 +2131,29 @@ if (document.readyState !== 'loading') {
 <!-- CSS STYLING (Pixel-Matched to User Mockup and System Architecture)       -->
 <!-- ========================================================================= -->
 <style>
-/* Main Two-Column Split Layout - Compact Right Cards Matched to Natural Table Height */
+/* Main Two-Column Split Layout - Equal Height Left Table & Right Cards */
 .kan-vendor-main-split {
     display: flex;
     gap: 12px;
-    align-items: flex-start;
+    align-items: stretch;
     margin-top: 12px;
 }
 .kan-vendor-table-col {
     flex: 1 1 0;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 .kan-vendor-widgets-col {
     flex: 0 0 280px;
     width: 280px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
 }
 
-/* Table Card - Natural Height (No Empty Space) */
+/* Table Card - Matches Right Column Height Cleanly */
 .kan-vendor-table-col .kan-cust-table-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
@@ -2158,7 +2161,10 @@ if (document.readyState !== 'loading') {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     overflow: visible;
     margin-bottom: 0 !important;
-    height: auto !important;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 .kan-vendor-table-col .kan-cust-table-wrap {
     overflow-x: auto !important;
@@ -2261,11 +2267,13 @@ if (document.readyState !== 'loading') {
 .kan-donut-wrapper {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
+    padding: 2px 0;
 }
 .kan-donut-chart-container {
-    width: 72px;
-    height: 72px;
+    width: 92px;
+    height: 92px;
     flex-shrink: 0;
     position: relative;
 }
@@ -2288,24 +2296,25 @@ if (document.readyState !== 'loading') {
     opacity: 0.35;
 }
 .kan-donut-seg.active {
-    stroke-width: 17;
+    stroke-width: 21;
     filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.2));
 }
 .kan-donut-legend {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 5px;
     flex: 1;
+    min-width: 0;
 }
 .kan-legend-item {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: 1.25;
     color: #334155;
-    padding: 1.5px 5px;
-    border-radius: 4px;
+    padding: 2.5px 4px;
+    border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.15s ease, transform 0.15s ease;
 }

@@ -77,7 +77,7 @@
                     <div class="primary_input mb-25">
                         <label class="primary_input_label" for="">{{ __('setting.Date Format') }}</label>
                         <select class="primary_select mb-25" name="date_format_id" id="date_format_id">
-                            @foreach (Illuminate\Support\Facades\Cache::get('date_format') as $key => $dateFormat)
+                            @foreach (Illuminate\Support\Facades\Cache::get('date_format') ?? \Modules\Setting\Model\DateFormat::all() as $key => $dateFormat)
                                 <option value="{{ $dateFormat->id }}"
                                         @if (app('general_setting')->dateFormat->id == $dateFormat->id) selected @endif>{{ $dateFormat->normal_view }}
 

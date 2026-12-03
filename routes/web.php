@@ -63,10 +63,14 @@ Route::group(['middleware' => ['auth']], function(){
 
     Route::post('/staff-document/store', 'StaffController@document_store')->name('staff_document.store');
     Route::get('/staff-document/destroy/{id}', 'StaffController@document_destroy')->name('staff_document.destroy');
-    Route::get('/profile-view', 'StaffController@profile_view')->name('profile_view');
+    Route::get('/profile-view', function () {
+        return redirect()->route('admin.users.index', ['edit_user' => auth()->id()]);
+    })->name('profile_view');
     Route::post('/profile-edit', 'StaffController@profile_edit')->name('profile_edit_modal');
     Route::post('/profile-update/{id}', 'StaffController@profile_update')->name('profile.update');
-    Route::get('/company_info', 'HomeController@company')->name('company_info');
+    Route::get('/company_info', function () {
+        return redirect()->route('admin.branding.index');
+    })->name('company_info');
     Route::post('/dashboard-cards-info/{type}', 'HomeController@dashboardCards')->name('dashboard.card.info');
     Route::post('/notification/update', 'HomeController@notificationUpdate')->name('notification.update');
 
@@ -74,6 +78,8 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('notification-read-all', 'HomeController@notification_read_all')->name('mark_notifications');
     Route::post('notification-read-all', 'HomeController@post_notification_read_all');
 
-    Route::get('/change-password', 'HomeController@change_password')->name('change_password');
+    Route::get('/change-password', function () {
+        return redirect()->route('admin.users.index', ['reset_password' => auth()->id()]);
+    })->name('change_password');
     Route::post('/change-password', 'HomeController@post_change_password');
 });

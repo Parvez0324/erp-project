@@ -5,8 +5,12 @@
      Right: Notification Center (Bell with Badge 3), Help, Profile Avatar
      Zero Overflow in both Full & Collapsed Sidebar views
      ============================================================ -->
-<header class="kan-header">
-    <!-- LEFT: Breadcrumb (Matching Reference Image) -->
+@php
+    $isDashboard = request()->routeIs('home') || request()->is('home') || request()->is('/');
+@endphp
+<header class="kan-header {{ $isDashboard ? '' : 'kan-header--inner' }}">
+    @if($isDashboard)
+    <!-- LEFT: Breadcrumb (Dashboard Only) -->
     <div class="kan-header-left">
         <a href="{{ route('home') }}" class="kan-breadcrumb-home" title="Home">
             <i class="bi bi-house-door"></i>
@@ -16,6 +20,7 @@
         <i class="bi bi-chevron-right kan-breadcrumb-sep"></i>
         <span class="kan-breadcrumb-item active">Dashboard</span>
     </div>
+    @endif
 
     <!-- CENTER: Company, Location & Search (Matching Reference Image) -->
     <div class="kan-header-center">
@@ -164,76 +169,124 @@
         <!-- User Profile Avatar with Top-Notch Dropdown Menu -->
         <div class="kan-dropdown-wrap" id="kanUserWrap">
             @php
-                $avatarPath = 'img/profile.jpg';
-                if (!empty(Auth::user()->avatar) && file_exists(public_path(Auth::user()->avatar))) {
-                    $avatarPath = Auth::user()->avatar;
+                $rawAvatar = Auth::user()->avatar ?? Auth::user()->photo ?? '';
+                $avatarUrl = '';
+                if (!empty($rawAvatar)) {
+                    $cleanRel = ltrim(preg_replace('#^public/#', '', $rawAvatar), '/');
+                    if (file_exists(base_path($rawAvatar)) || file_exists(public_path($cleanRel)) || file_exists(public_path($rawAvatar))) {
+                        $avatarUrl = asset($rawAvatar);
+                    }
+                }
+                if (empty($avatarUrl)) {
+                    $avatarUrl = file_exists(public_path('images/default-avatar.jpg'))
+                        ? asset('public/images/default-avatar.jpg')
+                        : 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name ?? 'User') . '&background=2563EB&color=fff&bold=true&size=128';
                 }
             @endphp
-            <div class="kan-user-avatar-wrap" id="profileDropdownBtn" title="Account Menu">
-                <img src="{{ asset($avatarPath) }}" 
-                     alt="{{ Auth::user()->name ?? 'User Avatar' }}" 
-                     class="kan-user-avatar" 
-                     width="32" height="32" loading="lazy"
-                     onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Imran&background=2563EB&color=fff&size=64';">
-                <span class="kan-user-online-dot"></span>
+            <div class="kan-user-trigger {{ $isDashboard ? '' : 'kan-user-trigger--with-meta' }}" id="profileDropdownBtn" title="Account Menu">
+                <div class="kan-user-avatar-wrap">
+                    <img src="{{ $avatarUrl }}" 
+                         alt="{{ Auth::user()->name ?? 'User Avatar' }}" 
+                         class="kan-user-avatar" 
+                         width="32" height="32" loading="lazy"
+                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'User') }}&background=2563EB&color=fff&size=64';">
+                    <span class="kan-user-online-dot"></span>
+                </div>
+                @if(!$isDashboard)
+                <div class="kan-user-trigger-meta">
+                    <span class="kan-user-trigger-name">{{ Auth::user()->name ?? 'User' }} <i class="bi bi-chevron-down"></i></span>
+                    <span class="kan-user-trigger-role">{{ optional(Auth::user()->role)->name ?? 'User' }} <i class="bi bi-chevron-down"></i></span>
+                </div>
+                @endif
             </div>
 
             <!-- User Account Popover Card -->
             <div class="kan-popover-menu kan-user-menu" id="profileMenu">
+                <div class="kan-user-banner">
+                    <span class="kan-user-session-pill">
+                        <span class="kan-session-dot"></span> Active Session
+                    </span>
+                </div>
+
                 <div class="kan-user-card-header">
-                    <img src="{{ asset($avatarPath) }}" 
-                         alt="{{ Auth::user()->name ?? 'User Profile' }}" 
-                         class="kan-user-menu-avatar" 
-                         width="40" height="40" loading="lazy"
-                         onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Imran&background=2563EB&color=fff&size=64';">
+                    <div class="kan-user-menu-avatar-wrap">
+                        <img src="{{ $avatarUrl }}" 
+                             alt="{{ Auth::user()->name ?? 'User Profile' }}" 
+                             class="kan-user-menu-avatar" 
+                             width="48" height="48" loading="lazy"
+                             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'User') }}&background=2563EB&color=fff&size=96';">
+                        <span class="kan-user-menu-online"></span>
+                    </div>
                     <div class="kan-user-card-details">
-                        <span class="kan-user-card-name">{{ Auth::user()->name ?? 'Imran Khan' }}</span>
-                        <span class="kan-user-card-email">{{ Auth::user()->email ?? 'imran@kaninfos.com' }}</span>
-                        <span class="kan-user-card-badge"><i class="bi bi-shield-check"></i> Super Administrator</span>
+                        <span class="kan-user-card-name">{{ Auth::user()->name ?? 'User' }}</span>
+                        <span class="kan-user-card-email">{{ Auth::user()->email ?? '' }}</span>
+                        <span class="kan-user-card-badge">
+                            <i class="bi bi-shield-check"></i> {{ optional(Auth::user()->role)->name ?? 'User' }}
+                        </span>
                     </div>
                 </div>
 
-                <div class="kan-popover-divider"></div>
-
-                <div class="kan-menu-list">
-                    @if(Route::has('company_info'))
-                    <a href="{{ route('company_info') }}" class="kan-menu-link">
-                        <i class="bi bi-building"></i> <span>Company Settings</span>
-                    </a>
-                    @else
-                    <a href="javascript:void(0)" class="kan-menu-link">
-                        <i class="bi bi-building"></i> <span>Company Settings</span>
-                    </a>
-                    @endif
-
-                    @if(Route::has('profile_view'))
-                    <a href="{{ route('profile_view') }}" class="kan-menu-link">
-                        <i class="bi bi-person-circle"></i> <span>My Profile</span>
-                    </a>
-                    @else
-                    <a href="javascript:void(0)" class="kan-menu-link">
-                        <i class="bi bi-person-circle"></i> <span>My Profile</span>
-                    </a>
-                    @endif
-
-                    @if(Route::has('change_password'))
-                    <a href="{{ route('change_password') }}" class="kan-menu-link">
-                        <i class="bi bi-shield-lock"></i> <span>Security &amp; Password</span>
-                    </a>
-                    @else
-                    <a href="javascript:void(0)" class="kan-menu-link">
-                        <i class="bi bi-shield-lock"></i> <span>Security &amp; Password</span>
-                    </a>
-                    @endif
+                <div class="kan-user-meta-strip">
+                    <div class="kan-user-meta-cell">
+                        <span class="kan-meta-lbl">Workspace</span>
+                        <span class="kan-meta-val">KAN Industries</span>
+                    </div>
+                    <div class="kan-user-meta-divider"></div>
+                    <div class="kan-user-meta-cell">
+                        <span class="kan-meta-lbl">Department</span>
+                        <span class="kan-meta-val">{{ !empty(Auth::user()->department) ? Auth::user()->department : 'Management' }}</span>
+                    </div>
                 </div>
 
-                <div class="kan-popover-divider"></div>
+                <div class="kan-menu-list">
+                    <a href="{{ route('admin.branding.index') }}" class="kan-menu-link" onclick="document.getElementById('profileMenu')?.classList.remove('show')">
+                        <span class="kan-menu-icon-tile tile-blue"><i class="bi bi-building"></i></span>
+                        <span class="kan-menu-text-wrap">
+                            <span class="kan-menu-title">Company Settings</span>
+                            <span class="kan-menu-sub">Logos, GSTIN &amp; signatures</span>
+                        </span>
+                        <i class="bi bi-chevron-right kan-menu-chevron"></i>
+                    </a>
 
-                <a href="{{ route('logout') }}" 
-                   class="kan-menu-link kan-logout-link"
-                   onclick="kanInstantLogout(event, this);">
-                    <i class="bi bi-box-arrow-right"></i> <span>Log Out</span>
-                </a>
+                    <a href="{{ route('admin.users.index', ['edit_user' => Auth::id()]) }}" class="kan-menu-link" onclick="document.getElementById('profileMenu')?.classList.remove('show')">
+                        <span class="kan-menu-icon-tile tile-indigo"><i class="bi bi-person-circle"></i></span>
+                        <span class="kan-menu-text-wrap">
+                            <span class="kan-menu-title">My Profile</span>
+                            <span class="kan-menu-sub">Avatar, contact &amp; details</span>
+                        </span>
+                        <i class="bi bi-chevron-right kan-menu-chevron"></i>
+                    </a>
+
+                    <a href="{{ route('admin.users.index', ['reset_password' => Auth::id()]) }}" class="kan-menu-link" onclick="document.getElementById('profileMenu')?.classList.remove('show')">
+                        <span class="kan-menu-icon-tile tile-amber"><i class="bi bi-shield-lock"></i></span>
+                        <span class="kan-menu-text-wrap">
+                            <span class="kan-menu-title">Security &amp; Password</span>
+                            <span class="kan-menu-sub">Update login credentials</span>
+                        </span>
+                        <i class="bi bi-chevron-right kan-menu-chevron"></i>
+                    </a>
+
+                    <a href="{{ route('admin.roles.index') }}" class="kan-menu-link" onclick="document.getElementById('profileMenu')?.classList.remove('show')">
+                        <span class="kan-menu-icon-tile tile-emerald"><i class="bi bi-diagram-3"></i></span>
+                        <span class="kan-menu-text-wrap">
+                            <span class="kan-menu-title">Roles &amp; Permissions</span>
+                            <span class="kan-menu-sub">Access matrix &amp; policies</span>
+                        </span>
+                        <i class="bi bi-chevron-right kan-menu-chevron"></i>
+                    </a>
+                </div>
+
+                <div class="kan-user-footer">
+                    <a href="{{ route('logout') }}" 
+                       class="kan-menu-link kan-logout-link"
+                       onclick="kanInstantLogout(event, this);">
+                        <span class="kan-menu-icon-tile tile-red"><i class="bi bi-box-arrow-right"></i></span>
+                        <span class="kan-menu-text-wrap">
+                            <span class="kan-menu-title">Log Out</span>
+                            <span class="kan-menu-sub">End current ERP session</span>
+                        </span>
+                    </a>
+                </div>
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                     @csrf
                 </form>

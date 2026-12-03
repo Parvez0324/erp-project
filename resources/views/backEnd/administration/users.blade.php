@@ -1661,6 +1661,23 @@ function updateOrInsertUserRow(user) {
     }
 }
 
+// Deep-Link Profile / Password Modal (supports both full load & SPA navigation)
+function handleUserModalDeepLink() {
+    var params = new URLSearchParams(window.location.search);
+    var editUserId = params.get('edit_user');
+    var resetPwdId = params.get('reset_password');
+    if (resetPwdId && typeof openResetPasswordModal === 'function') {
+        openResetPasswordModal(parseInt(resetPwdId, 10));
+    } else if (editUserId && typeof openEditUserModal === 'function') {
+        openEditUserModal(parseInt(editUserId, 10));
+    }
+}
+if (document.readyState !== 'loading') {
+    handleUserModalDeepLink();
+} else {
+    document.addEventListener('DOMContentLoaded', handleUserModalDeepLink);
+}
+
 // Zero-Reload User Form AJAX Submission
 document.addEventListener('DOMContentLoaded', function() {
     var uForm = document.getElementById('userForm');
