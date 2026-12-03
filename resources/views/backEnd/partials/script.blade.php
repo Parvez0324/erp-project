@@ -967,6 +967,9 @@ window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFn
     var existing = document.getElementById(emptyRowId);
     var tbl = tbody.closest('table');
     var wrap = tbody.closest('.kan-cust-table-wrap, .table-responsive');
+    var card = tbody.closest('.kan-cust-table-card');
+    var footer = card ? card.querySelector('.kan-cust-table-footer') : null;
+    var stickyTh = tbl ? tbl.querySelector('thead th.col-actions') : null;
     if (visibleCount === 0) {
         var colCount = 12;
         if (tbl) {
@@ -975,8 +978,14 @@ window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFn
             var ths = tbl.querySelectorAll('thead th');
             if (ths && ths.length > 0) colCount = ths.length;
         }
+        if (stickyTh) {
+            stickyTh.style.setProperty('position', 'static', 'important');
+        }
         if (wrap) {
             wrap.style.setProperty('overflow-x', 'hidden', 'important');
+        }
+        if (footer) {
+            footer.style.setProperty('display', 'none', 'important');
         }
         if (!existing) {
             existing = document.createElement('tr');
@@ -1001,8 +1010,14 @@ window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFn
             tbl.style.removeProperty('min-width');
             tbl.style.removeProperty('width');
         }
+        if (stickyTh) {
+            stickyTh.style.removeProperty('position');
+        }
         if (wrap) {
             wrap.style.removeProperty('overflow-x');
+        }
+        if (footer) {
+            footer.style.removeProperty('display');
         }
         if (existing) {
             existing.style.display = 'none';
