@@ -4107,6 +4107,9 @@ function clearCustomerFilters() {
         });
     }
 
+    if (typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('customerTableBody', 1);
+    }
     if (typeof updateKanPagination === 'function') {
         updateKanPagination(1);
     }
@@ -4338,6 +4341,9 @@ function applyCustomerFilters() {
     var city = document.getElementById('filterCustomerCity').value;
 
     if (!query && !group && !status && !city) {
+        if (typeof window.kanToggleEmptyTableRow === 'function') {
+            window.kanToggleEmptyTableRow('customerTableBody', 1);
+        }
         updateKanPagination(currentKanPage);
         return;
     }
@@ -4368,6 +4374,9 @@ function applyCustomerFilters() {
     });
 
     document.getElementById('shownCount').innerText = visibleCount > 0 ? ('1 to ' + visibleCount) : '0';
+    if (typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('customerTableBody', visibleCount, 'No customers match your current search or filter criteria.', 'clearCustomerFilters');
+    }
 }
 
 document.getElementById('customerSearchInput').addEventListener('input', applyCustomerFilters);

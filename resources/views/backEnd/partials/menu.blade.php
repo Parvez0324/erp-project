@@ -294,11 +294,14 @@
                 function kanInstantLogout(e, btn) {
                     if (e) e.preventDefault();
                     if (btn) {
-                        var span = btn.querySelector('span');
-                        if (span) span.innerText = 'Logging out...';
-                        btn.style.opacity = '0.6';
+                        var titleEl = btn.querySelector('.kan-menu-title');
+                        if (titleEl) titleEl.innerText = 'Signing out...';
+                        var subEl = btn.querySelector('.kan-menu-sub');
+                        if (subEl) subEl.innerText = 'Redirecting to login...';
+                        btn.style.opacity = '0.7';
                         btn.style.pointerEvents = 'none';
                     }
+                    document.getElementById('profileMenu')?.classList.remove('show');
                     if (typeof window.showModernToast === 'function') {
                         window.showModernToast('Signing Out', 'Logging out of enterprise session...', 'info');
                     }

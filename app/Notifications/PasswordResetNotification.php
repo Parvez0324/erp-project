@@ -46,17 +46,18 @@ class PasswordResetNotification extends ResetPassword
             return call_user_func(static::$toMailCallback, $notifiable, $this->token);
         }
 
-        $tamplate = EmailTemplate::where('type', 'password_reset_template')->first();
-        $subject= $tamplate->subject;
-        $body = $tamplate->value;
-
-
-        $key = ['http://{RESET_LINK}','{RESET_LINK}','{APP_NAME}', '{EMAIL_FOOTER}', '{EMAIL_SIGNATURE}'];
-        $value = [route('password.reset', $this->token),route('password.reset', $this->token),config('config.site_name'), '', ''];
-        $body = str_replace($key, $value, $body);
+        $resetUrl = url(route('password.reset', [
+            'token' => $this->token,
+            'email' => $notifiable->getEmailForPasswordReset(),
+        ], false));
 
         return (new MailMessage)
-            ->view('mail.body',["body" => $body])->subject($subject);
+            ->subject('Reset Your KAN Infocom ERP Password')
+            ->view('mail.password_reset', [
+                'resetUrl' => $resetUrl,
+                'userName' => $notifiable->name ?? 'User',
+                'userEmail' => $notifiable->getEmailForPasswordReset(),
+            ]);
     }
 
     /**

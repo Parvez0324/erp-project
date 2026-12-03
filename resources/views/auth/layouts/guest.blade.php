@@ -163,7 +163,7 @@
                 toastr.error("What you are looking is not found", 'Opps!');
                 return;
             } else if (data.status === 500) {
-                toastr.error('Something went wrong. If you are seeing this message multiple times, please contact Spondon IT authors.', 'Opps');
+                toastr.error('Something went wrong. Please try again or contact KAN Infocom support.', 'Error');
                 return;
             } else if (data.status === 200) {
                 toastr.error('Something is not right', 'Error');
@@ -198,7 +198,15 @@
                 return;
             }
 
-            form.parsley().on('field:validated', function() {
+            form.parsley({
+                errorsContainer: function(ParsleyField) {
+                    var wrap = ParsleyField.$element.closest('.kan-auth-input-wrap');
+                    if (wrap.length) {
+                        return wrap.closest('.kan-auth-field');
+                    }
+                    return undefined;
+                }
+            }).on('field:validated', function() {
                 $('.parsley-ajax').remove();
                 const ok = $('.parsley-error').length === 0;
                 $('.bs-callout-info').toggleClass('hidden', !ok);
@@ -224,7 +232,14 @@
                     success: function(data) {
                         form.trigger("reset");
                         form.find("input:text:visible:first").focus();
-                        toastr.success(data.message || 'Login successful', 'Success');
+                        var successMsg = (data && data.message) ? data.message : 'Success';
+                        toastr.success(successMsg, 'Success');
+                        var banner = document.getElementById('kanResetSuccessBanner');
+                        var bannerTxt = document.getElementById('kanResetSuccessText');
+                        if (banner && bannerTxt) {
+                            bannerTxt.innerText = successMsg;
+                            banner.style.display = 'flex';
+                        }
                         if (modal) {
                             $("." + modal_id).modal('hide');
                         }

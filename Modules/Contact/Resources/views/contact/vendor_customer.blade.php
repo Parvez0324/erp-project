@@ -1672,6 +1672,9 @@ function renderVendorPagination() {
     if (showingStartEl) showingStartEl.innerText = shownStart;
     if (showingEndEl) showingEndEl.innerText = endIdx;
     if (totalRecordsText) totalRecordsText.innerText = totalRows + ' records';
+    if (typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('vendorTableBody', totalRows, 'No vendor or customer records match your current search or filter criteria.', 'clearVendorFilters');
+    }
 
     // Update pagination buttons
     var pagesContainer = document.getElementById('vendorPaginationPages');

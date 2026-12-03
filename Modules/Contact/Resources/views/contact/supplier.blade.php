@@ -1557,6 +1557,9 @@ function filterVendorTable() {
     if (showingStartEl) showingStartEl.innerText = shownStart;
     if (showingEndEl) showingEndEl.innerText = endIdx;
     if (totalRecordsText) totalRecordsText.innerText = totalRows + ' vendors';
+    if (typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('vendorTableBody', totalRows, 'No vendors match your current search or filter criteria.', 'clearVendorFilters');
+    }
 
     var pagesContainer = document.getElementById('vendorPaginationPages');
     if (pagesContainer) {

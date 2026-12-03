@@ -627,6 +627,15 @@
         to { transform: rotate(360deg); }
     }
 
+    .kan-auth-field .parsley-errors-list {
+        list-style: none;
+        margin: 4px 0 0 0;
+        padding: 0;
+        font-size: 11px;
+        font-weight: 500;
+        color: #DC2626;
+    }
+
     /* Compact height guard for 768px laptop viewports (zero scroll) */
     @media (max-height: 780px) and (min-width: 992px) {
         .kan-login-hero { padding: 18px 34px 16px 38px; }
@@ -905,9 +914,31 @@
     }
 
     $(document).ready(function () {
+        try {
+            var savedAuth = JSON.parse(localStorage.getItem('kan_erp_remember') || 'null');
+            if (savedAuth && savedAuth.remember) {
+                var emailEl = document.getElementById('email');
+                var cbEl = document.getElementById('checkbox');
+                if (emailEl && !emailEl.value && savedAuth.email) emailEl.value = savedAuth.email;
+                if (cbEl) cbEl.checked = true;
+            }
+        } catch (err) {}
+
         $(document).on('submit', '#content_form6', function(e) {
             e.preventDefault();
             var form = $(this);
+            try {
+                var cbEl = document.getElementById('checkbox');
+                var emailEl = document.getElementById('email');
+                if (cbEl && cbEl.checked && emailEl && emailEl.value.trim()) {
+                    localStorage.setItem('kan_erp_remember', JSON.stringify({
+                        email: emailEl.value.trim(),
+                        remember: true
+                    }));
+                } else {
+                    localStorage.removeItem('kan_erp_remember');
+                }
+            } catch (err) {}
             var submitBtn = form.find('.submit');
             var submittingBtn = form.find('.submitting');
             submitBtn.hide();

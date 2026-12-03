@@ -1394,6 +1394,9 @@ function goToBillPage(page) {
     }
 
     renderBillPaginationControls(matchedRows.length, currentBillPage);
+    if (typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('billsTableBody', matchedRows.length, 'No bills match your current search or filter criteria.', 'clearBillFilters');
+    }
 }
 
 function clearBillDateInput() {

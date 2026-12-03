@@ -1471,6 +1471,9 @@ function applyInvoiceFilters(resetPage = true) {
     });
 
     totalMatchedCount = matchedRows.length;
+    if (typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('invoiceTableBody', totalMatchedCount, 'No invoices match your current search or filter criteria.', 'clearInvoiceFilters');
+    }
     renderPaginationControls(totalMatchedCount, currentPage);
 
     var start = (currentPage - 1) * pageSize;

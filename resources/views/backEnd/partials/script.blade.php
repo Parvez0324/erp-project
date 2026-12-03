@@ -959,6 +959,41 @@
         navigate: function(url) { navigateTo(url, true); }
     };
 })();
+
+window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFnName) {
+    var tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+    var emptyRowId = tbodyId + '_emptyStateRow';
+    var existing = document.getElementById(emptyRowId);
+    if (visibleCount === 0) {
+        var colCount = 12;
+        var tbl = tbody.closest('table');
+        if (tbl) {
+            var ths = tbl.querySelectorAll('thead th');
+            if (ths && ths.length > 0) colCount = ths.length;
+        }
+        if (!existing) {
+            existing = document.createElement('tr');
+            existing.id = emptyRowId;
+            existing.className = 'kan-empty-state-row';
+            tbody.appendChild(existing);
+        }
+        var clearBtnHtml = clearFnName
+            ? '<button type="button" onclick="if(typeof window.' + clearFnName + '===\'function\') window.' + clearFnName + '();" style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;border:1px solid #DBEAFE;background:#EFF6FF;color:#2563EB;font-size:11.5px;font-weight:600;cursor:pointer;"><i class="bi bi-arrow-counterclockwise"></i> Clear Filters</button>'
+            : '';
+        existing.innerHTML = '<td colspan="' + colCount + '" style="text-align:center;padding:34px 16px;background:#FFFFFF;border-bottom:none;">' +
+            '<div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;max-width:340px;">' +
+                '<span style="width:40px;height:40px;border-radius:50%;background:#F1F5F9;color:#64748B;display:inline-flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:4px;"><i class="bi bi-search"></i></span>' +
+                '<div style="font-size:13px;font-weight:600;color:#0F172A;">No records found</div>' +
+                '<div style="font-size:11.5px;color:#64748B;">' + (message || 'No matching records found for your current search or filters.') + '</div>' +
+                clearBtnHtml +
+            '</div>' +
+        '</td>';
+        existing.style.display = '';
+    } else if (existing) {
+        existing.style.display = 'none';
+    }
+};
 </script>
 <div id="kan-page-scripts">
 @stack('scripts')
