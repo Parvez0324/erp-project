@@ -1557,6 +1557,11 @@ function filterVendorTable() {
     if (showingStartEl) showingStartEl.innerText = shownStart;
     if (showingEndEl) showingEndEl.innerText = endIdx;
     if (totalRecordsText) totalRecordsText.innerText = totalRows + ' vendors';
+    var vendorCard = document.querySelector('.kan-vendor-table-col .kan-cust-table-card');
+    if (vendorCard) {
+        var visibleOnPage = totalRows > 0 ? (endIdx - startIdx) : 0;
+        vendorCard.classList.toggle('kan-compact-filtered', visibleOnPage < 8);
+    }
     if (typeof window.kanToggleEmptyTableRow === 'function') {
         window.kanToggleEmptyTableRow('vendorTableBody', totalRows, 'No vendors match your current search or filter criteria.', 'clearVendorFilters');
     }
@@ -2173,7 +2178,12 @@ if (document.readyState !== 'loading') {
     flex: 1 1 auto !important;
     overflow-x: auto !important;
     width: 100% !important;
-    flex: 1 1 auto;
+}
+.kan-vendor-table-col .kan-cust-table-card.kan-compact-filtered {
+    flex: 0 0 auto !important;
+}
+.kan-vendor-table-col .kan-cust-table-card.kan-compact-filtered .kan-cust-table-wrap {
+    flex: 0 0 auto !important;
 }
 #vendorTable {
     width: 100% !important;

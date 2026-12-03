@@ -965,12 +965,18 @@ window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFn
     if (!tbody) return;
     var emptyRowId = tbodyId + '_emptyStateRow';
     var existing = document.getElementById(emptyRowId);
+    var tbl = tbody.closest('table');
+    var wrap = tbody.closest('.kan-cust-table-wrap, .table-responsive');
     if (visibleCount === 0) {
         var colCount = 12;
-        var tbl = tbody.closest('table');
         if (tbl) {
+            tbl.style.setProperty('min-width', '100%', 'important');
+            tbl.style.setProperty('width', '100%', 'important');
             var ths = tbl.querySelectorAll('thead th');
             if (ths && ths.length > 0) colCount = ths.length;
+        }
+        if (wrap) {
+            wrap.style.setProperty('overflow-x', 'hidden', 'important');
         }
         if (!existing) {
             existing = document.createElement('tr');
@@ -981,7 +987,7 @@ window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFn
         var clearBtnHtml = clearFnName
             ? '<button type="button" onclick="if(typeof window.' + clearFnName + '===\'function\') window.' + clearFnName + '();" style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;border:1px solid #DBEAFE;background:#EFF6FF;color:#2563EB;font-size:11.5px;font-weight:600;cursor:pointer;"><i class="bi bi-arrow-counterclockwise"></i> Clear Filters</button>'
             : '';
-        existing.innerHTML = '<td colspan="' + colCount + '" style="text-align:center;padding:34px 16px;background:#FFFFFF;border-bottom:none;">' +
+        existing.innerHTML = '<td colspan="' + colCount + '" style="text-align:center;padding:36px 16px;background:#FFFFFF;border-bottom:none;">' +
             '<div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;max-width:340px;">' +
                 '<span style="width:40px;height:40px;border-radius:50%;background:#F1F5F9;color:#64748B;display:inline-flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:4px;"><i class="bi bi-search"></i></span>' +
                 '<div style="font-size:13px;font-weight:600;color:#0F172A;">No records found</div>' +
@@ -990,8 +996,17 @@ window.kanToggleEmptyTableRow = function(tbodyId, visibleCount, message, clearFn
             '</div>' +
         '</td>';
         existing.style.display = '';
-    } else if (existing) {
-        existing.style.display = 'none';
+    } else {
+        if (tbl) {
+            tbl.style.removeProperty('min-width');
+            tbl.style.removeProperty('width');
+        }
+        if (wrap) {
+            wrap.style.removeProperty('overflow-x');
+        }
+        if (existing) {
+            existing.style.display = 'none';
+        }
     }
 };
 </script>
