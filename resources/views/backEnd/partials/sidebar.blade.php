@@ -45,11 +45,7 @@
                 <a href="{{ route('home') }}" class="kan-nav-link" title="Dashboard">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-grid-1x2-fill"></i></span>
                     <span class="kan-nav-text">Dashboard</span>
-                    @if($isHome)
-                        <span class="kan-active-indicator"></span>
-                    @else
-                        <i class="bi bi-chevron-right kan-nav-arrow"></i>
-                    @endif
+                    <span class="kan-active-indicator"></span>
                 </a>
             </li>
 

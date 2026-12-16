@@ -1303,12 +1303,17 @@ nav#sidebar.kan-sidebar {
 }
 
 .kan-active-indicator {
+  display: none !important;
   width: 4px !important;
   height: 4px !important;
   border-radius: 50% !important;
   background: #FFFFFF !important;
   box-shadow: 0 0 6px #FFFFFF !important;
   margin-left: auto !important;
+}
+
+.kan-nav-item.active .kan-active-indicator {
+  display: inline-block !important;
 }
 
 /* Nav Micro-Badges */
