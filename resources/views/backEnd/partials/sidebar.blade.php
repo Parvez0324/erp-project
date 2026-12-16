@@ -55,10 +55,10 @@
 
             <!-- 2. CRM -->
             <li class="kan-nav-item">
-                <a href="https://crm.kaninfos.com/login" class="kan-nav-link" title="CRM">
+                <a href="https://crm.kaninfos.com/login" class="kan-nav-link" title="Open CRM">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-person-circle"></i></span>
                     <span class="kan-nav-text">CRM</span>
-                    <i class="bi bi-chevron-right kan-nav-arrow"></i>
+                    <i class="bi bi-box-arrow-up-right kan-nav-arrow" style="font-size: 9.5px !important;"></i>
                 </a>
             </li>
 
