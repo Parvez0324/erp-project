@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix'=>'purchase', 'middleware'=>['auth']], function (){
+    Route::get('/dashboard', 'PurchaseOrderController@dashboard')->name('purchase.dashboard');
+    Route::get('/dashboard/data', 'PurchaseOrderController@dashboardData')->name('purchase.dashboard.data');
     Route::get('/vendors', '\Modules\Contact\Http\Controllers\ContactController@supplier')->name('purchase.vendors');
     Route::get('/bills', 'PurchaseOrderController@index')->name('bills.index');
     Route::get('/bills/create', 'PurchaseOrderController@create')->name('bills.create');

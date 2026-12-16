@@ -5255,6 +5255,15 @@ body.sidebar-collapsed .kan-collapse-icon {
   box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12) !important;
 }
 
+.kan-select-menu.kan-select-menu-portal {
+  position: fixed !important;
+  z-index: 9999999 !important;
+}
+
+.kan-select-menu.kan-select-menu-portal.dropup {
+  bottom: auto !important;
+}
+
 .kan-select-menu.open {
   display: flex !important;
   flex-direction: column !important;
@@ -9628,7 +9637,9 @@ div:has(> input.kan-input-with-icon-right) > i,
 .kan-filter-dropdown-menu,
 .kan-popover-menu,
 .kan-loc-menu,
-.kan-org-menu {
+.kan-org-menu,
+.kan-pd-dd-menu,
+.kan-sd-dd-menu {
   width: max-content !important;
   box-sizing: border-box !important;
 }
@@ -9636,8 +9647,11 @@ div:has(> input.kan-input-with-icon-right) > i,
 /* Button-anchored dropdowns expand smoothly to fit text but remain at least 100% of trigger */
 .kan-filter-dropdown-menu,
 .kan-loc-menu,
-.kan-org-menu {
+.kan-org-menu,
+.kan-pd-dd-menu,
+.kan-sd-dd-menu {
   min-width: 100% !important;
+  padding: 3px !important;
 }
 
 /* Standalone floating action menus wrap tightly around text without arbitrary min-widths */
@@ -9651,7 +9665,9 @@ div:has(> input.kan-input-with-icon-right) > i,
 .kan-cust-table .kan-dropdown-item,
 .kan-filter-dropdown-item,
 .kan-loc-item,
-.kan-org-item {
+.kan-org-item,
+.kan-pd-dd-item,
+.kan-sd-dd-item {
   white-space: nowrap !important;
   box-sizing: border-box !important;
 }

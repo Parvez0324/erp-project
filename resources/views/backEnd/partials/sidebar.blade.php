@@ -55,7 +55,7 @@
 
             <!-- 2. CRM -->
             <li class="kan-nav-item">
-                <a href="javascript:void(0)" class="kan-nav-link" title="CRM">
+                <a href="https://crm.kaninfos.com/login" class="kan-nav-link" title="CRM">
                     <span class="kan-nav-icon-wrap"><i class="bi bi-person-circle"></i></span>
                     <span class="kan-nav-text">CRM</span>
                     <i class="bi bi-chevron-right kan-nav-arrow"></i>
@@ -71,20 +71,20 @@
                 </a>
                 <ul class="kan-nav-submenu">
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('sale/dashboard') }}" class="kan-subnav-link {{ request()->is('sale/dashboard*') ? 'active' : '' }}" title="Sales Dashboard">
+                            <span class="kan-subnav-bullet {{ request()->is('sale/dashboard*') ? 'active-dot' : '' }}"></span>
                             Sales Dashboard
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('sale/orders') }}" class="kan-subnav-link {{ request()->is('sale/orders*') ? 'active' : '' }}" title="Sales Orders">
+                            <span class="kan-subnav-bullet {{ request()->is('sale/orders*') ? 'active-dot' : '' }}"></span>
                             Sales Orders
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('sale/quotations') }}" class="kan-subnav-link {{ request()->is('sale/quotations*') ? 'active' : '' }}" title="Quotations">
+                            <span class="kan-subnav-bullet {{ request()->is('sale/quotations*') ? 'active-dot' : '' }}"></span>
                             Quotations
                         </a>
                     </li>
@@ -95,8 +95,8 @@
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('sale/credit-notes') }}" class="kan-subnav-link {{ request()->is('sale/credit-notes*') ? 'active' : '' }}" title="Credit Notes">
+                            <span class="kan-subnav-bullet {{ request()->is('sale/credit-notes*') ? 'active-dot' : '' }}"></span>
                             Credit Notes
                         </a>
                     </li>
@@ -118,8 +118,8 @@
                 </a>
                 <ul class="kan-nav-submenu">
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('purchase/dashboard') }}" class="kan-subnav-link {{ request()->is('purchase/dashboard*') ? 'active' : '' }}" title="Purchase Dashboard">
+                            <span class="kan-subnav-bullet {{ request()->is('purchase/dashboard*') ? 'active-dot' : '' }}"></span>
                             Purchase Dashboard
                         </a>
                     </li>

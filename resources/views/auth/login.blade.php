@@ -100,7 +100,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        margin: 34px 0 auto;
+        margin: auto 0;
     }
 
     .kan-hero-main {
@@ -137,7 +137,7 @@
         font-size: 13px;
         line-height: 1.6;
         color: #94A3B8;
-        margin: 0 0 28px 0;
+        margin: 0 0 32px 0;
         max-width: 490px;
     }
 
@@ -145,8 +145,8 @@
     .kan-hero-features {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px 22px;
-        margin-bottom: 30px;
+        gap: 22px 24px;
+        margin-bottom: 32px;
     }
 
     .kan-hero-feat {
@@ -189,7 +189,7 @@
         display: flex;
         align-items: center;
         gap: 36px;
-        padding-top: 22px;
+        padding-top: 24px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -198,8 +198,8 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 10px 16px;
-        margin-top: 22px;
-        padding-top: 16px;
+        margin-top: 24px;
+        padding-top: 18px;
         border-top: 1px solid rgba(255, 255, 255, 0.06);
         font-size: 11px;
         color: #94A3B8;

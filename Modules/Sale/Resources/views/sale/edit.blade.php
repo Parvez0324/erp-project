@@ -102,9 +102,9 @@
         </div>
 
         <!-- 2. CREATE INVOICE 2-COLUMN GRID (Left Form, Right Live Sheet 305px) -->
-        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; align-items: start; width: 100%; box-sizing: border-box;">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; align-items: stretch; width: 100%; box-sizing: border-box;">
             <!-- LEFT COLUMN: Form Cards & Items Table -->
-            <div style="min-width: 0;">
+            <div style="min-width: 0; display: flex; flex-direction: column;">
                 <!-- Top 3 Cards: Customer (1fr), Invoice Details (2.2fr), Other Details (0.9fr) -->
                 <div class="kan-invoice-top-cards" style="display: grid; grid-template-columns: 1fr 2.2fr 0.9fr; gap: 8px; margin-bottom: 8px; align-items: stretch; position: relative; z-index: 100; overflow: visible !important;">
                     <!-- Card 1: Customer Details -->
@@ -432,7 +432,7 @@
                 </div>
 
                 <!-- Bottom 3 Cards: Payment & Terms (1fr), Shipping Details (1fr), Invoice Summary (1fr) -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: stretch;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: stretch; flex: 1;">
                     <!-- Card 4: Payment & Terms -->
                     <div class="kan-card" style="margin-bottom: 0; padding: 8px 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;">
                         <div>
@@ -462,9 +462,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="kan-form-group" style="margin: 0;">
+                        <div class="kan-form-group" style="margin: 0; flex: 1; display: flex; flex-direction: column;">
                             <label class="kan-label" style="font-size: 10px; font-weight: 600; color: #334155; margin-bottom: 3px; display: block;">Remarks</label>
-                            <textarea class="kan-input" name="notes" rows="2" style="font-size: 10px; height: 38px; min-height: 38px; padding: 4px 6px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 5px; resize: none;">{{ $sale->notes ?? 'Thank you for your business!' }}</textarea>
+                            <textarea class="kan-input" name="notes" rows="2" style="flex: 1; font-size: 10px; min-height: 38px; padding: 4px 6px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 5px; resize: none;">{{ $sale->notes ?? 'Thank you for your business!' }}</textarea>
                         </div>
                     </div>
 
@@ -485,9 +485,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="kan-form-group" style="margin: 0;">
+                        <div class="kan-form-group" style="margin: 0; flex: 1; display: flex; flex-direction: column;">
                             <label class="kan-label" style="font-size: 10px; font-weight: 600; color: #334155; margin-bottom: 3px; display: block;">Shipping Address</label>
-                            <div style="font-size: 10px; color: #475569; padding: 4px 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 5px; height: 38px; overflow: hidden; line-height: 1.35;" id="invShippingAddress">
+                            <div style="flex: 1; font-size: 10px; color: #475569; padding: 4px 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 5px; min-height: 38px; overflow: hidden; line-height: 1.35;" id="invShippingAddress">
                                 Same as billing address
                             </div>
                         </div>
@@ -523,29 +523,9 @@
             </div>
 
             <!-- RIGHT COLUMN: Live Interactive Document Sheet (305px Fixed) -->
-            <div style="width: 305px; flex-shrink: 0;">
-                <!-- Preview / PDF Tab Switcher -->
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <button type="button" class="kan-btn-outline-action active-tab-pill" id="tabPreviewBtn" onclick="switchRightTab('preview')" style="padding: 5px 14px; font-size: 11px; background: #EFF6FF; border: 1px solid #3B82F6; color: #1D4ED8; font-weight: 700; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" title="Preview full invoice">
-                            <i class="bi bi-eye"></i> Preview
-                        </button>
-                        <button type="button" class="kan-btn-outline-action" id="tabPdfBtn" onclick="switchRightTab('pdf')" style="padding: 5px 14px; font-size: 11px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #475569; font-weight: 500; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" title="Export or print invoice as PDF">
-                            <i class="bi bi-file-earmark-pdf"></i> PDF
-                        </button>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                        <button type="button" onclick="exportInvoicePdf()" style="border: 1px solid #CBD5E1; background: #FFFFFF; color: #2563EB; font-size: 10px; font-weight: 600; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;" title="Print or Save as PDF">
-                            <i class="bi bi-printer"></i> Print
-                        </button>
-                        <button type="button" onclick="openInvoicePreviewModal()" style="border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-size: 10px; font-weight: 600; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px;" title="Fullscreen Preview">
-                            <i class="bi bi-arrows-fullscreen"></i>
-                        </button>
-                    </div>
-                </div>
-
+            <div style="width: 305px; flex-shrink: 0; display: flex; flex-direction: column;">
                 <!-- Document Paper Sheet -->
-                <div class="kan-card kan-invoice-doc-sheet" id="invoiceDocSheet" style="padding: 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); font-size: 9.5px; color: #334155;">
+                <div class="kan-card kan-invoice-doc-sheet" id="invoiceDocSheet" style="flex: 1; padding: 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); font-size: 9.5px; color: #334155;">
                     <!-- Sheet Header -->
                     <div style="display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1.5px solid #2563EB; padding-bottom: 8px; margin-bottom: 10px;">
                         <div style="display: flex; align-items: center;" id="docBrandLogo">
@@ -650,7 +630,7 @@
                 </div>
 
                 <!-- PDF DOCUMENT SHEET (Dedicated View for PDF Tab) -->
-                <div class="kan-invoice-pdf-sheet" id="invoicePdfSheet" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); font-size: 9.5px; box-sizing: border-box; width: 100%;">
+                <div class="kan-invoice-pdf-sheet" id="invoicePdfSheet" style="display: none; flex: 1; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); font-size: 9.5px; box-sizing: border-box; width: 100%;">
                     <!-- PDF Top Status Card -->
                     <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 8px;">

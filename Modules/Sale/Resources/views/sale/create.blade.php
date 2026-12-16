@@ -94,9 +94,9 @@
         </div>
 
         <!-- 2. CREATE INVOICE 2-COLUMN GRID (Left Form, Right Live Sheet 305px) -->
-        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; align-items: start; width: 100%; box-sizing: border-box;">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; align-items: stretch; width: 100%; box-sizing: border-box;">
             <!-- LEFT COLUMN: Form Cards & Items Table -->
-            <div style="min-width: 0;">
+            <div style="min-width: 0; display: flex; flex-direction: column;">
                 <!-- Top 3 Cards: Customer (1fr), Invoice Details (2.2fr), Other Details (0.9fr) -->
                 <div class="kan-invoice-top-cards" style="display: grid; grid-template-columns: 1fr 2.2fr 0.9fr; gap: 8px; margin-bottom: 8px; align-items: stretch; position: relative; z-index: 100; overflow: visible !important;">
                     <!-- Card 1: Customer Details -->
@@ -235,136 +235,13 @@
                                     <th style="text-align: center; padding: 7px 2px; font-size: 10px; font-weight: 700; color: #475569; width: 32px; white-space: nowrap;">Action</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <!-- Item 1 -->
-                                <tr style="border-bottom: 1px solid #F1F5F9;">
-                                    <td style="text-align: center; font-size: 10px; color: #64748B; padding: 6px 2px;" class="row-num">1</td>
-                                    <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                        <input type="hidden" name="product_id[]" value="1">
-                                        <div style="display: flex; align-items: center; gap: 6px;">
-                                            <div style="width: 22px; height: 22px; border-radius: 4px; background: #EF4444; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 11px; flex-shrink: 0;">
-                                                <i class="bi bi-layers-fill"></i>
-                                            </div>
-                                            <span style="font-weight: 600; color: #0F172A; font-size: 11px; white-space: nowrap;" class="item-title">Premium Cotton Fabric</span>
-                                        </div>
-                                    </td>
-                                    <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                        <span style="font-size: 10px; color: #64748B; white-space: nowrap;" title="Premium quality cotton fabric">Premium quality cotton fabric</span>
-                                    </td>
-                                    <td style="text-align: center; font-size: 10px; color: #475569; padding: 6px 2px;">520812</td>
-                                    <td style="text-align: center; padding: 6px 4px;">
-                                        <div class="inv-qty-group">
-                                            <input type="text" inputmode="numeric" name="product_quantity[]" class="inv-qty-input inv-item-qty" value="100" oninput="calcInvoiceTotals()">
-                                            <select class="inv-qty-unit-select inv-item-unit" onchange="calcInvoiceTotals()">
-                                                <option value="Meter" selected>Meter</option>
-                                                <option value="Pcs">Pcs</option>
-                                                <option value="Kg">Kg</option>
-                                            </select>
-                                        </div>
-                                    </td>
-                                    <td style="text-align: right; padding: 6px 6px;">
-                                        <input type="text" name="product_price[]" class="kan-input inv-item-price" value="250.00" style="text-align: right; height: 24px; width: 62px; font-size: 10.5px; padding: 0 4px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <input type="number" name="product_discount[]" step="0.01" class="kan-input inv-item-disc" value="5.00" style="text-align: center; height: 24px; width: 38px; font-size: 9.5px; padding: 0; border: 1px solid #CBD5E1; border-radius: 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <input type="number" name="product_tax[]" step="0.01" class="kan-input inv-item-tax" value="5.00" style="text-align: center; height: 24px; width: 36px; font-size: 9.5px; padding: 0; border: 1px solid #CBD5E1; border-radius: 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: right; font-weight: 700; color: #0F172A; font-size: 11px; padding: 6px 6px; white-space: nowrap;" class="inv-item-amount">23,750.00</td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <button type="button" class="kan-table-icon-btn delete" style="width: 24px; height: 24px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 4px; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;" onclick="deleteInvoiceItem(this)" title="Delete Item"><i class="bi bi-trash" style="font-size: 11px;"></i></button>
-                                    </td>
-                                </tr>
-
-                                <!-- Item 2 -->
-                                <tr style="border-bottom: 1px solid #F1F5F9;">
-                                    <td style="text-align: center; font-size: 10px; color: #64748B; padding: 6px 2px;" class="row-num">2</td>
-                                    <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                        <input type="hidden" name="product_id[]" value="2">
-                                        <div style="display: flex; align-items: center; gap: 6px;">
-                                            <div style="width: 22px; height: 22px; border-radius: 4px; background: #3B82F6; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 11px; flex-shrink: 0;">
-                                                <i class="bi bi-palette-fill"></i>
-                                            </div>
-                                            <span style="font-weight: 600; color: #0F172A; font-size: 11px; white-space: nowrap;" class="item-title">Designer Saree</span>
-                                        </div>
-                                    </td>
-                                    <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                        <span style="font-size: 10px; color: #64748B; white-space: nowrap;" title="Designer saree with embroidery">Designer saree with embroidery</span>
-                                    </td>
-                                    <td style="text-align: center; font-size: 10px; color: #475569; padding: 6px 2px;">540752</td>
-                                    <td style="text-align: center; padding: 6px 4px;">
-                                        <div class="inv-qty-group">
-                                            <input type="text" inputmode="numeric" name="product_quantity[]" class="inv-qty-input inv-item-qty" value="50" oninput="calcInvoiceTotals()">
-                                            <select class="inv-qty-unit-select inv-item-unit" onchange="calcInvoiceTotals()">
-                                                <option value="Meter">Meter</option>
-                                                <option value="Pcs" selected>Pcs</option>
-                                                <option value="Kg">Kg</option>
-                                            </select>
-                                        </div>
-                                    </td>
-                                    <td style="text-align: right; padding: 6px 6px;">
-                                        <input type="text" name="product_price[]" class="kan-input inv-item-price" value="1500.00" style="text-align: right; height: 24px; width: 62px; font-size: 10.5px; padding: 0 4px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <input type="number" name="product_discount[]" step="0.01" class="kan-input inv-item-disc" value="10.00" style="text-align: center; height: 24px; width: 38px; font-size: 9.5px; padding: 0; border: 1px solid #CBD5E1; border-radius: 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <input type="number" name="product_tax[]" step="0.01" class="kan-input inv-item-tax" value="5.00" style="text-align: center; height: 24px; width: 36px; font-size: 9.5px; padding: 0; border: 1px solid #CBD5E1; border-radius: 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: right; font-weight: 700; color: #0F172A; font-size: 11px; padding: 6px 6px; white-space: nowrap;" class="inv-item-amount">67,500.00</td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <button type="button" class="kan-table-icon-btn delete" style="width: 24px; height: 24px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 4px; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;" onclick="deleteInvoiceItem(this)" title="Delete Item"><i class="bi bi-trash" style="font-size: 11px;"></i></button>
-                                    </td>
-                                </tr>
-
-                                <!-- Item 3 -->
-                                <tr style="border-bottom: 1px solid #F1F5F9;">
-                                    <td style="text-align: center; font-size: 10px; color: #64748B; padding: 6px 2px;" class="row-num">3</td>
-                                    <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                        <input type="hidden" name="product_id[]" value="3">
-                                        <div style="display: flex; align-items: center; gap: 6px;">
-                                            <div style="width: 22px; height: 22px; border-radius: 4px; background: #8B5CF6; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 11px; flex-shrink: 0;">
-                                                <i class="bi bi-bag-fill"></i>
-                                            </div>
-                                            <span style="font-weight: 600; color: #0F172A; font-size: 11px; white-space: nowrap;" class="item-title">Men's Ethnic Wear</span>
-                                        </div>
-                                    </td>
-                                    <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                        <span style="font-size: 10px; color: #64748B; white-space: nowrap;" title="Men's Ethnic Wear (Kurta Set)">Men's Ethnic Wear (Kurta Set)</span>
-                                    </td>
-                                    <td style="text-align: center; font-size: 10px; color: #475569; padding: 6px 2px;">620322</td>
-                                    <td style="text-align: center; padding: 6px 4px;">
-                                        <div class="inv-qty-group">
-                                            <input type="text" inputmode="numeric" name="product_quantity[]" class="inv-qty-input inv-item-qty" value="30" oninput="calcInvoiceTotals()">
-                                            <select class="inv-qty-unit-select inv-item-unit" onchange="calcInvoiceTotals()">
-                                                <option value="Meter">Meter</option>
-                                                <option value="Pcs" selected>Pcs</option>
-                                                <option value="Kg">Kg</option>
-                                            </select>
-                                        </div>
-                                    </td>
-                                    <td style="text-align: right; padding: 6px 6px;">
-                                        <input type="text" name="product_price[]" class="kan-input inv-item-price" value="2000.00" style="text-align: right; height: 24px; width: 62px; font-size: 10.5px; padding: 0 4px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <input type="number" name="product_discount[]" step="0.01" class="kan-input inv-item-disc" value="0.00" style="text-align: center; height: 24px; width: 38px; font-size: 9.5px; padding: 0; border: 1px solid #CBD5E1; border-radius: 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <input type="number" name="product_tax[]" step="0.01" class="kan-input inv-item-tax" value="5.00" style="text-align: center; height: 24px; width: 36px; font-size: 9.5px; padding: 0; border: 1px solid #CBD5E1; border-radius: 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
-                                    </td>
-                                    <td style="text-align: right; font-weight: 700; color: #0F172A; font-size: 11px; padding: 6px 6px; white-space: nowrap;" class="inv-item-amount">60,000.00</td>
-                                    <td style="text-align: center; padding: 6px 2px;">
-                                        <button type="button" class="kan-table-icon-btn delete" style="width: 24px; height: 24px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 4px; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;" onclick="deleteInvoiceItem(this)" title="Delete Item"><i class="bi bi-trash" style="font-size: 11px;"></i></button>
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <tbody></tbody>
                         </table>
                     </div>
                 </div>
 
                 <!-- Bottom 3 Cards (Payment & Terms, Shipping, Invoice Summary) - Equal Heights & Clean Spacing -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: stretch; margin-bottom: 8px; position: relative; z-index: 50; overflow: visible !important;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: stretch; flex: 1; margin-bottom: 0; position: relative; z-index: 50; overflow: visible !important;">
                     <!-- Card 1: Payment & Terms -->
                     <div class="kan-card" style="margin-bottom: 0; padding: 8px 12px; box-sizing: border-box; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 6px; overflow: visible !important; position: relative !important; z-index: 55 !important;">
                         <div>
@@ -424,9 +301,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="kan-form-group" style="margin: 0;">
+                        <div class="kan-form-group" style="margin: 0; flex: 1; display: flex; flex-direction: column;">
                             <label class="kan-label" style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 3px; display: block;">Remarks</label>
-                            <textarea class="kan-textarea" name="notes" rows="2" style="height: 38px; min-height: 38px; font-size: 10px; padding: 4px 8px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 6px; resize: none;" id="invRemarksInput" oninput="syncDocRemarks(this.value)">Thank you for your business!</textarea>
+                            <textarea class="kan-textarea" name="notes" rows="2" style="flex: 1; min-height: 38px; font-size: 10px; padding: 4px 8px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 6px; resize: none;" id="invRemarksInput" oninput="syncDocRemarks(this.value)">Thank you for your business!</textarea>
                         </div>
                     </div>
 
@@ -462,9 +339,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="kan-form-group" style="margin: 0;">
+                        <div class="kan-form-group" style="margin: 0; flex: 1; display: flex; flex-direction: column;">
                             <label class="kan-label" style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 3px; display: block;">Shipping Address</label>
-                            <textarea class="kan-textarea" name="shipping_address" rows="2" style="height: 38px; min-height: 38px; font-size: 10px; padding: 4px 8px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 6px; resize: none;">Same as billing address</textarea>
+                            <textarea class="kan-textarea" name="shipping_address" rows="2" style="flex: 1; min-height: 38px; font-size: 10px; padding: 4px 8px; width: 100%; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 6px; resize: none;">Same as billing address</textarea>
                         </div>
                     </div>
 
@@ -498,29 +375,9 @@
             </div>
 
             <!-- RIGHT COLUMN: Interactive Live Tax Invoice Document Sheet (305px) -->
-            <div style="width: 305px; min-width: 305px; max-width: 305px; flex-shrink: 0; box-sizing: border-box;">
-                <!-- Top Tabs (Preview / PDF) -->
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <button type="button" class="kan-btn-outline-action active-tab-pill" id="tabPreviewBtn" style="padding: 5px 14px; font-size: 11px; background: #EFF6FF; border: 1px solid #3B82F6; color: #1D4ED8; font-weight: 700; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" onclick="switchRightTab('preview')" title="Preview full invoice">
-                            <i class="bi bi-eye"></i> Preview
-                        </button>
-                        <button type="button" class="kan-btn-outline-action" id="tabPdfBtn" style="padding: 5px 14px; font-size: 11px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #475569; font-weight: 500; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" onclick="switchRightTab('pdf')" title="Export or print invoice as PDF">
-                            <i class="bi bi-file-earmark-pdf"></i> PDF
-                        </button>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                        <button type="button" onclick="exportInvoicePdf()" style="border: 1px solid #CBD5E1; background: #FFFFFF; color: #2563EB; font-size: 10px; font-weight: 600; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;" title="Print or Save as PDF">
-                            <i class="bi bi-printer"></i> Print
-                        </button>
-                        <button type="button" onclick="openInvoicePreviewModal()" style="border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-size: 10px; font-weight: 600; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px;" title="Fullscreen Preview">
-                            <i class="bi bi-arrows-fullscreen"></i>
-                        </button>
-                    </div>
-                </div>
-
+            <div style="width: 305px; min-width: 305px; max-width: 305px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column;">
                 <!-- TAX INVOICE DOCUMENT SHEET -->
-                <div class="kan-invoice-doc-sheet" id="invoiceDocSheet" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-size: 10px; box-sizing: border-box; width: 100%;">
+                <div class="kan-invoice-doc-sheet" id="invoiceDocSheet" style="flex: 1; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-size: 10px; box-sizing: border-box; width: 100%;">
                     <!-- Sheet Header -->
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                         <div style="display: flex; align-items: center;" id="docBrandLogo">
@@ -567,29 +424,7 @@
                                 <th style="text-align: right; padding: 5px 2px; font-size: 8.5px; font-weight: 700; color: #475569; width: 54px; white-space: nowrap;">Amount (₹)</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid #F1F5F9;">
-                                <td style="text-align: center; padding: 5px 2px; font-size: 9px;">1</td>
-                                <td style="padding: 5px 4px; font-size: 9px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Premium Cotton Fabric</td>
-                                <td style="text-align: center; white-space: nowrap; padding: 5px 2px; font-size: 9px;">100 Meter</td>
-                                <td style="text-align: right; padding: 5px 2px; font-size: 9px;">250.00</td>
-                                <td style="text-align: right; font-weight: 600; padding: 5px 2px; font-size: 9px;">23,750.00</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #F1F5F9;">
-                                <td style="text-align: center; padding: 5px 2px; font-size: 9px;">2</td>
-                                <td style="padding: 5px 4px; font-size: 9px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Designer Saree</td>
-                                <td style="text-align: center; white-space: nowrap; padding: 5px 2px; font-size: 9px;">50 Pcs</td>
-                                <td style="text-align: right; padding: 5px 2px; font-size: 9px;">1,500.00</td>
-                                <td style="text-align: right; font-weight: 600; padding: 5px 2px; font-size: 9px;">67,500.00</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #F1F5F9;">
-                                <td style="text-align: center; padding: 5px 2px; font-size: 9px;">3</td>
-                                <td style="padding: 5px 4px; font-size: 9px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Men's Ethnic Wear</td>
-                                <td style="text-align: center; white-space: nowrap; padding: 5px 2px; font-size: 9px;">30 Pcs</td>
-                                <td style="text-align: right; padding: 5px 2px; font-size: 9px;">2,000.00</td>
-                                <td style="text-align: right; font-weight: 600; padding: 5px 2px; font-size: 9px;">60,000.00</td>
-                            </tr>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
 
                     <!-- Totals breakdown -->
@@ -651,7 +486,7 @@
                 </div>
 
                 <!-- PDF DOCUMENT SHEET (Dedicated View for PDF Tab) -->
-                <div class="kan-invoice-pdf-sheet" id="invoicePdfSheet" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-size: 10px; box-sizing: border-box; width: 100%;">
+                <div class="kan-invoice-pdf-sheet" id="invoicePdfSheet" style="display: none; flex: 1; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-size: 10px; box-sizing: border-box; width: 100%;">
                     <!-- PDF Top Status Card -->
                     <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 8px;">
@@ -1397,6 +1232,7 @@ function switchRightTab(tab) {
 function calcInvoiceTotals() {
     var rows = document.querySelectorAll('#invItemsTable tbody tr');
     var subtotal = 0;
+    var totalDiscount = 0;
     var totalQty = 0;
     var totalTax = 0;
 
@@ -1404,7 +1240,8 @@ function calcInvoiceTotals() {
 
     rows.forEach(function(row, idx) {
         var titleEl = row.querySelector('.item-title');
-        var title = titleEl ? (titleEl.tagName === 'INPUT' ? titleEl.value : titleEl.innerText) : 'Product ' + (idx + 1);
+        var rawTitle = titleEl ? (titleEl.tagName === 'INPUT' ? titleEl.value : titleEl.innerText) : '';
+        var title = rawTitle.trim() || ('Item ' + (idx + 1));
         var qtyInput = row.querySelector('.inv-item-qty');
         var unitSelect = row.querySelector('.inv-item-unit');
         var priceInput = row.querySelector('.inv-item-price');
@@ -1423,13 +1260,14 @@ function calcInvoiceTotals() {
         var lineNet = lineGross - lineDisc;
 
         totalQty += qty;
-        subtotal += lineNet;
+        subtotal += lineGross;
+        totalDiscount += lineDisc;
 
         var lineTax = (lineNet * taxRate) / 100;
         totalTax += lineTax;
 
         if (amountEl) {
-            amountEl.innerText = lineNet.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            amountEl.innerText = (lineNet + lineTax).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         // Mirror row to Right Document Sheet
@@ -1439,14 +1277,14 @@ function calcInvoiceTotals() {
                 <td style="padding: 5px 4px; font-size: 9px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${title}</td>
                 <td style="text-align: center; white-space: nowrap; padding: 5px 2px; font-size: 9px;">${qty} ${unit}</td>
                 <td style="text-align: right; padding: 5px 2px; font-size: 9px;">${price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                <td style="text-align: right; font-weight: 600; padding: 5px 2px; font-size: 9px;">${lineNet.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                <td style="text-align: right; font-weight: 600; padding: 5px 2px; font-size: 9px;">${(lineNet + lineTax).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
             </tr>
         `;
     });
 
-    var discountAmount = 7500.00;
+    var discountAmount = totalDiscount;
     var grandTotal = subtotal - discountAmount + totalTax;
-    if (grandTotal < 0) grandTotal = subtotal;
+    if (grandTotal < 0) grandTotal = 0;
 
     // Update left summary
     document.getElementById('summarySubtotal').innerText = '₹ ' + subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 });
@@ -1473,7 +1311,7 @@ function calcInvoiceTotals() {
     document.getElementById('invHiddenTotalAmount').value = grandTotal.toFixed(2);
 }
 
-function addInvoiceItemRow() {
+function addInvoiceItemRow(showToast) {
     var tbody = document.querySelector('#invItemsTable tbody');
     var count = tbody.querySelectorAll('tr').length + 1;
     var tr = document.createElement('tr');
@@ -1486,16 +1324,18 @@ function addInvoiceItemRow() {
                 <div style="width: 22px; height: 22px; border-radius: 4px; background: #10B981; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 11px; flex-shrink: 0;">
                     <i class="bi bi-box"></i>
                 </div>
-                <input type="text" class="kan-input item-title" value="New Product Item" style="height: 24px; font-weight: 600; font-size: 10.5px; width: 115px; border: 1px solid #CBD5E1; border-radius: 5px; padding: 0 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
+                <input type="text" name="product_name[]" class="kan-input item-title" value="" placeholder="Product / Service" style="height: 24px; font-weight: 600; font-size: 10.5px; width: 115px; border: 1px solid #CBD5E1; border-radius: 5px; padding: 0 4px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
             </div>
         </td>
         <td style="padding: 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-            <input type="text" class="kan-input" placeholder="Description" style="height: 24px; font-size: 10px; border: 1px solid #CBD5E1; border-radius: 5px; padding: 0 4px; width: 100%; box-sizing: border-box;">
+            <input type="text" name="product_description[]" class="kan-input" value="" placeholder="Description" style="height: 24px; font-size: 10px; border: 1px solid #CBD5E1; border-radius: 5px; padding: 0 4px; width: 100%; box-sizing: border-box;">
         </td>
-        <td style="text-align: center; font-size: 10px; color: #475569; padding: 6px 2px;">540700</td>
+        <td style="padding: 6px 4px;">
+            <input type="text" name="product_hsn[]" class="kan-input" value="" placeholder="HSN" style="text-align: center; height: 24px; font-size: 10px; border: 1px solid #CBD5E1; border-radius: 5px; padding: 0 4px; width: 100%; box-sizing: border-box;">
+        </td>
         <td style="text-align: center; padding: 6px 4px;">
             <div class="inv-qty-group">
-                <input type="text" inputmode="numeric" name="product_quantity[]" class="inv-qty-input inv-item-qty" value="10" oninput="calcInvoiceTotals()">
+                <input type="text" inputmode="numeric" name="product_quantity[]" class="inv-qty-input inv-item-qty" value="1" oninput="calcInvoiceTotals()">
                 <select class="inv-qty-unit-select inv-item-unit" onchange="calcInvoiceTotals()">
                     <option value="Meter" selected>Meter</option>
                     <option value="Pcs">Pcs</option>
@@ -1504,7 +1344,7 @@ function addInvoiceItemRow() {
             </div>
         </td>
         <td style="text-align: right; padding: 6px 6px;">
-            <input type="text" name="product_price[]" class="kan-input inv-item-price" value="500.00" style="text-align: right; height: 24px; width: 62px; font-size: 10.5px; padding: 0 4px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
+            <input type="text" name="product_price[]" class="kan-input inv-item-price" value="0.00" style="text-align: right; height: 24px; width: 62px; font-size: 10.5px; padding: 0 4px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
         </td>
         <td style="text-align: center; padding: 6px 4px;">
             <input type="number" name="product_discount[]" step="0.01" class="kan-input inv-item-disc" value="0.00" style="text-align: center; height: 24px; width: 46px; font-size: 10.5px; padding: 0 2px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
@@ -1512,20 +1352,26 @@ function addInvoiceItemRow() {
         <td style="text-align: center; padding: 6px 4px;">
             <input type="number" name="product_tax[]" step="0.01" class="kan-input inv-item-tax" value="5.00" style="text-align: center; height: 24px; width: 42px; font-size: 10.5px; padding: 0 2px; border: 1px solid #CBD5E1; border-radius: 5px; box-sizing: border-box;" oninput="calcInvoiceTotals()">
         </td>
-        <td style="text-align: right; font-weight: 700; color: #0F172A; font-size: 11px; padding: 6px 6px; white-space: nowrap;" class="inv-item-amount">5,000.00</td>
+        <td style="text-align: right; font-weight: 700; color: #0F172A; font-size: 11px; padding: 6px 6px; white-space: nowrap;" class="inv-item-amount">0.00</td>
         <td style="text-align: center; padding: 6px 2px;">
             <button type="button" class="kan-table-icon-btn delete" style="width: 24px; height: 24px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 4px; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;" onclick="deleteInvoiceItem(this)" title="Delete Item"><i class="bi bi-trash" style="font-size: 11px;"></i></button>
         </td>
     `;
     tbody.appendChild(tr);
     calcInvoiceTotals();
-    showCompactToast('Product Added', 'New product row added to invoice.', 'success');
+    if (showToast !== false) {
+        showCompactToast('Product Added', 'New product row added to invoice.', 'success');
+    }
 }
 
 function deleteInvoiceItem(btn) {
     var row = btn.closest('tr');
     if (document.querySelectorAll('#invItemsTable tbody tr').length > 1) {
         row.remove();
+        document.querySelectorAll('#invItemsTable tbody tr').forEach(function(tr, idx) {
+            var numEl = tr.querySelector('.row-num');
+            if (numEl) numEl.textContent = idx + 1;
+        });
         calcInvoiceTotals();
         showCompactToast('Item Removed', 'Product removed from invoice.', 'info');
     } else {
@@ -1635,6 +1481,10 @@ $(document).ready(function() {
     var tbl = document.getElementById('invItemsTable');
     if (tbl && tbl.parentElement) {
         tbl.parentElement.scrollLeft = 0;
+    }
+    var invTbody = document.querySelector('#invItemsTable tbody');
+    if (invTbody && invTbody.querySelectorAll('tr').length === 0) {
+        addInvoiceItemRow(false);
     }
     eradicateNiceSelects();
     setTimeout(eradicateNiceSelects, 100);

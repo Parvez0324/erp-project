@@ -374,6 +374,33 @@
 
             var menu = document.createElement('div');
             menu.className = 'kan-select-menu';
+            menu._kanWrap = wrap;
+            wrap._kanMenu = menu;
+
+            function closeThisMenu() {
+                menu.classList.remove('open');
+                menu.classList.remove('dropup');
+                menu.classList.remove('kan-select-menu-portal');
+                menu.style.removeProperty('position');
+                menu.style.removeProperty('top');
+                menu.style.removeProperty('left');
+                menu.style.removeProperty('bottom');
+                menu.style.removeProperty('right');
+                menu.style.removeProperty('min-width');
+                if (menu.parentNode !== wrap) {
+                    wrap.appendChild(menu);
+                }
+                btn.classList.remove('is-open');
+                wrap.classList.remove('is-elevated');
+                wrap.classList.remove('dropup');
+                wrap.style.removeProperty('z-index');
+                if (wrap.parentElement) wrap.parentElement.style.removeProperty('z-index');
+                var rH = wrap.closest('.kan-form-row-h') || wrap.closest('.kan-control-wrap') || wrap.closest('.kan-clean-select-wrap') || wrap.closest('.kan-field-group');
+                if (rH) rH.style.removeProperty('z-index');
+                var cP = wrap.closest('.kan-reg-card') || wrap.closest('.kan-card');
+                if (cP) cP.style.removeProperty('z-index');
+            }
+            menu._kanClose = closeThisMenu;
 
             Array.from(sel.options).forEach(function(opt) {
                 var isSelected = (opt.value == sel.value);
@@ -398,18 +425,7 @@
                     menu.querySelectorAll('.kan-select-option').forEach(function(o) { o.classList.remove('selected'); });
                     optDiv.classList.add('selected');
 
-                    menu.classList.remove('open');
-                    menu.classList.remove('dropup');
-                    btn.classList.remove('is-open');
-
-                    // Clear stacking elevation
-                    wrap.classList.remove('is-elevated');
-                    wrap.style.removeProperty('z-index');
-                    if (wrap.parentElement) wrap.parentElement.style.removeProperty('z-index');
-                    var rH = wrap.closest('.kan-form-row-h') || wrap.closest('.kan-control-wrap') || wrap.closest('.kan-clean-select-wrap') || wrap.closest('.kan-field-group');
-                    if (rH) rH.style.removeProperty('z-index');
-                    var cP = wrap.closest('.kan-reg-card') || wrap.closest('.kan-card');
-                    if (cP) cP.style.removeProperty('z-index');
+                    closeThisMenu();
                 });
 
                 menu.appendChild(optDiv);
@@ -421,79 +437,53 @@
                 var wasOpen = menu.classList.contains('open');
 
                 // Close all other open custom select menus first
-                document.querySelectorAll('.kan-select-menu.open').forEach(function(m) { 
+                document.querySelectorAll('.kan-select-menu.open').forEach(function(m) {
                     if (m !== menu) {
-                        m.classList.remove('open'); 
-                        m.classList.remove('dropup');
-                    }
-                });
-                document.querySelectorAll('.kan-select-btn.is-open').forEach(function(b) { 
-                    if (b !== btn) b.classList.remove('is-open'); 
-                });
-                document.querySelectorAll('.kan-select-wrap.is-elevated').forEach(function(w) { 
-                    if (w !== wrap) {
-                        w.classList.remove('is-elevated');
-                        w.style.removeProperty('z-index');
-                        if (w.parentElement) w.parentElement.style.removeProperty('z-index');
-                        var r = w.closest('.kan-form-row-h') || w.closest('.kan-control-wrap') || w.closest('.kan-clean-select-wrap') || w.closest('.kan-field-group');
-                        if (r) r.style.removeProperty('z-index');
-                        var card = w.closest('.kan-reg-card') || w.closest('.kan-card');
-                        if (card) card.style.removeProperty('z-index');
+                        if (typeof m._kanClose === 'function') m._kanClose();
+                        else {
+                            m.classList.remove('open');
+                            m.classList.remove('dropup');
+                            m.classList.remove('kan-select-menu-portal');
+                        }
                     }
                 });
 
                 if (wasOpen) {
-                    menu.classList.remove('open');
-                    menu.classList.remove('dropup');
-                    btn.classList.remove('is-open');
-                    wrap.classList.remove('is-elevated');
-                    wrap.style.removeProperty('z-index');
-                    if (wrap.parentElement) wrap.parentElement.style.removeProperty('z-index');
-                    var rH = wrap.closest('.kan-form-row-h') || wrap.closest('.kan-control-wrap') || wrap.closest('.kan-clean-select-wrap') || wrap.closest('.kan-field-group');
-                    if (rH) rH.style.removeProperty('z-index');
+                    closeThisMenu();
                 } else {
-                    // Smart flip: dropup if near bottom of viewport
                     var rect = btn.getBoundingClientRect();
-                    var spaceBelow = window.innerHeight - rect.bottom;
-                    var spaceAbove = rect.top;
-                    if (spaceBelow < 220 && spaceAbove > spaceBelow) {
-                        menu.classList.add('dropup');
-                        wrap.classList.add('dropup');
-                    } else {
-                        menu.classList.remove('dropup');
-                        wrap.classList.remove('dropup');
-                    }
+                    var minW = Math.max(rect.width, 82);
 
-                    menu.style.left = '0';
-                    menu.style.right = 'auto';
+                    // Portal to document.body with fixed positioning so no card/table overflow can ever clip it
+                    document.body.appendChild(menu);
+                    menu.classList.add('kan-select-menu-portal');
+                    menu.style.setProperty('position', 'fixed', 'important');
+                    menu.style.setProperty('min-width', minW + 'px', 'important');
+                    menu.style.setProperty('right', 'auto', 'important');
+                    menu.style.setProperty('bottom', 'auto', 'important');
+                    menu.style.setProperty('left', rect.left + 'px', 'important');
+                    menu.style.setProperty('top', (rect.bottom + 2) + 'px', 'important');
 
-                    // Deep stacking context elevation: guarantees open menu renders above all subsequent form rows & cards
                     wrap.classList.add('is-elevated');
-                    wrap.style.setProperty('z-index', '9999999', 'important');
-                    wrap.style.setProperty('position', 'relative', 'important');
-                    if (wrap.parentElement) {
-                        wrap.parentElement.style.setProperty('z-index', '9999999', 'important');
-                        wrap.parentElement.style.setProperty('position', 'relative', 'important');
-                    }
-                    var rowH = wrap.closest('.kan-form-row-h') || wrap.closest('.kan-control-wrap') || wrap.closest('.kan-clean-select-wrap') || wrap.closest('.kan-field-group');
-                    if (rowH) {
-                        rowH.style.setProperty('z-index', '9999999', 'important');
-                        rowH.style.setProperty('position', 'relative', 'important');
-                    }
-                    var cardParent = wrap.closest('.kan-reg-card') || wrap.closest('.kan-card');
-                    if (cardParent) {
-                        cardParent.style.setProperty('z-index', '99999', 'important');
-                        cardParent.style.setProperty('overflow', 'visible', 'important');
-                    }
-
                     menu.classList.add('open');
                     btn.classList.add('is-open');
 
-                    // Screen-edge collision check
                     var menuRect = menu.getBoundingClientRect();
-                    if (menuRect.right > (window.innerWidth - 10)) {
-                        menu.style.left = 'auto';
-                        menu.style.right = '0';
+                    var spaceBelow = window.innerHeight - rect.bottom;
+                    var spaceAbove = rect.top;
+                    if (spaceBelow < (menuRect.height + 8) && spaceAbove > spaceBelow) {
+                        menu.classList.add('dropup');
+                        wrap.classList.add('dropup');
+                        menu.style.setProperty('top', Math.max(8, rect.top - menuRect.height - 2) + 'px', 'important');
+                    } else {
+                        menu.classList.remove('dropup');
+                        wrap.classList.remove('dropup');
+                        menu.style.setProperty('top', (rect.bottom + 2) + 'px', 'important');
+                    }
+
+                    // Screen-edge collision check
+                    if (rect.left + menuRect.width > (window.innerWidth - 10)) {
+                        menu.style.setProperty('left', Math.max(10, rect.right - menuRect.width) + 'px', 'important');
                     }
                 }
             });
@@ -504,12 +494,16 @@
         });
     };
 
-    // Universal auto-close for filter dropdowns & custom select menus on outside click
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.kan-select-wrap')) {
+    // Universal auto-close for filter dropdowns & custom select menus on outside click or page scroll
+    function closeAllKanDropdownsOnOutside(target) {
+        if (!target || !target.closest || (!target.closest('.kan-select-wrap') && !target.closest('.kan-select-menu'))) {
             document.querySelectorAll('.kan-select-menu.open').forEach(function(m) {
-                m.classList.remove('open');
-                m.classList.remove('dropup');
+                if (typeof m._kanClose === 'function') m._kanClose();
+                else {
+                    m.classList.remove('open');
+                    m.classList.remove('dropup');
+                    m.classList.remove('kan-select-menu-portal');
+                }
             });
             document.querySelectorAll('.kan-select-btn.is-open').forEach(function(b) {
                 b.classList.remove('is-open');
@@ -525,12 +519,24 @@
             });
         }
 
-        if (!e.target.closest('.kan-filter-dropdown-wrap')) {
+        if (!target || !target.closest || !target.closest('.kan-filter-dropdown-wrap')) {
             document.querySelectorAll('.kan-filter-dropdown-wrap.open').forEach(function(w) {
                 w.classList.remove('open');
             });
         }
-    });
+    }
+
+    document.addEventListener('click', function(e) {
+        closeAllKanDropdownsOnOutside(e.target);
+    }, true);
+
+    window.addEventListener('scroll', function(e) {
+        var t = e.target;
+        if (t && t.closest && (t.closest('.kan-select-menu') || t.closest('.kan-filter-dropdown-menu'))) {
+            return;
+        }
+        closeAllKanDropdownsOnOutside(null);
+    }, true);
 
     // Global Date Picker Helper & Delegated Click Handler
     window.openNativeDatePicker = function(id) {
@@ -685,7 +691,11 @@
             });
             // Wrap inline scripts in IIFE if not already, or catch redeclaration errors safely
             newScript.textContent = oldScript.textContent;
-            oldScript.parentNode.replaceChild(newScript, oldScript);
+            try {
+                oldScript.parentNode.replaceChild(newScript, oldScript);
+            } catch (err) {
+                console.error('SPA script execution error:', err);
+            }
         });
     }
 
@@ -711,7 +721,7 @@
                     var href = link.getAttribute('href');
                     if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
                     var lUrl = new URL(link.href, window.location.origin);
-                    if (lUrl.pathname === targetPath) {
+                    if (lUrl.pathname === targetPath || (lUrl.pathname !== '/' && targetPath.startsWith(lUrl.pathname + '/'))) {
                         if (link.classList.contains('kan-subnav-link')) {
                             link.classList.add('active');
                             var bullet = link.querySelector('.kan-subnav-bullet');
@@ -732,6 +742,35 @@
 
     var activeNavUrl = null;
     var prewarmPaused = false;
+    var inflightPrefetches = new Map();
+
+    function startPrefetch(urlStr) {
+        if (!urlStr || getCachedPage(urlStr) || inflightPrefetches.has(urlStr)) {
+            return inflightPrefetches.get(urlStr) || null;
+        }
+        var p = fetch(urlStr, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+            .then(function(res) {
+                if (res.redirected && res.url && res.url.toLowerCase().includes('/login')) {
+                    return { redirectLogin: res.url };
+                }
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                var ct = res.headers.get('content-type') || '';
+                if (!ct.includes('text/html')) return null;
+                return res.text();
+            })
+            .then(function(payload) {
+                if (payload && payload.redirectLogin) return payload;
+                if (typeof payload === 'string') {
+                    return parseAndCachePage(urlStr, payload);
+                }
+                return null;
+            })
+            .finally(function() {
+                inflightPrefetches.delete(urlStr);
+            });
+        inflightPrefetches.set(urlStr, p);
+        return p;
+    }
 
     function renderParsedPage(parsed, url, pushState) {
         var currentMain = document.getElementById('main-content');
@@ -745,6 +784,11 @@
         }
 
         advanceProgress(85);
+
+        // Clean up any floating body-portaled dropdown menus from the previous page
+        document.querySelectorAll('body > .kan-dropdown-menu').forEach(function(m) {
+            m.remove();
+        });
 
         // Instant swap (React-like 0ms DOM replacement)
         currentMain.innerHTML = parsed.mainHtml;
@@ -805,6 +849,32 @@
             return;
         }
 
+        // Reuse in-flight pointerdown/hover prefetch instead of firing a duplicate request
+        var inflight = inflightPrefetches.get(url);
+        if (inflight) {
+            activeNavUrl = url;
+            advanceProgress(50);
+            inflight.then(function(result) {
+                if (myToken !== navToken) return;
+                activeNavUrl = null;
+                if (result && result.redirectLogin) {
+                    window.location.href = result.redirectLogin;
+                    return;
+                }
+                if (result) {
+                    renderParsedPage(result, url, pushState);
+                } else {
+                    window.location.href = url;
+                }
+            }).catch(function() {
+                if (myToken !== navToken) return;
+                activeNavUrl = null;
+                completeProgress();
+                window.location.href = url;
+            });
+            return;
+        }
+
         activeNavUrl = url;
         activeController = new AbortController();
         advanceProgress(40);
@@ -845,24 +915,28 @@
         prefetchCache.clear();
     }, true);
 
-    // Prefetch on pointerdown for uncached links (~120ms head start before click fires)
+    // Prefetch sidebar links on hover (debounced 60ms) + any eligible link on pointerdown
+    var hoverPrefetchTimer = null;
+    document.addEventListener('mouseover', function(e) {
+        var a = e.target.closest('#sidebar a, .kan-sidebar a, .kan-btn-primary-action, .kan-cust-table a, .kan-dropdown-menu a');
+        if (!a || !isEligibleLink(a)) return;
+        if (a.hasAttribute('data-toggle') || a.hasAttribute('data-bs-toggle') || a.getAttribute('role') === 'button') return;
+        if (getCachedPage(a.href) || inflightPrefetches.has(a.href)) return;
+        clearTimeout(hoverPrefetchTimer);
+        hoverPrefetchTimer = setTimeout(function() {
+            if (!activeController) {
+                startPrefetch(a.href);
+            }
+        }, 60);
+    }, { passive: true });
+
     document.addEventListener('pointerdown', function(e) {
         if (e.button !== 0 || activeController) return;
         var a = e.target.closest('a');
         if (!a || !isEligibleLink(a)) return;
         if (a.hasAttribute('data-toggle') || a.hasAttribute('data-bs-toggle') || a.getAttribute('role') === 'button') return;
-        if (getCachedPage(a.href)) return;
-        fetch(a.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
-            .then(function(res) {
-                if (res.ok && !res.redirected && res.headers.get('content-type') && res.headers.get('content-type').includes('text/html')) {
-                    return res.text();
-                }
-                return null;
-            })
-            .then(function(html) {
-                if (html) parseAndCachePage(a.href, html);
-            })
-            .catch(function() {});
+        prewarmPaused = true;
+        startPrefetch(a.href);
     }, { passive: true });
 
     // Intercept clicks on links
@@ -886,9 +960,8 @@
         }
     });
 
-    // Sequential Idle Background Prewarmer (1 route at a time, zero server flooding)
+    // Cache current page immediately in memory (without background server flooding)
     function startSequentialPrewarm() {
-        // Cache current page immediately in memory
         var curMain = document.getElementById('main-content');
         var curScripts = document.getElementById('kan-page-scripts');
         if (curMain && !getCachedPage(window.location.href)) {
@@ -899,52 +972,6 @@
                 ts: Date.now()
             });
         }
-
-        var routes = [
-            '/home',
-            '/sale/customers',
-            '/sale/invoices',
-            '/purchase/vendors',
-            '/purchase/bills',
-            '/master-data/vendor-customer',
-            '/admin/users',
-            '/admin/roles',
-            '/admin/branding'
-        ];
-        var idx = 0;
-
-        function next() {
-            if (prewarmPaused || activeController) {
-                setTimeout(next, 900);
-                return;
-            }
-            if (idx >= routes.length) return;
-            var path = routes[idx++];
-            var fullUrl = window.location.origin + path;
-            if (fullUrl === window.location.href || getCachedPage(fullUrl)) {
-                setTimeout(next, 20);
-                return;
-            }
-            fetch(fullUrl, {
-                headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                credentials: 'same-origin'
-            })
-            .then(function(res) {
-                if (res.ok && !res.redirected && res.headers.get('content-type') && res.headers.get('content-type').includes('text/html')) {
-                    return res.text();
-                }
-                return null;
-            })
-            .then(function(html) {
-                if (html) parseAndCachePage(fullUrl, html);
-            })
-            .catch(function() {})
-            .finally(function() {
-                setTimeout(next, 80);
-            });
-        }
-
-        setTimeout(next, 300);
     }
 
     if (document.readyState === 'complete') {
@@ -956,7 +983,8 @@
     window.KanInstantRouter = {
         clearCache: function() { prefetchCache.clear(); },
         invalidate: function(url) { prefetchCache.delete(url); },
-        navigate: function(url) { navigateTo(url, true); }
+        navigate: function(url) { navigateTo(url, true); },
+        prefetch: function(url) { startPrefetch(url); }
     };
 })();
 
