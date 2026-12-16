@@ -36,7 +36,7 @@
                 $isCustomer = request()->routeIs('customer*') || request()->is('contact/customer*') || request()->is('sale/customers*');
                 $isSale = (request()->is('sale*') || request()->is('quotation*') || $isCustomer) && !request()->is('purchase*') && !request()->is('contact/supplier*') && !request()->is('purchase/vendors*');
                 $isMasterData = request()->is('master-data*');
-                $isPurchase = (request()->is('purchase*') || request()->is('bill*') || request()->is('contact/supplier*')) && !$isMasterData;
+                $isPurchase = (request()->is('purchase*') || request()->is('bill*') || request()->is('contact/supplier*') || request()->is('inventory/purchase-order-recieve*')) && !$isMasterData;
                 $isHome = (request()->routeIs('home') || request()->is('home') || request()->is('/')) && !$isSale && !$isPurchase && !$isMasterData;
             @endphp
 
@@ -124,14 +124,14 @@
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('purchase/purchase_order') }}" class="kan-subnav-link {{ request()->is('purchase/purchase_order*') ? 'active' : '' }}" title="Purchase Orders">
+                            <span class="kan-subnav-bullet {{ request()->is('purchase/purchase_order*') ? 'active-dot' : '' }}"></span>
                             Purchase Orders
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        <a href="javascript:void(0)" class="kan-subnav-link" title="Coming Soon">
-                            <span class="kan-subnav-bullet"></span>
+                        <a href="{{ url('inventory/purchase-order-recieve') }}" class="kan-subnav-link {{ request()->is('inventory/purchase-order-recieve*') ? 'active' : '' }}" title="Purchase Receipts">
+                            <span class="kan-subnav-bullet {{ request()->is('inventory/purchase-order-recieve*') ? 'active-dot' : '' }}"></span>
                             Purchase Receipts
                         </a>
                     </li>
@@ -160,7 +160,7 @@
             <li class="kan-nav-group-label">Operations</li>
 
             @php
-                $isInventory = request()->is('inventory*');
+                $isInventory = request()->is('inventory*') && !request()->is('inventory/purchase-order-recieve*');
                 $isFinance = request()->is('finance*') || request()->is('account*');
             @endphp
 
