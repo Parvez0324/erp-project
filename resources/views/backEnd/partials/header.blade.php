@@ -18,9 +18,7 @@
     <link rel="dns-prefetch" href="//fonts.gstatic.com"/>
     <link rel="preconnect" href="//fonts.googleapis.com" crossorigin/>
     <link rel="preconnect" href="//fonts.gstatic.com" crossorigin/>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('public/images/kan-favicon.png') }}"/>
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('public/images/kan-favicon.png') }}"/>
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('public/images/kan-favicon.png') }}"/>
+    @include('backEnd.partials.favicon')
     <meta name="url" content="{{ url('/') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}"/>
     <title>KAN ERP</title>

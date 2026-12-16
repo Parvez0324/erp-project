@@ -16,7 +16,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="A fully featured admin theme which can be used to build CRM, CMS, etc.">
-    <link rel="icon" href="{{ asset('public/uploads/settings/favicon.png')}}" type="image/png"/>
+    @include('backEnd.partials.favicon')
     <title>{{ isset($title) ? $title .' | '. $setting->site_title : $setting->site_title }}</title>
     @if (Illuminate\Support\Facades\Cache::get('language')->rtl == 1)
     <link rel="stylesheet" href="{{asset('public/backEnd/css/rtl/bootstrap.min.css')}}"/>

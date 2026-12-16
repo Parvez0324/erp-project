@@ -12,7 +12,7 @@ Illuminate\Support\Facades\Cache::remember('language', 3600 , function() {
     <!-- Required meta tags -->
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <link rel="shortcut icon" href="{{ asset($setting->favicon) }}"/>
+    @include('backEnd.partials.favicon')
     <meta name="url" content="{{ url('/') }}">
 <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>{{$setting->site_title}} </title>

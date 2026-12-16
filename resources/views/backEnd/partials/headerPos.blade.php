@@ -4,7 +4,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <link rel="icon" href="{{url('/')}}/{{isset($fav)?$fav:''}}" type="image/png"/>
+    @include('backEnd.partials.favicon')
     <title>Admin </title>
     <meta name="_token" content="{!! csrf_token() !!}"/>
     @include('backEnd.partials.style')
