@@ -87,16 +87,24 @@ class PurchaseOrderController extends Controller
         }
     }
 
+    public function purchaseOrderWip()
+    {
+        return view('backEnd.work_in_progress', [
+            'title' => 'Purchase Orders',
+            'subtitle' => 'Manage and track vendor purchase orders',
+            'icon' => 'bi-clipboard-check',
+            'message' => 'The Purchase Orders page is currently a work in progress and will be available soon.',
+        ]);
+    }
+
     public function recieve_index()
     {
-        try {
-            $orders = $this->orderRepository->all();
-            return view('purchase::purchase_order.purchases_recieve', compact('orders'));
-        } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
-            Toastr::error(trans('common.Something Went Wrong'));
-            return back();
-        }
+        return view('backEnd.work_in_progress', [
+            'title' => 'Purchase Receipts',
+            'subtitle' => 'Receive and verify incoming purchase orders',
+            'icon' => 'bi-box-arrow-in-down',
+            'message' => 'The Purchase Receipts page is currently a work in progress and will be available soon.',
+        ]);
     }
 
     public function suggestList()

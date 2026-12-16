@@ -12,7 +12,8 @@ Route::group(['prefix'=>'purchase', 'middleware'=>['auth']], function (){
 
     //Purchase Order
     Route::middleware('permission')->group(function(){
-        Route::resource('/purchase_order', 'PurchaseOrderController');
+        Route::get('/purchase_order', 'PurchaseOrderController@purchaseOrderWip')->name('purchase_order.index');
+        Route::resource('/purchase_order', 'PurchaseOrderController')->except(['index']);
         Route::post('/purchase_order_details', 'PurchaseOrderController@orderDetails')->name('get_purchase_details');
         Route::get('/purchase-order-delete-modal/{id}', 'PurchaseOrderController@destroy')->name('purchase.order.destroy');
 
