@@ -291,6 +291,12 @@
             }
         </style>
     @endpush
+<<<<<<< HEAD
+    {{-- KAN_V2_APPROVAL_PANEL --}}
+    <link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}">
+    @include('kan_einvoice.invoice_panel',['sale'=>$sale])
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
     <div id="add_product">
         <section class="admin-visitor-area up_st_admin_visitor">
             <div class="container-fluid p-0">
@@ -302,6 +308,13 @@
                         <div class="box_header common_table_header">
                             <div class="main-title d-md-flex">
                                 <h3 class="mb-0 mr-30 mb_xs_15px mb_sm_20px">{{$sale->invoice_no}}</h3>
+<<<<<<< HEAD
+                                {{-- KAN_EINVOICE_DETAIL_LINK --}}
+                                @if(Route::has('kan.einvoice.review') && optional(auth()->user()->role)->type === 'system_user' && $sale->type == 1 && $sale->is_approved && !$sale->is_draft)
+                                    <a class="primary-btn radius_30px mr-10 fix-gr-bg" href="{{ route('kan.einvoice.review',$sale->id) }}">E-Invoice</a>
+                                @endif
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
                                 <ul class="d-flex">
                                     @if ($sale->status == 0)
                                         <li><a class="primary-btn radius_30px mr-10 fix-gr-bg"

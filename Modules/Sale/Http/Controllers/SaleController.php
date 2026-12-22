@@ -149,9 +149,18 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->create($request->except("_token"));
+<<<<<<< HEAD
+            // KAN_V2_SUBMIT_ON_STORE
+            \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
+            DB::commit();
+
+            // KAN_V2_CREATE_NOTICE_GATE
+            if ($sale instanceof \Modules\Sale\Entities\Sale && \App\Kan\EInvoice\Approval::allowed($sale)) {
+=======
             DB::commit();
 
             if (!is_numeric($sale)) {
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
                 try {
                     $created_by = Auth::user() ? Auth::user()->name : 'System';
                     $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
@@ -234,8 +243,16 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->create($request->except("_token"));
+<<<<<<< HEAD
+            // KAN_V2_SUBMIT_ON_QUOTATION
+            \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
+
+            // KAN_V2_QUOTATION_NOTICE_GATE
+            if ($sale instanceof \Modules\Sale\Entities\Sale && \App\Kan\EInvoice\Approval::allowed($sale)) {
+=======
 
             if (!is_numeric($sale)) {
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
                 try {
                     $created_by = Auth::user()->name;
                     $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
@@ -469,6 +486,14 @@ class SaleController extends Controller
     {
         try {
             $data = $this->saleRepository->find($id);
+<<<<<<< HEAD
+            // KAN_V2_MAIL_APPROVAL_GATE
+            if ($data instanceof \Modules\Sale\Entities\Sale && !\App\Kan\EInvoice\Approval::allowed($data)) {
+                Toastr::warning('Complete invoice approval before sending.');
+                return back();
+            }
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
             if ($data->customer->email != null) {
                 $datas["email"] = app('general_setting')->email;
                 $datas["title"] = EmailTemplate::where('type', 'sale_template')->first()->subject;
@@ -593,9 +618,18 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->update($request->except("_token"), $id);
+<<<<<<< HEAD
+            // KAN_V2_RESUBMIT_ON_UPDATE
+            \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
             DB::commit();
 
             try {
+                if ($sale instanceof \Modules\Sale\Entities\Sale && \App\Kan\EInvoice\Approval::allowed($sale)) {
+=======
+            DB::commit();
+
+            try {
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
                 $created_by = Auth::user() ? Auth::user()->name : 'System';
                 $content = 'A Sale has been updated by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
                 $message = 'A Sale has been updated by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
@@ -607,6 +641,10 @@ class SaleController extends Controller
                     $number = $sale->agentuser->phone;
                     $this->sendNotification($sale, $sale->agentuser->email, 'Sale Update Reminder', $content, $number, $message);
                 }
+<<<<<<< HEAD
+                } // KAN_V2_UPDATE_NOTICE_GATE_END
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
             } catch (\Throwable $ne) {
                 \LogActivity::errorLog('Notification failed: ' . $ne->getMessage());
             }
@@ -801,6 +839,11 @@ class SaleController extends Controller
             $content = 'A Sale has been approved which was created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
             $message = 'A Sale has been approved by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
 
+<<<<<<< HEAD
+            // KAN_V2_POSTING_NOTICE_GATE
+            if (\App\Kan\EInvoice\Approval::allowed($sale)) {
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
             if ($sale->customer_id != null) {
                 $number = $sale->customer->mobile;
                 $this->sendNotification($sale, $sale->customer->email, 'Sale Create Reminder', $content, $number, $message);
@@ -808,6 +851,10 @@ class SaleController extends Controller
                 $number = $sale->agentuser->phone;
                 $this->sendNotification($sale, $sale->agentuser->email, 'Sale Create Reminder', $content, $number, $message);
             }
+<<<<<<< HEAD
+            }
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
             DB::commit();
             Toastr::success(__('sale.Sale has Been Approved'), 'success!');
             return back();

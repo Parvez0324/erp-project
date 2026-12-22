@@ -17,3 +17,6 @@ yarn-error.log
 /.idea
 /.phpintel
 run-erp.bat
+
+# Private database backups
+/database/u640692995_erp.sql

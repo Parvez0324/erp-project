@@ -1,0 +1,2 @@
+@if(session('notice'))<div role="status" class="bar success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div>{{ session('notice') }}</div></div>@endif
+@if($errors->any())<div role="alert" class="bar error"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><div><strong>Review the following information</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>@endif

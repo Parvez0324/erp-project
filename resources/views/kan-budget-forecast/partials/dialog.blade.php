@@ -1,0 +1,4 @@
+<dialog class="dialog" id="action-dialog">
+<form id="dialog-form" method="dialog">
+<div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="plain-btn" data-action="close-dialog" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="dialog-body" id="dialog-body"></div><div class="dialog-actions"><button type="button" data-action="close-dialog" class="btn">Cancel</button><button type="submit" class="btn primary" id="dialog-submit">Save preview</button></div></form></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>

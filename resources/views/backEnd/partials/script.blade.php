@@ -616,6 +616,37 @@
     }
 
     function isEligibleLink(anchor) {
+<<<<<<< HEAD
+        // KAN-REPORTS-WORKSPACE-V1: full navigation loads report assets.
+        if (anchor && (anchor.hasAttribute('data-kan-full-page') ||
+            (anchor.pathname || '').toLowerCase().indexOf('/reports/workspace') !== -1 ||
+            window.location.pathname.toLowerCase().indexOf('/reports/workspace') !== -1)) {
+            return false;
+        }
+
+        // KAN-PURCHASE-V1: full navigation loads the scoped CSS and Purchase script.
+        if (anchor && (anchor.hasAttribute('data-kan-full-page') ||
+            (anchor.pathname || '').toLowerCase().indexOf('/purchase/workspace') !== -1 ||
+            window.location.pathname.toLowerCase().indexOf('/purchase/workspace') !== -1)) {
+            return false;
+        }
+
+        // KAN-INVENTORY-V1: full navigation loads the scoped CSS and canvas script.
+        if (anchor && (anchor.hasAttribute('data-kan-full-page') ||
+            (anchor.pathname || '').toLowerCase().indexOf('/inventory/workspace') !== -1 ||
+            window.location.pathname.toLowerCase().indexOf('/inventory/workspace') !== -1)) {
+            return false;
+        }
+
+        // KAN-BF-INTEGRATION-V2: fully load module assets rather than AJAX-swapping the content.
+        if (anchor && (anchor.hasAttribute('data-kan-full-page') ||
+            (anchor.pathname || '').toLowerCase().indexOf('/finance/budget-forecast') !== -1 ||
+            window.location.pathname.toLowerCase().indexOf('/finance/budget-forecast') !== -1)) {
+            return false;
+        }
+
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130
         if (!anchor || !anchor.href) return false;
         if (anchor.target && anchor.target !== '_self') return false;
         if (anchor.hasAttribute('download')) return false;

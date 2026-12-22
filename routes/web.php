@@ -83,3 +83,32 @@ Route::group(['middleware' => ['auth']], function(){
     })->name('change_password');
     Route::post('/change-password', 'HomeController@post_change_password');
 });
+<<<<<<< HEAD
+
+// KAN_EINVOICE_ROUTES
+require __DIR__ . '/kan_einvoice.php';
+
+// KAN_EWAY_ROUTES_V1
+require __DIR__ . '/kan_eway.php';
+require __DIR__.'/kan_finance.php';
+require __DIR__ . '/kan_finance_advanced_reports.php';
+require __DIR__ . '/kan_finance_budget.php';
+require __DIR__ . '/kan_finance_bank.php';
+
+// KAN ERP Budget & Forecast views
+require __DIR__ . '/kan_budget_forecast.php';
+
+// KAN ERP Inventory workspace routes
+require __DIR__ . '/kan_inventory_views.php';
+
+// KAN ERP Purchase workspace routes
+require __DIR__ . '/kan_purchase_views.php';
+
+// KAN ERP Reports workspace routes
+require __DIR__ . '/kan_reports_workspace.php';
+
+// KAN Invoice Studio preview route
+require __DIR__ . '/kan_invoice_studio.php';
+require __DIR__ . '/kan_residency.php';
+=======
+>>>>>>> b590fa8c99438368966b676adb76b2792be69130

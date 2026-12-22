@@ -1,0 +1,22 @@
+@php
+$l=$data['ledger'];$t=collect($data['trial']);$totalD=$t->sum('debit');$totalC=$t->sum('credit');
+$metrics=[['Period debits',$money($totalD),'Posted ledger movement','↗'],['Period credits',$money($totalC),'Posted ledger movement','↘'],['Movement difference',$money($totalD-$totalC),$totalD===$totalC?'Balanced scope':'Review filtered scope','⚖'],['Active ledgers',$accounts->where('posting',true)->where('active',true)->count(),'Chart of accounts','▤'],['Journal entries',$data['gl_count']??0,'Posted in period','▣']];
+@endphp
+@include('kan_finance.gl_metrics')
+@include('kan_finance.gl_filters')
+<div class="kf-grid ledger-grid">
+<section class="kf-panel flush"><div class="kf-panel-head"><div><h2>Ledger: {{ $l['account']?$l['account']->name:'Select an account' }}</h2><p>{{ $l['account']->code??'' }} · Opening balance {{ $money(abs($l['opening'])) }} {{ $l['opening']<0?'Cr':'Dr' }}</p></div><a class="kf-btn" href="{{ $exp('ledger',['account'=>$data['account_id']]) }}">Export CSV</a></div>
+<div class="kf-scroll"><table class="kf-table"><thead><tr><th>Date</th><th>Journal no.</th><th>Reference</th><th>Particulars</th><th>Cost center</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Running balance</th></tr></thead><tbody>@forelse($l['rows'] as $r)<tr><td>{{ $r->entry_date }}</td><td><a class="kf-link" href="{{ $url('journals',['selected'=>$r->id]) }}">JE-{{ $r->id }}</a></td><td>{{ $r->reference }}</td><td>{{ $r->memo }}</td><td>{{ $ctx->centers()[$r->cost_center]??'—' }}</td><td class="num">{{ $money($r->debit) }}</td><td class="num">{{ $money($r->credit) }}</td><td class="num">{{ $money(abs($r->balance)) }} {{ $r->balance<0?'Cr':'Dr' }}</td></tr>@empty<tr><td colspan="8" class="kf-empty-cell">No posted movements for this account in this period.</td></tr>@endforelse</tbody><tfoot><tr><th colspan="5">Period totals</th><th class="num">{{ $money($l['debit']) }}</th><th class="num">{{ $money($l['credit']) }}</th><th class="num">{{ $money($l['closing']) }}</th></tr></tfoot></table></div><div class="kfg-total"><strong>Closing Balance ({{ $f['to'] }})</strong><strong>{{ $money(abs($l['closing'])) }} {{ $l['closing']<0?'Cr':'Dr' }}</strong></div></section>
+<aside><section class="kf-panel"><h2>Ledger summary</h2><div class="kf-facts cash">@foreach(['opening'=>'Opening balance','debit'=>'Total debits','credit'=>'Total credits','closing'=>'Closing balance'] as $key=>$label)<div><span>{{ $label }}</span><strong>{{ $money($l[$key]) }}</strong></div>@endforeach</div><p class="kf-note">Signed net balance: positive = debit, negative = credit.</p></section>
+<section class="kf-panel"><h2>Balance Trend</h2>
+@php
+$trend=collect($l['rows'])->take(-7)->values();$values=$trend->pluck('balance')->map(function($x){return (int)$x;})->all();
+array_unshift($values,(int)($trend->count()?(int)$trend->first()->balance-(int)$trend->first()->debit+(int)$trend->first()->credit:$l['opening']));
+$min=min($values);$max=max($values);$span=max(1,$max-$min);$points=[];foreach($values as $i=>$value){$points[]= (45+($i*320/max(1,count($values)-1))).','.(130-($value-$min)*104/$span);}
+@endphp
+@if($trend->count())
+<div class="kfg-chart"><svg viewBox="0 0 385 165" role="img" aria-label="Recent signed running balances"><defs><linearGradient id="kfg-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1765ec" stop-opacity=".35"/><stop offset="1" stop-color="#1765ec" stop-opacity=".03"/></linearGradient></defs>
+@foreach([26,52,78,104,130] as $y)<line x1="45" y1="{{ $y }}" x2="365" y2="{{ $y }}" stroke="#e3e9f2"/>@endforeach
+<polygon points="45,130 {{ implode(' ',$points) }} 365,130" fill="url(#kfg-area)"/><polyline points="{{ implode(' ',$points) }}" fill="none" stroke="#0864ee" stroke-width="3" stroke-linejoin="round"/>@foreach($points as $i=>$point)@php [$x,$y]=explode(',',$point); @endphp<circle cx="{{ $x }}" cy="{{ $y }}" r="3.5" fill="#fff" stroke="#0864ee" stroke-width="2"><title>{{ $money($values[$i]) }}</title></circle>@endforeach<text x="45" y="151" font-size="10" fill="#52617a">{{ $trend->first()->entry_date }}</text><text x="365" y="151" text-anchor="end" font-size="10" fill="#52617a">{{ $trend->last()->entry_date }}</text></svg></div><div class="kfg-chart-range"><span>Low {{ $money($min) }}</span><span>High {{ $money($max) }}</span></div>
+@else<p class="kf-note">No movements in this period.</p>@endif
+</section></aside></div>

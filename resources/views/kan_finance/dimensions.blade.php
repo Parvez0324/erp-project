@@ -1,0 +1,3 @@
+<div><label>Branch <span class="kf-required">*</span></label><select name="branch" required><option value="">Select branch</option>@foreach($ctx->branches() as $k=>$name)<option value="{{ $k }}" {{ old('branch',$f['branch'])===$k?'selected':'' }}>{{ $name }}</option>@endforeach</select></div>
+@if($page!=='opening')<div><label>Cost center</label><select name="cost_center"><option value="">Unassigned</option>@foreach($ctx->centers() as $k=>$name)<option value="{{ $k }}" {{ old('cost_center',$f['center'])===$k?'selected':'' }}>{{ $name }}</option>@endforeach</select></div>@endif
+<div><label>Accounting date <span class="kf-required">*</span></label><input type="date" name="date" value="{{ old('date',date('Y-m-d')) }}" required></div>

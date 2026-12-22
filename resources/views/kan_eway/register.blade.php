@@ -1,0 +1,15 @@
+@extends('backEnd.master')
+@section('mainContent')
+<link rel="stylesheet" href="{{ asset('kan-eway/eway.css') }}?v=enterprise-ui-2">
+<div class="ke"><div class="breadcrumb-line">Integrations <span>/</span> <strong>e-Way Bills</strong></div>
+ <div class="top"><div><h1>e-Way Bill register</h1><p class="muted">Track preparation, registration, association and reconciliation by environment.</p></div><a class="bt primary" href="{{ route('kan.eway.invoices') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Generate / associate</a></div>
+ @include('kan_eway.nav')
+ <div class="metrics"><div class="panel metric"><span class="mini-icon"><i class="bi bi-receipt"></i></span><div><span>All records · current mode</span><strong>{{ $total }}</strong></div></div>
+ <div class="panel metric"><span class="mini-icon green"><i class="bi bi-check-circle"></i></span><div><span>Last reported active</span><strong>{{ $active }}</strong></div></div>
+ <div class="panel metric"><span class="mini-icon amber"><i class="bi bi-hourglass-split"></i></span><div><span>Pending / uncertain</span><strong>{{ $pending }}</strong></div></div></div>
+ <section class="panel flush" data-ke-table><div class="panel-head"><div><h2>Bill records</h2><p class="muted">Search and filter the current page. Validity is based on the last provider response.</p></div><div class="table-toolbar"><input type="search" data-ke-search placeholder="Search bills" aria-label="Search bills"><select data-ke-status aria-label="Filter status"><option value="">All statuses</option></select><button type="button" class="bt small" data-ke-reset>Clear</button></div></div>
+ <div class="scroll" tabindex="0" role="region" aria-label="Scrollable records table"><table><thead><tr><th>Invoice / date</th><th>e-Way Bill number</th><th>Location</th><th class="numeric">Value (INR)</th><th>Status</th><th>Valid until (provider)</th><th>Action</th></tr></thead><tbody>
+ @forelse($rows as $r)<tr data-ke-row="{{ $r->status }}"><td><a class="record-link" href="{{ route('kan.eway.show',$r->id) }}">{{ $r->invoice_no }}</a><span class="subtext">{{ $r->invoice_date }}</span></td><td>{{ $r->ewb_number??($r->reference_number?'Reference: '.$r->reference_number:'—') }}</td><td>{{ $r->location_key }}</td><td class="numeric">{{ number_format($r->invoice_total,2) }}</td><td><span class="tag {{ $r->status==='active'?'registered':$r->status }}">{{ str_replace('_',' ',$r->status) }}</span>@if($r->status==='active'&&$r->valid_until_iso&&strtotime($r->valid_until_iso)<=time())<span class="subtext">Last validity expired</span>@endif</td><td>{{ $r->valid_until_iso??'—' }}</td><td><a class="bt small" href="{{ route('kan.eway.show',$r->id) }}">Review</a></td></tr>
+ @empty<tr><td colspan="7" class="empty">No e-Way Bill records yet.</td></tr>@endforelse<tr data-ke-no-results hidden><td colspan="7" class="empty">No matching records on this page.</td></tr></tbody></table></div><div class="table-bottom"><span class="note" data-ke-count role="status"></span>{{ $rows->links() }}</div></section>
+</div><script src="{{ asset('kan-eway/eway.js') }}?v=enterprise-ui-2" defer></script>
+@endsection
