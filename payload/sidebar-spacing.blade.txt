@@ -1,0 +1,82 @@
+
+<!-- KAN-SIDEBAR-SPACING-V1: BEGIN -->
+<style>
+/* Only expanded submenu rows; never change root/mini-sidebar visibility. */
+body:not(.sidebar-collapsed) #sidebar.kan-sidebar ul.kan-nav-submenu,
+body:not(.sidebar-collapsed) #sidebar.kan-sidebar ul.kan-subnav-nested-list {
+    list-style: none !important;
+    row-gap: 0 !important;
+}
+body:not(.sidebar-collapsed) #sidebar.kan-sidebar ul.kan-nav-submenu > li,
+body:not(.sidebar-collapsed) #sidebar.kan-sidebar ul.kan-subnav-nested-list > li {
+    list-style: none !important;
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+    min-height: 0 !important;
+}
+body:not(.sidebar-collapsed) #sidebar.kan-sidebar ul.kan-nav-submenu > li > a.kan-subnav-link,
+body:not(.sidebar-collapsed) #sidebar.kan-sidebar ul.kan-subnav-nested-list > li > a.kan-subnav-link {
+    min-height: 32px;
+    height: auto;
+    padding-block: 7px !important;
+    line-height: 1.35 !important;
+    box-sizing: border-box;
+    align-items: center;
+    margin-block: 0 !important;
+}
+/* Retain KAN's custom bullet on real links. Suppress only empty menu rows. */
+#sidebar.kan-sidebar ul.kan-nav-submenu > li.kan-empty-subnav-row,
+#sidebar.kan-sidebar ul.kan-subnav-nested-list > li.kan-empty-subnav-row,
+#sidebar.kan-sidebar ul.kan-nav-submenu > li:empty,
+#sidebar.kan-sidebar ul.kan-subnav-nested-list > li:empty {
+    display: none !important;
+}
+</style>
+<script>
+(function () {
+    'use strict';
+    if (window.kanSidebarSpacing && typeof window.kanSidebarSpacing.destroy === 'function') {
+        window.kanSidebarSpacing.destroy();
+    }
+    var root = null, observer = null, pending = 0;
+    var rowSelector = 'ul.kan-nav-submenu > li, ul.kan-subnav-nested-list > li';
+    function hasLabel(row) {
+        if ((row.textContent || '').replace(/[\s\u00a0\u200b]+/g, '') !== '') return true;
+        // Keep accessible icon-only/disabled controls and nested groups.
+        if (row.querySelector('a[aria-label], a[title], button[aria-label], button[title], [role="link"][aria-label], ul, ol, input, select, textarea')) return true;
+        return false;
+    }
+    function refresh() {
+        pending = 0;
+        var next = document.querySelector('#sidebar.kan-sidebar');
+        if (next !== root) {
+            if (observer) observer.disconnect();
+            root = next;
+            if (root && typeof MutationObserver !== 'undefined') {
+                observer = new MutationObserver(schedule);
+                observer.observe(root, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['aria-label','title']});
+            }
+        }
+        if (!root) return;
+        Array.prototype.forEach.call(root.querySelectorAll(rowSelector), function(row) {
+            row.classList.toggle('kan-empty-subnav-row', !hasLabel(row));
+        });
+    }
+    function schedule() {
+        if (!pending) pending = window.requestAnimationFrame(refresh);
+    }
+    function destroy() {
+        if (observer) observer.disconnect();
+        if (pending) window.cancelAnimationFrame(pending);
+        document.removeEventListener('DOMContentLoaded', schedule);
+        document.removeEventListener('kan:navigated', schedule);
+        window.removeEventListener('popstate', schedule);
+    }
+    document.addEventListener('DOMContentLoaded', schedule);
+    document.addEventListener('kan:navigated', schedule);
+    window.addEventListener('popstate', schedule);
+    refresh();
+    window.kanSidebarSpacing = { refresh:refresh, destroy:destroy };
+})();
+</script>
+<!-- KAN-SIDEBAR-SPACING-V1: END -->

@@ -39,7 +39,7 @@
             </div>
         </div>
         <div class="kan-cust-header-actions">
-<<<<<<< HEAD
+
         {{-- KAN_V2_APPROVAL_QUEUE --}}
         @if(Route::has('kan.approvals.queue'))
             <a class="kan-btn-outline-action" href="{{ route('kan.approvals.queue') }}"><i class="bi bi-check2-square"></i> Invoice approvals</a>
@@ -49,7 +49,7 @@
             <a class="kan-btn-outline-action" href="{{ route('kan.einvoice.index') }}"><i class="bi bi-receipt"></i> E-Invoicing</a>
         @endif
 =======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
             <button type="button" class="kan-btn-outline-action" onclick="showCompactToast('Import CSV', 'CSV Import template ready. Select a CSV file to import.', 'info')">
                 <i class="bi bi-upload"></i> Import
             </button>
@@ -58,7 +58,7 @@
                 <i class="bi bi-download"></i> Export
             </button>
 
-<<<<<<< HEAD
+
             {{-- KAN-INVOICE-STUDIO-V2: CREATE ENTRY --}}
 <button type="button" class="kan-btn-primary-action" onclick="openInvoiceForm('create')" data-kan-invoice-legacy="true">
                 <i class="bi bi-plus-lg"></i> {{ (\Illuminate\Support\Facades\Route::has('kan.invoice.studio.new') && class_exists(\App\Http\Controllers\KanInvoiceStudioController::class) && \App\Http\Controllers\KanInvoiceStudioController::canReview()) ? 'Original Invoice (Live)' : 'Create Invoice' }} <i class="bi bi-chevron-right" style="font-size: 10px; margin-left: 2px;"></i>
@@ -68,7 +68,7 @@
             <button type="button" class="kan-btn-primary-action" onclick="openInvoiceForm('create')">
                 <i class="bi bi-plus-lg"></i> Create Invoice <i class="bi bi-chevron-right" style="font-size: 10px; margin-left: 2px;"></i>
             </button>
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
         </div>
     </div>
 
@@ -401,13 +401,13 @@
                                         <i class="bi bi-three-dots-vertical"></i>
                                     </button>
                                     <div class="kan-dropdown-menu">
-<<<<<<< HEAD
+
                                         {{-- KAN_V2_REAL_INVOICE_REVIEW --}}
                                         @if(isset($inv['real_sale']) && Route::has('kan.approvals.invoice') && \App\Kan\EInvoice\Access::owner($inv['real_sale']) && \App\Kan\EInvoice\Approval::eligible($inv['real_sale']))
                                             <a class="kan-dropdown-item" href="{{ route('kan.approvals.invoice',$inv['real_sale']->id) }}"><i class="bi bi-check2-square"></i> Approval &amp; e-Invoice</a>
                                         @endif
 =======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
                                         <a href="javascript:void(0)" class="kan-dropdown-item" onclick="openInvoiceForm('edit', {id: {{ $inv['id'] }}, invoice_no: '{{ $inv['invoice_no'] }}', customer: '{{ addslashes($inv['customer']) }}', date: '{{ $inv['date'] }}', due_date: '{{ $inv['due_date'] }}', total: '{{ $inv['total'] }}'})">
                                             <i class="bi bi-eye"></i> View Invoice
                                         </a>

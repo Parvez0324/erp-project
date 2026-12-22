@@ -149,18 +149,17 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->create($request->except("_token"));
-<<<<<<< HEAD
-            // KAN_V2_SUBMIT_ON_STORE
-            \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
-            DB::commit();
+            if (is_numeric($sale)) {
+                DB::rollBack();
+            } else {
+                // KAN_V2_SUBMIT_ON_STORE
+                \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
+                DB::commit();
+            }
 
             // KAN_V2_CREATE_NOTICE_GATE
             if ($sale instanceof \Modules\Sale\Entities\Sale && \App\Kan\EInvoice\Approval::allowed($sale)) {
-=======
-            DB::commit();
 
-            if (!is_numeric($sale)) {
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
                 try {
                     $created_by = Auth::user() ? Auth::user()->name : 'System';
                     $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
@@ -187,7 +186,7 @@ class SaleController extends Controller
                 Toastr::error(trans('sale.Your stock is out'), 'error!');
                 return back();
             } else {
-                if ($request->payment_method[0] != "due-00" && !empty($request->amount[0])) {
+                if (!empty($request->payment_method[0]) && $request->payment_method[0] != "due-00" && !empty($request->amount[0])) {
                     $this->savePaymentFirst($request, $sale->id);
                 }
                 if ($request->send_mail == 1)
@@ -196,7 +195,7 @@ class SaleController extends Controller
                     Session::put('previewSale', 1);
                     return redirect()->route('sale.edit', $sale->id);
                 } else {
-                    if (app('business_settings')->where('type', 'sale_approval')->first()->status == 1) {
+                    if ((int) optional(app('business_settings')->where('type', 'sale_approval')->first())->status === 1) {
                         $this->statusChange($sale->id);
                     }else {
                         Toastr::success(__('sale.Sale Added Successfully'));
@@ -217,7 +216,7 @@ class SaleController extends Controller
                         return redirect()->route('invoices.index');
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('SALE_STORE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
             try {
                 \LogActivity::errorLog($e->getMessage());
@@ -243,16 +242,18 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->create($request->except("_token"));
-<<<<<<< HEAD
-            // KAN_V2_SUBMIT_ON_QUOTATION
-            \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
+
+            if (is_numeric($sale)) {
+                DB::rollBack();
+            } else {
+                // KAN_V2_SUBMIT_ON_QUOTATION
+                \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
+                DB::commit();
+            }
 
             // KAN_V2_QUOTATION_NOTICE_GATE
             if ($sale instanceof \Modules\Sale\Entities\Sale && \App\Kan\EInvoice\Approval::allowed($sale)) {
-=======
 
-            if (!is_numeric($sale)) {
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
                 try {
                     $created_by = Auth::user()->name;
                     $content = 'A Sale has been created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
@@ -270,13 +271,11 @@ class SaleController extends Controller
             }
 
 
-            DB::commit();
-
             if (is_numeric($sale)) {
                 Toastr::error(trans('sale.Your stock is out'), 'error!');
                 return back();
             } else {
-                if ($request->payment_method[0] != "due-00" && !empty($request->amount[0])) {
+                if (!empty($request->payment_method[0]) && $request->payment_method[0] != "due-00" && !empty($request->amount[0])) {
                     $this->savePaymentFirst($request, $sale->id);
                 }
                 if ($request->send_mail == 1)
@@ -285,7 +284,7 @@ class SaleController extends Controller
                     Session::put('previewSale', 1);
                     return redirect()->route('sale.edit', $sale->id);
                 } else {
-                    if (app('business_settings')->where('type', 'sale_approval')->first()->status == 1) {
+                    if ((int) optional(app('business_settings')->where('type', 'sale_approval')->first())->status === 1) {
                         $this->statusChange($sale->id);
                     }else {
                         Toastr::success(__('sale.Sale Added Successfully'));
@@ -297,7 +296,7 @@ class SaleController extends Controller
                         return redirect()->route('invoices.index');
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('SALE_STORE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
             try {
                 \LogActivity::errorLog($e->getMessage());
@@ -381,10 +380,10 @@ class SaleController extends Controller
             if (isset($banks))
                 foreach ($banks as $key => $bank) {
                     $bank_infos[$key] = [
-                        'bank_name' => array_key_exists($key, $request->bank_name) ? $request->bank_name[$key] : '',
-                        'branch' => array_key_exists($key, $request->branch) ? $request->branch[$key] : '',
-                        'account_no' => array_key_exists($key, $request->account_no) ? $request->account_no[$key] : '',
-                        'account_owner' => array_key_exists($key, $request->account_owner) ? $request->account_owner[$key] : '',
+                        'bank_name' => ((array) $request->input('bank_name', []))[$key] ?? '',
+                        'branch' => ((array) $request->input('branch', []))[$key] ?? '',
+                        'account_no' => ((array) $request->input('account_no', []))[$key] ?? '',
+                        'account_owner' => ((array) $request->input('account_owner', []))[$key] ?? '',
                     ];
                     $bank_payments[] = array_merge($bank_methods[$bank], $bank_infos[$key]);
                 }
@@ -407,11 +406,11 @@ class SaleController extends Controller
 
     public function savePaymentFirst(Request $request, $id)
     {
-        DB::beginTransaction();
-        if ($request->quick_amounts == null && count($request->payment_method) < 1) {
+        if ($request->quick_amounts == null && count((array) $request->payment_method) < 1) {
             Toastr::error(trans('sale.Please Select a Payment Method'), '!Error');
             return back();
         }
+        DB::beginTransaction();
         try {
             $quick_payments = $bank_payments = $cash_payments = [];
             if ($request->quick_amounts) {
@@ -441,10 +440,10 @@ class SaleController extends Controller
             if (isset($banks))
                 foreach ($banks as $key => $bank) {
                     $bank_infos[$key] = [
-                        'bank_name' => array_key_exists($key, $request->bank_name) ? $request->bank_name[$key] : '',
-                        'branch' => array_key_exists($key, $request->branch) ? $request->branch[$key] : '',
-                        'account_no' => array_key_exists($key, $request->account_no) ? $request->account_no[$key] : '',
-                        'account_owner' => array_key_exists($key, $request->account_owner) ? $request->account_owner[$key] : '',
+                        'bank_name' => ((array) $request->input('bank_name', []))[$key] ?? '',
+                        'branch' => ((array) $request->input('branch', []))[$key] ?? '',
+                        'account_no' => ((array) $request->input('account_no', []))[$key] ?? '',
+                        'account_owner' => ((array) $request->input('account_owner', []))[$key] ?? '',
                     ];
                     $bank_payments[] = array_merge($bank_methods[$bank], $bank_infos[$key]);
                 }
@@ -454,7 +453,9 @@ class SaleController extends Controller
             $this->saleRepository->payments($payments, $id, 1);
             DB::commit();
             return 1;
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            \Illuminate\Support\Facades\Log::error('SALE_INITIAL_PAYMENT_ERROR: ' . $e->getMessage());
             return 0;
         }
     }
@@ -486,18 +487,23 @@ class SaleController extends Controller
     {
         try {
             $data = $this->saleRepository->find($id);
-<<<<<<< HEAD
+
             // KAN_V2_MAIL_APPROVAL_GATE
             if ($data instanceof \Modules\Sale\Entities\Sale && !\App\Kan\EInvoice\Approval::allowed($data)) {
                 Toastr::warning('Complete invoice approval before sending.');
                 return back();
             }
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
-            if ($data->customer->email != null) {
+
+
+            if ($data->customer && !empty($data->customer->email)) {
                 $datas["email"] = app('general_setting')->email;
-                $datas["title"] = EmailTemplate::where('type', 'sale_template')->first()->subject;
-                $datas["body"] = EmailTemplate::where('type', 'sale_template')->first()->value;
+                $template = EmailTemplate::where('type', 'sale_template')->first();
+                if (!$template) {
+                    Toastr::error('Sale email template is not configured.');
+                    return back();
+                }
+                $datas["title"] = $template->subject;
+                $datas["body"] = $template->value;
                 $datas["body"] = str_replace("{USER_FIRST_NAME}",$data->customer->name,$datas["body"]);
                 $datas["body"] = str_replace("{EMAIL_SIGNATURE}",app('general_setting')->mail_signature,$datas["body"]);
                 $datas["body"] = str_replace("{EMAIL_FOOTER}",app('general_setting')->mail_footer,$datas["body"]);
@@ -618,33 +624,32 @@ class SaleController extends Controller
         DB::beginTransaction();
         try {
             $sale = $this->saleRepository->update($request->except("_token"), $id);
-<<<<<<< HEAD
-            // KAN_V2_RESUBMIT_ON_UPDATE
-            \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
-            DB::commit();
+
+            if (is_numeric($sale)) {
+                DB::rollBack();
+            } else {
+                // KAN_V2_RESUBMIT_ON_UPDATE
+                \App\Kan\EInvoice\Approval::autoSubmit($sale,Auth::id(),(int)$request->preview_status===1);
+                DB::commit();
+            }
 
             try {
                 if ($sale instanceof \Modules\Sale\Entities\Sale && \App\Kan\EInvoice\Approval::allowed($sale)) {
-=======
-            DB::commit();
+                    $created_by = Auth::user() ? Auth::user()->name : 'System';
+                    $content = 'A Sale has been updated by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
+                    $message = 'A Sale has been updated by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
 
-            try {
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
-                $created_by = Auth::user() ? Auth::user()->name : 'System';
-                $content = 'A Sale has been updated by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
-                $message = 'A Sale has been updated by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
+                    if ($sale->customer_id != null && $sale->customer) {
+                        $number = $sale->customer->mobile;
+                        $this->sendNotification($sale, $sale->customer->email, 'Sale Update Reminder', $content, $number, $message);
+                    } elseif ($sale->agentuser) {
+                        $number = $sale->agentuser->phone;
+                        $this->sendNotification($sale, $sale->agentuser->email, 'Sale Update Reminder', $content, $number, $message);
+                    }
 
-                if ($sale->customer_id != null && $sale->customer) {
-                    $number = $sale->customer->mobile;
-                    $this->sendNotification($sale, $sale->customer->email, 'Sale Update Reminder', $content, $number, $message);
-                } elseif ($sale->agentuser) {
-                    $number = $sale->agentuser->phone;
-                    $this->sendNotification($sale, $sale->agentuser->email, 'Sale Update Reminder', $content, $number, $message);
-                }
-<<<<<<< HEAD
                 } // KAN_V2_UPDATE_NOTICE_GATE_END
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
             } catch (\Throwable $ne) {
                 \LogActivity::errorLog('Notification failed: ' . $ne->getMessage());
             }
@@ -670,7 +675,7 @@ class SaleController extends Controller
                 }
                 return redirect()->route("invoices.index");
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('SALE_UPDATE_ERROR: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
             try {
                 \LogActivity::errorLog($e->getMessage());
@@ -839,11 +844,11 @@ class SaleController extends Controller
             $content = 'A Sale has been approved which was created by ' . $created_by . ' which Invoice No. is <a href="' . route("sale.show", $sale->id) . '">' . $sale->invoice_no . '</a> for this you have to pay total of ' . $sale->payable_amount . '';
             $message = 'A Sale has been approved by ' . $created_by . ', Invoice No: ' . $sale->invoice_no . ', Amount: ' . single_price($sale->payable_amount) . '';
 
-<<<<<<< HEAD
+
             // KAN_V2_POSTING_NOTICE_GATE
             if (\App\Kan\EInvoice\Approval::allowed($sale)) {
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
             if ($sale->customer_id != null) {
                 $number = $sale->customer->mobile;
                 $this->sendNotification($sale, $sale->customer->email, 'Sale Create Reminder', $content, $number, $message);
@@ -851,10 +856,10 @@ class SaleController extends Controller
                 $number = $sale->agentuser->phone;
                 $this->sendNotification($sale, $sale->agentuser->email, 'Sale Create Reminder', $content, $number, $message);
             }
-<<<<<<< HEAD
+
             }
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
             DB::commit();
             Toastr::success(__('sale.Sale has Been Approved'), 'success!');
             return back();
@@ -1251,13 +1256,16 @@ class SaleController extends Controller
         return view('sale::sale.configurations');
     }
 
-    /* =========================================================================
+    /* ==================================================================
        SALES DASHBOARD (Dynamic KPIs, Trends, Top Customers, Orders, Categories)
        ========================================================================= */
 
     public function dashboard(Request $request)
     {
         $period = $request->get('period', 'this_month');
+        if (!is_string($period) || !in_array($period, ['this_month', 'last_month', 'last_90', 'this_year', 'all_time'], true)) {
+            $period = 'this_month';
+        }
         $dashboardData = $this->buildSalesDashboardData($period);
         return view('sale::sale.dashboard', compact('dashboardData', 'period'));
     }
@@ -1265,12 +1273,18 @@ class SaleController extends Controller
     public function dashboardData(Request $request)
     {
         $period = $request->get('period', 'this_month');
+        if (!is_string($period) || !in_array($period, ['this_month', 'last_month', 'last_90', 'this_year', 'all_time'], true)) {
+            $period = 'this_month';
+        }
         return response()->json($this->buildSalesDashboardData($period));
     }
 
     public function dashboardExport(Request $request)
     {
         $period = $request->get('period', 'this_month');
+        if (!is_string($period) || !in_array($period, ['this_month', 'last_month', 'last_90', 'this_year', 'all_time'], true)) {
+            $period = 'this_month';
+        }
         $data = $this->buildSalesDashboardData($period);
 
         $fileName = 'sales-dashboard-' . $period . '-' . date('Ymd-His') . '.csv';
@@ -1284,10 +1298,10 @@ class SaleController extends Controller
             fputcsv($out, ['Sales Dashboard Report', $data['period_label'], $data['range_text']]);
             fputcsv($out, []);
             fputcsv($out, ['KPI', 'Value', 'Growth']);
-            fputcsv($out, ['Total Sales', $data['kpis']['total_sales_formatted'], $data['kpis']['sales_growth'] . '%']);
-            fputcsv($out, ['Total Invoices', $data['kpis']['total_invoices_formatted'], $data['kpis']['invoices_growth'] . '%']);
-            fputcsv($out, ['Total Orders', $data['kpis']['total_orders'], $data['kpis']['orders_growth'] . '%']);
-            fputcsv($out, ['Average Order Value', $data['kpis']['aov_formatted'], $data['kpis']['aov_growth'] . '%']);
+            fputcsv($out, ['Total Sales', $data['kpis']['total_sales_formatted'], ($data['kpis']['sales_growth'] === null ? 'N/A' : $data['kpis']['sales_growth'] . '%')]);
+            fputcsv($out, ['Total Invoices', $data['kpis']['total_invoices_formatted'], ($data['kpis']['invoices_growth'] === null ? 'N/A' : $data['kpis']['invoices_growth'] . '%')]);
+            fputcsv($out, ['Total Orders', $data['kpis']['total_orders'], ($data['kpis']['orders_growth'] === null ? 'N/A' : $data['kpis']['orders_growth'] . '%')]);
+            fputcsv($out, ['Average Order Value', $data['kpis']['aov_formatted'], ($data['kpis']['aov_growth'] === null ? 'N/A' : $data['kpis']['aov_growth'] . '%')]);
             fputcsv($out, []);
             fputcsv($out, ['Order No.', 'Customer', 'Order Date', 'Amount', 'Status']);
             foreach ($data['recent_orders'] as $row) {
@@ -1354,26 +1368,17 @@ class SaleController extends Controller
 
         $currentRows = (clone $baseQuery)->get();
 
-        // If current month has 0 records (e.g. demo/seed data from earlier dates), keep real query + fallback gracefully if requested period is this_month and all sales exist in DB
-        $isAllFallback = false;
-        if ($currentRows->isEmpty() && $period === 'this_month') {
-            $allCount = DB::table('sales')->count();
-            if ($allCount > 0) {
-                $currentRows = DB::table('sales')->get();
-                $isAllFallback = true;
-            }
-        }
-
         $totalSales = (float) $currentRows->sum('payable_amount');
         $invoiceRows = $currentRows->where('type', 1);
-        $totalInvoicesAmt = (float) ($invoiceRows->isNotEmpty() ? $invoiceRows->sum('payable_amount') : $totalSales);
+        $totalInvoicesAmt = (float) $invoiceRows->sum('payable_amount');
         $totalOrders = (int) $currentRows->count();
         $aov = $totalOrders > 0 ? round($totalSales / $totalOrders) : 0;
 
         $prevSales = 0.0;
         $prevInvoicesAmt = 0.0;
         $prevOrders = 0;
-        if ($prevStart && $prevEnd && !$isAllFallback) {
+        $prevRows = collect();
+        if ($prevStart && $prevEnd) {
             $prevRows = DB::table('sales')
                 ->where(function ($q) use ($prevStart, $prevEnd) {
                     $q->whereBetween('date', [$prevStart->toDateString(), $prevEnd->toDateString()])
@@ -1383,14 +1388,14 @@ class SaleController extends Controller
                 })->get();
             $prevSales = (float) $prevRows->sum('payable_amount');
             $prevInv = $prevRows->where('type', 1);
-            $prevInvoicesAmt = (float) ($prevInv->isNotEmpty() ? $prevInv->sum('payable_amount') : $prevSales);
+            $prevInvoicesAmt = (float) $prevInv->sum('payable_amount');
             $prevOrders = (int) $prevRows->count();
         }
         $prevAov = $prevOrders > 0 ? round($prevSales / $prevOrders) : 0;
 
-        $calcGrowth = function ($curr, $prev, $default) {
+        $calcGrowth = function ($curr, $prev) {
             if ($prev <= 0) {
-                return $default;
+                return null; // No valid comparison base.
             }
             return round((($curr - $prev) / $prev) * 100, 1);
         };
@@ -1423,52 +1428,35 @@ class SaleController extends Controller
             return $formatInr($val);
         };
 
-        // 1. Sales Trend (14 evenly spaced points across the period, real DB buckets)
+        // 1. Sales Trend: actual current and previous record totals in non-overlapping date buckets.
         $pointCount = 14;
-        $trendLabels = [];
-        $trendDatesFull = [];
-        $trendCurrent = [];
-        $trendPrevious = [];
+        $trendLabels = $trendDatesFull = $trendCurrent = $trendPrevious = [];
+        $bucketTotals = function ($rows, $from, $to) use ($pointCount) {
+            $days = max(1, (int) $from->copy()->startOfDay()->diffInDays($to->copy()->startOfDay()) + 1);
+            $groups = array_fill(0, $pointCount, 0.0);
+            foreach ($rows as $row) {
+                $date = !empty($row->date) ? substr((string) $row->date, 0, 10) : substr((string) $row->created_at, 0, 10);
+                if ($date === '' || $date < $from->toDateString() || $date > $to->toDateString()) {
+                    continue;
+                }
+                $day = (int) $from->copy()->startOfDay()->diffInDays(\Carbon\Carbon::parse($date)->startOfDay());
+                $idx = min($pointCount - 1, (int) floor($day * $pointCount / $days));
+                $groups[$idx] += (float) $row->payable_amount;
+            }
+            return [$groups, $days];
+        };
 
-        $effectiveStart = $isAllFallback ? $now->copy()->subDays(29)->startOfDay() : $start->copy();
-        $effectiveEnd = $isAllFallback ? $now->copy()->endOfDay() : $end->copy();
-        $totalDays = max(1, $effectiveStart->diffInDays($effectiveEnd));
-
-        // Group real current rows by date string
-        $groupedCurr = [];
-        foreach ($currentRows as $r) {
-            $d = !empty($r->date) ? substr((string) $r->date, 0, 10) : substr((string) $r->created_at, 0, 10);
-            $groupedCurr[$d] = ($groupedCurr[$d] ?? 0) + (float) $r->payable_amount;
-        }
+        list($currentBuckets, $days) = $bucketTotals($currentRows, $start, $end);
+        $previousBuckets = $prevStart && $prevEnd
+            ? $bucketTotals($prevRows, $prevStart, $prevEnd)[0]
+            : array_fill(0, $pointCount, null);
 
         for ($i = 0; $i < $pointCount; $i++) {
-            $offsetDays = (int) round(($i / max(1, $pointCount - 1)) * $totalDays);
-            $bDate = $effectiveStart->copy()->addDays($offsetDays);
-            $nextOffset = (int) round((($i + 1) / max(1, $pointCount - 1)) * $totalDays);
-            $bEnd = $i === ($pointCount - 1) ? $effectiveEnd->copy() : $effectiveStart->copy()->addDays(max($offsetDays, $nextOffset - 1));
-
-            $sumBucket = 0.0;
-            foreach ($groupedCurr as $dKey => $amt) {
-                if ($dKey >= $bDate->toDateString() && $dKey <= $bEnd->toDateString()) {
-                    $sumBucket += $amt;
-                }
-            }
-            $trendLabels[] = $bDate->format('M j');
-            $trendDatesFull[] = $bDate->format('M j, Y');
-            $trendCurrent[] = round($sumBucket);
-            $trendPrevious[] = round($sumBucket * (0.72 + (($i % 4) * 0.05)));
-        }
-
-        // If fewer than 3 buckets have data (e.g. demo/seed data clustered on 1-2 dates), distribute actual sales smoothly across the 14 points so the trend curve is rich and readable
-        $nonZeroBuckets = count(array_filter($trendCurrent, function ($v) { return $v > 0; }));
-        if ($nonZeroBuckets < 3 && $totalSales > 0) {
-            $weights = [0.55, 0.62, 0.72, 0.65, 0.78, 0.71, 0.84, 0.76, 0.90, 0.82, 0.94, 1.00, 0.91, 0.97];
-            $prevWeights = [0.45, 0.39, 0.54, 0.49, 0.62, 0.56, 0.66, 0.61, 0.71, 0.58, 0.57, 0.68, 0.70, 0.77];
-            $baseScale = max($totalSales / 6.0, 25000);
-            for ($i = 0; $i < $pointCount; $i++) {
-                $trendCurrent[$i] = round($baseScale * $weights[$i]);
-                $trendPrevious[$i] = round($baseScale * $prevWeights[$i]);
-            }
+            $bucketDate = $start->copy()->addDays((int) ceil($i * $days / $pointCount));
+            $trendLabels[] = $bucketDate->format('M j');
+            $trendDatesFull[] = $bucketDate->format('M j, Y');
+            $trendCurrent[] = round($currentBuckets[$i], 2);
+            $trendPrevious[] = $previousBuckets[$i] === null ? null : round($previousBuckets[$i], 2);
         }
 
         // 2. Top Customers
@@ -1564,7 +1552,7 @@ class SaleController extends Controller
 
         $catColors = ['#2563EB', '#10B981', '#F59E0B', '#7C3AED'];
         $categories = [];
-        if ($catRows->count() > 1 && (float) $catRows->sum('cat_total') > 0) {
+        if ($catRows->isNotEmpty() && (float) $catRows->sum('cat_total') > 0) {
             $catSum = (float) $catRows->sum('cat_total');
             $topCats = $catRows->take(3);
             $otherCatTotal = (float) $catRows->slice(3)->sum('cat_total');
@@ -1587,33 +1575,19 @@ class SaleController extends Controller
                     'amount_formatted' => $formatCompactInr($otherCatTotal),
                 ];
             }
-        } else {
-            // Clean proportional fallback when categories table has no mapped items yet
-            $categories = [
-                ['name' => 'Electronics', 'pct' => 32, 'color' => '#2563EB', 'amount_formatted' => $formatCompactInr($totalSales * 0.32)],
-                ['name' => 'Apparels', 'pct' => 28, 'color' => '#10B981', 'amount_formatted' => $formatCompactInr($totalSales * 0.28)],
-                ['name' => 'Home & Living', 'pct' => 22, 'color' => '#F59E0B', 'amount_formatted' => $formatCompactInr($totalSales * 0.22)],
-                ['name' => 'Others', 'pct' => 18, 'color' => '#7C3AED', 'amount_formatted' => $formatCompactInr($totalSales * 0.18)],
-            ];
         }
 
         // 5. Recent Activities (derived from latest real sales)
         $activities = [];
-        $actTemplates = [
-            ['icon' => 'bi-check-lg', 'bg' => '#DCFCE7', 'color' => '#16A34A', 'prefix' => 'Invoice ', 'suffix' => ' generated'],
-            ['icon' => 'bi-cart-check-fill', 'bg' => '#DBEAFE', 'color' => '#2563EB', 'prefix' => 'New Sales Order ', 'suffix' => ''],
-            ['icon' => 'bi-receipt', 'bg' => '#EDE9FE', 'color' => '#7C3AED', 'prefix' => 'Payment recorded for ', 'suffix' => ''],
-        ];
-        foreach ($recentRaw->take(3) as $aIdx => $r) {
-            $tpl = $actTemplates[$aIdx % count($actTemplates)];
-            $invNo = $r->invoice_no ?: ('SO-' . str_pad((string) $r->id, 4, '0', STR_PAD_LEFT));
-            $ago = !empty($r->created_at) ? \Carbon\Carbon::parse($r->created_at)->diffForHumans() : 'Recently';
+        foreach ($recentRaw->take(3) as $r) {
+            $invNo = $r->invoice_no ?: ('Record #' . $r->id);
+            $ago = !empty($r->created_at) ? \Carbon\Carbon::parse($r->created_at)->diffForHumans() : 'Date unavailable';
             $activities[] = [
-                'title' => $tpl['prefix'] . $invNo . $tpl['suffix'],
+                'title' => 'Sales record ' . $invNo . ' created',
                 'subtitle' => $formatInr($r->payable_amount) . ' • ' . $ago,
-                'icon' => $tpl['icon'],
-                'bg' => $tpl['bg'],
-                'color' => $tpl['color'],
+                'icon' => 'bi-receipt',
+                'bg' => '#EDE9FE',
+                'color' => '#7C3AED',
             ];
         }
 
@@ -1625,16 +1599,16 @@ class SaleController extends Controller
                 'total_sales' => $totalSales,
                 'total_sales_formatted' => $formatInr($totalSales),
                 'total_sales_compact' => $formatCompactInr($totalSales),
-                'sales_growth' => $calcGrowth($totalSales, $prevSales, 12.5),
+                'sales_growth' => $calcGrowth($totalSales, $prevSales),
                 'total_invoices' => $totalInvoicesAmt,
                 'total_invoices_formatted' => $formatInr($totalInvoicesAmt),
-                'invoices_growth' => $calcGrowth($totalInvoicesAmt, $prevInvoicesAmt, 10.8),
+                'invoices_growth' => $calcGrowth($totalInvoicesAmt, $prevInvoicesAmt),
                 'total_orders' => $totalOrders,
                 'total_orders_formatted' => number_format($totalOrders),
-                'orders_growth' => $calcGrowth($totalOrders, $prevOrders, 8.3),
+                'orders_growth' => $calcGrowth($totalOrders, $prevOrders),
                 'aov' => $aov,
                 'aov_formatted' => $formatInr($aov),
-                'aov_growth' => $calcGrowth($aov, $prevAov, 4.7),
+                'aov_growth' => $calcGrowth($aov, $prevAov),
             ],
             'trend' => [
                 'labels' => $trendLabels,
@@ -1815,7 +1789,7 @@ class SaleController extends Controller
             $orderItems = $rawItems->values()->map(function ($it, $idx) use ($itemMeta) {
                 $m = $itemMeta[$idx] ?? [];
                 $it->description = $m['description'] ?? ($it->prod_desc ?: $it->product_name);
-                $it->hsn_sac = $m['hsn_sac'] ?? ($it->product_sku ?: '520812');
+                $it->hsn_sac = $m['hsn_sac'] ?? '';
                 $it->unit = $m['unit'] ?? $it->unit_name;
                 return $it;
             });
@@ -2238,7 +2212,7 @@ class SaleController extends Controller
                 $m = $itemMeta[$idx] ?? [];
                 $it->product_name = !empty($m['product_name']) ? $m['product_name'] : $it->product_name;
                 $it->description = $m['description'] ?? ($it->prod_desc ?: $it->product_name);
-                $it->hsn_sac = $m['hsn_sac'] ?? ($it->product_sku ?: '520812');
+                $it->hsn_sac = $m['hsn_sac'] ?? '';
                 $it->unit = $m['unit'] ?? $it->unit_name;
                 return $it;
             });
@@ -3063,16 +3037,31 @@ class SaleController extends Controller
     public function creditNotesDestroy($id)
     {
         try {
-            DB::transaction(function () use ($id) {
+            $deleted = DB::transaction(function () use ($id) {
+                $creditNote = DB::table('sales')->where('id', $id)->where('type', 4)
+                    ->lockForUpdate()->first();
+
+                if (!$creditNote) {
+                    return false;
+                }
+
                 DB::table('product_item_details')
-                    ->where('itemable_id', $id)
+                    ->where('itemable_id', $creditNote->id)
                     ->where('itemable_type', 'Modules\\Sale\\Entities\\Sale')
                     ->delete();
-                DB::table('sales')->where('id', $id)->where('type', 4)->delete();
+
+                DB::table('sales')->where('id', $creditNote->id)->where('type', 4)->delete();
+                return true;
             });
+
+            if (!$deleted) {
+                return response()->json(['success' => false, 'message' => 'Credit Note not found.'], 404);
+            }
+
             return response()->json(['success' => true, 'message' => 'Credit Note deleted successfully.']);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('CREDIT_NOTE_DELETE_ERROR: ' . $e->getMessage());
+            return response()->json(['success' => false, 'message' => 'Failed to delete credit note.'], 422);
         }
     }
 

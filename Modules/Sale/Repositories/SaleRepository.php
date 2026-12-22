@@ -438,11 +438,10 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function update(array $data, $id)
     {
-<<<<<<< HEAD
+
         // KAN_EINVOICE_GUARD_update
         \App\Kan\EInvoice\InvoiceLock::sale($id);
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
         $error = 1;
         $tax = explode('-', $data['total_tax']);
         if ($tax[1]  == 0) {
@@ -711,11 +710,10 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function delete($id)
     {
-<<<<<<< HEAD
+
         // KAN_EINVOICE_GUARD_delete
         \App\Kan\EInvoice\InvoiceLock::sale($id);
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
         $sale = Sale::findOrFail($id);
         $w = $sale->saleable;
         foreach ($sale->items as $item) {
@@ -748,11 +746,11 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function itemUpdate(array $data, $item, $id)
     {
-<<<<<<< HEAD
+
         // KAN_EINVOICE_GUARD_itemUpdate
         \App\Kan\EInvoice\InvoiceLock::sale($id);
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
         $type = explode('-', $data['warehouse_id']);
         if ($type[1] == "warehouse") {
             $w = WareHouse::find($type[0]);
@@ -816,11 +814,11 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function itemDelete($id)
     {
-<<<<<<< HEAD
+
         // KAN_EINVOICE_GUARD_itemDelete
         \App\Kan\EInvoice\InvoiceLock::item($id);
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
         $product = ProductItemDetail::find($id);
         if ($product) {
             $type = $product->itemable;
@@ -859,12 +857,12 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function statusChange($id)
     {
-<<<<<<< HEAD
+
         // KAN_EINVOICE_GUARD_statusChange
         // KAN_V2_LEGACY_POSTING
         \App\Kan\EInvoice\InvoiceLock::sale($id,false);
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
         $sale = Sale::find($id);
         $w = $sale->saleable;
         $part_number_details = $sale->product_item_details_part_numbers;
@@ -1067,11 +1065,11 @@ class SaleRepository implements SaleRepositoryInterface
 
     public function returnApprove($id)
     {
-<<<<<<< HEAD
+
         // KAN_EINVOICE_GUARD_returnApprove
         \App\Kan\EInvoice\InvoiceLock::sale($id);
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
+
+
         $sale = Sale::find($id);
         foreach ($sale->product_item_details_part_numbers->where('is_returned', 1) as $key => $part_details) {
             $part_details->part_number->update(['is_sold' => 0]);

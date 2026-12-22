@@ -83,7 +83,6 @@ Route::group(['middleware' => ['auth']], function(){
     })->name('change_password');
     Route::post('/change-password', 'HomeController@post_change_password');
 });
-<<<<<<< HEAD
 
 // KAN_EINVOICE_ROUTES
 require __DIR__ . '/kan_einvoice.php';
@@ -110,5 +109,3 @@ require __DIR__ . '/kan_reports_workspace.php';
 // KAN Invoice Studio preview route
 require __DIR__ . '/kan_invoice_studio.php';
 require __DIR__ . '/kan_residency.php';
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
