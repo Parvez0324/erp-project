@@ -1,19 +1,29 @@
 <?php
 
-$kanResidencyConfig = [
+$imranUserId = filter_var(
+    env('KAN_RESIDENCY_IMRAN_USER_ID'),
+    FILTER_VALIDATE_INT,
+    ['options' => ['min_range' => 1]]
+);
+
+return [
 
     'enabled' => env('KAN_RESIDENCY_ENABLED', false),
 
     'layout' => 'backEnd.master',
 
     'tenants' => [
+
         'kan-industries' => [
+
             'name' => 'KAN Industries Pvt. Ltd.',
 
-            'members' => [
-                'imran.khan@kaninfos.com' => 'maker',
-            ],
+            'members' => $imranUserId
+                ? [$imranUserId => 'maker']
+                : [],
+
         ],
+
     ],
 
 ];
