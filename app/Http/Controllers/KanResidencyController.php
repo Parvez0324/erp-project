@@ -11,15 +11,48 @@ class KanResidencyController extends Controller {
  const PROVIDERS=['mysql','postgresql','sqlserver','oracle','local','s3','azure','gcs','databricks','snowflake','api'];
  const DATASETS=['finance','sales','purchase','inventory','crm','hr','documents','all'];
  const MODES=['customer-copy','customer-primary'];
- public static function menuAllowed(){if(!config('kan_residency.enabled')||!Auth::check())return false;foreach((array)config('kan_residency.tenants',[]) as $t)if(in_array($t['members'][Auth::id()]??null,['viewer','maker','approver'],true))return true;return false;}
+ // Resolve explicitly configured memberships by authenticated email or
+ // an explicitly enrolled numeric ID. Never infer access from admin status.
+ private static function membershipRole($tenant)
+ {
+     if (!is_array($tenant) || !Auth::check()) {
+         return null;
+     }
+     $user = Auth::user();
+     if ((int) ($user->is_active ?? 0) !== 1) {
+         return null;
+     }
+     $members = $tenant['members'] ?? [];
+     if (!is_array($members)) {
+         return null;
+     }
+     $email = strtolower(trim((string) ($user->email ?? '')));
+     $role = ($email !== '' ? ($members[$email] ?? null) : null)
+         ?? ($members[Auth::id()] ?? null);
+
+     return in_array($role, ['viewer', 'maker', 'approver'], true) ? $role : null;
+ }
+
+ public static function menuAllowed()
+ {
+     if (!config('kan_residency.enabled') || !Auth::check()) {
+         return false;
+     }
+     foreach ((array) config('kan_residency.tenants', []) as $tenant) {
+         if (self::membershipRole($tenant) !== null) {
+             return true;
+         }
+     }
+     return false;
+ }
  private function tenant($key){
   abort_unless(config('kan_residency.enabled')&&Auth::check(),403);
   abort_unless(is_string($key)&&preg_match('/^[a-zA-Z0-9_-]{1,64}$/D',$key),404);
-  $cfg=config('kan_residency.tenants.'.$key);$role=$cfg['members'][Auth::id()]??null;
+  $cfg=config('kan_residency.tenants.'.$key);$role=self::membershipRole($cfg);
   abort_unless(is_array($cfg)&&in_array($role,['viewer','maker','approver'],true),403);
   return ['name'=>$cfg['name']??$key,'role'=>$role];
  }
- public function open(){abort_unless(config('kan_residency.enabled')&&Auth::check(),403);foreach((array)config('kan_residency.tenants',[]) as $key=>$cfg)if(in_array($cfg['members'][Auth::id()]??null,['viewer','maker','approver'],true)){ $this->tenant($key);return redirect()->route('kan.residency.screen',[$key,'overview']);}abort(403);}
+ public function open(){abort_unless(config('kan_residency.enabled')&&Auth::check(),403);foreach((array)config('kan_residency.tenants',[]) as $key=>$cfg)if(self::membershipRole($cfg)!==null){ $this->tenant($key);return redirect()->route('kan.residency.screen',[$key,'overview']);}abort(403);}
  private function ready(){foreach(['kan_dr_profiles','kan_dr_policies','kan_dr_events','kan_dr_receipts'] as $t)abort_unless(Schema::hasTable($t),503,'Run the Data Residency module migration first.');}
  public function screen($tenant,$page='overview'){
   $ctx=$this->tenant($tenant);$this->ready();$data=['tenant'=>$tenant,'name'=>$ctx['name'],'role'=>$ctx['role'],'actor'=>(int)Auth::id(),'page'=>$page,'preview'=>false,'csrf'=>csrf_token(),'urls'=>[],'actions'=>[]];
