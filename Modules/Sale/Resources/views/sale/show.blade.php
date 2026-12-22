@@ -295,7 +295,6 @@
     {{-- KAN_V2_APPROVAL_PANEL --}}
     <link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}">
     @include('kan_einvoice.invoice_panel',['sale'=>$sale])
-=======
 
     <div id="add_product">
         <section class="admin-visitor-area up_st_admin_visitor">
@@ -313,7 +312,6 @@
                                 @if(Route::has('kan.einvoice.review') && optional(auth()->user()->role)->type === 'system_user' && $sale->type == 1 && $sale->is_approved && !$sale->is_draft)
                                     <a class="primary-btn radius_30px mr-10 fix-gr-bg" href="{{ route('kan.einvoice.review',$sale->id) }}">E-Invoice</a>
                                 @endif
-=======
 
                                 <ul class="d-flex">
                                     @if ($sale->status == 0)
