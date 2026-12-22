@@ -58,6 +58,10 @@
         "files": [
             "app/Helpers/Helper.php"
         ],
+        "exclude-from-classmap": [
+        "/Modules/*/Database/Migrations/",
+        "/tests/KanFinanceIsolatedSmoke.php"
+        ],
         "psr-4": {
             "App\\": "app/",
             "Modules\\": "Modules/"

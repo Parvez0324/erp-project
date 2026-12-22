@@ -61,9 +61,35 @@ class HomeController extends Controller
     public function index()
     {
         try {
-            if (auth()->user()->role->type == 'normal_user') {
+            $user = Auth::user();
+
+            if (!$user || $user->is_active != 1 || !$user->role) {
+                return response('Your account is not authorized to access the ERP dashboard.', 403);
+            }
+
+            if ($user->role->type === 'normal_user') {
                 return redirect()->route('contact.my_details');
             }
+
+            // Restore missing or invalid showroom session using the existing
+            // role-based login policy before fetching dashboard data.
+            $showroomId = session()->get('showroom_id');
+
+            if (
+                $showroomId === null ||
+                !\Modules\Inventory\Entities\ShowRoom::active()
+                    ->whereKey($showroomId)
+                    ->exists()
+            ) {
+                if (!loginPermit() || !session()->has('showroom_id')) {
+                    return response(
+                        'No active showroom is assigned to your account. '
+                        . 'Please contact your administrator.',
+                        403
+                    );
+                }
+            }
+
             $data = [
                 'purchases' => $this->purchaseOrderRepository->approvePurchase(),
                 'sales' => $this->saleRepository->approvedSales(),
@@ -89,11 +115,20 @@ class HomeController extends Controller
                 'income' => $this->totalIncome(),
             ];
 
-            return view('home')->with($data);
-        } catch (\Exception $e) {
-            \LogActivity::errorLog($e->getMessage());
-            Toastr::error(trans('common.Something Went Wrong'));
-            return back();
+            // Render the view inside this try block, so Blade errors are reported too.
+            return response()->view('home', $data);
+        } catch (\Throwable $e) {
+            // Do not redirect back to /login or /home on a dashboard failure.
+            // The guest middleware redirects signed-in users to /home again.
+            \Illuminate\Support\Facades\Log::error('KAN ERP dashboard failed.', [
+                'exception' => $e,
+            ]);
+
+            return response(
+                'The ERP dashboard could not be loaded. Please contact your administrator.',
+                500,
+                ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'no-store']
+            );
         }
     }
 

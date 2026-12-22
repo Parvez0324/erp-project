@@ -1,7 +1,7 @@
 @extends('backEnd.master')
 
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset($studioAssets . 'studio.css') }}?v=4.0.0">
+<link rel="stylesheet" href="{{ asset($studioAssets . 'v4-1/studio.css') }}?v=4.0.1">
 <div id="kan-invoice-studio"
      data-mode="laravel"
      data-page="{{ $studioPage }}"
@@ -17,6 +17,6 @@
     <p>Loading Sales Invoice Studio…</p>
     <noscript>JavaScript is required to review the invoice workspace.</noscript>
 </div>
-<script defer src="{{ asset($studioAssets . 'engine.js') }}?v=4.0.0"></script>
-<script defer src="{{ asset($studioAssets . 'studio.js') }}?v=4.0.0"></script>
+<script defer src="{{ asset($studioAssets . 'v4-1/engine.js') }}?v=4.0.1"></script>
+<script defer src="{{ asset($studioAssets . 'v4-1/studio.js') }}?v=4.0.1"></script>
 @endsection

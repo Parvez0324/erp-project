@@ -93,6 +93,7 @@
             </div>
         </div>
 
+        @include('kan_invoice_layouts.selector')
         <!-- 2. CREATE INVOICE 2-COLUMN GRID (Left Form, Right Live Sheet 305px) -->
         <div style="display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; align-items: stretch; width: 100%; box-sizing: border-box;">
             <!-- LEFT COLUMN: Form Cards & Items Table -->
@@ -737,6 +738,7 @@ function syncDocRemarks(val) {
 
 function openInvoicePreviewModal() {
     calcInvoiceTotals();
+    var kanTemplateHTML = window.KanSalesTemplate && window.KanSalesTemplate.html();
     var modal = document.getElementById('kanInvoicePreviewModal');
     var container = document.getElementById('kanInvoicePreviewModalContent');
     if (modal && container) {
@@ -746,7 +748,7 @@ function openInvoicePreviewModal() {
         
         var sheet = document.getElementById('invoiceDocSheet');
         if (sheet) {
-            container.innerHTML = sheet.innerHTML;
+            container.innerHTML = kanTemplateHTML || sheet.innerHTML;
             // Clean up sizing inside modal
             var tbl = container.querySelector('#docItemsTable');
             if (tbl) {
@@ -769,6 +771,8 @@ function closeInvoicePreviewModal() {
 
 function generateInvoicePrintHtml() {
     calcInvoiceTotals();
+    var kanTemplatePrint = window.KanSalesTemplate && window.KanSalesTemplate.printHTML();
+    if (kanTemplatePrint) return kanTemplatePrint;
     var invNo = document.getElementById('invNoInput') ? document.getElementById('invNoInput').value : (document.getElementById('docInvoiceNo') ? document.getElementById('docInvoiceNo').innerText : 'INV-2611161');
     var custName = document.getElementById('docCustomerName') ? document.getElementById('docCustomerName').innerText : 'ABC Enterprises';
     var custAddr = document.getElementById('docCustomerAddress') ? document.getElementById('docCustomerAddress').innerText : '123 Business Park, Mumbai - 400001, India';
@@ -909,7 +913,7 @@ function syncPdfSheetContent() {
     var container = document.getElementById('invoicePdfDocumentContent');
     var docSheet = document.getElementById('invoiceDocSheet');
     if (container && docSheet) {
-        container.innerHTML = docSheet.innerHTML;
+        container.innerHTML = (window.KanSalesTemplate && window.KanSalesTemplate.html()) || docSheet.innerHTML;
         var btnBar = container.querySelector('button');
         if (btnBar && btnBar.parentElement) {
             btnBar.parentElement.remove();
@@ -944,6 +948,7 @@ function exportInvoicePdf() {
 }
 
 function downloadInvoicePdfAction() {
+    if (window.KanSalesTemplate && window.KanSalesTemplate.html()) { exportInvoicePdf(); return; }
     calcInvoiceTotals();
 
     // 1. Extract accurate Invoice Number from active form or preview sheet
@@ -1309,6 +1314,7 @@ function calcInvoiceTotals() {
     document.getElementById('invHiddenTotalDiscountAmount').value = discountAmount.toFixed(2);
     document.getElementById('invHiddenTotalTax').value = totalTax.toFixed(2) + '-0';
     document.getElementById('invHiddenTotalAmount').value = grandTotal.toFixed(2);
+    if (window.KanSalesTemplate) window.KanSalesTemplate.refresh();
 }
 
 function addInvoiceItemRow(showToast) {

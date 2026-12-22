@@ -616,7 +616,7 @@
     }
 
     function isEligibleLink(anchor) {
-<<<<<<< HEAD
+
         // KAN-REPORTS-WORKSPACE-V1: full navigation loads report assets.
         if (anchor && (anchor.hasAttribute('data-kan-full-page') ||
             (anchor.pathname || '').toLowerCase().indexOf('/reports/workspace') !== -1 ||
@@ -645,8 +645,6 @@
             return false;
         }
 
-=======
->>>>>>> b590fa8c99438368966b676adb76b2792be69130
         if (!anchor || !anchor.href) return false;
         if (anchor.target && anchor.target !== '_self') return false;
         if (anchor.hasAttribute('download')) return false;

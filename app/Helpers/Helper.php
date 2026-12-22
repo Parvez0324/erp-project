@@ -31,10 +31,15 @@ if (!function_exists('userName')) {
 if (!function_exists('showroomName')) {
     function showroomName()
     {
-        if (ShowRoom::find(Auth::user()->staff->showroom_id) != null) {
-            return ShowRoom::find(Auth::user()->staff->showroom_id)->name;
+        $user = Auth::user();
+        $showroomId = $user ? optional($user->staff)->showroom_id : null;
+
+        if ($showroomId === null) {
+            return null;
         }
-        return null;
+
+        $showroom = ShowRoom::find($showroomId);
+        return $showroom ? $showroom->name : null;
     }
 }
 
@@ -117,7 +122,11 @@ if (!function_exists('permissionCheck')) {
     {
 
         if (auth()->check()) {
-            if (auth()->user()->role->type == "system_user") {
+            $user = auth()->user();
+            if (!$user->role) {
+                return false;
+            }
+            if ($user->role->type == "system_user") {
                 return TRUE;
             } else {
                 $roles = app('permission_list');
@@ -348,22 +357,47 @@ if (!function_exists('variantNameFromSku')) {
 if (!function_exists('loginPermit')) {
     function loginPermit()
     {
-        session(['role_id' => Auth::user()->role_id]);
-        if (auth()->user()->is_active == 1)
-        {
-            if (auth()->user()->role->type == 'system_user') {
-                session()->put('showroom_id', (ShowRoom::first()->id) ? ShowRoom::first()->id : null);
-                return true;
-            } elseif (auth()->user()->role->type == 'regular_user') {
-                session()->put('showroom_id', auth()->user()->staff->showroom_id);
-                return true;
-            } elseif (auth()->user()->role->type == 'normal_user') {
-                return true;
-            }
-        }
-         else {
+        $user = Auth::user();
+
+        if (!$user || $user->is_active != 1 || !$user->role) {
             return false;
         }
+
+        $roleType = $user->role->type;
+
+        session()->forget('showroom_id');
+
+        if ($roleType === 'normal_user') {
+            session(['role_id' => $user->role_id]);
+            return true;
+        }
+
+        $showroomId = null;
+
+        if ($roleType === 'system_user') {
+            $showroomId = ShowRoom::active()
+                ->orderBy('id')
+                ->value('id');
+        } elseif ($roleType === 'regular_user') {
+            $assignedId = optional($user->staff)->showroom_id;
+
+            if ($assignedId !== null) {
+                $showroomId = ShowRoom::active()
+                    ->whereKey($assignedId)
+                    ->value('id');
+            }
+        }
+
+        if ($showroomId === null) {
+            return false;
+        }
+
+        session([
+            'role_id' => $user->role_id,
+            'showroom_id' => $showroomId,
+        ]);
+
+        return true;
     }
 }
 
@@ -452,45 +486,51 @@ if(!function_exists('getConfigValueByKey')){
     }
 }
 
-const COLOR_CODE = [
-    'f6f8f9',
-    'fb5779',
-    'ff7511',
-    'ffa800',
-    'ffd100',
-    'ace60f',
-    '19db7e',
-    '00d4c8',
-    '48dafd',
-    '0064fb',
-    '6457f9',
-    '9f46e4',
-    'ff78ff',
-    'ff4ba6',
-    'ff93af',
-    '5a7896',
-];
+if (!defined('COLOR_CODE')) {
+    define('COLOR_CODE', [
+        'f6f8f9',
+        'fb5779',
+        'ff7511',
+        'ffa800',
+        'ffd100',
+        'ace60f',
+        '19db7e',
+        '00d4c8',
+        '48dafd',
+        '0064fb',
+        '6457f9',
+        '9f46e4',
+        'ff78ff',
+        'ff4ba6',
+        'ff93af',
+        '5a7896',
+    ]);
+}
 
-const ICON = [
-    'ti-menu-alt',
-    'ti-crown',
-    'ti-palette',
-    'ti-briefcase',
-    'ti-package',
-    'ti-layout-tab',
-    'ti-layout-sidebar-right',
-    'ti-widget-alt',
-];
+if (!defined('ICON')) {
+    define('ICON', [
+        'ti-menu-alt',
+        'ti-crown',
+        'ti-palette',
+        'ti-briefcase',
+        'ti-package',
+        'ti-layout-tab',
+        'ti-layout-sidebar-right',
+        'ti-widget-alt',
+    ]);
+}
 
 /*
  *  Used to get value-list json
  *  @return array
  */
 
-function getVar($list) {
-    $file = resource_path('var/' . $list . '.json');
+if (!function_exists('getVar')) {
+    function getVar($list) {
+        $file = resource_path('var/' . $list . '.json');
 
-    return (\File::exists($file)) ? json_decode(file_get_contents($file), true) : [];
+        return (\File::exists($file)) ? json_decode(file_get_contents($file), true) : [];
+    }
 }
 
 /*
@@ -501,21 +541,25 @@ function getVar($list) {
  *  @return random string
  */
 
-function randomString($length, $type = 'token') {
-    if ($type === 'password') {
-        $chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-=+;:,.?";
-    } elseif ($type === 'username') {
-        $chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-    } else {
-        $chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+if (!function_exists('randomString')) {
+    function randomString($length, $type = 'token') {
+        if ($type === 'password') {
+            $chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-=+;:,.?";
+        } elseif ($type === 'username') {
+            $chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+        } else {
+            $chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        }
+        $token = substr(str_shuffle($chars), 0, $length);
+        return $token;
     }
-    $token = substr(str_shuffle($chars), 0, $length);
-    return $token;
 }
 
-function extract_image_url($text){
-    preg_match_all('/<img[^>]*?\s+src\s*=\s*"([^"]+)"[^>]*?>/i', $text, $matches);
-    return gv($matches, 1, []);
+if (!function_exists('extract_image_url')) {
+    function extract_image_url($text){
+        preg_match_all('/<img[^>]*?\s+src\s*=\s*"([^"]+)"[^>]*?>/i', $text, $matches);
+        return gv($matches, 1, []);
+    }
 }
 
 
@@ -523,69 +567,65 @@ function extract_image_url($text){
  * get Maximum post size of server
  */
 
-function getPostMaxSize() {
-    if (is_numeric($postMaxSize = ini_get('post_max_size'))) {
-        return (int) $postMaxSize;
-    }
+if (!function_exists('getPostMaxSize')) {
+    function getPostMaxSize() {
+        if (is_numeric($postMaxSize = ini_get('post_max_size'))) {
+            return (int) $postMaxSize;
+        }
 
-    $metric = strtoupper(substr($postMaxSize, -1));
-    $postMaxSize = (int) $postMaxSize;
+        $metric = strtoupper(substr($postMaxSize, -1));
+        $postMaxSize = (int) $postMaxSize;
 
-    switch ($metric) {
-    case 'K':
-        return $postMaxSize * 1024;
-    case 'M':
-        return $postMaxSize * 1048576;
-    case 'G':
-        return $postMaxSize * 1073741824;
-    default:
-        return $postMaxSize;
+        switch ($metric) {
+        case 'K':
+            return $postMaxSize * 1024;
+        case 'M':
+            return $postMaxSize * 1048576;
+        case 'G':
+            return $postMaxSize * 1073741824;
+        default:
+            return $postMaxSize;
+        }
     }
 }
 
 
-function get_file_type($file_name){
-    $arr = explode('.', $file_name);
-    $count = count($arr);
-    $type = null;
-    if ($count > 1) {
-        $type = $arr[$count - 1];
-    }
-
-    return $type;
-}
 
 
-function spn_active_link($route_or_path, $class = 'active'){
-    if (is_array($route_or_path)){
-        foreach ($route_or_path as $route){
-            if (request()->is($route)){
+if (!function_exists('spn_active_link')) {
+    function spn_active_link($route_or_path, $class = 'active'){
+        if (is_array($route_or_path)){
+            foreach ($route_or_path as $route){
+                if (request()->is($route)){
+                    return $class;
+                }
+            }
+           return in_array(request()->route()->getName(), $route_or_path) ? $class : false;
+        } else{
+            if (request()->route()->getName() == $route_or_path) {
+                return $class;
+            }
+
+            if (request()->is($route_or_path)) {
                 return $class;
             }
         }
-       return in_array(request()->route()->getName(), $route_or_path) ? $class : false;
-    } else{
-        if (request()->route()->getName() == $route_or_path) {
-            return $class;
-        }
 
-        if (request()->is($route_or_path)) {
-            return $class;
-        }
+        return false;
     }
-
-    return false;
 }
 
 
-function spn_nav_item_open($data,  $default_class = 'active'){
-    foreach($data as $d){
-        if(spn_active_link($d, true)){
-            return $default_class;
+if (!function_exists('spn_nav_item_open')) {
+    function spn_nav_item_open($data,  $default_class = 'active'){
+        foreach($data as $d){
+            if(spn_active_link($d, true)){
+                return $default_class;
+            }
         }
-    }
 
-    return false;
+        return false;
+    }
 }
 
 if (!function_exists('canApprove')) {
@@ -638,8 +678,10 @@ if (!function_exists('getThemeColor')){
     }
 }
 
-function checkEmail($email) {
-    $find1 = strpos($email, '@');
-    $find2 = strpos($email, '.');
-    return ($find1 !== false && $find2 !== false && $find2 > $find1);
+if (!function_exists('checkEmail')) {
+    function checkEmail($email) {
+        $find1 = strpos($email, '@');
+        $find2 = strpos($email, '.');
+        return ($find1 !== false && $find2 !== false && $find2 > $find1);
+    }
 }

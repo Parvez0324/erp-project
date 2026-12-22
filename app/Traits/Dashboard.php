@@ -85,6 +85,13 @@ trait Dashboard
 
     public function currentShowroom()
     {
+        \Illuminate\Support\Facades\Log::warning(
+    'KAN_SHOWROOM_CHECK',
+    [
+        'showroom_id' => session()->get('showroom_id'),
+        'user_id' => auth()->id()
+    ]
+    );
         if(session()->get('showroom_id') == 1)
         {
             $showrooms = $this->showRoomRepository->all();

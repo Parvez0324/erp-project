@@ -25,6 +25,26 @@
         .kan-cust-table-wrap::-webkit-scrollbar-thumb:hover {
             background: #94A3B8 !important;
         }
+
+        /* Match the toolbar's outline-button sizing; keep the primary blue colors. */
+        #invoiceListView #kanCreateInvoiceAction {
+            background: #2563EB !important;
+            border-color: #2563EB !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.16) !important;
+        }
+        #invoiceListView #kanCreateInvoiceAction i {
+            color: inherit !important;
+        }
+        #invoiceListView #kanCreateInvoiceAction:hover {
+            background: #1D4ED8 !important;
+            border-color: #1D4ED8 !important;
+            color: #FFFFFF !important;
+        }
+        #invoiceListView #kanCreateInvoiceAction:focus-visible {
+            outline: 2px solid #93C5FD !important;
+            outline-offset: 2px !important;
+        }
     </style>
 
     <!-- 1. PAGE HEADER (Matches Reference Image & Customer Page) -->
@@ -48,7 +68,7 @@
         @if(Route::has('kan.einvoice.index') && optional(auth()->user()->role)->type === 'system_user')
             <a class="kan-btn-outline-action" href="{{ route('kan.einvoice.index') }}"><i class="bi bi-receipt"></i> E-Invoicing</a>
         @endif
-=======
+
 
             <button type="button" class="kan-btn-outline-action" onclick="showCompactToast('Import CSV', 'CSV Import template ready. Select a CSV file to import.', 'info')">
                 <i class="bi bi-upload"></i> Import
@@ -59,14 +79,10 @@
             </button>
 
 
-            {{-- KAN-INVOICE-STUDIO-V2: CREATE ENTRY --}}
-<button type="button" class="kan-btn-primary-action" onclick="openInvoiceForm('create')" data-kan-invoice-legacy="true">
-                <i class="bi bi-plus-lg"></i> {{ (\Illuminate\Support\Facades\Route::has('kan.invoice.studio.new') && class_exists(\App\Http\Controllers\KanInvoiceStudioController::class) && \App\Http\Controllers\KanInvoiceStudioController::canReview()) ? 'Original Invoice (Live)' : 'Create Invoice' }} <i class="bi bi-chevron-right" style="font-size: 10px; margin-left: 2px;"></i>
-            </button>
-@include('kan-invoice-studio.create-entry')
-=======
-            <button type="button" class="kan-btn-primary-action" onclick="openInvoiceForm('create')">
-                <i class="bi bi-plus-lg"></i> Create Invoice <i class="bi bi-chevron-right" style="font-size: 10px; margin-left: 2px;"></i>
+
+            {{-- Single Create Invoice button: retain the original rightmost action. --}}
+            <button type="button" id="kanCreateInvoiceAction" class="kan-btn-outline-action" onclick="openInvoiceForm('create')">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Create Invoice <i class="bi bi-chevron-right" aria-hidden="true" style="font-size: 10px; margin-left: 2px;"></i>
             </button>
 
         </div>
@@ -406,7 +422,7 @@
                                         @if(isset($inv['real_sale']) && Route::has('kan.approvals.invoice') && \App\Kan\EInvoice\Access::owner($inv['real_sale']) && \App\Kan\EInvoice\Approval::eligible($inv['real_sale']))
                                             <a class="kan-dropdown-item" href="{{ route('kan.approvals.invoice',$inv['real_sale']->id) }}"><i class="bi bi-check2-square"></i> Approval &amp; e-Invoice</a>
                                         @endif
-=======
+
 
                                         <a href="javascript:void(0)" class="kan-dropdown-item" onclick="openInvoiceForm('edit', {id: {{ $inv['id'] }}, invoice_no: '{{ $inv['invoice_no'] }}', customer: '{{ addslashes($inv['customer']) }}', date: '{{ $inv['date'] }}', due_date: '{{ $inv['due_date'] }}', total: '{{ $inv['total'] }}'})">
                                             <i class="bi bi-eye"></i> View Invoice
@@ -600,6 +616,7 @@
             </div>
         </div>
 
+        @include('kan_invoice_layouts.selector')
         <!-- 2. CREATE INVOICE 2-COLUMN GRID (Left Form, Right Live Sheet 305px) -->
         <div style="display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 8px; align-items: stretch; width: 100%; box-sizing: border-box;">
             <!-- LEFT COLUMN: Form Cards & Items Table -->
@@ -1755,7 +1772,7 @@ function syncPdfSheetContent() {
     var container = document.getElementById('invoicePdfDocumentContent');
     var docSheet = document.getElementById('invoiceDocSheet');
     if (container && docSheet) {
-        container.innerHTML = docSheet.innerHTML;
+        container.innerHTML = (window.KanSalesTemplate && window.KanSalesTemplate.html()) || docSheet.innerHTML;
         // Strip out the fullscreen footer from the cloned mini PDF
         var btnBar = container.querySelector('button');
         if (btnBar && btnBar.parentElement) {
@@ -1766,6 +1783,7 @@ function syncPdfSheetContent() {
 
 function openInvoicePreviewModal() {
     calcInvoiceTotals();
+    var kanTemplateHTML = window.KanSalesTemplate && window.KanSalesTemplate.html();
     var modal = document.getElementById('kanInvoicePreviewModal');
     var container = document.getElementById('kanInvoicePreviewModalContent');
     if (modal && container) {
@@ -1775,7 +1793,7 @@ function openInvoicePreviewModal() {
 
         var sheet = document.getElementById('invoiceDocSheet');
         if (sheet) {
-            container.innerHTML = sheet.innerHTML;
+            container.innerHTML = kanTemplateHTML || sheet.innerHTML;
             // Clean up sizing inside modal
             var tbl = container.querySelector('#docItemsTable');
             if (tbl) {
@@ -1802,6 +1820,8 @@ function closeInvoicePreviewModal() {
 
 function generateInvoicePrintHtml() {
     calcInvoiceTotals();
+    var kanTemplatePrint = window.KanSalesTemplate && window.KanSalesTemplate.printHTML();
+    if (kanTemplatePrint) return kanTemplatePrint;
     var invNo = document.getElementById('invNoInput') ? document.getElementById('invNoInput').value : (document.getElementById('docInvoiceNo') ? document.getElementById('docInvoiceNo').innerText : 'INV-2025-26-0021');
     var custName = document.getElementById('docCustomerName') ? document.getElementById('docCustomerName').innerText : 'ABC Enterprises';
     var custAddr = document.getElementById('docCustomerAddress') ? document.getElementById('docCustomerAddress').innerText : '123 Business Park, Mumbai - 400001, India';
@@ -1959,6 +1979,7 @@ function exportInvoicePdf() {
 }
 
 function downloadInvoicePdfAction() {
+    if (window.KanSalesTemplate && window.KanSalesTemplate.html()) { exportInvoicePdf(); return; }
     calcInvoiceTotals();
 
     // 1. Extract accurate Invoice Number from active form or preview sheet
@@ -2524,6 +2545,7 @@ function calcInvoiceTotals() {
 
     var docTbody = document.querySelector('#docItemsTable tbody');
     if (docTbody) docTbody.innerHTML = docRowsHtml;
+    if (window.KanSalesTemplate) window.KanSalesTemplate.refresh();
 }
 
 function addInvoiceItemRow(showToast) {
