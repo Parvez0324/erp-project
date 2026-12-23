@@ -101,11 +101,12 @@ class Approval
             $levels=$policy->enabled?json_decode($policy->levels,true):self::steps($last->id)->pluck('approver_id')->all();
             $allowSelf=$policy->enabled?(bool)$policy->allow_self:(bool)$last->allow_self;
             $version=$policy->enabled?$policy->version:$last->policy_version;
+            if($policy->enabled) $levels=\App\Kan\Workflow\Policy::invoiceLevels($sale,$levels); // KAN_WORKFLOW_RULES_V1
             $levels=array_values(array_map('intval',$levels));
             if(!$levels || count($levels)>10 || count($levels)!==count(array_unique($levels)) ||
                 User::query()->where('is_active',1)->whereIn('id',$levels)->count()!==count($levels))
                 self::fail('Configured approvers are unavailable. Ask the administrator to update the workflow.');
-            if(!$allowSelf && in_array((int)$actor,$levels,true))
+            if(!$allowSelf && (in_array((int)$actor,$levels,true)||in_array((int)$sale->created_by,$levels,true)))
                 self::fail('Self-approval is disabled. Ask another authorised submitter or update the approval policy.');
             $req=DB::table('kan_invoice_approvals')->insertGetId(['sale_id'=>$id,'revision'=>$last?$last->revision+1:1,'policy_version'=>$version,
                 'allow_self'=>$allowSelf,'status'=>'pending','current_level'=>1,'submitted_by'=>$actor,

@@ -144,6 +144,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function update(array $data, $id)
     {
+        \App\Kan\Workflow\HostGate::purchaseChange((int)$id);
         $error = 1;
         $sender = explode('-', $data['showroom']);
         $otherTaxDetails = explode('-', $data['total_tax']);
@@ -261,6 +262,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function approve($id)
     {
+        \App\Kan\Workflow\HostGate::purchasePost((int)$id,true);
         $purchase = PurchaseOrder::find($id);
 
         //Chart account find
@@ -391,6 +393,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
             $extra_amount = abs($chart_account->balanceAmount);
             foreach ($purchase->supplier->purchases->where('is_paid', '!=', 2)->where('is_approved',1) as $key => $order) {
                 if ($order->is_paid != 2) {
+                    \App\Kan\Workflow\HostGate::purchaseFulfill((int)$order->id);
                     $due_amount = $order->payable_amount - $order->payments->sum('amount');
                     if ($due_amount > 0 && $extra_amount > 0) {
 
@@ -425,6 +428,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function delete($id)
     {
+        \App\Kan\Workflow\HostGate::purchaseDelete((int)$id);
         $order = PurchaseOrder::find($id);
         //deleting related items and histories
         foreach ($order->items as $item) {
@@ -445,10 +449,12 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function itemUpdate(array $data, $id)
     {
+        \App\Kan\Workflow\HostGate::purchaseFulfill((int)$id);
         $purchase = PurchaseOrder::find($id);
 
         foreach ($data as $key => $item) {
             $products = ProductItemDetail::find($item['item_id']);
+            if ($products && \App\Kan\Workflow\HostGate::governed('purchase_orders',(int)$id) && ($products->itemable_type!==PurchaseOrder::class || (int)$products->itemable_id!==(int)$id)) abort(403);
             if ($products) {
                 $decreaseQuantity = $item['quantity'] - $products->return_quantity;
 
@@ -492,6 +498,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function returnApprove($id)
     {
+        \App\Kan\Workflow\HostGate::purchaseFulfill((int)$id);
         $order = PurchaseOrder::findOrFail($id);
         $total_amount = 0;
         foreach ($order->items as $product) {
@@ -540,6 +547,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function payments(array $payments, $id)
     {
+        \App\Kan\Workflow\HostGate::purchaseFulfill((int)$id);
         $order = PurchaseOrder::find($id);
 
         $total_amount = 0;
@@ -641,6 +649,7 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function addToStock($id, $data)
     {
+        \App\Kan\Workflow\HostGate::purchaseFulfill((int)$id);
         $purchase = PurchaseOrder::find($id);
         $house = $purchase->purchasable;
 

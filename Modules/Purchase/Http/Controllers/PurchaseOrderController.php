@@ -187,11 +187,15 @@ class PurchaseOrderController extends Controller
     {
         DB::beginTransaction();
         try {
+            if (\App\Kan\Workflow\HostGate::governed('purchase_orders') && (($request->payment_method[0] ?? 'due-00') !== 'due-00' || $request->quick_amounts)) {
+                \App\Kan\Workflow\Policy::fail('Save the purchase as due. Payment may be recorded after workflow approval and purchase posting.');
+            }
             $order = $this->orderRepository->create($request->except("_token"));
-            if ($request->payment_method[0] != "due-00" && !empty($request->amount[0]) ) {
+            $workflowRequest = \App\Kan\Workflow\HostGate::purchaseSubmit($order); // KAN_WORKFLOW_PO_SUBMIT
+            if (!$workflowRequest && $request->payment_method[0] != "due-00" && !empty($request->amount[0]) ) {
                $this->savePaymentFirst($request, $order->id);
             }
-            if (app('business_settings')->where('type', 'purchase_approval')->first()->status == 1) {
+            if (!$workflowRequest && app('business_settings')->where('type', 'purchase_approval')->first()->status == 1) {
                 $this->orderRepository->approve($order->id);
             }
             DB::commit();
@@ -201,7 +205,7 @@ class PurchaseOrderController extends Controller
                 $content = 'A purchase has been made by ' . $created_by . ' which Invoice No. is <a href="' . route("purchase_order.show", $order->id) . '">' . $order->invoice_no . '</a> for this you have to pay total of ' . $order->payable_amount . '';
                 $number = $order->supplier ? $order->supplier->mobile : null;
                 $message = 'A Purchase has been created by ' . $created_by . ', Invoice No: ' . $order->invoice_no . ', Amount: ' . single_price($order->payable_amount) . '';
-                if ($order->supplier && $order->supplier->email) {
+                if (!$workflowRequest && $order->supplier && $order->supplier->email) {
                     $this->sendNotification($order, $order->supplier->email, 'Purchase Create Reminder', $content, $number, $message,null,null,route('purchase_order.show',$order->id));
                 }
             } catch (\Throwable $ne) {
@@ -299,8 +303,7 @@ class PurchaseOrderController extends Controller
         $payments = array_merge($cash_payments, $bank_payments, $quick_payments);
 
         $this->orderRepository->payments($payments, $id);
-        DB::commit();
-        return 1;
+        return 1; // caller owns transaction
     }
 
     public function savePayment(Request $request, $id)
@@ -309,6 +312,7 @@ class PurchaseOrderController extends Controller
             "amount" => "required_without_all:payment_method,quick_amounts",
             "payment_method" => "required_without_all:amount,quick_amounts",
         ]);
+        DB::beginTransaction();
         try {
             $bank_payments = $cash_payments = [];
 
@@ -349,6 +353,7 @@ class PurchaseOrderController extends Controller
             Toastr::success(trans('purchase.Payment Successful'), 'Success!');
             return redirect()->route('purchase_order.index');
         } catch (\Exception $e) {
+            DB::rollBack();
             \LogActivity::errorLog($e->getMessage());
             Toastr::error(trans('common.Something Went Wrong'));
 
@@ -408,6 +413,7 @@ class PurchaseOrderController extends Controller
         DB::beginTransaction();
         try {
             $order = $this->orderRepository->update($request->except("_token"), $id);
+            $workflowRequest = \App\Kan\Workflow\HostGate::purchaseSubmit($order);
             DB::commit();
 
             try {
@@ -415,7 +421,7 @@ class PurchaseOrderController extends Controller
                 $content = 'A purchase has been made by ' . $updated_by . ' which Invoice No. is <a href="' . route("purchase_order.show", $order->id) . '">' . $order->invoice_no . '</a> for this you have to pay total of ' . $order->payable_amount . '';
                 $number = $order->supplier ? $order->supplier->mobile : null;
                 $message = 'A Purchase has been created by ' . $updated_by . ', Invoice No: ' . $order->invoice_no . ', Amount: ' . single_price($order->payable_amount) . '';
-                if ($order->supplier && $order->supplier->email) {
+                if (!$workflowRequest && $order->supplier && $order->supplier->email) {
                     $this->sendNotification($order, $order->supplier->email, 'Purchase Update Reminder', $content, $number, $message,null,null,route('purchase_order.show',$order->id));
                 }
             } catch (\Throwable $ne) {
@@ -711,11 +717,14 @@ class PurchaseOrderController extends Controller
 
     public function returnApprove($id)
     {
+        DB::beginTransaction();
         try {
             $this->orderRepository->returnApprove($id);
+            DB::commit();
             Toastr::success(trans('purchase.Purchase Return has been Approved'));
             return back();
         } catch (\Exception $e) {
+            DB::rollBack();
             \LogActivity::errorLog($e->getMessage());
             Toastr::error(trans('common.Something Went Wrong'));
             return back();
@@ -883,6 +892,7 @@ class PurchaseOrderController extends Controller
     public function send_mail($id)
     {
         try {
+            if (!\App\Kan\Workflow\HostGate::purchaseNotify((int)$id)) {Toastr::warning('Complete purchase approval before sending.'); return back();}
 
             $data = $this->orderRepository->find($id);
             if ($data->supplier->email != null) {

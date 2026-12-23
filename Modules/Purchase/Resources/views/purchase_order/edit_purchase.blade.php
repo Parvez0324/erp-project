@@ -603,28 +603,32 @@ function saveBillDraft() {
     showCompactToast('Draft Saved', 'Vendor bill saved as draft successfully.', 'info');
 }
 
-function submitBillEditForm() {
+async function submitBillEditForm() {
     var form = document.getElementById('kanBillEditForm');
+    if (!form || form.dataset.kanSaving === '1') return;
+    if (!form.reportValidity()) return;
+    form.dataset.kanSaving = '1';
     var formData = new FormData(form);
-
-    // Instant zero-lag optimistic feedback (0ms latency)
-    showCompactToast('Bill Updated', 'Vendor bill {{ $billNo }} updated successfully!', 'success');
-
-    // Background asynchronous persistence
-    fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest',
-            'Accept': 'application/json'
-        }
-    }).catch(function(err) {
-        console.warn('Background sync note:', err);
+    ["product_price[]", "product_selling_price[]", "item_price[]", "item_selling_price[]"].forEach(function(key) {
+        var values=formData.getAll(key); if (!values.length) return;
+        formData.delete(key); values.forEach(function(v) { formData.append(key, String(v).replace(/,/g, '')); });
     });
-
-    setTimeout(function() {
-        window.location.href = "{{ url('purchase/bills') }}";
-    }, 350);
+    try {
+        var response = await fetch(form.action, {
+            method: 'POST', body: formData,
+            headers: {'X-Requested-With':'XMLHttpRequest','Accept':'application/json'}
+        });
+        var result=await response.json();
+        if(!response.ok || result.success!==true) {
+            var detail=result.message||'The server could not save this document.';
+            if(result.errors) detail=Object.values(result.errors).reduce(function(a,b){return a.concat(b);},[]).join(' ');
+            // Use plain text in the native alert, not HTML interpolation of errors.
+            window.alert(detail);return;
+        }
+        window.location.href=result.redirect_url || "{{ url('purchase/bills') }}";
+    } catch(error) {
+        window.alert('Save could not be confirmed. Check the expenses/purchase list and My Approvals before retrying.');
+    } finally {form.dataset.kanSaving='0';}
 }
 
 function eradicateNiceSelects() {

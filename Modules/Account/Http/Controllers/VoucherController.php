@@ -244,8 +244,10 @@ class VoucherController extends Controller
 
     public function approval_status(Request $request)
     {
+        DB::beginTransaction();
         try {
             $voucher = $this->voucherRepository->status_approval($request->except("_token"));
+            DB::commit();
 
             $created_by = Auth::user()->name;
             $content = 'A Voucher has been Approve by ' . $created_by .'';
@@ -256,6 +258,7 @@ class VoucherController extends Controller
             \LogActivity::successLog('Voucher status has been updated');
             return 1;
         } catch (\Exception $e) {
+            if(DB::transactionLevel()>0) DB::rollBack();
             \LogActivity::errorLog($e->getMessage());
             return back();
         }

@@ -1,5 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
+    @include('kan_workflow.purchase_panel',['order'=>$order])
     @push('css')
         <style>
             .invoice_table {

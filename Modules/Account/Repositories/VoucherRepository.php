@@ -136,6 +136,7 @@ class VoucherRepository implements VoucherRepositoryInterface
 
     public function update(array $data, $id)
     {
+        \App\Kan\Workflow\HostGate::voucherMutation((int)$id);
         $Voucher = '';
         $transactions = $this->trranactionEntry($data);
         $Voucher = Voucher::findOrFail($id);
@@ -189,6 +190,7 @@ class VoucherRepository implements VoucherRepositoryInterface
 
     public function delete($id)
     {
+        \App\Kan\Workflow\HostGate::voucherMutation((int)$id);
         $Voucher = Voucher::findOrFail($id);
         foreach ($Voucher->transactions as $transaction) {
             $transaction->fromAccounts()->detach();
@@ -250,6 +252,7 @@ class VoucherRepository implements VoucherRepositoryInterface
 
     public function status_approval(array $data)
     {
+        \App\Kan\Workflow\HostGate::voucherApproval((int)$data['id'],$data['status']);
         $voucher = Voucher::findOrFail($data['id']);
         $voucher->is_approve = $data['status'];
         $voucher->save();
@@ -264,7 +267,7 @@ class VoucherRepository implements VoucherRepositoryInterface
 
     public function allApproved()
     {
-        return Voucher::where('is_approve', 0)->update(['is_approve' => 1]);
+        return \App\Kan\Workflow\HostGate::excludeExpenseBulk(Voucher::where('is_approve', 0))->update(['is_approve' => 1]);
     }
 
     public function expenses($type)

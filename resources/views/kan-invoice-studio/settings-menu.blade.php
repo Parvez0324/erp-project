@@ -8,7 +8,7 @@
 @endphp
 @if($kanInvoiceCanReview)
     @php
-        $kanInvoiceSettingsOpen = request()->routeIs('kan.invoice.settings.*');
+        $kanInvoiceSettingsOpen = request()->routeIs('kan.invoice.settings.*','kan.workflow.settings');
         $kanInvoiceSettingsHref = route($kanInvoiceHasTemplate ? 'kan.invoice.settings.templates' : 'kan.invoice.settings.integration');
     @endphp
     <li class="kan-nav-item has-submenu {{ $kanInvoiceSettingsOpen ? 'active open' : '' }}">
@@ -20,6 +20,7 @@
         </a>
         <ul class="kan-nav-submenu">
             @include('kan-invoice-studio.settings-branch')
+            @include('kan_workflow.settings_link')
         </ul>
     </li>
 @else
@@ -30,3 +31,5 @@
         </a>
     </li>
 @endif
+
+@include('kan_workflow.queue_link')
