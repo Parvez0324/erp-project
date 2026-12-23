@@ -832,7 +832,14 @@
             }
             var d = res.data.data;
             lastTaxpayerData = d;
-            var statusColor = d.status === 'Active' ? '#059669' : '#DC2626';
+            var statusColor = d.status === 'Active' ? '#059669' : (d.status === 'Format Valid' ? '#2563EB' : '#DC2626');
+            var apiNotice = res.data.needs_api_key
+                ? '<div style="margin-top:10px;padding:9px 11px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;font-size:11px;color:#9A3412;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                    '<span>To auto-fetch live GST legal name &amp; registration date (without CAPTCHA), add <code>GSTIN_API_KEY</code> in <code>.env</code>.</span>' +
+                    '<a href="' + (res.data.portal_url || 'https://services.gst.gov.in/services/searchtp') + '" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:600;white-space:nowrap;text-decoration:none;"><i class="bi bi-box-arrow-up-right"></i> Verify on GST Portal</a>' +
+                  '</div>'
+                : '';
+            var addrRow = d.address ? ('<div class="kan-tp-kv"><span>Principal Place of Business</span><strong>' + d.address + '</strong></div>') : '';
             document.getElementById('taxpayerModalBody').innerHTML =
                 '<div style="font-size:12.5px;color:#475569;">Entered GSTIN/UIN: <strong style="color:#0F172A;font-family:monospace;">' + d.gstin + '</strong>' +
                 ' <span style="font-size:10px;background:#F1F5F9;color:#475569;padding:2px 7px;border-radius:999px;margin-left:6px;">' + res.data.source + '</span></div>' +
@@ -846,7 +853,9 @@
                 '<div class="kan-tp-kv"><span>State Jurisdiction</span><strong>' + d.state_jurisdiction + '</strong></div>' +
                 '<div class="kan-tp-kv"><span>Constitution of Business</span><strong>' + d.constitution + '</strong></div>' +
                 '<div class="kan-tp-kv"><span>Business Trade Name</span><strong>' + d.trade_name + '</strong></div>' +
-                '<div class="kan-tp-kv"><span>e-Invoicing Applicability</span><strong>' + d.einvoicing + '</strong></div>';
+                '<div class="kan-tp-kv"><span>e-Invoicing Applicability</span><strong>' + d.einvoicing + '</strong></div>' +
+                addrRow +
+                apiNotice;
             document.getElementById('taxpayerModal').style.display = 'flex';
         })
         .catch(function() {

@@ -2512,24 +2512,80 @@ class PurchaseOrderController extends Controller
         $stateName = $stateCodes[$stateCode] ?? 'Unknown State';
         $constitution = $entityTypes[$entityChar] ?? 'Registered Business';
 
+        // 1. Live GSTIN API lookup when configured in .env (GSTIN_API_KEY / optional GSTIN_API_URL)
+        $apiKey = trim((string) env('GSTIN_API_KEY', ''));
+        $apiUrlTpl = trim((string) env('GSTIN_API_URL', ''));
+        if ($apiKey !== '') {
+            try {
+                $url = $apiUrlTpl !== ''
+                    ? str_replace(['{key}', '{gstin}'], [$apiKey, $gstin], $apiUrlTpl)
+                    : ('https://sheet.gstincheck.co.in/check/' . urlencode($apiKey) . '/' . urlencode($gstin));
+                $resp = \Illuminate\Support\Facades\Http::timeout(8)->acceptJson()->get($url);
+                if ($resp->successful()) {
+                    $json = $resp->json();
+                    $d = $json['data'] ?? ($json['taxpayerInfo'] ?? null);
+                    if (is_array($d) && (!empty($d['lgnm']) || !empty($d['legalName']) || !empty($d['tradeNam']))) {
+                        $addr = '';
+                        if (isset($d['pradr']['adr'])) {
+                            $addr = $d['pradr']['adr'];
+                        } elseif (isset($d['principalPlaceOfBusiness'])) {
+                            $addr = (string) $d['principalPlaceOfBusiness'];
+                        }
+                        return response()->json([
+                            'success' => true,
+                            'source' => 'Live GST API',
+                            'portal_url' => 'https://services.gst.gov.in/services/searchtp',
+                            'data' => [
+                                'gstin' => $gstin,
+                                'company_name' => $d['lgnm'] ?? ($d['legalName'] ?? ($d['tradeNam'] ?? '')),
+                                'trade_name' => $d['tradeNam'] ?? ($d['tradeName'] ?? ($d['lgnm'] ?? '')),
+                                'registration_date' => $d['rgdt'] ?? ($d['registrationDate'] ?? 'Not available'),
+                                'status' => $d['sts'] ?? ($d['status'] ?? 'Active'),
+                                'taxpayer_type' => $d['dty'] ?? ($d['taxpayerType'] ?? 'Regular'),
+                                'centre_jurisdiction' => $d['ctj'] ?? ('State Code ' . $stateCode),
+                                'state_jurisdiction' => $d['stj'] ?? $stateName,
+                                'constitution' => $d['ctb'] ?? $constitution,
+                                'einvoicing' => !empty($d['einvoiceStatus']) ? $d['einvoiceStatus'] : 'Check IRP Portal',
+                                'address' => $addr,
+                                'state_option' => $stateName !== 'Unknown State' ? $stateName : '',
+                                'vendor_id' => null,
+                            ],
+                        ]);
+                    }
+                    if (isset($json['flag']) && $json['flag'] === false) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => $json['message'] ?? 'GSTIN not found in GST records.',
+                        ], 422);
+                    }
+                }
+            } catch (\Throwable $e) {
+                \LogActivity::errorLog('GSTIN API lookup failed: ' . $e->getMessage());
+            }
+        }
+
+        // 2. Fallback: Match against ERP Vendor Master (contacts table)
         $matchedVendor = DB::table('contacts')
             ->whereRaw('UPPER(TRIM(tax_number)) = ?', [$gstin])
             ->first();
 
         return response()->json([
             'success' => true,
-            'source' => $matchedVendor ? 'ERP Vendor Master' : 'GSTIN Format Validation',
+            'source' => $matchedVendor ? 'ERP Vendor Master' : 'API Key Not Configured',
+            'needs_api_key' => !$matchedVendor && $apiKey === '',
+            'portal_url' => 'https://services.gst.gov.in/services/searchtp',
             'data' => [
                 'gstin' => $gstin,
-                'company_name' => $matchedVendor ? ($matchedVendor->business_name ?: $matchedVendor->name) : 'Taxpayer (Not yet saved in Vendor Master)',
+                'company_name' => $matchedVendor ? ($matchedVendor->business_name ?: $matchedVendor->name) : 'Live GST API not configured',
                 'trade_name' => $matchedVendor ? $matchedVendor->name : 'PAN: ' . $pan,
                 'registration_date' => ($matchedVendor && $matchedVendor->created_at) ? \Carbon\Carbon::parse($matchedVendor->created_at)->format('d/m/Y') : 'Not available',
-                'status' => ($matchedVendor && (int) $matchedVendor->is_active === 0) ? 'Inactive' : 'Active',
+                'status' => ($matchedVendor && (int) $matchedVendor->is_active === 0) ? 'Inactive' : 'Format Valid',
                 'taxpayer_type' => 'Regular',
                 'centre_jurisdiction' => 'State Code ' . $stateCode,
                 'state_jurisdiction' => $stateName,
                 'constitution' => $constitution,
                 'einvoicing' => 'Check IRP Portal',
+                'address' => $matchedVendor ? trim((string) $matchedVendor->address) : '',
                 'state_option' => $stateName !== 'Unknown State' ? $stateName : '',
                 'vendor_id' => $matchedVendor ? $matchedVendor->id : null,
             ],
