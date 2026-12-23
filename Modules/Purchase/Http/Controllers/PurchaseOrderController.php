@@ -1410,11 +1410,11 @@ class PurchaseOrderController extends Controller
                 'ps.id',
                 'p.id as product_id',
                 'p.product_name',
-                'p.tax',
+                DB::raw('5 as tax'),
                 'ps.sku',
                 'ps.purchase_price',
                 'ps.selling_price',
-                'u.name as unit_name'
+                DB::raw('COALESCE(u.name, "Pcs") as unit_name')
             )
             ->orderBy('p.product_name')
             ->get();
