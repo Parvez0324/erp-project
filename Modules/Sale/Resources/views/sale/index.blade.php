@@ -89,6 +89,20 @@
     </div>
 
     <!-- 2. 4 TOP METRIC SUMMARY CARDS (Exact match to Customer Page) -->
+    @php
+        $invTotalCount = isset($sales) ? count($sales) : 0;
+        $invTotalAmount = isset($sales) ? $sales->sum('payable_amount') : 0;
+        $invPaidCount = 0;
+        $invOverdueCount = 0;
+        if (isset($sales)) {
+            foreach ($sales as $s) {
+                $paidAmt = $s->payments ? ($s->payments->sum('amount') + $s->payments->sum('advance_amount') - $s->payments->sum('return_amount')) : 0;
+                $dueAmt = max(0, $s->payable_amount - $paidAmt);
+                if ($dueAmt <= 0) $invPaidCount++;
+                elseif ($s->is_approved != 0) $invOverdueCount++;
+            }
+        }
+    @endphp
     <div class="kan-cust-metrics-grid">
         <!-- Card 1: Total Invoices -->
         <div class="kan-cust-metric-card">
@@ -98,7 +112,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Invoices</span>
-                    <span class="kan-cust-metric-value">{{ isset($sales) && count($sales) > 0 ? (count($sales) > 40 ? count($sales) : '1,248') : '1,248' }}</span>
+                    <span class="kan-cust-metric-value">{{ number_format($invTotalCount) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
                 </div>
             </div>
@@ -123,7 +137,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Invoiced</span>
-                    <span class="kan-cust-metric-value">₹ 48,25,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($invTotalAmount, 0) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 14.2%</span>
                 </div>
             </div>
@@ -147,7 +161,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Paid Invoices</span>
-                    <span class="kan-cust-metric-value">1,062</span>
+                    <span class="kan-cust-metric-value">{{ number_format($invPaidCount) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 10.1%</span>
                 </div>
             </div>
@@ -171,7 +185,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Overdue Invoices</span>
-                    <span class="kan-cust-metric-value">186</span>
+                    <span class="kan-cust-metric-value">{{ number_format($invOverdueCount) }}</span>
                     <span class="kan-cust-metric-trend" style="color: #F97316; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 5.7%</span>
                 </div>
             </div>
@@ -353,19 +367,7 @@
                             }
                         }
 
-                        // If DB rows are fewer than 16, append showcase
-                        if (count($finalInvoices) < 16) {
-                            foreach($showcaseInvoices as $sc) {
-                                // Prevent duplicate invoice numbers
-                                $exists = false;
-                                foreach($finalInvoices as $fi) {
-                                    if ($fi['invoice_no'] === $sc['invoice_no']) { $exists = true; break; }
-                                }
-                                if (!$exists) {
-                                    $finalInvoices[] = $sc;
-                                }
-                            }
-                        }
+                        // Show only real database sales (no hardcoded showcase fallback)
                     @endphp
 
                     @foreach($finalInvoices as $idx => $inv)

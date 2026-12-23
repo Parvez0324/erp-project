@@ -31,6 +31,17 @@
     </div>
 
     <!-- 2. 4 TOP METRIC SUMMARY CARDS -->
+    @php
+        $billTotalCount = isset($orders) ? count($orders) : 0;
+        $billTotalVal = isset($orders) ? $orders->sum('payable_amount') : 0;
+        $billPaidVal = 0;
+        if (isset($orders)) {
+            foreach ($orders as $ord) {
+                $billPaidVal += $ord->payments ? ($ord->payments->sum('amount') + $ord->payments->sum('advance_amount') - $ord->payments->sum('return_amount')) : 0;
+            }
+        }
+        $billPendingVal = max(0, $billTotalVal - $billPaidVal);
+    @endphp
     <div class="kan-cust-metrics-grid" style="margin-bottom: 12px;">
         <!-- Card 1: Total Bills -->
         <div class="kan-cust-metric-card">
@@ -40,7 +51,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Bills</span>
-                    <span class="kan-cust-metric-value">1,248</span>
+                    <span class="kan-cust-metric-value">{{ number_format($billTotalCount) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 9.8%</span>
                 </div>
             </div>
@@ -65,7 +76,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Bill Value</span>
-                    <span class="kan-cust-metric-value">₹ 2,48,75,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($billTotalVal, 0) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.6%</span>
                 </div>
             </div>
@@ -89,7 +100,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Paid Amount</span>
-                    <span class="kan-cust-metric-value">₹ 1,86,35,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($billPaidVal, 0) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 14.2%</span>
                 </div>
             </div>
@@ -113,7 +124,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Pending Amount</span>
-                    <span class="kan-cust-metric-value">₹ 62,40,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($billPendingVal, 0) }}</span>
                     <span class="kan-cust-metric-trend" style="color: #F97316; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 5.4%</span>
                 </div>
             </div>
@@ -184,15 +195,7 @@
                 ];
             }
         }
-        if (count($finalBills) < 20) {
-            foreach($showcaseBills as $sc) {
-                $exists = false;
-                foreach($finalBills as $fb) {
-                    if ($fb['bill_no'] === $sc['bill_no'] || $fb['id'] === $sc['id']) { $exists = true; break; }
-                }
-                if (!$exists) $finalBills[] = $sc;
-            }
-        }
+        // Show only real database bills (no hardcoded showcase fallback)
         $uniqueVendors = collect($finalBills)->pluck('vendor')->unique()->filter()->values();
         $uniqueCategories = collect($finalBills)->pluck('category')->unique()->filter()->values();
     @endphp

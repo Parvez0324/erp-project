@@ -39,6 +39,16 @@
     </div>
 
     <!-- 2. 4 TOP METRIC SUMMARY CARDS (Exact match to Reference Image) -->
+    @php
+        $custTotalCount = isset($customers) ? count($customers) : 0;
+        $custTotalOutstanding = isset($customers) ? $customers->sum('opening_balance') : 0;
+        $custActiveCount = isset($customers) ? $customers->where('is_active', 1)->count() : 0;
+        $custHoldCount = max(0, $custTotalCount - $custActiveCount);
+        $topCustomer = (isset($customers) && count($customers) > 0) ? $customers->sortByDesc('opening_balance')->first() : null;
+        $topCustomerName = $topCustomer ? ($topCustomer->name ?: '-') : '—';
+        $topCustomerBalance = $topCustomer ? (float) ($topCustomer->opening_balance ?? 0) : 0;
+        $avgOrderVal = $custTotalCount > 0 ? ($custTotalOutstanding / $custTotalCount) : 0;
+    @endphp
     <div class="kan-cust-metrics-grid">
         <!-- Card 1: Total Customers -->
         <div class="kan-cust-metric-card">
@@ -48,8 +58,8 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Customers</span>
-                    <span class="kan-cust-metric-value">{{ count($customers) > 8 ? count($customers) : '1,248' }}</span>
-                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
+                    <span class="kan-cust-metric-value">{{ number_format($custTotalCount) }}</span>
+                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 0%</span>
                 </div>
             </div>
             <!-- Sparkline Zigzag SVG (Exact match to Reference Image) -->
@@ -73,8 +83,8 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Outstanding</span>
-                    <span class="kan-cust-metric-value">₹ 32,75,000</span>
-                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 8.3%</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($custTotalOutstanding, 0) }}</span>
+                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 0%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -102,8 +112,8 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Active Customers</span>
-                    <span class="kan-cust-metric-value">1,120</span>
-                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 10.1%</span>
+                    <span class="kan-cust-metric-value">{{ number_format($custActiveCount) }}</span>
+                    <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 0%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -126,8 +136,8 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Overdue Customers</span>
-                    <span class="kan-cust-metric-value">186</span>
-                    <span class="kan-cust-metric-trend" style="color: #F97316; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 5.7%</span>
+                    <span class="kan-cust-metric-value">{{ number_format($custHoldCount) }}</span>
+                    <span class="kan-cust-metric-trend" style="color: #F97316; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 0%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -353,24 +363,21 @@
                                     'name' => $dbC->name ?: 'Customer ' . $dbC->id,
                                     'group' => $grp,
                                     'group_class' => $grpClass,
-                                    'gstin' => $dbC->tax_number ?: '27ABCDE' . (1000 + $dbC->id) . 'Z1',
+                                    'gstin' => $dbC->tax_number ?: '-',
                                     'contact' => $dbC->business_name ?: $dbC->name,
-                                    'phone' => $dbC->mobile ?: '+91 98765 00000',
-                                    'email' => $dbC->email ?: 'client' . $dbC->id . '@erp.com',
-                                    'outstanding' => '₹ ' . number_format($dbC->opening_balance ?: 150000),
+                                    'phone' => $dbC->mobile ?: '-',
+                                    'email' => $dbC->email ?: '-',
+                                    'outstanding' => '₹ ' . number_format((float) ($dbC->opening_balance ?? 0)),
                                     'status' => $status,
                                     'status_class' => $statusClass,
-                                    'city' => $dbC->city ?: 'Mumbai',
+                                    'city' => $dbC->city ?: '-',
                                     'is_db' => true
                                 ];
                             }
                         }
 
-                        // Combine: DB records on top, showcase records filling the rest
-                        $finalRows = array_merge($rows, array_slice($showcase, count($rows)));
-                        if (count($finalRows) < 40) {
-                            $finalRows = array_merge($finalRows, array_slice($showcase, 0, 40 - count($finalRows)));
-                        }
+                        // Show only real database customers (no hardcoded showcase fallback)
+                        $finalRows = $rows;
                     @endphp
 
                     @foreach($finalRows as $idx => $cust)
@@ -378,6 +385,8 @@
                             $pageNumber = intval(floor($idx / 8)) + 1;
                         @endphp
                         <tr class="customer-row" 
+                            data-id="{{ $cust['id'] }}"
+                            data-delete-url="{{ route('add_contact.delete', $cust['id']) }}"
                             data-page="{{ $pageNumber }}"
                             data-name="{{ strtolower($cust['name']) }}"
                             data-code="{{ strtolower($cust['code']) }}"
@@ -438,15 +447,14 @@
         <!-- Table Footer / Pagination -->
         <div class="kan-cust-table-footer">
             <div>
-                Showing <span id="shownCount">1 to 8</span> of <strong>1,248 customers</strong>
+                Showing <span id="shownCount">{{ count($finalRows) > 0 ? '1 to ' . min(8, count($finalRows)) : '0' }}</span> of <strong>{{ count($finalRows) }} customers</strong>
             </div>
             <div class="kan-pagination">
                 <button type="button" class="kan-page-btn" id="prevPageBtn" title="Previous"><i class="bi bi-chevron-left"></i></button>
-                <button type="button" class="kan-page-btn kan-pg-num active" data-page="1">1</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="2">2</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="3">3</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="4">4</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="5">5</button>
+                @php $totalCustPages = max(1, (int) ceil(count($finalRows) / 8)); @endphp
+                @for($p = 1; $p <= $totalCustPages; $p++)
+                    <button type="button" class="kan-page-btn kan-pg-num {{ $p === 1 ? 'active' : '' }}" data-page="{{ $p }}">{{ $p }}</button>
+                @endfor
                 <button type="button" class="kan-page-btn" id="nextPageBtn" title="Next"><i class="bi bi-chevron-right"></i></button>
 
                 <select class="kan-custom-select-source kan-pagination-select-source" id="pageSizeSelect">
@@ -468,8 +476,8 @@
             </div>
             <div class="kan-insight-body">
                 <div>
-                    <div class="kan-insight-main-text">ABC Enterprises</div>
-                    <div class="kan-insight-sub-text">₹ 12,50,000</div>
+                    <div class="kan-insight-main-text">{{ $topCustomerName }}</div>
+                    <div class="kan-insight-sub-text">₹ {{ number_format($topCustomerBalance, 0) }}</div>
                 </div>
                 <div class="kan-insight-trophy" title="Top Performing Client">🏆</div>
             </div>
@@ -483,7 +491,7 @@
             </div>
             <div class="kan-insight-body">
                 <div class="kan-insight-main-text">
-                    ₹ 10,040 <span class="trend-up" style="font-size: 11px; margin-left: 4px;"><i class="bi bi-arrow-up-short"></i> 7.2%</span>
+                    ₹ {{ number_format($avgOrderVal, 0) }} <span class="trend-up" style="font-size: 11px; margin-left: 4px;"><i class="bi bi-arrow-up-short"></i> 0%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -506,7 +514,7 @@
             </div>
             <div class="kan-insight-body">
                 <div class="kan-insight-main-text">
-                    18.5% <span class="trend-up" style="font-size: 11px; margin-left: 4px;"><i class="bi bi-arrow-up-short"></i> 2.3%</span>
+                    0% <span class="trend-up" style="font-size: 11px; margin-left: 4px;"><i class="bi bi-arrow-up-short"></i> 0%</span>
                 </div>
             </div>
             <svg class="kan-cust-metric-sparkline" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -3281,6 +3289,31 @@ function removeCustomerRow(btn) {
     closeAllActionMenus();
     var nameEl = row.querySelector('.kan-cust-name');
     var name = nameEl ? nameEl.innerText.trim() : 'Customer';
+    var deleteUrl = row.getAttribute('data-delete-url');
+
+    if (deleteUrl) {
+        fetch(deleteUrl, {
+            method: 'GET',
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(function(res) {
+            if (!res.ok) throw new Error('Delete failed');
+            row.style.transition = 'all 0.25s ease';
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(15px)';
+            setTimeout(function() {
+                row.remove();
+                showCompactToast('Customer Removed', '<strong>' + name + '</strong> deleted from database.', 'info');
+                setTimeout(function() { window.location.reload(); }, 450);
+            }, 250);
+        })
+        .catch(function() {
+            showCompactToast('Delete Failed', 'Could not delete <strong>' + name + '</strong> (it may have linked invoices).', 'danger');
+        });
+        return;
+    }
+
     row.style.transition = 'all 0.25s ease';
     row.style.opacity = '0';
     row.style.transform = 'translateX(15px)';
@@ -4108,7 +4141,8 @@ function clearCustomerFilters() {
     }
 
     if (typeof window.kanToggleEmptyTableRow === 'function') {
-        window.kanToggleEmptyTableRow('customerTableBody', 1);
+        var totalCustRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+        window.kanToggleEmptyTableRow('customerTableBody', totalCustRows, 'No customers match your current search or filters.', 'clearCustomerFilters');
     }
     if (typeof updateKanPagination === 'function') {
         updateKanPagination(1);
@@ -4233,16 +4267,19 @@ function viewCustomerDetails(name, code, gstin, phone, email, group, balance) {
 // 8. INTERACTIVE PAGINATION & LIVE INSTANT SEARCH
 // ==========================================================================
 var currentKanPage = 1;
-var totalKanPages = 5;
 var kanPageSize = 8;
+var totalKanPages = Math.max(1, Math.ceil(document.querySelectorAll('#customerTableBody .customer-row').length / kanPageSize));
 
 function updateKanPagination(targetPage) {
+    var rows = document.querySelectorAll('#customerTableBody .customer-row');
+    totalKanPages = Math.max(1, Math.ceil(rows.length / kanPageSize));
     if (targetPage < 1) targetPage = 1;
     if (targetPage > totalKanPages) targetPage = totalKanPages;
     currentKanPage = targetPage;
 
     document.querySelectorAll('.kan-pg-num').forEach(btn => {
         var p = parseInt(btn.getAttribute('data-page'));
+        btn.style.display = (p <= totalKanPages) ? '' : 'none';
         if (p === currentKanPage) {
             btn.classList.add('active');
         } else {
@@ -4255,7 +4292,6 @@ function updateKanPagination(targetPage) {
     if (prevBtn) prevBtn.style.opacity = (currentKanPage === 1) ? '0.4' : '1';
     if (nextBtn) nextBtn.style.opacity = (currentKanPage === totalKanPages) ? '0.4' : '1';
 
-    var rows = document.querySelectorAll('#customerTableBody .customer-row');
     var startIdx = (currentKanPage - 1) * kanPageSize;
     var endIdx = startIdx + kanPageSize;
     var visibleOnPage = 0;
@@ -4269,7 +4305,7 @@ function updateKanPagination(targetPage) {
         }
     });
 
-    var countText = (startIdx + 1) + ' to ' + (startIdx + visibleOnPage);
+    var countText = visibleOnPage > 0 ? ((startIdx + 1) + ' to ' + (startIdx + visibleOnPage)) : '0';
     var shownCountEl = document.getElementById('shownCount');
     if (shownCountEl) shownCountEl.innerText = countText;
 }
@@ -4342,7 +4378,8 @@ function applyCustomerFilters() {
 
     if (!query && !group && !status && !city) {
         if (typeof window.kanToggleEmptyTableRow === 'function') {
-            window.kanToggleEmptyTableRow('customerTableBody', 1);
+            var totalCustRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+            window.kanToggleEmptyTableRow('customerTableBody', totalCustRows, 'No customers match your current search or filters.', 'clearCustomerFilters');
         }
         updateKanPagination(currentKanPage);
         return;
@@ -4380,6 +4417,13 @@ function applyCustomerFilters() {
 }
 
 document.getElementById('customerSearchInput').addEventListener('input', applyCustomerFilters);
+
+(function initCustomerEmptyState() {
+    var totalCustRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+    if (totalCustRows === 0 && typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('customerTableBody', 0, 'No customers match your current search or filters.', 'clearCustomerFilters');
+    }
+})();
 
 function exportCustomerCSV() {
     var rows = [["Customer Code", "Customer Name", "Group", "GSTIN", "Contact Person", "Phone", "Email", "Outstanding", "Status"]];

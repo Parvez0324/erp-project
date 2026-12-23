@@ -49,9 +49,9 @@
                 </div>
                 <div class="kan-kpi-details">
                     <span class="kan-kpi-label">Net Revenue</span>
-                    <div class="kan-kpi-value">₹48.6L</div>
+                    <div class="kan-kpi-value">₹0</div>
                     <div class="kan-kpi-trend text-green">
-                        <i class="bi bi-arrow-up-short"></i> 12.8%
+                        <i class="bi bi-arrow-up-short"></i> 0%
                     </div>
                 </div>
             </div>
@@ -77,9 +77,9 @@
                 </div>
                 <div class="kan-kpi-details">
                     <span class="kan-kpi-label">Gross Profit</span>
-                    <div class="kan-kpi-value">₹14.2L</div>
+                    <div class="kan-kpi-value">₹0</div>
                     <div class="kan-kpi-trend text-green">
-                        <i class="bi bi-arrow-up-short"></i> 9.4%
+                        <i class="bi bi-arrow-up-short"></i> 0%
                     </div>
                 </div>
             </div>
@@ -105,9 +105,9 @@
                 </div>
                 <div class="kan-kpi-details">
                     <span class="kan-kpi-label">Total Orders</span>
-                    <div class="kan-kpi-value">1,284</div>
+                    <div class="kan-kpi-value">0</div>
                     <div class="kan-kpi-trend text-green">
-                        <i class="bi bi-arrow-up-short"></i> 8.2%
+                        <i class="bi bi-arrow-up-short"></i> 0%
                     </div>
                 </div>
             </div>
@@ -133,9 +133,9 @@
                 </div>
                 <div class="kan-kpi-details">
                     <span class="kan-kpi-label">Cash & Bank</span>
-                    <div class="kan-kpi-value">₹22.8L</div>
+                    <div class="kan-kpi-value">₹0</div>
                     <div class="kan-kpi-trend text-green">
-                        <i class="bi bi-arrow-up-short"></i> 4.1%
+                        <i class="bi bi-arrow-up-short"></i> 0%
                     </div>
                 </div>
             </div>
@@ -161,9 +161,9 @@
                 </div>
                 <div class="kan-kpi-details">
                     <span class="kan-kpi-label">Receivables</span>
-                    <div class="kan-kpi-value">₹8.4L</div>
+                    <div class="kan-kpi-value">₹0</div>
                     <div class="kan-kpi-trend text-red">
-                        <i class="bi bi-triangle-fill kan-trend-triangle"></i> Overdue: ₹2.1L
+                        <i class="bi bi-triangle-fill kan-trend-triangle"></i> Overdue: ₹0
                     </div>
                 </div>
             </div>
@@ -235,57 +235,38 @@
                         <line id="chartCrosshair" x1="604" y1="20" x2="604" y2="110" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" opacity="0"/>
 
                         <!-- Revenue Area & Path (Blue) -->
-                        <path d="M55,67 L116,59 L177,58 L238,52 L299,52 L360,49 L421,46 L482,52 L543,50 L604,37 L604,110 L55,110 Z" fill="url(#revGrad)"/>
-                        <polyline points="55,67 116,59 177,58 238,52 299,52 360,49 421,46 482,52 543,50 604,37" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M55,110 L604,110 L604,110 L55,110 Z" fill="url(#revGrad)"/>
+                        <polyline points="55,110 116,110 177,110 238,110 299,110 360,110 421,110 482,110 543,110 604,110" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
                         <!-- Expenses Area & Path (Orange) -->
-                        <path d="M55,86 L116,83 L177,82 L238,78 L299,75 L360,72 L421,70 L482,69 L543,72 L604,58 L604,110 L55,110 Z" fill="url(#expGrad)"/>
-                        <polyline points="55,86 116,83 177,82 238,78 299,75 360,72 421,70 482,69 543,72 604,58" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M55,110 L604,110 L604,110 L55,110 Z" fill="url(#expGrad)"/>
+                        <polyline points="55,110 116,110 177,110 238,110 299,110 360,110 421,110 482,110 543,110 604,110" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
                         <!-- Interactive Point Circles -->
-                        <!-- Jan -->
-                        <circle cx="55" cy="67" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="55" cy="86" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Feb -->
-                        <circle cx="116" cy="59" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="116" cy="83" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Mar -->
-                        <circle cx="177" cy="58" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="177" cy="82" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Apr -->
-                        <circle cx="238" cy="52" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="238" cy="78" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- May -->
-                        <circle cx="299" cy="52" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="299" cy="75" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Jun -->
-                        <circle cx="360" cy="49" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="360" cy="72" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Jul -->
-                        <circle cx="421" cy="46" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="421" cy="70" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Sep -->
-                        <circle cx="482" cy="52" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="482" cy="69" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Oct -->
-                        <circle cx="543" cy="50" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="543" cy="72" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
-
-                        <!-- Nov -->
-                        <circle cx="604" cy="37" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
-                        <circle cx="604" cy="58" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="55" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="55" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="116" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="116" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="177" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="177" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="238" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="238" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="299" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="299" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="360" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="360" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="421" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="421" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="482" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="482" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="543" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="543" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
+                        <circle cx="604" cy="110" r="3.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" class="chart-dot dot-rev"/>
+                        <circle cx="604" cy="110" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.8" class="chart-dot dot-exp"/>
 
                         <!-- Active Highlight Halo Rings (Hidden by default, shown on hover) -->
-                        <circle id="haloRev" cx="604" cy="37" r="7.5" fill="#2563EB" opacity="0"/>
-                        <circle id="haloExp" cx="604" cy="58" r="7.5" fill="#F97316" opacity="0"/>
+                        <circle id="haloRev" cx="604" cy="110" r="7.5" fill="#2563EB" opacity="0"/>
+                        <circle id="haloExp" cx="604" cy="110" r="7.5" fill="#F97316" opacity="0"/>
 
                         <!-- X-Axis Month Labels -->
                         <text x="55" y="126" font-size="10.5" fill="#64748B" font-weight="500" text-anchor="middle">Jan</text>
@@ -303,8 +284,8 @@
                     <!-- Interactive Tooltip (Pops up dynamically on hover) -->
                     <div class="kan-chart-tooltip" id="kanDynamicTooltip" style="display: none; opacity: 0; top: 8px; right: 45px; left: auto;">
                         <div class="kan-tt-date" id="tooltipDate">Nov 2026</div>
-                        <div class="kan-tt-row"><span class="kan-dot bg-blue-dot"></span> <span class="kan-tt-name">Revenue</span> <strong id="tooltipRev">₹48.6L</strong></div>
-                        <div class="kan-tt-row"><span class="kan-dot bg-orange-dot"></span> <span class="kan-tt-name">Expenses</span> <strong id="tooltipExp">₹34.4L</strong></div>
+                        <div class="kan-tt-row"><span class="kan-dot bg-blue-dot"></span> <span class="kan-tt-name">Revenue</span> <strong id="tooltipRev">₹0</strong></div>
+                        <div class="kan-tt-row"><span class="kan-dot bg-orange-dot"></span> <span class="kan-tt-name">Expenses</span> <strong id="tooltipExp">₹0</strong></div>
                     </div>
                 </div>
             </div>
@@ -395,21 +376,21 @@
                 <div class="kan-donut-container">
                     <svg viewBox="0 0 100 100" class="kan-donut-svg">
                         <circle cx="50" cy="50" r="38" fill="transparent" stroke="#F1F5F9" stroke-width="13"/>
-                        <!-- Blue: Online 42% (Circumference = 238.76, 42% = 100.28) -->
+                        <!-- Blue: Online -->
                         <circle cx="50" cy="50" r="38" fill="transparent" stroke="#2563EB" stroke-width="13"
-                                stroke-dasharray="100.28 238.76" stroke-dashoffset="0" stroke-linecap="round"
-                                class="donut-segment" data-label="Online" data-pct="42%" data-val="₹20.4L"/>
-                        <!-- Green: Retail 35% (35% = 83.57) -->
+                                stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-linecap="round"
+                                class="donut-segment" data-label="Online" data-pct="0%" data-val="₹0"/>
+                        <!-- Green: Retail -->
                         <circle cx="50" cy="50" r="38" fill="transparent" stroke="#10B981" stroke-width="13"
-                                stroke-dasharray="83.57 238.76" stroke-dashoffset="-103" stroke-linecap="round"
-                                class="donut-segment" data-label="Retail" data-pct="35%" data-val="₹17.0L"/>
-                        <!-- Purple: Wholesale 23% (23% = 54.91) -->
+                                stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-linecap="round"
+                                class="donut-segment" data-label="Retail" data-pct="0%" data-val="₹0"/>
+                        <!-- Purple: Wholesale -->
                         <circle cx="50" cy="50" r="38" fill="transparent" stroke="#8B5CF6" stroke-width="13"
-                                stroke-dasharray="54.91 238.76" stroke-dashoffset="-189" stroke-linecap="round"
-                                class="donut-segment" data-label="Wholesale" data-pct="23%" data-val="₹11.2L"/>
+                                stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-linecap="round"
+                                class="donut-segment" data-label="Wholesale" data-pct="0%" data-val="₹0"/>
                     </svg>
                     <div class="kan-donut-center">
-                        <span class="kan-donut-amount">₹48.6L</span>
+                        <span class="kan-donut-amount">₹0</span>
                         <span class="kan-donut-sub">Total Sales</span>
                     </div>
                 </div>
@@ -418,15 +399,15 @@
                 <div class="kan-donut-legend">
                     <div class="kan-donut-legend-row" data-index="0">
                         <div class="kan-legend-label"><span class="kan-dot bg-blue-dot"></span> Online</div>
-                        <span class="kan-legend-val">42%</span>
+                        <span class="kan-legend-val">0%</span>
                     </div>
                     <div class="kan-donut-legend-row" data-index="1">
                         <div class="kan-legend-label"><span class="kan-dot bg-green-dot"></span> Retail</div>
-                        <span class="kan-legend-val">35%</span>
+                        <span class="kan-legend-val">0%</span>
                     </div>
                     <div class="kan-donut-legend-row" data-index="2">
                         <div class="kan-legend-label"><span class="kan-dot bg-purple-dot"></span> Wholesale</div>
-                        <span class="kan-legend-val">23%</span>
+                        <span class="kan-legend-val">0%</span>
                     </div>
                 </div>
             </div>
@@ -449,12 +430,12 @@
                 <!-- Top: Metric Stats with Vertical Divider -->
                 <div class="kan-inventory-stats">
                     <div class="kan-inv-stat">
-                        <div class="kan-inv-val">₹31.5L</div>
+                        <div class="kan-inv-val">₹0</div>
                         <div class="kan-inv-label">Stock Value</div>
                     </div>
                     <div class="kan-inv-divider"></div>
                     <div class="kan-inv-stat">
-                        <div class="kan-inv-val text-amber">24</div>
+                        <div class="kan-inv-val text-amber">0</div>
                         <div class="kan-inv-label">Low Stock SKUs</div>
                     </div>
                 </div>
@@ -471,9 +452,9 @@
                                 <circle cx="23" cy="23" r="18" fill="none" stroke="#D1FAE5" stroke-width="4.5"/>
                                 <!-- Vibrant emerald green active progress -->
                                 <circle cx="23" cy="23" r="18" fill="none" stroke="#00C48C" stroke-width="4.5"
-                                        stroke-dasharray="103 113.1" stroke-linecap="round" transform="rotate(-90 23 23)"/>
+                                        stroke-dasharray="0 113.1" stroke-linecap="round" transform="rotate(-90 23 23)"/>
                             </svg>
-                            <span class="kan-gauge-text">91%</span>
+                            <span class="kan-gauge-text">0%</span>
                         </div>
                         <div class="kan-gauge-desc">
                             <strong>Fulfilment Rate</strong>
@@ -553,32 +534,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="text-muted nowrap-col">30 Nov 2026</td>
-                            <td class="font-medium text-dark nowrap-col">Reliance Traders</td>
-                            <td class="text-muted nowrap-col">SO-1024</td>
-                            <td class="font-semibold text-dark nowrap-col">₹1,25,000</td>
-                            <td class="nowrap-col"><span class="kan-status-pill status-paid">Paid</span></td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted nowrap-col">29 Nov 2026</td>
-                            <td class="font-medium text-dark nowrap-col">ABC Enterprises</td>
-                            <td class="text-muted nowrap-col">PI-2048</td>
-                            <td class="font-semibold text-dark nowrap-col">₹85,000</td>
-                            <td class="nowrap-col"><span class="kan-status-pill status-pending">Pending</span></td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted nowrap-col">28 Nov 2026</td>
-                            <td class="font-medium text-dark nowrap-col">Global Retail Ltd</td>
-                            <td class="text-muted nowrap-col">SI-1776</td>
-                            <td class="font-semibold text-dark nowrap-col">₹2,10,000</td>
-                            <td class="nowrap-col"><span class="kan-status-pill status-paid">Paid</span></td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted nowrap-col">27 Nov 2026</td>
-                            <td class="font-medium text-dark nowrap-col">Metro Supplies</td>
-                            <td class="text-muted nowrap-col">PO-1132</td>
-                            <td class="font-semibold text-dark nowrap-col">₹75,000</td>
-                            <td class="nowrap-col"><span class="kan-status-pill status-overdue">Overdue</span></td>
+                            <td colspan="5" class="text-center text-muted" style="padding: 24px;">No recent orders found.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -592,16 +548,16 @@
 <script>
 (function() {
     var chartData = [
-        { month: 'Jan 2026', rev: '₹29.0L', exp: '₹16.0L', x: 55, revY: 67, expY: 86 },
-        { month: 'Feb 2026', rev: '₹34.0L', exp: '₹18.0L', x: 116, revY: 59, expY: 83 },
-        { month: 'Mar 2026', rev: '₹35.0L', exp: '₹19.0L', x: 177, revY: 58, expY: 82 },
-        { month: 'Apr 2026', rev: '₹38.5L', exp: '₹22.0L', x: 238, revY: 52, expY: 78 },
-        { month: 'May 2026', rev: '₹38.5L', exp: '₹24.0L', x: 299, revY: 52, expY: 75 },
-        { month: 'Jun 2026', rev: '₹41.0L', exp: '₹26.0L', x: 360, revY: 49, expY: 72 },
-        { month: 'Jul 2026', rev: '₹43.0L', exp: '₹27.0L', x: 421, revY: 46, expY: 70 },
-        { month: 'Sep 2026', rev: '₹38.5L', exp: '₹28.0L', x: 482, revY: 52, expY: 69 },
-        { month: 'Oct 2026', rev: '₹40.0L', exp: '₹26.0L', x: 543, revY: 50, expY: 72 },
-        { month: 'Nov 2026', rev: '₹48.6L', exp: '₹34.4L', x: 604, revY: 37, expY: 58 }
+        { month: 'Jan 2026', rev: '₹0', exp: '₹0', x: 55, revY: 110, expY: 110 },
+        { month: 'Feb 2026', rev: '₹0', exp: '₹0', x: 116, revY: 110, expY: 110 },
+        { month: 'Mar 2026', rev: '₹0', exp: '₹0', x: 177, revY: 110, expY: 110 },
+        { month: 'Apr 2026', rev: '₹0', exp: '₹0', x: 238, revY: 110, expY: 110 },
+        { month: 'May 2026', rev: '₹0', exp: '₹0', x: 299, revY: 110, expY: 110 },
+        { month: 'Jun 2026', rev: '₹0', exp: '₹0', x: 360, revY: 110, expY: 110 },
+        { month: 'Jul 2026', rev: '₹0', exp: '₹0', x: 421, revY: 110, expY: 110 },
+        { month: 'Sep 2026', rev: '₹0', exp: '₹0', x: 482, revY: 110, expY: 110 },
+        { month: 'Oct 2026', rev: '₹0', exp: '₹0', x: 543, revY: 110, expY: 110 },
+        { month: 'Nov 2026', rev: '₹0', exp: '₹0', x: 604, revY: 110, expY: 110 }
     ];
 
     function setupChartHover() {
@@ -695,13 +651,13 @@
         var centerAmount = document.querySelector('.kan-donut-amount');
         var centerSub = document.querySelector('.kan-donut-sub');
 
-        var originalAmount = centerAmount ? centerAmount.textContent : '₹48.6L';
+        var originalAmount = centerAmount ? centerAmount.textContent : '₹0';
         var originalSub = centerSub ? centerSub.textContent : 'Total Sales';
 
         var donutData = [
-            { name: 'Online', pct: '42%', val: '₹20.4L' },
-            { name: 'Retail', pct: '35%', val: '₹17.0L' },
-            { name: 'Wholesale', pct: '23%', val: '₹11.2L' }
+            { name: 'Online', pct: '0%', val: '₹0' },
+            { name: 'Retail', pct: '0%', val: '₹0' },
+            { name: 'Wholesale', pct: '0%', val: '₹0' }
         ];
 
         function highlightSegment(idx) {
