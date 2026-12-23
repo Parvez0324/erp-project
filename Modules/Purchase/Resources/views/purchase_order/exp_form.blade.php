@@ -404,7 +404,7 @@
             <!-- GST & Tax Details Card -->
             <div class="kan-exp-card">
                 <h2 class="kan-exp-card-title"><i class="bi bi-percent" style="color: #2563EB;"></i> GST &amp; Tax Details</h2>
-                <div class="kan-exp-row-3" style="margin-bottom: 10px;">
+                <div class="kan-exp-row-2" style="margin-bottom: 10px;">
                     <div class="kan-exp-field">
                         <label class="kan-exp-label"><span class="kan-exp-label-main">GST Treatment <span class="req">*</span></span></label>
                         <select id="expGstTreatment" class="kan-custom-select-source" onchange="onGstTreatmentChange()">
@@ -414,6 +414,20 @@
                         </select>
                     </div>
 
+                    <!-- Vendor GSTIN + Get Taxpayer details (Right after GST Treatment) -->
+                    <div class="kan-exp-field" id="expVendorGstinWrap">
+                        <label class="kan-exp-label"><span class="kan-exp-label-main">Vendor GSTIN <span class="req">*</span></span></label>
+                        <div class="kan-exp-gstin-row">
+                            <input type="text" id="expVendorGstinInput" class="kan-exp-control" style="text-transform: uppercase; font-family: monospace;" value="{{ $vendorGstinVal }}" maxlength="15" placeholder="e.g. 27AAHCK3213D1ZY">
+                            <button type="button" class="kan-exp-gstin-btn" id="getTaxpayerBtn" onclick="lookupGstinTaxpayer()">
+                                <i class="bi bi-building-check"></i> Get Taxpayer details
+                            </button>
+                        </div>
+                        <small id="expGstinError" style="display: none; color: #DC2626; font-size: 11px; margin-top: 2px;"></small>
+                    </div>
+                </div>
+
+                <div class="kan-exp-row-2" style="margin-bottom: 10px;">
                     <div class="kan-exp-field" id="expSourceSupplyWrap">
                         <label class="kan-exp-label"><span class="kan-exp-label-main">Source of Supply <span class="req">*</span></span></label>
                         <select id="expSourceSupply" class="kan-custom-select-source" onchange="updateDependentTaxOptions()">
@@ -431,20 +445,6 @@
                                 <option value="{{ $st }}" {{ $destStateVal === $st ? 'selected' : '' }}>{{ $st }}</option>
                             @endforeach
                         </select>
-                    </div>
-                </div>
-
-                <!-- Vendor GSTIN + Get Taxpayer details (Shown for Regular / Composition / SEZ / Deemed Export) -->
-                <div id="expVendorGstinWrap" style="margin-bottom: 10px;">
-                    <div class="kan-exp-field">
-                        <label class="kan-exp-label"><span class="kan-exp-label-main">Vendor GSTIN <span class="req">*</span></span></label>
-                        <div class="kan-exp-gstin-row">
-                            <input type="text" id="expVendorGstinInput" class="kan-exp-control" style="max-width: 300px; text-transform: uppercase; font-family: monospace;" value="{{ $vendorGstinVal }}" maxlength="15" placeholder="e.g. 27AABCH7559R1ZP">
-                            <button type="button" class="kan-exp-gstin-btn" id="getTaxpayerBtn" onclick="lookupGstinTaxpayer()">
-                                <i class="bi bi-building-check"></i> Get Taxpayer details
-                            </button>
-                        </div>
-                        <small id="expGstinError" style="display: none; color: #DC2626; font-size: 11px; margin-top: 2px;"></small>
                     </div>
                 </div>
 
@@ -870,7 +870,13 @@
         if (lastTaxpayerData) {
             document.getElementById('expVendorGstinInput').value = lastTaxpayerData.gstin;
             if (lastTaxpayerData.state_option) {
-                document.getElementById('expSourceSupply').value = lastTaxpayerData.state_option;
+                var srcSel = document.getElementById('expSourceSupply');
+                srcSel.value = lastTaxpayerData.state_option;
+                if (typeof window.initKanCustomSelects === 'function') {
+                    var wrap = srcSel.closest('.kan-select-wrap');
+                    if (wrap) wrap.replaceWith(srcSel);
+                    window.initKanCustomSelects(srcSel.closest('.kan-exp-field'));
+                }
                 updateDependentTaxOptions();
             }
             if (lastTaxpayerData.vendor_id && suppliersMap[lastTaxpayerData.vendor_id]) {
@@ -878,7 +884,7 @@
             }
         }
         document.getElementById('taxpayerModal').style.display = 'none';
-        if (typeof toastr !== 'undefined') toastr.success('Taxpayer details applied to form.');
+        if (typeof toastr !== 'undefined') toastr.success('Taxpayer details & Source of Supply applied to form.');
     };
 
     // --- Date, Mode, Type, Tax, Itemize, Tags, Files ---
