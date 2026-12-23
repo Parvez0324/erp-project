@@ -41,8 +41,7 @@
 .kan-pay-btn-primary { height: 34px; padding: 0 15px; border-radius: 8px; border: none; background: #2563EB; color: #FFFFFF; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25); }
 .kan-pay-btn-primary:hover { background: #1D4ED8; }
 
-.kan-pay-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: start; }
-@media (max-width: 960px) { .kan-pay-workspace { grid-template-columns: 1fr; } }
+.kan-pay-workspace { display: block; width: 100%; }
 .kan-pay-left-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .kan-pay-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 13px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); box-sizing: border-box; }
 .kan-pay-card-title { font-size: 13.5px !important; font-weight: 700 !important; color: #0F172A !important; margin: 0 0 8px 0 !important; line-height: 1.25 !important; display: flex; align-items: center; gap: 6px; }
@@ -78,19 +77,6 @@
 .kan-pay-sum-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569; }
 .kan-pay-sum-row strong { color: #0F172A; }
 .kan-pay-sum-total { display: flex; align-items: center; justify-content: space-between; background: #EFF6FF; border-radius: 8px; padding: 10px 12px; color: #1D4ED8; font-size: 14px; font-weight: 700; }
-
-.kan-pay-preview-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); position: sticky; top: 12px; }
-.kan-pay-preview-tabs { display: flex; border-bottom: 1px solid #E2E8F0; margin-bottom: 8px; }
-.kan-pay-preview-tabs button { flex: 1; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #64748B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-.kan-pay-preview-tabs button.active { color: #2563EB; border-bottom-color: #2563EB; }
-.kan-pay-paper { border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px 10px; background: #FFFFFF; font-size: 10px; color: #1E293B; }
-.kan-pay-doc-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #2563EB; padding-bottom: 8px; margin-bottom: 10px; }
-.kan-pay-doc-kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #F1F5F9; font-size: 10px; }
-@media print {
-    body * { visibility: hidden !important; }
-    #kanPayPaper, #kanPayPaper * { visibility: visible !important; }
-    #kanPayPaper { position: fixed; left: 0; top: 0; width: 100%; border: none; padding: 15mm; font-size: 11px; }
-}
 </style>
 
 <div class="kan-pay-page">
@@ -108,9 +94,6 @@
         <div class="kan-pay-header-actions">
             <button type="button" class="kan-pay-btn-outline" onclick="submitPurchasePayment(true)">
                 <i class="bi bi-calendar3"></i> Save Draft
-            </button>
-            <button type="button" class="kan-pay-btn-outline" onclick="window.print()">
-                <i class="bi bi-printer"></i> Print / PDF
             </button>
             <button type="button" class="kan-pay-btn-primary" onclick="submitPurchasePayment(false)">
                 <i class="bi bi-check2-circle"></i> {{ $isEdit ? 'Update Payment' : 'Record Payment' }}
@@ -246,41 +229,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Right Column: Live Preview & PDF -->
-        <aside class="kan-pay-preview-card">
-            <div class="kan-pay-preview-tabs">
-                <button type="button" class="active"><i class="bi bi-eye"></i> Voucher Preview</button>
-                <button type="button" onclick="window.print()"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
-            </div>
-            <div class="kan-pay-paper" id="kanPayPaper">
-                <div class="kan-pay-doc-head">
-                    <div>
-                        <div style="font-size: 14px; font-weight: 800; color: #0F172A;">KAN ERP</div>
-                        <div style="font-size: 9px; color: #64748B;">Payment Voucher</div>
-                    </div>
-                    <div style="text-align: right;">
-                        <strong style="font-size: 11px; color: #2563EB;" id="pvPayNo">{{ $payNumber }}</strong>
-                        <div style="font-size: 9px; color: #475569;">Date: <span id="pvPayDate">{{ $payDate }}</span></div>
-                    </div>
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <div style="font-weight: 700; color: #475569;">Paid To:</div>
-                    <div style="font-weight: 700; color: #0F172A;" id="pvVendorName">—</div>
-                    <div style="color: #64748B;" id="pvVendorAddr">—</div>
-                </div>
-                <div>
-                    <div class="kan-pay-doc-kv"><span>Bill / PO Ref</span><strong id="pvRef">{{ $refNo ?: '—' }}</strong></div>
-                    <div class="kan-pay-doc-kv"><span>Method</span><strong id="pvMethod">{{ $selectedMethod }}</strong></div>
-                    <div class="kan-pay-doc-kv"><span>Account</span><strong id="pvBank">{{ $selectedBank }}</strong></div>
-                    <div class="kan-pay-doc-kv"><span>UTR / Ref No.</span><strong id="pvUtr">{{ $utrNo ?: '—' }}</strong></div>
-                    <div class="kan-pay-doc-kv"><span>Status</span><strong id="pvStatus">{{ $selectedStatus }}</strong></div>
-                </div>
-                <div style="display: flex; justify-content: space-between; background: #EFF6FF; padding: 7px 8px; border-radius: 5px; color: #1D4ED8; font-weight: 700; margin-top: 10px; font-size: 11px;">
-                    <span>Amount Paid</span><span id="pvTotal">₹ {{ number_format((float) $amountVal, 2) }}</span>
-                </div>
-            </div>
-        </aside>
     </div>
 </div>
 
@@ -331,27 +279,11 @@
         var method = document.getElementById('payMethodSelect').value || 'Bank Transfer';
         var bank = document.getElementById('payBankSelect').value || 'HDFC Bank';
         var status = document.getElementById('payStatusSelect').value || 'Paid';
-        var ref = document.getElementById('payRefInput').value || '—';
-        var utr = document.getElementById('payUtrInput').value || '—';
 
         document.getElementById('paySumMethod').textContent = method;
         document.getElementById('paySumBank').textContent = bank;
         document.getElementById('paySumStatus').textContent = status;
         document.getElementById('paySumTotal').textContent = amtStr;
-
-        document.getElementById('pvPayNo').textContent = document.getElementById('payNumberInput').value || '—';
-        document.getElementById('pvPayDate').textContent = document.getElementById('payDateInput').value || '—';
-        document.getElementById('pvRef').textContent = ref;
-        document.getElementById('pvMethod').textContent = method;
-        document.getElementById('pvBank').textContent = bank;
-        document.getElementById('pvUtr').textContent = utr;
-        document.getElementById('pvStatus').textContent = status;
-        document.getElementById('pvTotal').textContent = amtStr;
-
-        var sid = document.getElementById('paySupplierSelect').value;
-        var v = suppliersMap[sid];
-        document.getElementById('pvVendorName').textContent = v ? v.name : '—';
-        document.getElementById('pvVendorAddr').textContent = v ? (v.address || '—') : '—';
     };
 
     window.submitPurchasePayment = function(isDraft) {
