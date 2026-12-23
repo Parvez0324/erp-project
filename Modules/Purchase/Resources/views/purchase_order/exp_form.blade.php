@@ -110,7 +110,11 @@
 .kan-exp-radios label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1E293B; cursor: pointer; margin: 0; }
 .kan-exp-amount-wrap { display: flex; border: 1px solid #CBD5E1; border-radius: 7px; height: 34px; background: #FFFFFF; overflow: visible; position: relative; }
 .kan-exp-curr-wrap { width: 78px; flex-shrink: 0; position: relative; }
-.kan-exp-curr-wrap .kan-select-btn { height: 32px !important; min-height: 32px !important; border: none !important; border-right: 1px solid #E2E8F0 !important; border-radius: 6px 0 0 6px !important; background: #F8FAFC !important; font-size: 11.5px !important; padding: 0 7px !important; }
+.kan-exp-page .kan-exp-curr-wrap .kan-select-btn { height: 32px !important; min-height: 32px !important; max-height: 32px !important; border: none !important; border-right: 1px solid #E2E8F0 !important; border-radius: 6px 0 0 6px !important; background: #F8FAFC !important; font-size: 11.5px !important; padding: 0 7px !important; box-shadow: none !important; }
+.kan-exp-page .kan-date-picker-wrap,
+.kan-exp-page .kan-date-picker-wrap > div,
+.kan-exp-page .kan-date-picker-wrap input[type="date"] { height: 34px !important; min-height: 34px !important; max-height: 34px !important; box-sizing: border-box !important; }
+.kan-exp-page .kan-date-picker-wrap > div { border: 1px solid #CBD5E1 !important; border-radius: 7px !important; padding: 0 10px !important; }
 .kan-exp-amount-input { flex: 1; border: none !important; outline: none !important; padding: 0 10px !important; font-size: 12px !important; font-weight: 600; color: #0F172A; background: transparent !important; text-align: right; min-width: 0; }
 
 .kan-exp-page .kan-select-wrap { width: 100%; }
@@ -126,19 +130,19 @@
 .kan-sdd-btn .kan-sdd-placeholder { color: #94A3B8; }
 .kan-sdd-menu { display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 9px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); z-index: 9999; overflow: hidden; }
 .kan-sdd.open .kan-sdd-menu { display: block; }
-.kan-sdd-search-wrap { padding: 8px; border-bottom: 1px solid #F1F5F9; position: relative; background: #FFFFFF; }
-.kan-sdd-search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 12px; pointer-events: none; }
-.kan-sdd-search { width: 100%; height: 30px; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0 8px 0 28px; font-size: 11.5px; outline: none; background: #F8FAFC; }
+.kan-sdd-search-wrap { padding: 5px 6px; border-bottom: 1px solid #F1F5F9; position: relative; background: #FFFFFF; }
+.kan-sdd-search-wrap i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 11.5px; pointer-events: none; }
+.kan-sdd-search { width: 100%; height: 28px !important; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0 8px 0 26px; font-size: 11.5px; outline: none; background: #F8FAFC; box-sizing: border-box; }
 .kan-sdd-search:focus { border-color: #2563EB; background: #FFFFFF; }
-.kan-sdd-list { max-height: 210px; overflow-y: auto; padding: 4px; }
-.kan-sdd-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 6px; font-size: 11.5px; color: #1E293B; cursor: pointer; }
+.kan-sdd-list { max-height: 210px; overflow-y: auto; padding: 3px; }
+.kan-sdd-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 9px !important; min-height: 26px !important; line-height: 1.25 !important; border-radius: 5px; font-size: 11.5px; color: #1E293B; cursor: pointer; margin: 0 !important; }
 .kan-sdd-item:hover { background: #F1F5F9; }
 .kan-sdd-item.selected { background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
-.kan-sdd-item .kan-sdd-tick { display: none; color: #2563EB; font-size: 13px; }
+.kan-sdd-item .kan-sdd-tick { display: none; color: #2563EB; font-size: 12px; }
 .kan-sdd-item.selected .kan-sdd-tick { display: inline-block; }
-.kan-sdd-empty { padding: 12px 10px; text-align: center; font-size: 11px; color: #94A3B8; }
-.kan-sdd-footer { border-top: 1px solid #E2E8F0; padding: 6px 8px; background: #F8FAFC; }
-.kan-sdd-add-btn { width: 100%; height: 30px; border: none; background: transparent; color: #2563EB; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px; cursor: pointer; border-radius: 6px; padding: 0 6px; }
+.kan-sdd-empty { padding: 8px 10px; text-align: center; font-size: 11px; color: #94A3B8; }
+.kan-sdd-footer { border-top: 1px solid #E2E8F0; padding: 4px 6px; background: #F8FAFC; }
+.kan-sdd-add-btn { width: 100%; height: 26px; border: none; background: transparent; color: #2563EB; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; cursor: pointer; border-radius: 5px; padding: 0 6px; }
 .kan-sdd-add-btn:hover { background: #EFF6FF; }
 
 .kan-exp-gstin-row { display: flex; align-items: center; gap: 8px; }
