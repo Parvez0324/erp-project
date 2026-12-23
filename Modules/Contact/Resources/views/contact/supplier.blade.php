@@ -52,9 +52,12 @@
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Vendors</span>
                     @php
-                        $displayVendorsCount = 245;
+                        $displayVendorsCount = isset($suppliers) ? count($suppliers) : 0;
+                        $displayVendorsPurchase = isset($suppliers) ? $suppliers->sum('opening_balance') : 0;
+                        $displayVendorsActive = isset($suppliers) ? $suppliers->where('is_active', 1)->count() : 0;
+                        $displayVendorsPending = 0;
                     @endphp
-                    <span class="kan-cust-metric-value" id="metricTotalVendors">{{ $displayVendorsCount }}</span>
+                    <span class="kan-cust-metric-value" id="metricTotalVendors">{{ number_format($displayVendorsCount) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 8.1%</span>
                 </div>
             </div>
@@ -79,7 +82,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Purchase Value</span>
-                    <span class="kan-cust-metric-value">₹ 48,75,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($displayVendorsPurchase, 0) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
                 </div>
             </div>
@@ -109,7 +112,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Active Vendors</span>
-                    <span class="kan-cust-metric-value">220</span>
+                    <span class="kan-cust-metric-value">{{ number_format($displayVendorsActive) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 6.7%</span>
                 </div>
             </div>
@@ -134,7 +137,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Pending Payments</span>
-                    <span class="kan-cust-metric-value">₹ 12,40,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($displayVendorsPending, 0) }}</span>
                     <span class="kan-cust-metric-trend" style="color: #F59E0B; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 4.2%</span>
                 </div>
             </div>
@@ -345,11 +348,8 @@
                                     }
                                 }
 
-                                // Combine: DB vendors at the top, then showcase items
-                                $finalVendors = array_merge($dbVendorRows, array_slice($showcaseVendors, count($dbVendorRows)));
-                                if (count($finalVendors) < 8) {
-                                    $finalVendors = array_merge($finalVendors, array_slice($showcaseVendors, 0, 8 - count($finalVendors)));
-                                }
+                                // Show only real database vendors (no hardcoded showcase fallback)
+                                $finalVendors = $dbVendorRows;
                             @endphp
 
                             @foreach($finalVendors as $idx => $vnd)
