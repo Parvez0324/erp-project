@@ -2098,4 +2098,274 @@ class PurchaseOrderController extends Controller
         }
         return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
     }
+
+    public function purchasePaymentsIndex()
+    {
+        $rows = DB::table('purchase_orders as pay')
+            ->leftJoin('contacts as c', 'pay.supplier_id', '=', 'c.id')
+            ->where('pay.purchasable_type', 'KAN_PAY')
+            ->select(
+                'pay.id',
+                'pay.invoice_no',
+                'pay.ref_no',
+                'pay.supplier_id',
+                'pay.date',
+                'pay.payable_amount',
+                'pay.payment_method',
+                'pay.documents',
+                'pay.status',
+                'pay.notes',
+                'pay.created_at',
+                'c.name as vendor_name',
+                'c.business_name as vendor_business'
+            )
+            ->orderByDesc('pay.id')
+            ->get();
+
+        $payments = $rows->map(function ($row) {
+            $meta = [];
+            if (!empty($row->documents)) {
+                $decoded = json_decode($row->documents, true);
+                if (is_array($decoded)) {
+                    $meta = $decoded;
+                }
+            }
+            $stLabel = $meta['status_label'] ?? ((int) $row->status === 1 ? 'Paid' : ((int) $row->status === 2 ? 'Clearing' : 'Pending'));
+            if (!empty($meta['is_draft'])) {
+                $stLabel = 'Draft';
+            }
+            $stClass = strtolower($stLabel);
+            $row->meta = $meta;
+            $row->utr_no = $meta['utr_no'] ?? '';
+            $row->bank_account = $meta['bank_account'] ?? '';
+            $row->status_label = $stLabel;
+            $row->status_class = $stClass;
+            $row->display_vendor = $row->vendor_name ?: ($row->vendor_business ?: 'Vendor');
+            $row->display_method = $row->payment_method ?: 'Bank Transfer';
+            return $row;
+        });
+
+        $formatInr = function ($num) {
+            $num = round((float) $num);
+            $neg = $num < 0;
+            $numStr = (string) abs($num);
+            if (strlen($numStr) <= 3) {
+                $res = $numStr;
+            } else {
+                $lastThree = substr($numStr, -3);
+                $rest = substr($numStr, 0, -3);
+                $restFormatted = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
+                $res = $restFormatted . ',' . $lastThree;
+            }
+            return ($neg ? '-₹ ' : '₹ ') . $res;
+        };
+
+        $kpis = [
+            'total_payments' => $formatInr($payments->sum('payable_amount')),
+            'paid_amount' => $formatInr($payments->where('status_label', 'Paid')->sum('payable_amount')),
+            'pending_amount' => $formatInr($payments->whereIn('status_label', ['Pending', 'Clearing'])->sum('payable_amount')),
+            'draft_count' => number_format($payments->where('status_label', 'Draft')->count()),
+        ];
+
+        $suppliers = $this->contactRepository->supplier();
+
+        return view('purchase::purchase_order.pay_index', compact('payments', 'kpis', 'suppliers'));
+    }
+
+    public function purchasePaymentsCreate()
+    {
+        return $this->renderPurchasePaymentForm(null);
+    }
+
+    public function purchasePaymentsEdit($id)
+    {
+        $payment = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PAY')
+            ->where('id', $id)
+            ->first();
+        if (!$payment) {
+            abort(404);
+        }
+        return $this->renderPurchasePaymentForm($payment);
+    }
+
+    protected function renderPurchasePaymentForm($payment = null)
+    {
+        $suppliers = $this->contactRepository->supplier();
+        $nextPayNo = $this->generateUniquePurchasePaymentNo();
+        $payMeta = [];
+        if ($payment && !empty($payment->documents)) {
+            $decoded = json_decode($payment->documents, true);
+            if (is_array($decoded)) {
+                $payMeta = $decoded;
+            }
+        }
+        return view('purchase::purchase_order.pay_form', compact('payment', 'payMeta', 'suppliers', 'nextPayNo'));
+    }
+
+    public function purchasePaymentsStore(Request $request)
+    {
+        return $this->savePurchasePayment($request, null);
+    }
+
+    public function purchasePaymentsUpdate(Request $request, $id)
+    {
+        $payment = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PAY')
+            ->where('id', $id)
+            ->first();
+        if (!$payment) {
+            abort(404);
+        }
+        return $this->savePurchasePayment($request, $payment);
+    }
+
+    protected function savePurchasePayment(Request $request, $payment = null)
+    {
+        $request->validate([
+            'supplier_id' => 'required|integer|exists:contacts,id',
+            'date' => 'required|date',
+            'amount' => 'required|numeric|min:0.01',
+        ]);
+
+        try {
+            $isUpdate = (bool) $payment;
+            $amount = round((float) $request->input('amount', 0), 2);
+            $isDraft = $request->boolean('is_draft');
+            $statusLabel = $isDraft ? 'Draft' : $request->input('status_label', 'Paid');
+            $statusCode = ($statusLabel === 'Paid') ? 1 : (($statusLabel === 'Clearing') ? 2 : 0);
+
+            $payNo = trim((string) $request->input('invoice_no', ''));
+            if ($payNo === '') {
+                $payNo = $payment ? $payment->invoice_no : $this->generateUniquePurchasePaymentNo();
+            }
+
+            $meta = [
+                'is_draft' => $isDraft,
+                'status_label' => $statusLabel,
+                'utr_no' => trim((string) $request->input('utr_no', '')),
+                'bank_account' => trim((string) $request->input('bank_account', 'HDFC Bank')),
+                'contact_person' => trim((string) $request->input('contact_person', '')),
+                'vendor_gstin' => trim((string) $request->input('vendor_gstin', '')),
+            ];
+
+            $payload = [
+                'supplier_id' => (int) $request->input('supplier_id'),
+                'purchasable_id' => (int) (session('showroom_id') ?: 1),
+                'purchasable_type' => 'KAN_PAY',
+                'date' => $request->input('date'),
+                'amount' => $amount,
+                'payable_amount' => $amount,
+                'payment_method' => $request->input('payment_method', 'Bank Transfer'),
+                'invoice_no' => $payNo,
+                'ref_no' => trim((string) $request->input('ref_no', '')),
+                'documents' => json_encode($meta),
+                'status' => $statusCode,
+                'is_paid' => ($statusLabel === 'Paid') ? 2 : 0,
+                'notes' => trim((string) $request->input('notes', '')),
+                'updated_by' => Auth::id(),
+                'updated_at' => now(),
+            ];
+
+            if ($payment) {
+                DB::table('purchase_orders')->where('id', $payment->id)->update($payload);
+                $savedId = $payment->id;
+            } else {
+                $payload['created_by'] = Auth::id();
+                $payload['created_at'] = now();
+                $savedId = DB::table('purchase_orders')->insertGetId($payload);
+            }
+
+            $msg = $isUpdate ? 'Payment updated successfully.' : 'Payment recorded successfully.';
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'id' => $savedId,
+                    'message' => $msg,
+                    'redirect' => route('purchase_payment.index'),
+                ]);
+            }
+            Toastr::success($msg);
+            return redirect()->route('purchase_payment.index');
+        } catch (\Exception $e) {
+            \LogActivity::errorLog($e->getMessage());
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back()->withInput();
+        }
+    }
+
+    public function purchasePaymentsDestroy($id)
+    {
+        try {
+            DB::table('purchase_orders')
+                ->where('purchasable_type', 'KAN_PAY')
+                ->where('id', $id)
+                ->delete();
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => true, 'message' => 'Payment deleted successfully.']);
+            }
+            Toastr::success('Payment deleted successfully.');
+            return back();
+        } catch (\Exception $e) {
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back();
+        }
+    }
+
+    public function purchasePaymentsExport()
+    {
+        $rows = DB::table('purchase_orders as pay')
+            ->leftJoin('contacts as c', 'pay.supplier_id', '=', 'c.id')
+            ->where('pay.purchasable_type', 'KAN_PAY')
+            ->select('pay.invoice_no', 'pay.date', 'pay.ref_no', 'c.name as vendor_name', 'pay.payment_method', 'pay.payable_amount', 'pay.status', 'pay.documents')
+            ->orderByDesc('pay.id')
+            ->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="vendor-payments-' . date('Y-m-d') . '.csv"',
+        ];
+
+        return response()->stream(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Payment No.', 'Payment Date', 'Bill / PO No.', 'Vendor', 'Payment Method', 'UTR / Ref. No.', 'Amount', 'Status']);
+            foreach ($rows as $r) {
+                $meta = json_decode($r->documents ?: '{}', true) ?: [];
+                $st = !empty($meta['is_draft']) ? 'Draft' : ($meta['status_label'] ?? ((int) $r->status === 1 ? 'Paid' : 'Pending'));
+                fputcsv($out, [
+                    $r->invoice_no,
+                    $r->date,
+                    $r->ref_no ?: '-',
+                    $r->vendor_name ?: 'Vendor',
+                    $r->payment_method ?: 'Bank Transfer',
+                    $meta['utr_no'] ?? '',
+                    number_format((float) $r->payable_amount, 2, '.', ''),
+                    $st,
+                ]);
+            }
+            fclose($out);
+        }, 200, $headers);
+    }
+
+    protected function generateUniquePurchasePaymentNo()
+    {
+        $prefix = 'PAY-' . date('Y-m') . '-';
+        $last = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PAY')
+            ->where('invoice_no', 'like', $prefix . '%')
+            ->orderByDesc('id')
+            ->value('invoice_no');
+
+        $seq = 1;
+        if ($last && preg_match('/(\d+)$/', $last, $m)) {
+            $seq = ((int) $m[1]) + 1;
+        }
+        return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
+    }
 }

@@ -154,20 +154,13 @@
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        {{-- KAN-PURCHASE-V2: payments --}}
                         @php
-                            $kanPurSlug = 'payments';
-                            $kanPurNativePath = '';
-                            $kanPurActive = request()->is('purchase/workspace/' . $kanPurSlug)
-                                || ($kanPurSlug === 'purchase-orders' && request()->is('purchase/workspace'))
-                                || ($kanPurNativePath !== '' && request()->is($kanPurNativePath . '*'));
-                            $kanPurHref = \Illuminate\Support\Facades\Route::has('kan.purchase.show')
-                                ? route('kan.purchase.show', ['page' => $kanPurSlug])
-                                : url($kanPurNativePath !== '' ? $kanPurNativePath : 'purchase/workspace/' . $kanPurSlug);
+                            $kanPayActive = request()->is('purchase/payments*') || request()->is('purchase/workspace/payments');
+                            $kanPayHref = route('purchase_payment.index');
                         @endphp
-                        <a href="{{ $kanPurHref }}" data-kan-full-page="true" onclick="event.stopPropagation()"
-                           class="kan-subnav-link {{ $kanPurActive ? 'active' : '' }}" @if($kanPurActive) aria-current="page" @endif title="Payments">
-                            <span class="kan-subnav-bullet {{ $kanPurActive ? 'active-dot' : '' }}"></span>
+                        <a href="{{ $kanPayHref }}" data-kan-full-page="true" onclick="event.stopPropagation()"
+                           class="kan-subnav-link {{ $kanPayActive ? 'active' : '' }}" @if($kanPayActive) aria-current="page" @endif title="Payments">
+                            <span class="kan-subnav-bullet {{ $kanPayActive ? 'active-dot' : '' }}"></span>
                             Payments
                         </a>
                     </li>

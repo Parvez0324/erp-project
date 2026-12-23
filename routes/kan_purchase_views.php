@@ -13,7 +13,10 @@ Route::middleware(['auth'])
         Route::get('/purchase-receipts', function () {
             return redirect()->route('purchase_receipt.index');
         });
-        Route::get('/{page?}', '\App\Http\Controllers\Purchase\KanPurchaseViewController@show')
-            ->where('page', 'payments')
-            ->name('show');
+        Route::get('/payments', function () {
+            return redirect()->route('purchase_payment.index');
+        });
+        Route::get('/{page?}', function () {
+            return redirect()->route('purchase_order.index');
+        })->name('show');
     });
