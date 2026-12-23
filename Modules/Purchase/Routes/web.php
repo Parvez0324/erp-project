@@ -93,7 +93,11 @@ Route::prefix('purchase')->middleware(['auth'])->group(function () {
     Route::get('/expenses', 'PurchaseOrderController@expensesIndex')->name('purchase_expense.index');
     Route::get('/expenses/create', 'PurchaseOrderController@expensesCreate')->name('purchase_expense.create');
     Route::get('/expenses/export', 'PurchaseOrderController@expensesExport')->name('purchase_expense.export');
+    Route::post('/expenses/accounts', 'PurchaseOrderController@expenseAccountStore')->name('purchase_expense.accounts.store');
+    Route::post('/expenses/vendors', 'PurchaseOrderController@expenseVendorStore')->name('purchase_expense.vendors.store');
+    Route::post('/expenses/gstin-lookup', 'PurchaseOrderController@expenseGstinLookup')->name('purchase_expense.gstin_lookup');
     Route::post('/expenses', 'PurchaseOrderController@expensesStore')->name('purchase_expense.store');
+    Route::get('/expenses/{id}/clone', 'PurchaseOrderController@expensesClone')->name('purchase_expense.clone');
     Route::get('/expenses/{id}/edit', 'PurchaseOrderController@expensesEdit')->name('purchase_expense.edit');
     Route::post('/expenses/{id}', 'PurchaseOrderController@expensesUpdate')->name('purchase_expense.update');
     Route::delete('/expenses/{id}', 'PurchaseOrderController@expensesDestroy')->name('purchase_expense.destroy');

@@ -246,6 +246,9 @@
                                     <a href="{{ route('purchase_expense.edit', $ex->id) }}" class="kan-dropdown-item">
                                         <i class="bi bi-eye"></i> View / Edit Expense
                                     </a>
+                                    <a href="{{ route('purchase_expense.clone', $ex->id) }}" class="kan-dropdown-item">
+                                        <i class="bi bi-copy"></i> Clone Expense
+                                    </a>
                                     <div style="height: 1px; background: #F1F5F9; margin: 3px 0;"></div>
                                     <a href="javascript:void(0)" class="kan-dropdown-item danger" data-id="{{ $ex->id }}" data-inv-no="{{ $ex->invoice_no }}" onclick="deleteExpense(this)">
                                         <i class="bi bi-trash"></i> Delete

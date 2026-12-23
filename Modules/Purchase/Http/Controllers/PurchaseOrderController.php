@@ -2369,37 +2369,171 @@ class PurchaseOrderController extends Controller
         return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
     }
 
+    protected function ensureExpenseAccountsTable()
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('expense_accounts')) {
+            \Illuminate\Support\Facades\Schema::create('expense_accounts', function ($table) {
+                $table->id();
+                $table->string('name')->unique();
+                $table->boolean('is_active')->default(true);
+                $table->unsignedBigInteger('created_by')->nullable();
+                $table->timestamps();
+            });
+        }
+        if (DB::table('expense_accounts')->count() === 0) {
+            $defaults = [
+                'Office Supplies', 'Advertising And Marketing', 'Bank Fees and Charges',
+                'Credit Card Charges', 'Travel Expense', 'Telephone Expense',
+                'Automobile Expense', 'IT and Internet Expenses', 'Rent Expense',
+                'Janitorial Expense', 'Postage', 'Bad Debt', 'Printing and Stationery',
+                'Salaries and Employee Wages', 'Meals and Entertainment', 'Depreciation Expense',
+                'Consultant Expense', 'Repairs and Maintenance', 'Other Expenses',
+                'Lodging', 'Raw Materials And Consumables', 'Merchandise',
+                'Transportation Expense', 'Depreciation And Amortisation', 'Contract Assets',
+                'Mobile Expenses', 'Go Digit Insurance',
+            ];
+            $now = now();
+            foreach ($defaults as $name) {
+                DB::table('expense_accounts')->updateOrInsert(
+                    ['name' => $name],
+                    ['is_active' => 1, 'updated_at' => $now, 'created_at' => $now]
+                );
+            }
+        }
+    }
+
     protected function getExpenseAccountsList()
     {
-        return [
-            'Office Supplies',
-            'Advertising And Marketing',
-            'Bank Fees and Charges',
-            'Credit Card Charges',
-            'Travel Expense',
-            'Telephone Expense',
-            'Automobile Expense',
-            'IT and Internet Expenses',
-            'Rent Expense',
-            'Janitorial Expense',
-            'Postage',
-            'Bad Debt',
-            'Printing and Stationery',
-            'Salaries and Employee Wages',
-            'Meals and Entertainment',
-            'Depreciation Expense',
-            'Consultant Expense',
-            'Repairs and Maintenance',
-            'Other Expenses',
-            'Lodging',
-            'Raw Materials And Consumables',
-            'Merchandise',
-            'Transportation Expense',
-            'Depreciation And Amortisation',
-            'Contract Assets',
-            'Mobile Expenses',
-            'Go Digit Insurance',
+        $this->ensureExpenseAccountsTable();
+        return DB::table('expense_accounts')
+            ->where('is_active', 1)
+            ->orderBy('name')
+            ->pluck('name')
+            ->toArray();
+    }
+
+    public function expenseAccountStore(Request $request)
+    {
+        $this->ensureExpenseAccountsTable();
+        $validated = $request->validate([
+            'name' => 'required|string|max:150|unique:expense_accounts,name',
+        ], [
+            'name.unique' => 'This expense account already exists.',
+        ]);
+        $name = trim($validated['name']);
+        $id = DB::table('expense_accounts')->insertGetId([
+            'name' => $name,
+            'is_active' => 1,
+            'created_by' => Auth::id(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return response()->json(['success' => true, 'id' => $id, 'name' => $name, 'message' => 'Expense account added successfully.']);
+    }
+
+    public function expenseVendorStore(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:190',
+            'email' => 'nullable|email|max:190',
+            'mobile' => 'nullable|string|max:50',
+            'tax_number' => 'nullable|string|max:30',
+        ]);
+        try {
+            $gstin = strtoupper(trim((string) $request->input('tax_number', '')));
+            $nextNum = (int) (DB::table('contacts')->max('id') ?? 0) + 1001;
+            $id = DB::table('contacts')->insertGetId([
+                'contact_type' => 'Supplier',
+                'contact_id' => 'VEND-' . $nextNum,
+                'name' => trim($request->input('name')),
+                'business_name' => trim((string) ($request->input('business_name') ?: $request->input('name'))),
+                'email' => trim((string) $request->input('email', '')),
+                'mobile' => trim((string) $request->input('mobile', '')),
+                'tax_number' => $gstin,
+                'address' => trim((string) $request->input('address', '')),
+                'is_active' => 1,
+                'created_by' => Auth::id(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            return response()->json([
+                'success' => true,
+                'vendor' => [
+                    'id' => $id,
+                    'name' => trim($request->input('name')),
+                    'gstin' => $gstin,
+                ],
+                'message' => 'Vendor created successfully.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        }
+    }
+
+    public function expenseGstinLookup(Request $request)
+    {
+        $gstin = strtoupper(trim((string) $request->input('gstin', '')));
+        if ($gstin === '') {
+            return response()->json(['success' => false, 'message' => 'Please enter a GSTIN to fetch taxpayer details.'], 422);
+        }
+        if (!preg_match('/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/', $gstin)) {
+            return response()->json(['success' => false, 'message' => 'Invalid GSTIN format. Please enter a valid 15-character GSTIN (e.g. 27AABCH7559R1ZP).'], 422);
+        }
+
+        $stateCodes = [
+            '01' => '[JK] - Jammu and Kashmir', '02' => '[HP] - Himachal Pradesh', '03' => '[PB] - Punjab',
+            '04' => '[CH] - Chandigarh', '05' => '[UK] - Uttarakhand', '06' => '[HR] - Haryana',
+            '07' => '[DL] - Delhi', '08' => '[RJ] - Rajasthan', '09' => '[UP] - Uttar Pradesh',
+            '10' => '[BR] - Bihar', '11' => '[SK] - Sikkim', '12' => '[AR] - Arunachal Pradesh',
+            '13' => '[NL] - Nagaland', '14' => '[MN] - Manipur', '15' => '[MZ] - Mizoram',
+            '16' => '[TR] - Tripura', '17' => '[ML] - Meghalaya', '18' => '[AS] - Assam',
+            '19' => '[WB] - West Bengal', '20' => '[JH] - Jharkhand', '21' => '[OD] - Odisha',
+            '22' => '[CG] - Chhattisgarh', '23' => '[MP] - Madhya Pradesh', '24' => '[GJ] - Gujarat',
+            '26' => '[DD] - Dadra and Nagar Haveli and Daman and Diu', '27' => '[MH] - Maharashtra',
+            '29' => '[KA] - Karnataka', '30' => '[GA] - Goa', '31' => '[LD] - Lakshadweep',
+            '32' => '[KL] - Kerala', '33' => '[TN] - Tamil Nadu', '34' => '[PY] - Puducherry',
+            '35' => '[AN] - Andaman and Nicobar Islands', '36' => '[TS] - Telangana',
+            '37' => '[AP] - Andhra Pradesh', '38' => '[LA] - Ladakh',
         ];
+        $entityTypes = [
+            'C' => 'Private Limited / Public Limited Company',
+            'P' => 'Proprietorship / Individual',
+            'F' => 'Partnership Firm / LLP',
+            'H' => 'Hindu Undivided Family (HUF)',
+            'T' => 'Trust',
+            'A' => 'Association of Persons (AOP)',
+            'B' => 'Body of Individuals (BOI)',
+            'G' => 'Government Agency',
+        ];
+
+        $stateCode = substr($gstin, 0, 2);
+        $pan = substr($gstin, 2, 10);
+        $entityChar = substr($gstin, 5, 1);
+        $stateName = $stateCodes[$stateCode] ?? 'Unknown State';
+        $constitution = $entityTypes[$entityChar] ?? 'Registered Business';
+
+        $matchedVendor = DB::table('contacts')
+            ->whereRaw('UPPER(TRIM(tax_number)) = ?', [$gstin])
+            ->first();
+
+        return response()->json([
+            'success' => true,
+            'source' => $matchedVendor ? 'ERP Vendor Master' : 'GSTIN Format Validation',
+            'data' => [
+                'gstin' => $gstin,
+                'company_name' => $matchedVendor ? ($matchedVendor->business_name ?: $matchedVendor->name) : 'Taxpayer (Not yet saved in Vendor Master)',
+                'trade_name' => $matchedVendor ? $matchedVendor->name : 'PAN: ' . $pan,
+                'registration_date' => ($matchedVendor && $matchedVendor->created_at) ? \Carbon\Carbon::parse($matchedVendor->created_at)->format('d/m/Y') : 'Not available',
+                'status' => ($matchedVendor && (int) $matchedVendor->is_active === 0) ? 'Inactive' : 'Active',
+                'taxpayer_type' => 'Regular',
+                'centre_jurisdiction' => 'State Code ' . $stateCode,
+                'state_jurisdiction' => $stateName,
+                'constitution' => $constitution,
+                'einvoicing' => 'Check IRP Portal',
+                'state_option' => $stateName !== 'Unknown State' ? $stateName : '',
+                'vendor_id' => $matchedVendor ? $matchedVendor->id : null,
+            ],
+        ]);
     }
 
     public function expensesIndex()
@@ -2489,10 +2623,22 @@ class PurchaseOrderController extends Controller
         if (!$expense) {
             abort(404);
         }
-        return $this->renderExpenseForm($expense);
+        return $this->renderExpenseForm($expense, false);
     }
 
-    protected function renderExpenseForm($expense = null)
+    public function expensesClone($id)
+    {
+        $expense = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_EXP')
+            ->where('id', $id)
+            ->first();
+        if (!$expense) {
+            abort(404);
+        }
+        return $this->renderExpenseForm($expense, true);
+    }
+
+    protected function renderExpenseForm($expense = null, $isClone = false)
     {
         $expenseAccounts = $this->getExpenseAccountsList();
         $suppliers = $this->contactRepository->supplier();
@@ -2504,7 +2650,8 @@ class PurchaseOrderController extends Controller
                 $expMeta = $decoded;
             }
         }
-        return view('purchase::purchase_order.exp_form', compact('expense', 'expMeta', 'expenseAccounts', 'suppliers', 'customers'));
+        $clonedFromInvoice = $isClone && $expense ? $expense->invoice_no : null;
+        return view('purchase::purchase_order.exp_form', compact('expense', 'expMeta', 'expenseAccounts', 'suppliers', 'customers', 'isClone', 'clonedFromInvoice'));
     }
 
     public function expensesStore(Request $request)
@@ -2638,6 +2785,7 @@ class PurchaseOrderController extends Controller
                 'expense_type' => $request->input('expense_type', 'Services'),
                 'hsn_sac' => trim((string) $request->input('hsn_sac', '')),
                 'gst_treatment' => $gstTreatment,
+                'vendor_gstin' => strtoupper(trim((string) $request->input('vendor_gstin', ''))),
                 'source_of_supply' => $request->input('source_of_supply', ''),
                 'destination_of_supply' => $request->input('destination_of_supply', '[MH] - Maharashtra'),
                 'reverse_charge' => $reverseCharge,
