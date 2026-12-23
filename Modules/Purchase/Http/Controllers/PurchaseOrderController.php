@@ -2368,4 +2368,394 @@ class PurchaseOrderController extends Controller
         }
         return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
     }
+
+    protected function getExpenseAccountsList()
+    {
+        return [
+            'Office Supplies',
+            'Advertising And Marketing',
+            'Bank Fees and Charges',
+            'Credit Card Charges',
+            'Travel Expense',
+            'Telephone Expense',
+            'Automobile Expense',
+            'IT and Internet Expenses',
+            'Rent Expense',
+            'Janitorial Expense',
+            'Postage',
+            'Bad Debt',
+            'Printing and Stationery',
+            'Salaries and Employee Wages',
+            'Meals and Entertainment',
+            'Depreciation Expense',
+            'Consultant Expense',
+            'Repairs and Maintenance',
+            'Other Expenses',
+            'Lodging',
+            'Raw Materials And Consumables',
+            'Merchandise',
+            'Transportation Expense',
+            'Depreciation And Amortisation',
+            'Contract Assets',
+            'Mobile Expenses',
+            'Go Digit Insurance',
+        ];
+    }
+
+    public function expensesIndex()
+    {
+        $rows = DB::table('purchase_orders as ex')
+            ->leftJoin('contacts as v', 'ex.supplier_id', '=', 'v.id')
+            ->where('ex.purchasable_type', 'KAN_EXP')
+            ->select(
+                'ex.id',
+                'ex.invoice_no',
+                'ex.ref_no',
+                'ex.supplier_id',
+                'ex.date',
+                'ex.amount',
+                'ex.total_vat',
+                'ex.payable_amount',
+                'ex.payment_method',
+                'ex.documents',
+                'ex.status',
+                'ex.notes',
+                'ex.created_at',
+                'v.name as vendor_name'
+            )
+            ->orderByDesc('ex.id')
+            ->get();
+
+        $expenses = $rows->map(function ($row) {
+            $meta = [];
+            if (!empty($row->documents)) {
+                $decoded = json_decode($row->documents, true);
+                if (is_array($decoded)) {
+                    $meta = $decoded;
+                }
+            }
+            $row->meta = $meta;
+            $row->expense_account = $meta['expense_account'] ?? 'Other Expenses';
+            $row->expense_type = $meta['expense_type'] ?? 'Services';
+            $row->mode = $meta['mode'] ?? 'expense';
+            $row->paid_through = $meta['paid_through'] ?? ($row->payment_method ?: 'Kan Infocom');
+            $row->currency = $meta['currency'] ?? 'INR';
+            $row->attachments = is_array($meta['attachments'] ?? null) ? $meta['attachments'] : [];
+            $row->display_vendor = $row->vendor_name ?: '—';
+            $row->status_label = $meta['status_label'] ?? 'Recorded';
+            $row->status_class = strtolower($row->status_label);
+            return $row;
+        });
+
+        $formatInr = function ($num) {
+            $num = round((float) $num);
+            $neg = $num < 0;
+            $numStr = (string) abs($num);
+            if (strlen($numStr) <= 3) {
+                $res = $numStr;
+            } else {
+                $lastThree = substr($numStr, -3);
+                $rest = substr($numStr, 0, -3);
+                $restFormatted = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
+                $res = $restFormatted . ',' . $lastThree;
+            }
+            return ($neg ? '-₹ ' : '₹ ') . $res;
+        };
+
+        $kpis = [
+            'total_count' => number_format($expenses->count()),
+            'total_amount' => $formatInr($expenses->sum('payable_amount')),
+            'total_tax' => $formatInr($expenses->sum('total_vat')),
+            'receipts_count' => number_format($expenses->filter(function ($e) { return count($e->attachments) > 0; })->count()),
+        ];
+
+        $expenseAccounts = $this->getExpenseAccountsList();
+        $suppliers = $this->contactRepository->supplier();
+
+        return view('purchase::purchase_order.exp_index', compact('expenses', 'kpis', 'expenseAccounts', 'suppliers'));
+    }
+
+    public function expensesCreate()
+    {
+        return $this->renderExpenseForm(null);
+    }
+
+    public function expensesEdit($id)
+    {
+        $expense = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_EXP')
+            ->where('id', $id)
+            ->first();
+        if (!$expense) {
+            abort(404);
+        }
+        return $this->renderExpenseForm($expense);
+    }
+
+    protected function renderExpenseForm($expense = null)
+    {
+        $expenseAccounts = $this->getExpenseAccountsList();
+        $suppliers = $this->contactRepository->supplier();
+        $customers = DB::table('contacts')->where('contact_type', 'Customer')->orderBy('name')->get();
+        $expMeta = [];
+        if ($expense && !empty($expense->documents)) {
+            $decoded = json_decode($expense->documents, true);
+            if (is_array($decoded)) {
+                $expMeta = $decoded;
+            }
+        }
+        return view('purchase::purchase_order.exp_form', compact('expense', 'expMeta', 'expenseAccounts', 'suppliers', 'customers'));
+    }
+
+    public function expensesStore(Request $request)
+    {
+        return $this->saveExpense($request, null);
+    }
+
+    public function expensesUpdate(Request $request, $id)
+    {
+        $expense = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_EXP')
+            ->where('id', $id)
+            ->first();
+        if (!$expense) {
+            abort(404);
+        }
+        return $this->saveExpense($request, $expense);
+    }
+
+    protected function saveExpense(Request $request, $expense = null)
+    {
+        $mode = $request->input('mode', 'expense');
+        $isItemized = $request->boolean('is_itemized');
+
+        $rules = [
+            'date' => 'required|date',
+            'expense_account' => 'required|string',
+            'paid_through' => 'required|string',
+            'expense_type' => 'required|in:Goods,Services',
+            'gst_treatment' => 'required|string',
+            'invoice_no' => 'required|string|max:120',
+            'notes' => 'nullable|string|max:500',
+            'attachments.*' => 'nullable|file|max:10240',
+        ];
+        if (!$isItemized) {
+            $rules['amount'] = 'required|numeric|min:0.01';
+        }
+        $request->validate($rules);
+
+        try {
+            $isUpdate = (bool) $expense;
+            $existingMeta = [];
+            if ($expense && !empty($expense->documents)) {
+                $existingMeta = json_decode($expense->documents, true) ?: [];
+            }
+
+            $attachments = is_array($existingMeta['attachments'] ?? null) ? $existingMeta['attachments'] : [];
+            $removePaths = $request->input('remove_attachments', []);
+            if (is_string($removePaths)) {
+                $removePaths = json_decode($removePaths, true) ?: [];
+            }
+            if (is_array($removePaths) && count($removePaths) > 0) {
+                $attachments = array_values(array_filter($attachments, function ($att) use ($removePaths) {
+                    return !in_array($att['path'] ?? '', $removePaths, true);
+                }));
+            }
+
+            if ($request->hasFile('attachments')) {
+                $uploadDir = public_path('uploads/expenses');
+                if (!is_dir($uploadDir)) {
+                    mkdir($uploadDir, 0755, true);
+                }
+                foreach ($request->file('attachments') as $file) {
+                    if (!$file || !$file->isValid()) {
+                        continue;
+                    }
+                    $origName = $file->getClientOriginalName();
+                    $ext = strtolower($file->getClientOriginalExtension());
+                    $safeName = 'exp_' . date('YmdHis') . '_' . uniqid() . ($ext ? '.' . $ext : '');
+                    $file->move($uploadDir, $safeName);
+                    $attachments[] = [
+                        'name' => $origName,
+                        'path' => 'uploads/expenses/' . $safeName,
+                        'url' => asset('uploads/expenses/' . $safeName),
+                        'mime' => $ext,
+                    ];
+                }
+            }
+
+            $items = json_decode($request->input('itemized_json', '[]'), true);
+            if (!is_array($items)) {
+                $items = [];
+            }
+
+            $baseAmount = (float) $request->input('amount', 0);
+            if ($isItemized && count($items) > 0) {
+                $baseAmount = 0;
+                foreach ($items as $it) {
+                    $baseAmount += max(0, (float) ($it['amount'] ?? 0));
+                }
+            }
+
+            $taxRate = max(0, min(100, (float) $request->input('tax_rate', 0)));
+            $amountIs = $request->input('amount_is', 'Tax Exclusive');
+            $reverseCharge = $request->boolean('reverse_charge');
+            $gstTreatment = $request->input('gst_treatment', 'Registered Business - Regular');
+
+            if (in_array($gstTreatment, ['Unregistered Business', 'Overseas'], true)) {
+                $taxRate = 0;
+            }
+
+            if ($taxRate > 0) {
+                if ($amountIs === 'Tax Inclusive') {
+                    $taxableAmount = round($baseAmount / (1 + ($taxRate / 100)), 2);
+                    $taxAmount = round($baseAmount - $taxableAmount, 2);
+                    $totalAmount = round($baseAmount, 2);
+                } else {
+                    $taxableAmount = round($baseAmount, 2);
+                    $taxAmount = round($baseAmount * ($taxRate / 100), 2);
+                    $totalAmount = round($baseAmount + $taxAmount, 2);
+                }
+            } else {
+                $taxableAmount = round($baseAmount, 2);
+                $taxAmount = 0;
+                $totalAmount = round($baseAmount, 2);
+            }
+
+            $tagsRaw = $request->input('reporting_tags', '[]');
+            $tags = json_decode($tagsRaw, true);
+            if (!is_array($tags)) {
+                $tags = array_values(array_filter(array_map('trim', explode(',', (string) $tagsRaw))));
+            }
+
+            $meta = [
+                'mode' => $mode,
+                'expense_account' => $request->input('expense_account'),
+                'is_itemized' => $isItemized,
+                'items' => $items,
+                'currency' => $request->input('currency', 'INR'),
+                'paid_through' => $request->input('paid_through', 'Kan Infocom'),
+                'expense_type' => $request->input('expense_type', 'Services'),
+                'hsn_sac' => trim((string) $request->input('hsn_sac', '')),
+                'gst_treatment' => $gstTreatment,
+                'source_of_supply' => $request->input('source_of_supply', ''),
+                'destination_of_supply' => $request->input('destination_of_supply', '[MH] - Maharashtra'),
+                'reverse_charge' => $reverseCharge,
+                'tax_label' => $request->input('tax_label', 'Non-Taxable'),
+                'tax_rate' => $taxRate,
+                'amount_is' => $amountIs,
+                'taxable_amount' => $taxableAmount,
+                'customer_id' => $request->input('customer_id') ? (int) $request->input('customer_id') : null,
+                'reporting_tags' => $tags,
+                'attachments' => $attachments,
+                'mileage_distance' => (float) $request->input('mileage_distance', 0),
+                'mileage_rate' => (float) $request->input('mileage_rate', 0),
+                'mileage_vehicle' => $request->input('mileage_vehicle', ''),
+                'status_label' => 'Recorded',
+            ];
+
+            $payload = [
+                'supplier_id' => (int) ($request->input('supplier_id') ?: 0),
+                'purchasable_id' => (int) (session('showroom_id') ?: 1),
+                'purchasable_type' => 'KAN_EXP',
+                'date' => $request->input('date'),
+                'amount' => $taxableAmount,
+                'total_vat' => $taxAmount,
+                'payable_amount' => $totalAmount,
+                'payment_method' => $request->input('paid_through', 'Kan Infocom'),
+                'invoice_no' => trim((string) $request->input('invoice_no')),
+                'ref_no' => $request->input('hsn_sac', ''),
+                'documents' => json_encode($meta),
+                'status' => 1,
+                'notes' => trim((string) $request->input('notes', '')),
+                'updated_by' => Auth::id(),
+                'updated_at' => now(),
+            ];
+
+            if ($expense) {
+                DB::table('purchase_orders')->where('id', $expense->id)->update($payload);
+                $savedId = $expense->id;
+            } else {
+                $payload['created_by'] = Auth::id();
+                $payload['created_at'] = now();
+                $savedId = DB::table('purchase_orders')->insertGetId($payload);
+            }
+
+            $msg = $isUpdate ? 'Expense updated successfully.' : 'Expense recorded successfully.';
+            $redirect = $request->boolean('save_and_new') ? route('purchase_expense.create') : route('purchase_expense.index');
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'id' => $savedId,
+                    'message' => $msg,
+                    'redirect' => $redirect,
+                ]);
+            }
+            Toastr::success($msg);
+            return redirect($redirect);
+        } catch (\Exception $e) {
+            \LogActivity::errorLog($e->getMessage());
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back()->withInput();
+        }
+    }
+
+    public function expensesDestroy($id)
+    {
+        try {
+            DB::table('purchase_orders')
+                ->where('purchasable_type', 'KAN_EXP')
+                ->where('id', $id)
+                ->delete();
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => true, 'message' => 'Expense deleted successfully.']);
+            }
+            Toastr::success('Expense deleted successfully.');
+            return back();
+        } catch (\Exception $e) {
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back();
+        }
+    }
+
+    public function expensesExport()
+    {
+        $rows = DB::table('purchase_orders as ex')
+            ->leftJoin('contacts as v', 'ex.supplier_id', '=', 'v.id')
+            ->where('ex.purchasable_type', 'KAN_EXP')
+            ->select('ex.invoice_no', 'ex.date', 'v.name as vendor_name', 'ex.payment_method', 'ex.amount', 'ex.total_vat', 'ex.payable_amount', 'ex.documents')
+            ->orderByDesc('ex.id')
+            ->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="expenses-' . date('Y-m-d') . '.csv"',
+        ];
+
+        return response()->stream(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Invoice#', 'Date', 'Expense Account', 'Type', 'Vendor', 'Paid Through', 'Taxable Amount', 'Tax', 'Total Amount']);
+            foreach ($rows as $r) {
+                $meta = json_decode($r->documents ?: '{}', true) ?: [];
+                fputcsv($out, [
+                    $r->invoice_no,
+                    $r->date,
+                    $meta['expense_account'] ?? '',
+                    $meta['expense_type'] ?? 'Services',
+                    $r->vendor_name ?: '',
+                    $meta['paid_through'] ?? $r->payment_method,
+                    number_format((float) $r->amount, 2, '.', ''),
+                    number_format((float) $r->total_vat, 2, '.', ''),
+                    number_format((float) $r->payable_amount, 2, '.', ''),
+                ]);
+            }
+            fclose($out);
+        }, 200, $headers);
+    }
 }

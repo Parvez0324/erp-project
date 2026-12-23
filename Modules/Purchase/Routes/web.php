@@ -90,6 +90,13 @@ Route::prefix('purchase')->middleware(['auth'])->group(function () {
     Route::get('/payments/{id}/edit', 'PurchaseOrderController@purchasePaymentsEdit')->name('purchase_payment.edit');
     Route::put('/payments/{id}', 'PurchaseOrderController@purchasePaymentsUpdate')->name('purchase_payment.update');
     Route::delete('/payments/{id}', 'PurchaseOrderController@purchasePaymentsDestroy')->name('purchase_payment.destroy');
+    Route::get('/expenses', 'PurchaseOrderController@expensesIndex')->name('purchase_expense.index');
+    Route::get('/expenses/create', 'PurchaseOrderController@expensesCreate')->name('purchase_expense.create');
+    Route::get('/expenses/export', 'PurchaseOrderController@expensesExport')->name('purchase_expense.export');
+    Route::post('/expenses', 'PurchaseOrderController@expensesStore')->name('purchase_expense.store');
+    Route::get('/expenses/{id}/edit', 'PurchaseOrderController@expensesEdit')->name('purchase_expense.edit');
+    Route::post('/expenses/{id}', 'PurchaseOrderController@expensesUpdate')->name('purchase_expense.update');
+    Route::delete('/expenses/{id}', 'PurchaseOrderController@expensesDestroy')->name('purchase_expense.destroy');
 });
 Route::post('/product-modal-for-select', 'PurchaseOrderController@product_modal_for_select')->name('purchase.product_modal_for_select');
 Route::post('/product-filter/supplier', 'PurchaseOrderController@filterProduct')->name('filter.product.supplier');

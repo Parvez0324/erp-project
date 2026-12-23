@@ -148,6 +148,16 @@
                         </a>
                     </li>
                     <li class="kan-subnav-item">
+                        @php
+                            $kanExpActive = request()->is('purchase/expenses*');
+                        @endphp
+                        <a href="{{ route('purchase_expense.index') }}" data-kan-full-page="true" onclick="event.stopPropagation()"
+                           class="kan-subnav-link {{ $kanExpActive ? 'active' : '' }}" @if($kanExpActive) aria-current="page" @endif title="Expenses">
+                            <span class="kan-subnav-bullet {{ $kanExpActive ? 'active-dot' : '' }}"></span>
+                            Expenses
+                        </a>
+                    </li>
+                    <li class="kan-subnav-item">
                         <a href="{{ url('purchase/bills') }}" class="kan-subnav-link {{ (request()->is('purchase/bills*') || request()->is('bill*')) && !$isMasterData ? 'active' : '' }}">
                             <span class="kan-subnav-bullet {{ (request()->is('purchase/bills*') || request()->is('bill*')) && !$isMasterData ? 'active-dot' : '' }}"></span>
                             Bills
