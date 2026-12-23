@@ -1,0 +1,566 @@
+@extends('backEnd.master')
+
+@section('mainContent')
+@php
+    $isEdit = isset($po) && $po;
+    $poNumber = $isEdit ? $po->invoice_no : $nextPoNo;
+    $poDate = $isEdit ? \Carbon\Carbon::parse($po->date)->format('Y-m-d') : date('Y-m-d');
+    $deliveryDate = $isEdit ? ($poMeta['delivery_date'] ?? date('Y-m-d', strtotime('+7 days'))) : date('Y-m-d', strtotime('+7 days'));
+    $selectedSupplierId = $isEdit ? (int) $po->supplier_id : (int) ($suppliers->first()->id ?? 0);
+    $selectedTerms = $isEdit ? ($poMeta['payment_terms'] ?? 'Net 30 Days') : 'Net 30 Days';
+    $selectedCurrency = $isEdit ? ($poMeta['currency'] ?? 'INR (₹)') : 'INR (₹)';
+    $contactPerson = $isEdit ? ($poMeta['contact_person'] ?? '') : '';
+    $vendorGstin = $isEdit ? ($poMeta['vendor_gstin'] ?? '') : '';
+    $shippingAddress = $isEdit ? ($po->shipping_address ?? '') : '';
+    $deliveryInstructions = $isEdit ? ($poMeta['delivery_instructions'] ?? '') : '';
+    $remarks = $isEdit ? ($po->notes ?? '') : '';
+    $termsConditions = $isEdit ? ($poMeta['terms_conditions'] ?? '') : '';
+
+    $suppliersJson = $suppliers->mapWithKeys(function ($s) {
+        return [$s->id => [
+            'id' => $s->id,
+            'name' => $s->name,
+            'contact' => $s->business_name ?: $s->name,
+            'gstin' => $s->tax_number ?: '-',
+            'address' => trim(($s->address ?: '') . ($s->city ? ', ' . $s->city : '')),
+        ]];
+    });
+
+    $productsJson = $products->mapWithKeys(function ($p) {
+        return [$p->id => [
+            'id' => $p->id,
+            'name' => $p->product_name,
+            'sku' => $p->sku ?: '',
+            'price' => (float) ($p->purchase_price ?: $p->selling_price ?: 0),
+            'tax' => (float) ($p->tax ?: 5),
+            'unit' => $p->unit_name ?: 'Pcs',
+        ]];
+    });
+@endphp
+
+<style>
+.kan-po-page { padding: 10px 18px 14px 18px; }
+.kan-po-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.kan-po-header-left { display: flex; align-items: center; gap: 10px; }
+.kan-po-back-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #334155 !important; display: inline-flex; align-items: center; justify-content: center; text-decoration: none !important; font-size: 14px; }
+.kan-po-back-btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
+.kan-po-title { font-size: 18px !important; font-weight: 700 !important; color: #0F172A !important; margin: 0 !important; line-height: 1.2 !important; }
+.kan-po-subtitle { font-size: 11.5px; color: #64748B; margin: 2px 0 0 0; }
+.kan-po-header-actions { display: flex; align-items: center; gap: 8px; }
+.kan-po-btn-outline { height: 34px; padding: 0 13px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E293B; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.kan-po-btn-outline:hover { background: #F8FAFC; }
+.kan-po-btn-primary { height: 34px; padding: 0 15px; border-radius: 8px; border: none; background: #2563EB; color: #FFFFFF; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25); }
+.kan-po-btn-primary:hover { background: #1D4ED8; }
+
+/* 2-Column Workspace: Preview/PDF ALWAYS side-by-side on desktop */
+.kan-po-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: start; }
+@media (max-width: 960px) { .kan-po-workspace { grid-template-columns: 1fr; } }
+.kan-po-left-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.kan-po-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 13px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); box-sizing: border-box; }
+.kan-po-card-title { font-size: 13.5px !important; font-weight: 700 !important; color: #0F172A !important; margin: 0 0 8px 0 !important; line-height: 1.25 !important; display: flex; align-items: center; gap: 6px; }
+
+.kan-po-top-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; align-items: stretch; }
+@media (max-width: 760px) { .kan-po-top-grid { grid-template-columns: 1fr; } }
+.kan-po-stack { display: flex; flex-direction: column; gap: 8px; }
+.kan-po-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+.kan-po-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
+.kan-po-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kan-po-label { font-size: 11px; font-weight: 600; color: #475569; margin: 0; }
+.kan-po-label .req { color: #EF4444; }
+.kan-po-select-wrap { position: relative; flex: 1; min-width: 0; }
+.kan-po-field-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #475569; pointer-events: none; z-index: 3; }
+.kan-po-control { width: 100%; height: 34px !important; border: 1px solid #CBD5E1 !important; border-radius: 7px !important; background: #FFFFFF !important; padding: 0 10px !important; font-size: 11.5px !important; font-weight: 500; color: #0F172A !important; outline: none; box-sizing: border-box; }
+.kan-po-static-text { font-size: 11px; color: #475569; line-height: 1.4; padding-top: 2px; }
+
+.kan-po-page .kan-date-picker-wrap,
+.kan-po-page .kan-date-picker-wrap > div,
+.kan-po-page .kan-date-picker-wrap input[type="date"] { height: 34px !important; min-height: 34px !important; max-height: 34px !important; line-height: 32px !important; box-sizing: border-box !important; }
+.kan-po-page .kan-date-picker-wrap > div { border-radius: 7px !important; padding: 0 9px !important; gap: 6px !important; }
+.kan-po-page .kan-select-wrap { width: 100%; }
+.kan-po-page .kan-select-btn { height: 34px !important; min-height: 34px !important; max-height: 34px !important; box-sizing: border-box !important; display: flex !important; align-items: center !important; border-radius: 7px !important; border: 1px solid #CBD5E1 !important; background: #FFFFFF !important; font-size: 11.5px !important; font-weight: 500 !important; color: #0F172A !important; padding: 0 10px !important; }
+.kan-po-page .has-left-icon .kan-select-btn { padding-left: 30px !important; }
+.kan-po-page .has-right-link .kan-select-btn-text { padding-right: 24px !important; }
+.kan-po-ext-btn-inside { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); z-index: 4; width: 20px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: #2563EB !important; font-size: 11px; text-decoration: none !important; border-radius: 4px; }
+.kan-po-ext-btn-inside:hover { background: #EFF6FF; }
+
+/* Purchase Items Table */
+.kan-po-items-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 10px; }
+.kan-po-btn-primary-sm { height: 30px; padding: 0 11px; border-radius: 7px; border: none; background: #2563EB; color: #FFFFFF; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.kan-po-table-wrap { width: 100%; overflow-x: auto !important; overflow-y: visible; }
+.kan-po-items-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+.kan-po-items-table th { font-size: 10px !important; font-weight: 700 !important; color: #475569 !important; background: #F8FAFC !important; padding: 7px 4px !important; height: 28px !important; border-top: 1px solid #E2E8F0 !important; border-bottom: 1.5px solid #E2E8F0 !important; white-space: nowrap; }
+.kan-po-items-table td { padding: 6px 4px !important; height: 36px !important; border-bottom: 1px solid #F1F5F9 !important; vertical-align: middle !important; font-size: 10.5px !important; white-space: nowrap; }
+.kan-po-cell-input { width: 100%; height: 26px !important; border: 1px solid #CBD5E1 !important; border-radius: 5px !important; background: #FFFFFF !important; padding: 0 5px !important; font-size: 10.5px !important; color: #0F172A !important; box-sizing: border-box; outline: none; }
+.kan-po-items-table .kan-select-btn { height: 26px !important; min-height: 26px !important; max-height: 26px !important; border-radius: 5px !important; font-size: 10.5px !important; padding: 0 6px !important; }
+.kan-po-qty-wrap { display: flex; align-items: center; border: 1px solid #CBD5E1; border-radius: 5px; height: 26px; background: #FFFFFF; }
+.kan-po-qty-num { width: 38px; border: none !important; border-radius: 5px 0 0 5px !important; outline: none; padding: 0 2px !important; font-size: 10.5px !important; text-align: center; height: 24px !important; color: #0F172A; }
+.kan-po-qty-unit-wrap { flex: 1; min-width: 46px; position: relative; }
+.kan-po-qty-unit-wrap .kan-select-btn { height: 24px !important; min-height: 24px !important; max-height: 24px !important; border: none !important; border-left: 1px solid #E2E8F0 !important; border-radius: 0 5px 5px 0 !important; background: #F8FAFC !important; font-size: 10px !important; padding: 0 4px !important; }
+.kan-po-del-btn { width: 26px; height: 26px; border-radius: 6px; border: none; background: transparent; color: #EF4444; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.kan-po-del-btn:hover { background: #FEF2F2; }
+
+/* Bottom Grid */
+.kan-po-bottom-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 10px; align-items: stretch; }
+@media (max-width: 760px) { .kan-po-bottom-grid { grid-template-columns: 1fr; } }
+.kan-po-textarea { width: 100%; min-height: 52px; border: 1px solid #CBD5E1; border-radius: 7px; padding: 6px 9px; font-size: 11.5px; color: #0F172A; resize: vertical; outline: none; box-sizing: border-box; font-family: inherit; }
+.kan-po-sum-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.kan-po-sum-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569; }
+.kan-po-sum-row strong { color: #0F172A; }
+.kan-po-sum-total { display: flex; align-items: center; justify-content: space-between; background: #EFF6FF; border-radius: 8px; padding: 10px 12px; color: #1D4ED8; font-size: 14px; font-weight: 700; }
+
+/* Right Preview / PDF Card */
+.kan-po-preview-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); position: sticky; top: 12px; }
+.kan-po-preview-tabs { display: flex; border-bottom: 1px solid #E2E8F0; margin-bottom: 8px; }
+.kan-po-preview-tabs button { flex: 1; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #64748B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.kan-po-preview-tabs button.active { color: #2563EB; border-bottom-color: #2563EB; }
+.kan-po-paper { border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px 10px; background: #FFFFFF; font-size: 10px; color: #1E293B; }
+.kan-po-doc-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #2563EB; padding-bottom: 8px; margin-bottom: 10px; }
+.kan-po-doc-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5px; }
+.kan-po-doc-table th { background: #F8FAFC; color: #475569; padding: 4px; border: 1px solid #E2E8F0; text-align: left; }
+.kan-po-doc-table td { padding: 4px; border: 1px solid #F1F5F9; }
+@media print {
+    body * { visibility: hidden !important; }
+    #kanPoPaper, #kanPoPaper * { visibility: visible !important; }
+    #kanPoPaper { position: fixed; left: 0; top: 0; width: 100%; border: none; padding: 15mm; font-size: 11px; }
+}
+</style>
+
+<div class="kan-po-page">
+    <!-- Header -->
+    <div class="kan-po-header">
+        <div class="kan-po-header-left">
+            <a href="{{ route('purchase_order.index') }}" class="kan-po-back-btn" title="Back to Purchase Orders">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="kan-po-title">{{ $isEdit ? 'Edit Purchase Order' : 'Create Purchase Order' }}</h1>
+                <p class="kan-po-subtitle">Place and manage a purchase order for your vendor</p>
+            </div>
+        </div>
+        <div class="kan-po-header-actions">
+            <button type="button" class="kan-po-btn-outline" onclick="submitPurchaseOrder(true)">
+                <i class="bi bi-calendar3"></i> Save Draft
+            </button>
+            <button type="button" class="kan-po-btn-outline" onclick="window.print()">
+                <i class="bi bi-printer"></i> Print / PDF
+            </button>
+            <button type="button" class="kan-po-btn-primary" onclick="submitPurchaseOrder(false)">
+                <i class="bi bi-send"></i> {{ $isEdit ? 'Update PO' : 'Send PO' }}
+            </button>
+        </div>
+    </div>
+
+    <div class="kan-po-workspace">
+        <!-- Left Column: Form -->
+        <div class="kan-po-left-col">
+            <!-- Top Row: Vendor Details + PO Details -->
+            <div class="kan-po-top-grid">
+                <div class="kan-po-card">
+                    <h2 class="kan-po-card-title">Vendor Details</h2>
+                    <div class="kan-po-stack">
+                        <div class="kan-po-field">
+                            <label class="kan-po-label">Vendor <span class="req">*</span></label>
+                            <div class="kan-po-select-wrap has-left-icon has-right-link">
+                                <i class="bi bi-building kan-po-field-icon"></i>
+                                <select id="poSupplierSelect" class="kan-custom-select-source" onchange="onPoVendorChange()">
+                                    <option value="">Select Vendor</option>
+                                    @foreach($suppliers as $s)
+                                        <option value="{{ $s->id }}" {{ $selectedSupplierId === (int) $s->id ? 'selected' : '' }}>{{ $s->name }}</option>
+                                    @endforeach
+                                </select>
+                                <a href="{{ url('contact/supplier') }}" class="kan-po-ext-btn-inside" title="Open Vendors">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="kan-po-grid-2">
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">Contact Person</label>
+                                <input type="text" id="poContactPerson" class="kan-po-control" value="{{ $contactPerson }}" placeholder="Contact name" oninput="renderPoPreview()">
+                            </div>
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">Vendor GSTIN</label>
+                                <input type="text" id="poVendorGstin" class="kan-po-control" value="{{ $vendorGstin }}" placeholder="GSTIN" oninput="renderPoPreview()">
+                            </div>
+                        </div>
+                        <div class="kan-po-static-text" id="poVendorAddressText">—</div>
+                    </div>
+                </div>
+
+                <div class="kan-po-card">
+                    <h2 class="kan-po-card-title">PO Details</h2>
+                    <div class="kan-po-stack">
+                        <div class="kan-po-grid-3">
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">PO Number <span class="req">*</span></label>
+                                <input type="text" id="poNumberInput" class="kan-po-control" value="{{ $poNumber }}" oninput="renderPoPreview()">
+                            </div>
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">PO Date <span class="req">*</span></label>
+                                <div class="kan-date-picker-wrap">
+                                    <div>
+                                        <i class="bi bi-calendar3" style="font-size: 12px; color: #64748B;"></i>
+                                        <input type="date" id="poDateInput" value="{{ $poDate }}" onchange="renderPoPreview()">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">Expected Delivery <span class="req">*</span></label>
+                                <div class="kan-date-picker-wrap">
+                                    <div>
+                                        <i class="bi bi-calendar3" style="font-size: 12px; color: #64748B;"></i>
+                                        <input type="date" id="poDeliveryDateInput" value="{{ $deliveryDate }}" onchange="renderPoPreview()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kan-po-grid-2">
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">Payment Terms</label>
+                                <select id="poPaymentTerms" class="kan-custom-select-source" onchange="renderPoPreview()">
+                                    @foreach(['Net 30 Days', 'Net 15 Days', 'Net 60 Days', 'Due on Receipt'] as $pt)
+                                        <option value="{{ $pt }}" {{ $selectedTerms === $pt ? 'selected' : '' }}>{{ $pt }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="kan-po-field">
+                                <label class="kan-po-label">Currency</label>
+                                <select id="poCurrency" class="kan-custom-select-source" onchange="renderPoPreview()">
+                                    <option value="INR (₹)" {{ $selectedCurrency === 'INR (₹)' ? 'selected' : '' }}>INR (₹)</option>
+                                    <option value="USD ($)" {{ $selectedCurrency === 'USD ($)' ? 'selected' : '' }}>USD ($)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchase Items Table -->
+            <div class="kan-po-card">
+                <div class="kan-po-items-head">
+                    <h2 class="kan-po-card-title" style="margin: 0 !important;">Purchase Items</h2>
+                    <button type="button" class="kan-po-btn-primary-sm" onclick="addPoItemRow()">
+                        <i class="bi bi-plus-lg"></i> Add Product
+                    </button>
+                </div>
+                <div class="kan-po-table-wrap">
+                    <table class="kan-po-items-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 24px; text-align: center;">#</th>
+                                <th style="min-width: 165px;">Product / Service</th>
+                                <th style="min-width: 120px;">Description</th>
+                                <th style="width: 68px;">HSN/SAC</th>
+                                <th style="min-width: 105px;">Qty</th>
+                                <th style="width: 74px;">Unit Price (₹)</th>
+                                <th style="width: 58px;">Disc (%)</th>
+                                <th style="width: 58px;">Tax (%)</th>
+                                <th style="width: 82px; text-align: right;">Amount (₹)</th>
+                                <th style="width: 34px; text-align: center;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="poItemsBody"></tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 8px;">
+                    <button type="button" style="border: none; background: transparent; padding: 0; font-size: 11.5px; font-weight: 600; color: #2563EB; cursor: pointer;" onclick="togglePoTerms()">
+                        <i class="bi bi-file-text"></i> Add Notes / Terms &amp; Conditions
+                    </button>
+                    <textarea id="poTermsConditions" class="kan-po-textarea" style="margin-top: 6px; {{ $termsConditions ? '' : 'display: none;' }}" placeholder="Enter terms & conditions..." oninput="renderPoPreview()">{{ $termsConditions }}</textarea>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Delivery + Summary -->
+            <div class="kan-po-bottom-grid">
+                <div class="kan-po-card">
+                    <h2 class="kan-po-card-title"><i class="bi bi-truck" style="color: #2563EB;"></i> Delivery &amp; Additional Info</h2>
+                    <div class="kan-po-grid-2">
+                        <div class="kan-po-field">
+                            <label class="kan-po-label">Delivery Address</label>
+                            <textarea id="poShippingAddress" class="kan-po-textarea" placeholder="Enter delivery address...">{{ $shippingAddress }}</textarea>
+                        </div>
+                        <div class="kan-po-field">
+                            <label class="kan-po-label">Remarks / Instructions</label>
+                            <textarea id="poRemarks" class="kan-po-textarea" placeholder="Delivery instructions or remarks...">{{ $remarks ?: $deliveryInstructions }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kan-po-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h2 class="kan-po-card-title"><i class="bi bi-receipt" style="color: #2563EB;"></i> Order Summary</h2>
+                        <div class="kan-po-sum-rows">
+                            <div class="kan-po-sum-row"><span>Subtotal</span><strong id="poSumSub">₹ 0.00</strong></div>
+                            <div class="kan-po-sum-row"><span>Discount</span><strong id="poSumDisc">₹ 0.00</strong></div>
+                            <div class="kan-po-sum-row"><span>Tax</span><strong id="poSumTax">₹ 0.00</strong></div>
+                        </div>
+                    </div>
+                    <div class="kan-po-sum-total">
+                        <span>Total Amount</span>
+                        <strong id="poSumTotal">₹ 0.00</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Live Preview & PDF -->
+        <aside class="kan-po-preview-card">
+            <div class="kan-po-preview-tabs">
+                <button type="button" class="active"><i class="bi bi-eye"></i> PO Preview</button>
+                <button type="button" onclick="window.print()"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+            </div>
+            <div class="kan-po-paper" id="kanPoPaper">
+                <div class="kan-po-doc-head">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 800; color: #0F172A;">KAN ERP</div>
+                        <div style="font-size: 9px; color: #64748B;">Purchase Order</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <strong style="font-size: 11px; color: #2563EB;" id="pvPoNo">{{ $poNumber }}</strong>
+                        <div style="font-size: 9px; color: #475569;">Date: <span id="pvPoDate">{{ $poDate }}</span></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                    <div>
+                        <div style="font-weight: 700; color: #475569;">To Vendor:</div>
+                        <div style="font-weight: 700; color: #0F172A;" id="pvVendorName">—</div>
+                        <div style="color: #64748B;" id="pvVendorAddr">—</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div><span style="color: #64748B;">Delivery:</span> <strong id="pvDeliveryDate">{{ $deliveryDate }}</strong></div>
+                        <div><span style="color: #64748B;">Terms:</span> <strong id="pvPaymentTerms">{{ $selectedTerms }}</strong></div>
+                    </div>
+                </div>
+                <table class="kan-po-doc-table">
+                    <thead>
+                        <tr><th>#</th><th>Item</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Amount</th></tr>
+                    </thead>
+                    <tbody id="pvItemsBody">
+                        <tr><td colspan="4" style="text-align: center; color: #94A3B8;">No items added</td></tr>
+                    </tbody>
+                </table>
+                <div style="border-top: 1px solid #E2E8F0; padding-top: 6px; display: flex; flex-direction: column; gap: 3px; font-size: 10px;">
+                    <div style="display: flex; justify-content: space-between;"><span>Subtotal</span><strong id="pvSub">₹ 0.00</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Discount</span><strong id="pvDisc">₹ 0.00</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Tax</span><strong id="pvTax">₹ 0.00</strong></div>
+                    <div style="display: flex; justify-content: space-between; background: #EFF6FF; padding: 5px 6px; border-radius: 4px; color: #1D4ED8; font-weight: 700; margin-top: 3px;">
+                        <span>Total</span><span id="pvTotal">₹ 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+(function() {
+    var suppliersMap = @json($suppliersJson);
+    var productsMap = @json($productsJson);
+    var initialItems = @json($poItems);
+    var isEdit = @json($isEdit);
+    var editId = @json($isEdit ? $po->id : null);
+
+    window.onPoVendorChange = function() {
+        var sid = document.getElementById('poSupplierSelect').value;
+        var v = suppliersMap[sid];
+        if (v) {
+            var cp = document.getElementById('poContactPerson');
+            var gst = document.getElementById('poVendorGstin');
+            if (cp && !cp.value) cp.value = v.contact || '';
+            if (gst && (!gst.value || gst.value === '-')) gst.value = v.gstin || '';
+            document.getElementById('poVendorAddressText').textContent = v.address || 'No address on file';
+        } else {
+            document.getElementById('poVendorAddressText').textContent = '—';
+        }
+        renderPoPreview();
+    };
+
+    window.togglePoTerms = function() {
+        var el = document.getElementById('poTermsConditions');
+        if (el) el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+    };
+
+    function buildProductOptions(selectedId) {
+        var html = '<option value="">Select Product</option>';
+        Object.keys(productsMap).forEach(function(k) {
+            var p = productsMap[k];
+            var sel = (String(p.id) === String(selectedId)) ? ' selected' : '';
+            html += '<option value="' + p.id + '"' + sel + '>' + p.name.replace(/</g, '&lt;') + '</option>';
+        });
+        return html;
+    }
+
+    window.addPoItemRow = function(item) {
+        item = item || {};
+        var tbody = document.getElementById('poItemsBody');
+        var tr = document.createElement('tr');
+        tr.className = 'po-item-row';
+        var qty = item.quantity != null ? item.quantity : 1;
+        var price = item.price != null ? item.price : 0;
+        var disc = item.discount != null ? item.discount : 0;
+        var tax = item.tax != null ? item.tax : 5;
+        var unit = item.unit || 'Pcs';
+
+        tr.innerHTML =
+            '<td class="po-idx" style="text-align:center;color:#64748B;font-weight:600;"></td>' +
+            '<td><select class="kan-po-cell-input po-prod-sel" onchange="onPoProductSelect(this)">' + buildProductOptions(item.product_sku_id || '') + '</select></td>' +
+            '<td><input type="text" class="kan-po-cell-input po-desc" value="' + (item.description || '').replace(/"/g, '&quot;') + '" placeholder="Description"></td>' +
+            '<td><input type="text" class="kan-po-cell-input po-hsn" value="' + (item.hsn_sac || '').replace(/"/g, '&quot;') + '" placeholder="HSN"></td>' +
+            '<td><div class="kan-po-qty-wrap"><input type="number" class="kan-po-qty-num po-qty" value="' + qty + '" min="0.01" step="0.01" oninput="recalcPoTotals()"><select class="kan-po-cell-input po-unit" style="border:none!important;border-left:1px solid #E2E8F0!important;border-radius:0 5px 5px 0!important;background:#F8FAFC!important;"><option' + (unit === 'Pcs' ? ' selected' : '') + '>Pcs</option><option' + (unit === 'Meter' ? ' selected' : '') + '>Meter</option><option' + (unit === 'Kg' ? ' selected' : '') + '>Kg</option></select></div></td>' +
+            '<td><input type="number" class="kan-po-cell-input po-price" style="text-align:right;" value="' + Number(price).toFixed(2) + '" min="0" step="0.01" oninput="recalcPoTotals()"></td>' +
+            '<td><input type="number" class="kan-po-cell-input po-disc" style="text-align:right;" value="' + Number(disc).toFixed(2) + '" min="0" max="100" step="0.01" oninput="recalcPoTotals()"></td>' +
+            '<td><input type="number" class="kan-po-cell-input po-tax" style="text-align:right;" value="' + Number(tax).toFixed(2) + '" min="0" max="100" step="0.01" oninput="recalcPoTotals()"></td>' +
+            '<td class="po-line-amt" style="text-align:right;font-weight:700;color:#0F172A;">0.00</td>' +
+            '<td style="text-align:center;"><button type="button" class="kan-po-del-btn" onclick="removePoItemRow(this)"><i class="bi bi-trash"></i></button></td>';
+        tbody.appendChild(tr);
+        recalcPoTotals();
+    };
+
+    window.onPoProductSelect = function(sel) {
+        var tr = sel.closest('tr');
+        var p = productsMap[sel.value];
+        if (p && tr) {
+            tr.querySelector('.po-hsn').value = p.sku || '';
+            tr.querySelector('.po-price').value = Number(p.price || 0).toFixed(2);
+            tr.querySelector('.po-tax').value = Number(p.tax || 5).toFixed(2);
+        }
+        recalcPoTotals();
+    };
+
+    window.removePoItemRow = function(btn) {
+        var tr = btn.closest('tr');
+        if (tr) tr.remove();
+        recalcPoTotals();
+    };
+
+    window.recalcPoTotals = function() {
+        var rows = document.querySelectorAll('#poItemsBody .po-item-row');
+        var sub = 0, discTotal = 0, taxTotal = 0;
+        rows.forEach(function(tr, idx) {
+            tr.querySelector('.po-idx').textContent = idx + 1;
+            var q = parseFloat(tr.querySelector('.po-qty').value) || 0;
+            var p = parseFloat(tr.querySelector('.po-price').value) || 0;
+            var d = parseFloat(tr.querySelector('.po-disc').value) || 0;
+            var t = parseFloat(tr.querySelector('.po-tax').value) || 0;
+            var base = q * p;
+            var dAmt = base * (d / 100);
+            var taxable = base - dAmt;
+            var tAmt = taxable * (t / 100);
+            sub += base;
+            discTotal += dAmt;
+            taxTotal += tAmt;
+            tr.querySelector('.po-line-amt').textContent = taxable.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        });
+        var grand = (sub - discTotal) + taxTotal;
+        var fmt = function(n) { return '₹ ' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+        document.getElementById('poSumSub').textContent = fmt(sub);
+        document.getElementById('poSumDisc').textContent = fmt(discTotal);
+        document.getElementById('poSumTax').textContent = fmt(taxTotal);
+        document.getElementById('poSumTotal').textContent = fmt(grand);
+        document.getElementById('pvSub').textContent = fmt(sub);
+        document.getElementById('pvDisc').textContent = fmt(discTotal);
+        document.getElementById('pvTax').textContent = fmt(taxTotal);
+        document.getElementById('pvTotal').textContent = fmt(grand);
+        renderPoPreview();
+    };
+
+    window.renderPoPreview = function() {
+        document.getElementById('pvPoNo').textContent = document.getElementById('poNumberInput').value || '—';
+        document.getElementById('pvPoDate').textContent = document.getElementById('poDateInput').value || '—';
+        document.getElementById('pvDeliveryDate').textContent = document.getElementById('poDeliveryDateInput').value || '—';
+        document.getElementById('pvPaymentTerms').textContent = document.getElementById('poPaymentTerms').value || 'Net 30 Days';
+        var sid = document.getElementById('poSupplierSelect').value;
+        var v = suppliersMap[sid];
+        document.getElementById('pvVendorName').textContent = v ? v.name : '—';
+        document.getElementById('pvVendorAddr').textContent = v ? (v.address || '—') : '—';
+
+        var pvBody = document.getElementById('pvItemsBody');
+        var rows = document.querySelectorAll('#poItemsBody .po-item-row');
+        if (!rows.length) {
+            pvBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94A3B8;">No items added</td></tr>';
+            return;
+        }
+        var html = '';
+        rows.forEach(function(tr, idx) {
+            var sel = tr.querySelector('.po-prod-sel');
+            var pname = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : 'Item';
+            var q = tr.querySelector('.po-qty').value || '0';
+            var amt = tr.querySelector('.po-line-amt').textContent || '0.00';
+            html += '<tr><td>' + (idx + 1) + '</td><td>' + pname.replace(/</g, '&lt;') + '</td><td style="text-align:right;">' + q + '</td><td style="text-align:right;">' + amt + '</td></tr>';
+        });
+        pvBody.innerHTML = html;
+    };
+
+    window.submitPurchaseOrder = function(isDraft) {
+        var supplierId = document.getElementById('poSupplierSelect').value;
+        if (!supplierId) {
+            if (typeof toastr !== 'undefined') toastr.error('Please select a Vendor.');
+            return;
+        }
+        var items = [];
+        document.querySelectorAll('#poItemsBody .po-item-row').forEach(function(tr) {
+            var prodId = tr.querySelector('.po-prod-sel').value;
+            if (!prodId) return;
+            var sel = tr.querySelector('.po-prod-sel');
+            items.push({
+                product_sku_id: parseInt(prodId, 10),
+                product_name: sel.options[sel.selectedIndex].text,
+                description: tr.querySelector('.po-desc').value,
+                hsn_sac: tr.querySelector('.po-hsn').value,
+                quantity: parseFloat(tr.querySelector('.po-qty').value) || 1,
+                unit: tr.querySelector('.po-unit').value || 'Pcs',
+                price: parseFloat(tr.querySelector('.po-price').value) || 0,
+                discount: parseFloat(tr.querySelector('.po-disc').value) || 0,
+                tax: parseFloat(tr.querySelector('.po-tax').value) || 0
+            });
+        });
+        if (!items.length) {
+            if (typeof toastr !== 'undefined') toastr.error('Please add at least one product.');
+            return;
+        }
+
+        var url = isEdit ? ('{{ url("purchase/purchase_order") }}/' + editId) : '{{ route("purchase_order.store") }}';
+        fetch(url, {
+            method: isEdit ? 'PUT' : 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                supplier_id: parseInt(supplierId, 10),
+                invoice_no: document.getElementById('poNumberInput').value,
+                date: document.getElementById('poDateInput').value,
+                delivery_date: document.getElementById('poDeliveryDateInput').value,
+                payment_terms: document.getElementById('poPaymentTerms').value,
+                currency: document.getElementById('poCurrency').value,
+                contact_person: document.getElementById('poContactPerson').value,
+                vendor_gstin: document.getElementById('poVendorGstin').value,
+                shipping_address: document.getElementById('poShippingAddress').value,
+                notes: document.getElementById('poRemarks').value,
+                terms_conditions: document.getElementById('poTermsConditions').value,
+                is_draft: isDraft,
+                items: items
+            })
+        }).then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data && data.success) {
+                if (typeof toastr !== 'undefined') toastr.success(data.message);
+                window.location.href = data.redirect || '{{ route("purchase_order.index") }}';
+            } else {
+                if (typeof toastr !== 'undefined') toastr.error((data && data.message) || 'Failed to save Purchase Order.');
+            }
+        });
+    };
+
+    if (initialItems && initialItems.length) {
+        initialItems.forEach(function(it) { addPoItemRow(it); });
+    } else {
+        addPoItemRow();
+    }
+    onPoVendorChange();
+})();
+</script>
+@endsection

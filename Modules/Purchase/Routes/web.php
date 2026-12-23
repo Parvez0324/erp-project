@@ -12,10 +12,15 @@ Route::group(['prefix'=>'purchase', 'middleware'=>['auth']], function (){
 
     //Purchase Order
     Route::middleware('permission')->group(function(){
-        Route::get('/purchase_order', 'PurchaseOrderController@purchaseOrderWip')->name('purchase_order.index');
-        Route::resource('/purchase_order', 'PurchaseOrderController')->except(['index']);
+        Route::get('/purchase_order', 'PurchaseOrderController@purchaseOrdersIndex')->name('purchase_order.index');
+        Route::get('/purchase_order/create', 'PurchaseOrderController@purchaseOrdersCreate')->name('purchase_order.create');
+        Route::get('/purchase_order/export', 'PurchaseOrderController@purchaseOrdersExport')->name('purchase_order.export');
+        Route::post('/purchase_order', 'PurchaseOrderController@purchaseOrdersStore')->name('purchase_order.store');
+        Route::get('/purchase_order/{id}/edit', 'PurchaseOrderController@purchaseOrdersEdit')->name('purchase_order.edit');
+        Route::put('/purchase_order/{id}', 'PurchaseOrderController@purchaseOrdersUpdate')->name('purchase_order.update');
+        Route::delete('/purchase_order/{id}', 'PurchaseOrderController@purchaseOrdersDestroy')->name('purchase_order.destroy');
+        Route::get('/purchase-order-delete-modal/{id}', 'PurchaseOrderController@purchaseOrdersDestroy')->name('purchase.order.destroy');
         Route::post('/purchase_order_details', 'PurchaseOrderController@orderDetails')->name('get_purchase_details');
-        Route::get('/purchase-order-delete-modal/{id}', 'PurchaseOrderController@destroy')->name('purchase.order.destroy');
 
         Route::get('/suggested-list', 'PurchaseOrderController@suggestList')->name('purchase.suggest');
         Route::get('/add-suggest/{id}', 'PurchaseOrderController@suggestCreate')->name('suggest.create');

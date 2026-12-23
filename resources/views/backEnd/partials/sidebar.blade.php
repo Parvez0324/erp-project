@@ -120,16 +120,9 @@
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        {{-- KAN-PURCHASE-V2: purchase-orders --}}
                         @php
-                            $kanPurSlug = 'purchase-orders';
-                            $kanPurNativePath = 'purchase/purchase_order';
-                            $kanPurActive = request()->is('purchase/workspace/' . $kanPurSlug)
-                                || ($kanPurSlug === 'purchase-orders' && request()->is('purchase/workspace'))
-                                || ($kanPurNativePath !== '' && request()->is($kanPurNativePath . '*'));
-                            $kanPurHref = \Illuminate\Support\Facades\Route::has('kan.purchase.show')
-                                ? route('kan.purchase.show', ['page' => $kanPurSlug])
-                                : url($kanPurNativePath !== '' ? $kanPurNativePath : 'purchase/workspace/' . $kanPurSlug);
+                            $kanPurActive = request()->is('purchase/purchase_order*') || request()->is('purchase/workspace/purchase-orders');
+                            $kanPurHref = route('purchase_order.index');
                         @endphp
                         <a href="{{ $kanPurHref }}" data-kan-full-page="true" onclick="event.stopPropagation()"
                            class="kan-subnav-link {{ $kanPurActive ? 'active' : '' }}" @if($kanPurActive) aria-current="page" @endif title="Purchase Orders">

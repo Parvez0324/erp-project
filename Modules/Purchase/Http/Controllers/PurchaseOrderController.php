@@ -1295,4 +1295,411 @@ class PurchaseOrderController extends Controller
             ],
         ];
     }
+
+    public function purchaseOrdersIndex()
+    {
+        $rows = DB::table('purchase_orders as po')
+            ->leftJoin('contacts as c', 'po.supplier_id', '=', 'c.id')
+            ->where('po.purchasable_type', 'KAN_PO')
+            ->select(
+                'po.id',
+                'po.invoice_no',
+                'po.ref_no',
+                'po.supplier_id',
+                'po.date',
+                'po.amount',
+                'po.total_discount',
+                'po.total_vat',
+                'po.payable_amount',
+                'po.total_quantity',
+                'po.shipping_address',
+                'po.documents',
+                'po.status',
+                'po.notes',
+                'po.created_at',
+                'c.name as vendor_name',
+                'c.business_name as vendor_business',
+                'c.tax_number as vendor_gstin',
+                'c.address as vendor_address'
+            )
+            ->orderByDesc('po.id')
+            ->get();
+
+        $orders = $rows->map(function ($row) {
+            $meta = [];
+            if (!empty($row->documents)) {
+                $decoded = json_decode($row->documents, true);
+                if (is_array($decoded)) {
+                    $meta = $decoded;
+                }
+            }
+            $isDraft = !empty($meta['is_draft']);
+            $statusLabel = 'Sent';
+            $statusClass = 'sent';
+            if ($isDraft) {
+                $statusLabel = 'Draft';
+                $statusClass = 'draft';
+            } elseif ((int) $row->status === 1) {
+                $statusLabel = 'Approved';
+                $statusClass = 'approved';
+            } elseif ((int) $row->status === 2) {
+                $statusLabel = 'Received';
+                $statusClass = 'received';
+            }
+
+            $row->meta = $meta;
+            $row->delivery_date = $meta['delivery_date'] ?? \Carbon\Carbon::parse($row->date)->addDays(7)->format('Y-m-d');
+            $row->payment_terms = $meta['payment_terms'] ?? 'Net 30 Days';
+            $row->status_label = $statusLabel;
+            $row->status_class = $statusClass;
+            $row->display_vendor = $row->vendor_name ?: ($row->vendor_business ?: 'Vendor');
+            return $row;
+        });
+
+        $formatInr = function ($num) {
+            $num = round((float) $num);
+            $neg = $num < 0;
+            $numStr = (string) abs($num);
+            if (strlen($numStr) <= 3) {
+                $res = $numStr;
+            } else {
+                $lastThree = substr($numStr, -3);
+                $rest = substr($numStr, 0, -3);
+                $restFormatted = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
+                $res = $restFormatted . ',' . $lastThree;
+            }
+            return ($neg ? '-₹ ' : '₹ ') . $res;
+        };
+
+        $kpis = [
+            'total_orders' => number_format($orders->count()),
+            'total_value' => $formatInr($orders->sum('payable_amount')),
+            'approved_orders' => number_format($orders->whereIn('status_label', ['Approved', 'Received', 'Sent'])->count()),
+            'pending_orders' => number_format($orders->where('status_label', 'Draft')->count()),
+        ];
+
+        $suppliers = $this->contactRepository->supplier();
+
+        return view('purchase::purchase_order.po_index', compact('orders', 'kpis', 'suppliers'));
+    }
+
+    public function purchaseOrdersCreate()
+    {
+        return $this->renderPurchaseOrderForm(null);
+    }
+
+    public function purchaseOrdersEdit($id)
+    {
+        $po = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PO')
+            ->where('id', $id)
+            ->first();
+        if (!$po) {
+            abort(404);
+        }
+        return $this->renderPurchaseOrderForm($po);
+    }
+
+    protected function renderPurchaseOrderForm($po = null)
+    {
+        $suppliers = $this->contactRepository->supplier();
+        $products = DB::table('product_sku as ps')
+            ->join('products as p', 'ps.product_id', '=', 'p.id')
+            ->leftJoin('unit_types as u', 'p.unit_type_id', '=', 'u.id')
+            ->select(
+                'ps.id',
+                'p.id as product_id',
+                'p.product_name',
+                'p.tax',
+                'ps.sku',
+                'ps.purchase_price',
+                'ps.selling_price',
+                'u.name as unit_name'
+            )
+            ->orderBy('p.product_name')
+            ->get();
+
+        $nextPoNo = $this->generateUniquePurchaseOrderNo();
+        $poMeta = [];
+        $poItems = collect();
+
+        if ($po) {
+            if (!empty($po->documents)) {
+                $decoded = json_decode($po->documents, true);
+                if (is_array($decoded)) {
+                    $poMeta = $decoded;
+                }
+            }
+            $itemMeta = is_array($poMeta['item_meta'] ?? null) ? $poMeta['item_meta'] : [];
+            $rawItems = DB::table('product_item_details as pid')
+                ->leftJoin('product_sku as ps', 'pid.product_sku_id', '=', 'ps.id')
+                ->leftJoin('products as p', 'ps.product_id', '=', 'p.id')
+                ->where('pid.itemable_type', 'KAN_PO')
+                ->where('pid.itemable_id', $po->id)
+                ->select('pid.*', 'p.product_name', 'ps.sku')
+                ->get();
+
+            $poItems = $rawItems->values()->map(function ($it, $idx) use ($itemMeta) {
+                $m = $itemMeta[$idx] ?? [];
+                return [
+                    'product_sku_id' => $it->product_sku_id,
+                    'product_name' => $m['product_name'] ?? ($it->product_name ?: 'Item'),
+                    'description' => $m['description'] ?? '',
+                    'hsn_sac' => $m['hsn_sac'] ?? ($it->sku ?? ''),
+                    'quantity' => (float) $it->quantity,
+                    'unit' => $m['unit'] ?? 'Pcs',
+                    'price' => (float) $it->price,
+                    'discount' => (float) $it->discount,
+                    'tax' => (float) $it->tax,
+                ];
+            });
+        }
+
+        return view('purchase::purchase_order.po_form', compact('po', 'poMeta', 'poItems', 'suppliers', 'products', 'nextPoNo'));
+    }
+
+    public function purchaseOrdersStore(Request $request)
+    {
+        return $this->savePurchaseOrder($request, null);
+    }
+
+    public function purchaseOrdersUpdate(Request $request, $id)
+    {
+        $po = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PO')
+            ->where('id', $id)
+            ->first();
+        if (!$po) {
+            abort(404);
+        }
+        return $this->savePurchaseOrder($request, $po);
+    }
+
+    protected function savePurchaseOrder(Request $request, $po = null)
+    {
+        $request->validate([
+            'supplier_id' => 'required|integer|exists:contacts,id',
+            'date' => 'required|date',
+            'delivery_date' => 'required|date',
+            'items' => 'required|array|min:1',
+            'items.*.product_sku_id' => 'required|integer',
+            'items.*.quantity' => 'required|numeric|min:0.01',
+            'items.*.price' => 'required|numeric|min:0',
+        ]);
+
+        try {
+            $isUpdate = (bool) $po;
+            $savedId = DB::transaction(function () use ($request, $po) {
+                $itemsInput = array_values($request->input('items', []));
+                $subTotal = 0;
+                $totalDiscount = 0;
+                $totalTax = 0;
+                $totalQty = 0;
+                $preparedItems = [];
+                $itemMeta = [];
+
+                foreach ($itemsInput as $idx => $item) {
+                    $qty = max(0.01, (float) ($item['quantity'] ?? 1));
+                    $price = max(0, (float) ($item['price'] ?? 0));
+                    $discPct = max(0, min(100, (float) ($item['discount'] ?? 0)));
+                    $taxPct = max(0, min(100, (float) ($item['tax'] ?? 0)));
+
+                    $lineBase = $qty * $price;
+                    $lineDiscount = $lineBase * ($discPct / 100);
+                    $taxable = $lineBase - $lineDiscount;
+                    $lineTax = $taxable * ($taxPct / 100);
+
+                    $subTotal += $lineBase;
+                    $totalDiscount += $lineDiscount;
+                    $totalTax += $lineTax;
+                    $totalQty += $qty;
+
+                    $preparedItems[] = [
+                        'product_sku_id' => (int) $item['product_sku_id'],
+                        'price' => $price,
+                        'quantity' => (int) round($qty),
+                        'discount' => $discPct,
+                        'tax' => $taxPct,
+                        'sub_total' => round($taxable + $lineTax, 2),
+                    ];
+                    $itemMeta[$idx] = [
+                        'product_name' => trim((string) ($item['product_name'] ?? '')),
+                        'description' => trim((string) ($item['description'] ?? '')),
+                        'hsn_sac' => trim((string) ($item['hsn_sac'] ?? '')),
+                        'unit' => trim((string) ($item['unit'] ?? 'Pcs')),
+                    ];
+                }
+
+                $grandTotal = round(($subTotal - $totalDiscount) + $totalTax, 2);
+                $isDraft = $request->boolean('is_draft');
+                $poNo = trim((string) $request->input('invoice_no', ''));
+                if ($poNo === '') {
+                    $poNo = $po ? $po->invoice_no : $this->generateUniquePurchaseOrderNo();
+                }
+
+                $meta = [
+                    'is_draft' => $isDraft,
+                    'delivery_date' => $request->input('delivery_date'),
+                    'payment_terms' => $request->input('payment_terms', 'Net 30 Days'),
+                    'currency' => $request->input('currency', 'INR (₹)'),
+                    'contact_person' => $request->input('contact_person', ''),
+                    'vendor_gstin' => $request->input('vendor_gstin', ''),
+                    'delivery_instructions' => $request->input('delivery_instructions', ''),
+                    'terms_conditions' => $request->input('terms_conditions', ''),
+                    'item_meta' => $itemMeta,
+                ];
+
+                $payload = [
+                    'supplier_id' => (int) $request->input('supplier_id'),
+                    'purchasable_id' => (int) (session('showroom_id') ?: 1),
+                    'purchasable_type' => 'KAN_PO',
+                    'date' => $request->input('date'),
+                    'amount' => round($subTotal, 2),
+                    'total_quantity' => (int) round($totalQty),
+                    'total_discount' => round($totalDiscount, 2),
+                    'discount_amount' => round($totalDiscount, 2),
+                    'total_vat' => round($totalTax, 2),
+                    'payable_amount' => $grandTotal,
+                    'invoice_no' => $poNo,
+                    'ref_no' => $request->input('ref_no', ''),
+                    'shipping_address' => $request->input('shipping_address', ''),
+                    'documents' => json_encode($meta),
+                    'status' => $isDraft ? 0 : 1,
+                    'notes' => $request->input('notes', ''),
+                    'updated_by' => Auth::id(),
+                    'updated_at' => now(),
+                ];
+
+                if ($po) {
+                    DB::table('purchase_orders')->where('id', $po->id)->update($payload);
+                    $poId = $po->id;
+                    DB::table('product_item_details')
+                        ->where('itemable_type', 'KAN_PO')
+                        ->where('itemable_id', $poId)
+                        ->delete();
+                } else {
+                    $payload['created_by'] = Auth::id();
+                    $payload['created_at'] = now();
+                    $poId = DB::table('purchase_orders')->insertGetId($payload);
+                }
+
+                foreach ($preparedItems as $pi) {
+                    DB::table('product_item_details')->insert([
+                        'itemable_id' => $poId,
+                        'itemable_type' => 'KAN_PO',
+                        'productable_id' => $pi['product_sku_id'],
+                        'productable_type' => ProductSku::class,
+                        'product_sku_id' => $pi['product_sku_id'],
+                        'price' => $pi['price'],
+                        'quantity' => $pi['quantity'],
+                        'tax' => $pi['tax'],
+                        'discount' => $pi['discount'],
+                        'sub_total' => $pi['sub_total'],
+                        'return_date' => now(),
+                        'status' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+
+                return $poId;
+            });
+
+            $msg = $isUpdate ? 'Purchase Order updated successfully.' : 'Purchase Order created successfully.';
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'id' => $savedId,
+                    'message' => $msg,
+                    'redirect' => route('purchase_order.index'),
+                ]);
+            }
+            Toastr::success($msg);
+            return redirect()->route('purchase_order.index');
+        } catch (\Exception $e) {
+            \LogActivity::errorLog($e->getMessage());
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back()->withInput();
+        }
+    }
+
+    public function purchaseOrdersDestroy($id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                DB::table('product_item_details')
+                    ->where('itemable_type', 'KAN_PO')
+                    ->where('itemable_id', $id)
+                    ->delete();
+                DB::table('purchase_orders')
+                    ->where('purchasable_type', 'KAN_PO')
+                    ->where('id', $id)
+                    ->delete();
+            });
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => true, 'message' => 'Purchase Order deleted successfully.']);
+            }
+            Toastr::success('Purchase Order deleted successfully.');
+            return back();
+        } catch (\Exception $e) {
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back();
+        }
+    }
+
+    public function purchaseOrdersExport()
+    {
+        $rows = DB::table('purchase_orders as po')
+            ->leftJoin('contacts as c', 'po.supplier_id', '=', 'c.id')
+            ->where('po.purchasable_type', 'KAN_PO')
+            ->select('po.invoice_no', 'c.name as vendor_name', 'po.date', 'po.payable_amount', 'po.status', 'po.documents')
+            ->orderByDesc('po.id')
+            ->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="purchase-orders-' . date('Y-m-d') . '.csv"',
+        ];
+
+        return response()->stream(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['PO Number', 'Vendor', 'PO Date', 'Expected Delivery', 'Payment Terms', 'Amount', 'Status']);
+            foreach ($rows as $r) {
+                $meta = json_decode($r->documents ?: '{}', true) ?: [];
+                $status = !empty($meta['is_draft']) ? 'Draft' : ((int) $r->status === 1 ? 'Approved' : 'Sent');
+                fputcsv($out, [
+                    $r->invoice_no,
+                    $r->vendor_name ?: 'Vendor',
+                    $r->date,
+                    $meta['delivery_date'] ?? '',
+                    $meta['payment_terms'] ?? 'Net 30 Days',
+                    number_format((float) $r->payable_amount, 2, '.', ''),
+                    $status,
+                ]);
+            }
+            fclose($out);
+        }, 200, $headers);
+    }
+
+    protected function generateUniquePurchaseOrderNo()
+    {
+        $prefix = 'PO-' . date('Y-m') . '-';
+        $last = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PO')
+            ->where('invoice_no', 'like', $prefix . '%')
+            ->orderByDesc('id')
+            ->value('invoice_no');
+
+        $seq = 1;
+        if ($last && preg_match('/(\d+)$/', $last, $m)) {
+            $seq = ((int) $m[1]) + 1;
+        }
+        return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
+    }
 }
