@@ -90,12 +90,15 @@
 .kan-po-items-table { width: 100%; border-collapse: collapse; table-layout: auto; }
 .kan-po-items-table th { font-size: 10px !important; font-weight: 700 !important; color: #475569 !important; background: #F8FAFC !important; padding: 7px 4px !important; height: 28px !important; border-top: 1px solid #E2E8F0 !important; border-bottom: 1.5px solid #E2E8F0 !important; white-space: nowrap; }
 .kan-po-items-table td { padding: 6px 4px !important; height: 36px !important; border-bottom: 1px solid #F1F5F9 !important; vertical-align: middle !important; font-size: 10.5px !important; white-space: nowrap; }
+.kan-po-prod-cell { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.kan-po-prod-thumb { width: 20px; height: 20px; border-radius: 5px; color: #FFFFFF; font-size: 8.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .kan-po-cell-input { width: 100%; height: 26px !important; border: 1px solid #CBD5E1 !important; border-radius: 5px !important; background: #FFFFFF !important; padding: 0 5px !important; font-size: 10.5px !important; color: #0F172A !important; box-sizing: border-box; outline: none; }
-.kan-po-items-table .kan-select-btn { height: 26px !important; min-height: 26px !important; max-height: 26px !important; border-radius: 5px !important; font-size: 10.5px !important; padding: 0 6px !important; }
-.kan-po-qty-wrap { display: flex; align-items: center; border: 1px solid #CBD5E1; border-radius: 5px; height: 26px; background: #FFFFFF; }
-.kan-po-qty-num { width: 38px; border: none !important; border-radius: 5px 0 0 5px !important; outline: none; padding: 0 2px !important; font-size: 10.5px !important; text-align: center; height: 24px !important; color: #0F172A; }
-.kan-po-qty-unit-wrap { flex: 1; min-width: 46px; position: relative; }
-.kan-po-qty-unit-wrap .kan-select-btn { height: 24px !important; min-height: 24px !important; max-height: 24px !important; border: none !important; border-left: 1px solid #E2E8F0 !important; border-radius: 0 5px 5px 0 !important; background: #F8FAFC !important; font-size: 10px !important; padding: 0 4px !important; }
+.kan-po-items-table .kan-select-btn { height: 26px !important; min-height: 26px !important; max-height: 26px !important; border-radius: 5px !important; border: 1px solid #CBD5E1 !important; font-size: 10.5px !important; padding: 0 6px !important; }
+.kan-po-qty-wrap { display: flex; align-items: center; border: 1px solid #CBD5E1; border-radius: 5px; overflow: visible !important; height: 26px; background: #FFFFFF; position: relative; box-sizing: border-box; }
+.kan-po-qty-num { width: 36px; border: none !important; border-radius: 5px 0 0 5px !important; outline: none; padding: 0 2px !important; font-size: 10.5px !important; text-align: center; height: 24px !important; color: #0F172A; background: transparent !important; }
+.kan-po-qty-unit-wrap { flex: 1; min-width: 48px; position: relative; }
+.kan-po-qty-unit-wrap .kan-select-btn { height: 24px !important; min-height: 24px !important; max-height: 24px !important; border: none !important; border-left: 1px solid #E2E8F0 !important; border-radius: 0 4px 4px 0 !important; background: #F8FAFC !important; font-size: 10px !important; padding: 0 4px !important; }
+.kan-po-qty-wrap .kan-select-menu { min-width: 78px !important; right: 0 !important; }
 .kan-po-del-btn { width: 26px; height: 26px; border-radius: 6px; border: none; background: transparent; color: #EF4444; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .kan-po-del-btn:hover { background: #FEF2F2; }
 
@@ -263,6 +266,11 @@
                         </thead>
                         <tbody id="poItemsBody"></tbody>
                     </table>
+                    <datalist id="poProductsDatalist">
+                        @foreach($products as $p)
+                            <option value="{{ $p->product_name }}"></option>
+                        @endforeach
+                    </datalist>
                 </div>
                 <div style="margin-top: 8px;">
                     <button type="button" style="border: none; background: transparent; padding: 0; font-size: 11.5px; font-weight: 600; color: #2563EB; cursor: pointer;" onclick="togglePoTerms()">
@@ -402,49 +410,80 @@
         if (el) el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
     };
 
-    function buildProductOptions(selectedId) {
-        var html = '<option value="">Select Product</option>';
-        Object.keys(productsMap).forEach(function(k) {
-            var p = productsMap[k];
-            var sel = (String(p.id) === String(selectedId)) ? ' selected' : '';
-            html += '<option value="' + p.id + '"' + sel + '>' + p.name.replace(/</g, '&lt;') + '</option>';
-        });
-        return html;
+    var swatchColors = ['#7C2D12', '#BE185D', '#1E293B', '#2563EB', '#059669', '#7C3AED'];
+
+    function buildUnitOptionsHtml(selectedUnit) {
+        return ['Pcs', 'Meter', 'Kg', 'Box', 'Set'].map(function(u) {
+            return '<option value="' + u + '"' + (String(u) === String(selectedUnit) ? ' selected' : '') + '>' + u + '</option>';
+        }).join('');
+    }
+
+    function buildTaxOptionsHtml(selectedTax) {
+        var val = parseFloat(selectedTax);
+        return [0, 5, 12, 18, 28].map(function(t) {
+            return '<option value="' + t + '"' + (val === t ? ' selected' : '') + '>' + t.toFixed(2) + '%</option>';
+        }).join('');
     }
 
     window.addPoItemRow = function(item) {
         item = item || {};
         var tbody = document.getElementById('poItemsBody');
+        var rowIndex = tbody.querySelectorAll('tr').length;
         var tr = document.createElement('tr');
         tr.className = 'po-item-row';
+        var pid = item.product_sku_id || '';
+        var pname = item.product_name || '';
         var qty = item.quantity != null ? item.quantity : 1;
         var price = item.price != null ? item.price : 0;
         var disc = item.discount != null ? item.discount : 0;
         var tax = item.tax != null ? item.tax : 5;
         var unit = item.unit || 'Pcs';
+        var swatch = swatchColors[rowIndex % swatchColors.length];
+        var initials = (pname && pname.trim()) ? pname.trim().substring(0, 2).toUpperCase() : 'PR';
 
         tr.innerHTML =
             '<td class="po-idx" style="text-align:center;color:#64748B;font-weight:600;"></td>' +
-            '<td><select class="kan-po-cell-input po-prod-sel" onchange="onPoProductSelect(this)">' + buildProductOptions(item.product_sku_id || '') + '</select></td>' +
-            '<td><input type="text" class="kan-po-cell-input po-desc" value="' + (item.description || '').replace(/"/g, '&quot;') + '" placeholder="Description"></td>' +
-            '<td><input type="text" class="kan-po-cell-input po-hsn" value="' + (item.hsn_sac || '').replace(/"/g, '&quot;') + '" placeholder="HSN"></td>' +
-            '<td><div class="kan-po-qty-wrap"><input type="number" class="kan-po-qty-num po-qty" value="' + qty + '" min="0.01" step="0.01" oninput="recalcPoTotals()"><select class="kan-po-cell-input po-unit" style="border:none!important;border-left:1px solid #E2E8F0!important;border-radius:0 5px 5px 0!important;background:#F8FAFC!important;"><option' + (unit === 'Pcs' ? ' selected' : '') + '>Pcs</option><option' + (unit === 'Meter' ? ' selected' : '') + '>Meter</option><option' + (unit === 'Kg' ? ' selected' : '') + '>Kg</option></select></div></td>' +
+            '<td><div class="kan-po-prod-cell">' +
+                '<input type="hidden" class="po-prod-id-input" value="' + pid + '">' +
+                '<span class="kan-po-prod-thumb" style="background:' + swatch + ';">' + initials + '</span>' +
+                '<input type="text" class="kan-po-cell-input po-prod-name-input" list="poProductsDatalist" value="' + String(pname).replace(/"/g, '&quot;') + '" placeholder="Product name" oninput="onPoProductInput(this)">' +
+            '</div></td>' +
+            '<td><input type="text" class="kan-po-cell-input po-desc" value="' + String(item.description || '').replace(/"/g, '&quot;') + '" placeholder="Description"></td>' +
+            '<td><input type="text" class="kan-po-cell-input po-hsn" value="' + String(item.hsn_sac || '').replace(/"/g, '&quot;') + '" placeholder="HSN"></td>' +
+            '<td><div class="kan-po-qty-wrap">' +
+                '<input type="number" class="kan-po-qty-num po-qty" value="' + qty + '" min="0.01" step="0.01" oninput="recalcPoTotals()">' +
+                '<div class="kan-po-qty-unit-wrap"><select class="po-unit kan-custom-select-source" onchange="recalcPoTotals()">' + buildUnitOptionsHtml(unit) + '</select></div>' +
+            '</div></td>' +
             '<td><input type="number" class="kan-po-cell-input po-price" style="text-align:right;" value="' + Number(price).toFixed(2) + '" min="0" step="0.01" oninput="recalcPoTotals()"></td>' +
             '<td><input type="number" class="kan-po-cell-input po-disc" style="text-align:right;" value="' + Number(disc).toFixed(2) + '" min="0" max="100" step="0.01" oninput="recalcPoTotals()"></td>' +
-            '<td><input type="number" class="kan-po-cell-input po-tax" style="text-align:right;" value="' + Number(tax).toFixed(2) + '" min="0" max="100" step="0.01" oninput="recalcPoTotals()"></td>' +
+            '<td><select class="kan-po-cell-input po-tax kan-custom-select-source" onchange="recalcPoTotals()">' + buildTaxOptionsHtml(tax) + '</select></td>' +
             '<td class="po-line-amt" style="text-align:right;font-weight:700;color:#0F172A;">0.00</td>' +
             '<td style="text-align:center;"><button type="button" class="kan-po-del-btn" onclick="removePoItemRow(this)"><i class="bi bi-trash"></i></button></td>';
         tbody.appendChild(tr);
+        if (typeof window.initKanCustomSelects === 'function') window.initKanCustomSelects(tr);
         recalcPoTotals();
     };
 
-    window.onPoProductSelect = function(sel) {
-        var tr = sel.closest('tr');
-        var p = productsMap[sel.value];
-        if (p && tr) {
-            tr.querySelector('.po-hsn').value = p.sku || '';
-            tr.querySelector('.po-price').value = Number(p.price || 0).toFixed(2);
-            tr.querySelector('.po-tax').value = Number(p.tax || 5).toFixed(2);
+    window.onPoProductInput = function(inp) {
+        var tr = inp.closest('tr');
+        var val = (inp.value || '').trim();
+        var thumb = tr.querySelector('.kan-po-prod-thumb');
+        if (thumb) thumb.textContent = (val || 'PR').substring(0, 2).toUpperCase();
+        var matched = null;
+        Object.keys(productsMap).forEach(function(k) {
+            if (productsMap[k].name && productsMap[k].name.toLowerCase() === val.toLowerCase()) {
+                matched = productsMap[k];
+            }
+        });
+        if (matched && tr) {
+            tr.querySelector('.po-prod-id-input').value = matched.id;
+            tr.querySelector('.po-hsn').value = matched.sku || '';
+            tr.querySelector('.po-price').value = Number(matched.price || 0).toFixed(2);
+            var taxSel = tr.querySelector('.po-tax');
+            if (taxSel) {
+                taxSel.value = String(parseFloat(matched.tax || 5));
+                if (typeof window.initKanCustomSelects === 'function') window.initKanCustomSelects(tr);
+            }
         }
         recalcPoTotals();
     };
@@ -504,8 +543,8 @@
         }
         var html = '';
         rows.forEach(function(tr, idx) {
-            var sel = tr.querySelector('.po-prod-sel');
-            var pname = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : 'Item';
+            var nameInput = tr.querySelector('.po-prod-name-input');
+            var pname = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Item';
             var q = tr.querySelector('.po-qty').value || '0';
             var amt = tr.querySelector('.po-line-amt').textContent || '0.00';
             html += '<tr><td>' + (idx + 1) + '</td><td>' + pname.replace(/</g, '&lt;') + '</td><td style="text-align:right;">' + q + '</td><td style="text-align:right;">' + amt + '</td></tr>';
@@ -521,12 +560,12 @@
         }
         var items = [];
         document.querySelectorAll('#poItemsBody .po-item-row').forEach(function(tr) {
-            var prodId = tr.querySelector('.po-prod-sel').value;
-            if (!prodId) return;
-            var sel = tr.querySelector('.po-prod-sel');
+            var prodName = (tr.querySelector('.po-prod-name-input').value || '').trim();
+            if (!prodName) return;
+            var prodId = parseInt(tr.querySelector('.po-prod-id-input').value || '0', 10) || 0;
             items.push({
-                product_sku_id: parseInt(prodId, 10),
-                product_name: sel.options[sel.selectedIndex].text,
+                product_sku_id: prodId,
+                product_name: prodName,
                 description: tr.querySelector('.po-desc').value,
                 hsn_sac: tr.querySelector('.po-hsn').value,
                 quantity: parseFloat(tr.querySelector('.po-qty').value) || 1,

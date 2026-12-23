@@ -1482,7 +1482,7 @@ class PurchaseOrderController extends Controller
             'date' => 'required|date',
             'delivery_date' => 'required|date',
             'items' => 'required|array|min:1',
-            'items.*.product_sku_id' => 'required|integer',
+            'items.*.product_name' => 'required|string',
             'items.*.quantity' => 'required|numeric|min:0.01',
             'items.*.price' => 'required|numeric|min:0',
         ]);
