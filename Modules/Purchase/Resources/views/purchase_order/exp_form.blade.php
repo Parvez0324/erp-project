@@ -171,13 +171,33 @@
 .kan-exp-modal-body { padding: 16px 18px; overflow-y: auto; }
 .kan-exp-modal-foot { padding: 12px 18px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 8px; background: #F8FAFC; }
 
-/* Taxpayer Details Modal Styling */
-.kan-tp-top-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid #F1F5F9; border-bottom: 1px solid #F1F5F9; margin: 12px 0; }
-.kan-tp-stat { display: flex; align-items: flex-start; gap: 9px; }
-.kan-tp-icon { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 14px; flex-shrink: 0; }
-.kan-tp-kv { display: grid; grid-template-columns: 180px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid #F8FAFC; font-size: 12px; }
-.kan-tp-kv span { color: #64748B; }
-.kan-tp-kv strong { color: #0F172A; font-weight: 600; }
+/* Taxpayer Details Modal — Ultra-clean, Compact, Zero-Clip Design */
+.kan-tp-box { width: min(580px, 94vw); max-height: 86vh; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.32); border: 1px solid #E2E8F0; }
+.kan-tp-head { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; flex-shrink: 0; }
+.kan-tp-head-left { display: flex; align-items: center; gap: 9px; }
+.kan-tp-head-ico { width: 30px; height: 30px; border-radius: 8px; background: #EFF6FF; color: #2563EB; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.kan-tp-head h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: #0F172A; line-height: 1.2; }
+.kan-tp-head small { display: block; font-size: 10.5px; color: #64748B; margin-top: 1px; }
+.kan-tp-close-x { width: 28px; height: 28px; border-radius: 7px; border: none; background: transparent; color: #64748B; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.kan-tp-close-x:hover { background: #F1F5F9; color: #0F172A; }
+.kan-tp-body { padding: 14px 18px; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.kan-tp-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(135deg, #F8FAFC, #EFF6FF); border: 1px solid #DBEAFE; border-radius: 10px; padding: 10px 13px; margin-bottom: 12px; flex-wrap: wrap; }
+.kan-tp-gstin { font-family: monospace; font-size: 13.5px; font-weight: 800; color: #0F172A; letter-spacing: 0.04em; }
+.kan-tp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.kan-tp-badge.active { background: #DCFCE7; color: #166534; }
+.kan-tp-badge.valid { background: #DBEAFE; color: #1E40AF; }
+.kan-tp-badge.inactive { background: #FEE2E2; color: #991B1B; }
+.kan-tp-top-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 0.8fr); gap: 8px; margin-bottom: 12px; }
+.kan-tp-tile { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 9px; padding: 9px 11px; min-width: 0; }
+.kan-tp-tile-lbl { font-size: 10px; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
+.kan-tp-tile-val { font-size: 11.5px; font-weight: 700; color: #0F172A; line-height: 1.3; word-break: break-word; }
+.kan-tp-table { border: 1px solid #E2E8F0; border-radius: 9px; overflow: hidden; }
+.kan-tp-kv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 8px 12px; border-bottom: 1px solid #F1F5F9; font-size: 11.3px; align-items: start; background: #FFFFFF; }
+.kan-tp-kv:last-child { border-bottom: none; }
+.kan-tp-kv:nth-child(even) { background: #FAFCFF; }
+.kan-tp-kv span { color: #64748B; font-weight: 500; line-height: 1.4; }
+.kan-tp-kv strong { color: #0F172A; font-weight: 600; line-height: 1.45; word-break: break-word; }
+.kan-tp-foot { padding: 10px 18px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; flex-shrink: 0; gap: 10px; }
 @media (max-width: 600px) { .kan-tp-top-grid { grid-template-columns: 1fr; } .kan-tp-kv { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 
@@ -591,15 +611,23 @@
 
 <!-- Modal 3: Taxpayer Details Popup -->
 <div class="kan-exp-modal-bg" id="taxpayerModal" onclick="if(event.target===this)this.style.display='none'">
-    <div class="kan-exp-modal-box" style="width: min(640px, 95vw);">
-        <div class="kan-exp-modal-head">
-            <h3>Taxpayer details</h3>
-            <button type="button" onclick="document.getElementById('taxpayerModal').style.display='none'" style="border:none;background:transparent;font-size:20px;cursor:pointer;color:#EF4444;">&times;</button>
+    <div class="kan-tp-box">
+        <div class="kan-tp-head">
+            <div class="kan-tp-head-left">
+                <span class="kan-tp-head-ico"><i class="bi bi-shield-check"></i></span>
+                <div>
+                    <h3>Taxpayer Details</h3>
+                    <small id="taxpayerModalSub">Verified GST registration summary</small>
+                </div>
+            </div>
+            <button type="button" class="kan-tp-close-x" onclick="document.getElementById('taxpayerModal').style.display='none'" title="Close">&times;</button>
         </div>
-        <div class="kan-exp-modal-body" id="taxpayerModalBody"></div>
-        <div class="kan-exp-modal-foot">
-            <button type="button" class="kan-exp-btn-outline" onclick="document.getElementById('taxpayerModal').style.display='none'">Close</button>
-            <button type="button" class="kan-exp-btn-primary" onclick="applyTaxpayerDetails()">Apply to Form</button>
+        <div class="kan-tp-body" id="taxpayerModalBody"></div>
+        <div class="kan-tp-foot">
+            <span style="font-size: 10.5px; color: #64748B;" id="taxpayerAutoNote">
+                <i class="bi bi-check-circle-fill" style="color: #10B981;"></i> Source of Supply synced automatically
+            </span>
+            <button type="button" class="kan-exp-btn-primary" style="height: 31px; padding: 0 16px; font-size: 11.5px;" onclick="document.getElementById('taxpayerModal').style.display='none'">Done</button>
         </div>
     </div>
 </div>
@@ -832,31 +860,66 @@
             }
             var d = res.data.data;
             lastTaxpayerData = d;
-            var statusColor = d.status === 'Active' ? '#059669' : (d.status === 'Format Valid' ? '#2563EB' : '#DC2626');
+
+            // Auto-apply GSTIN & Source of Supply immediately
+            if (d.state_option) {
+                var srcSel = document.getElementById('expSourceSupply');
+                srcSel.value = d.state_option;
+                if (typeof window.initKanCustomSelects === 'function') {
+                    var sw = srcSel.closest('.kan-select-wrap');
+                    if (sw) sw.replaceWith(srcSel);
+                    window.initKanCustomSelects(srcSel.closest('.kan-exp-field'));
+                }
+                updateDependentTaxOptions();
+            }
+
+            var cleanCsv = function(s) {
+                return String(s || '—').replace(/,(\S)/g, ', $1').replace(/\s+/g, ' ').trim();
+            };
+            var badgeCls = d.status === 'Active' ? 'active' : (d.status === 'Format Valid' ? 'valid' : 'inactive');
+            var badgeIcon = d.status === 'Active' ? 'bi-check-circle-fill' : 'bi-info-circle-fill';
             var apiNotice = res.data.needs_api_key
-                ? '<div style="margin-top:10px;padding:9px 11px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;font-size:11px;color:#9A3412;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-                    '<span>To auto-fetch live GST legal name &amp; registration date (without CAPTCHA), add <code>GSTIN_API_KEY</code> in <code>.env</code>.</span>' +
-                    '<a href="' + (res.data.portal_url || 'https://services.gst.gov.in/services/searchtp') + '" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:600;white-space:nowrap;text-decoration:none;"><i class="bi bi-box-arrow-up-right"></i> Verify on GST Portal</a>' +
+                ? '<div style="margin-top:10px;padding:8px 11px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;font-size:10.8px;color:#9A3412;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                    '<span>Add <code>GSTIN_API_KEY</code> in <code>.env</code> for live lookup.</span>' +
+                    '<a href="' + (res.data.portal_url || 'https://services.gst.gov.in/services/searchtp') + '" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:600;text-decoration:none;"><i class="bi bi-box-arrow-up-right"></i> Verify on GST Portal</a>' +
                   '</div>'
                 : '';
-            var addrRow = d.address ? ('<div class="kan-tp-kv"><span>Principal Place of Business</span><strong>' + d.address + '</strong></div>') : '';
+
+            document.getElementById('taxpayerModalSub').textContent = 'Source: ' + res.data.source;
             document.getElementById('taxpayerModalBody').innerHTML =
-                '<div style="font-size:12.5px;color:#475569;">Entered GSTIN/UIN: <strong style="color:#0F172A;font-family:monospace;">' + d.gstin + '</strong>' +
-                ' <span style="font-size:10px;background:#F1F5F9;color:#475569;padding:2px 7px;border-radius:999px;margin-left:6px;">' + res.data.source + '</span></div>' +
-                '<div class="kan-tp-top-grid">' +
-                    '<div class="kan-tp-stat"><span class="kan-tp-icon" style="background:linear-gradient(135deg,#A855F7,#EC4899);"><i class="bi bi-building"></i></span><div><div style="font-size:10.5px;color:#64748B;">Company Name</div><strong style="font-size:12px;color:#0F172A;">' + d.company_name + '</strong></div></div>' +
-                    '<div class="kan-tp-stat"><span class="kan-tp-icon" style="background:linear-gradient(135deg,#F97316,#A855F7);"><i class="bi bi-calendar3"></i></span><div><div style="font-size:10.5px;color:#64748B;">Date of Registration</div><strong style="font-size:12px;color:#0F172A;">' + d.registration_date + '</strong></div></div>' +
-                    '<div class="kan-tp-stat"><span class="kan-tp-icon" style="background:linear-gradient(135deg,#EC4899,#8B5CF6);"><i class="bi bi-activity"></i></span><div><div style="font-size:10.5px;color:#64748B;">GSTIN/UIN status</div><strong style="font-size:12px;color:' + statusColor + ';">' + d.status + '</strong></div></div>' +
+                '<div class="kan-tp-hero">' +
+                    '<div>' +
+                        '<div style="font-size:9.5px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.04em;">GSTIN / UIN</div>' +
+                        '<div class="kan-tp-gstin">' + d.gstin + '</div>' +
+                    '</div>' +
+                    '<span class="kan-tp-badge ' + badgeCls + '"><i class="bi ' + badgeIcon + '"></i> ' + d.status + '</span>' +
                 '</div>' +
-                '<div class="kan-tp-kv"><span>Taxpayer Type</span><strong>' + d.taxpayer_type + '</strong></div>' +
-                '<div class="kan-tp-kv"><span>Centre Jurisdiction</span><strong>' + d.centre_jurisdiction + '</strong></div>' +
-                '<div class="kan-tp-kv"><span>State Jurisdiction</span><strong>' + d.state_jurisdiction + '</strong></div>' +
-                '<div class="kan-tp-kv"><span>Constitution of Business</span><strong>' + d.constitution + '</strong></div>' +
-                '<div class="kan-tp-kv"><span>Business Trade Name</span><strong>' + d.trade_name + '</strong></div>' +
-                '<div class="kan-tp-kv"><span>e-Invoicing Applicability</span><strong>' + d.einvoicing + '</strong></div>' +
-                addrRow +
+                '<div class="kan-tp-top-grid">' +
+                    '<div class="kan-tp-tile">' +
+                        '<div class="kan-tp-tile-lbl"><i class="bi bi-building" style="color:#2563EB;"></i> Legal Name</div>' +
+                        '<div class="kan-tp-tile-val">' + cleanCsv(d.company_name) + '</div>' +
+                    '</div>' +
+                    '<div class="kan-tp-tile">' +
+                        '<div class="kan-tp-tile-lbl"><i class="bi bi-calendar3" style="color:#7C3AED;"></i> Registered On</div>' +
+                        '<div class="kan-tp-tile-val">' + (d.registration_date || '—') + '</div>' +
+                    '</div>' +
+                    '<div class="kan-tp-tile">' +
+                        '<div class="kan-tp-tile-lbl"><i class="bi bi-patch-check" style="color:#059669;"></i> Taxpayer Type</div>' +
+                        '<div class="kan-tp-tile-val">' + (d.taxpayer_type || 'Regular') + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="kan-tp-table">' +
+                    '<div class="kan-tp-kv"><span>Business Trade Name</span><strong>' + cleanCsv(d.trade_name) + '</strong></div>' +
+                    '<div class="kan-tp-kv"><span>Constitution</span><strong>' + cleanCsv(d.constitution) + '</strong></div>' +
+                    '<div class="kan-tp-kv"><span>e-Invoicing</span><strong>' + (d.einvoicing || '—') + '</strong></div>' +
+                    '<div class="kan-tp-kv"><span>Centre Jurisdiction</span><strong>' + cleanCsv(d.centre_jurisdiction) + '</strong></div>' +
+                    '<div class="kan-tp-kv"><span>State Jurisdiction</span><strong>' + cleanCsv(d.state_jurisdiction) + '</strong></div>' +
+                    (d.address ? '<div class="kan-tp-kv"><span>Principal Address</span><strong>' + cleanCsv(d.address) + '</strong></div>' : '') +
+                '</div>' +
                 apiNotice;
-            document.getElementById('taxpayerModal').style.display = 'flex';
+            var modal = document.getElementById('taxpayerModal');
+            modal.style.display = 'flex';
+            document.getElementById('taxpayerModalBody').scrollTop = 0;
         })
         .catch(function() {
             btn.disabled = false;
