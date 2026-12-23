@@ -131,20 +131,13 @@
                         </a>
                     </li>
                     <li class="kan-subnav-item">
-                        {{-- KAN-PURCHASE-V2: purchase-receipts --}}
                         @php
-                            $kanPurSlug = 'purchase-receipts';
-                            $kanPurNativePath = 'inventory/purchase-order-recieve';
-                            $kanPurActive = request()->is('purchase/workspace/' . $kanPurSlug)
-                                || ($kanPurSlug === 'purchase-orders' && request()->is('purchase/workspace'))
-                                || ($kanPurNativePath !== '' && request()->is($kanPurNativePath . '*'));
-                            $kanPurHref = \Illuminate\Support\Facades\Route::has('kan.purchase.show')
-                                ? route('kan.purchase.show', ['page' => $kanPurSlug])
-                                : url($kanPurNativePath !== '' ? $kanPurNativePath : 'purchase/workspace/' . $kanPurSlug);
+                            $kanPrActive = request()->is('purchase/receipts*') || request()->is('inventory/purchase-order-recieve*') || request()->is('purchase/workspace/purchase-receipts');
+                            $kanPrHref = route('purchase_receipt.index');
                         @endphp
-                        <a href="{{ $kanPurHref }}" data-kan-full-page="true" onclick="event.stopPropagation()"
-                           class="kan-subnav-link {{ $kanPurActive ? 'active' : '' }}" @if($kanPurActive) aria-current="page" @endif title="Purchase Receipts">
-                            <span class="kan-subnav-bullet {{ $kanPurActive ? 'active-dot' : '' }}"></span>
+                        <a href="{{ $kanPrHref }}" data-kan-full-page="true" onclick="event.stopPropagation()"
+                           class="kan-subnav-link {{ $kanPrActive ? 'active' : '' }}" @if($kanPrActive) aria-current="page" @endif title="Purchase Receipts">
+                            <span class="kan-subnav-bullet {{ $kanPrActive ? 'active-dot' : '' }}"></span>
                             Purchase Receipts
                         </a>
                     </li>

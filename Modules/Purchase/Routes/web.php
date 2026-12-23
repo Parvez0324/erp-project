@@ -74,6 +74,15 @@ Route::group(['prefix'=>'purchase', 'middleware'=>['auth']], function (){
     Route::get('/cnf-destroy/{id}', 'CNFController@destroy')->name('cnf.delete');
 });
 
-Route::get('/inventory/purchase-order-recieve', 'PurchaseOrderController@recieve_index')->name('purchase_order.recieve.index');
+Route::get('/inventory/purchase-order-recieve', 'PurchaseOrderController@purchaseReceiptsIndex')->name('purchase_order.recieve.index');
+Route::prefix('purchase')->middleware(['auth'])->group(function () {
+    Route::get('/receipts', 'PurchaseOrderController@purchaseReceiptsIndex')->name('purchase_receipt.index');
+    Route::get('/receipts/create', 'PurchaseOrderController@purchaseReceiptsCreate')->name('purchase_receipt.create');
+    Route::get('/receipts/export', 'PurchaseOrderController@purchaseReceiptsExport')->name('purchase_receipt.export');
+    Route::post('/receipts', 'PurchaseOrderController@purchaseReceiptsStore')->name('purchase_receipt.store');
+    Route::get('/receipts/{id}/edit', 'PurchaseOrderController@purchaseReceiptsEdit')->name('purchase_receipt.edit');
+    Route::put('/receipts/{id}', 'PurchaseOrderController@purchaseReceiptsUpdate')->name('purchase_receipt.update');
+    Route::delete('/receipts/{id}', 'PurchaseOrderController@purchaseReceiptsDestroy')->name('purchase_receipt.destroy');
+});
 Route::post('/product-modal-for-select', 'PurchaseOrderController@product_modal_for_select')->name('purchase.product_modal_for_select');
 Route::post('/product-filter/supplier', 'PurchaseOrderController@filterProduct')->name('filter.product.supplier');

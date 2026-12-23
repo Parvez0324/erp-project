@@ -1702,4 +1702,400 @@ class PurchaseOrderController extends Controller
         }
         return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
     }
+
+    public function purchaseReceiptsIndex()
+    {
+        $rows = DB::table('purchase_orders as pr')
+            ->leftJoin('contacts as c', 'pr.supplier_id', '=', 'c.id')
+            ->where('pr.purchasable_type', 'KAN_PR')
+            ->select(
+                'pr.id',
+                'pr.invoice_no',
+                'pr.ref_no',
+                'pr.supplier_id',
+                'pr.date',
+                'pr.amount',
+                'pr.total_discount',
+                'pr.total_vat',
+                'pr.payable_amount',
+                'pr.total_quantity',
+                'pr.shipping_address',
+                'pr.documents',
+                'pr.status',
+                'pr.notes',
+                'pr.created_at',
+                'c.name as vendor_name',
+                'c.business_name as vendor_business'
+            )
+            ->orderByDesc('pr.id')
+            ->get();
+
+        $receipts = $rows->map(function ($row) {
+            $meta = [];
+            if (!empty($row->documents)) {
+                $decoded = json_decode($row->documents, true);
+                if (is_array($decoded)) {
+                    $meta = $decoded;
+                }
+            }
+            $isDraft = !empty($meta['is_draft']);
+            $row->meta = $meta;
+            $row->warehouse_name = $meta['warehouse_name'] ?? 'Main Warehouse';
+            $row->received_by = $meta['received_by'] ?? 'Admin';
+            $row->status_label = $isDraft ? 'Draft' : 'Confirmed';
+            $row->status_class = $isDraft ? 'draft' : 'confirmed';
+            $row->display_vendor = $row->vendor_name ?: ($row->vendor_business ?: 'Vendor');
+            return $row;
+        });
+
+        $formatInr = function ($num) {
+            $num = round((float) $num);
+            $neg = $num < 0;
+            $numStr = (string) abs($num);
+            if (strlen($numStr) <= 3) {
+                $res = $numStr;
+            } else {
+                $lastThree = substr($numStr, -3);
+                $rest = substr($numStr, 0, -3);
+                $restFormatted = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
+                $res = $restFormatted . ',' . $lastThree;
+            }
+            return ($neg ? '-₹ ' : '₹ ') . $res;
+        };
+
+        $kpis = [
+            'total_receipts' => number_format($receipts->count()),
+            'total_value' => $formatInr($receipts->sum('payable_amount')),
+            'confirmed_receipts' => number_format($receipts->where('status_label', 'Confirmed')->count()),
+            'draft_receipts' => number_format($receipts->where('status_label', 'Draft')->count()),
+        ];
+
+        $suppliers = $this->contactRepository->supplier();
+
+        return view('purchase::purchase_order.pr_index', compact('receipts', 'kpis', 'suppliers'));
+    }
+
+    public function purchaseReceiptsCreate()
+    {
+        return $this->renderPurchaseReceiptForm(null);
+    }
+
+    public function purchaseReceiptsEdit($id)
+    {
+        $pr = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PR')
+            ->where('id', $id)
+            ->first();
+        if (!$pr) {
+            abort(404);
+        }
+        return $this->renderPurchaseReceiptForm($pr);
+    }
+
+    protected function renderPurchaseReceiptForm($pr = null)
+    {
+        $suppliers = $this->contactRepository->supplier();
+        $warehouses = $this->warehouseRepository->all();
+        $users = DB::table('users')->select('id', 'name')->orderBy('name')->get();
+        $purchaseOrdersList = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PO')
+            ->orderByDesc('id')
+            ->pluck('invoice_no');
+        $products = DB::table('product_sku as ps')
+            ->join('products as p', 'ps.product_id', '=', 'p.id')
+            ->leftJoin('unit_types as u', 'p.unit_type_id', '=', 'u.id')
+            ->select(
+                'ps.id',
+                'p.id as product_id',
+                'p.product_name',
+                DB::raw('5 as tax'),
+                'ps.sku',
+                'ps.purchase_price',
+                'ps.selling_price',
+                DB::raw('COALESCE(u.name, "Pcs") as unit_name')
+            )
+            ->orderBy('p.product_name')
+            ->get();
+
+        $nextPrNo = $this->generateUniquePurchaseReceiptNo();
+        $prMeta = [];
+        $prItems = collect();
+
+        if ($pr) {
+            if (!empty($pr->documents)) {
+                $decoded = json_decode($pr->documents, true);
+                if (is_array($decoded)) {
+                    $prMeta = $decoded;
+                }
+            }
+            $itemMeta = is_array($prMeta['item_meta'] ?? null) ? $prMeta['item_meta'] : [];
+            $rawItems = DB::table('product_item_details as pid')
+                ->leftJoin('product_sku as ps', 'pid.product_sku_id', '=', 'ps.id')
+                ->leftJoin('products as p', 'ps.product_id', '=', 'p.id')
+                ->where('pid.itemable_type', 'KAN_PR')
+                ->where('pid.itemable_id', $pr->id)
+                ->select('pid.*', 'p.product_name', 'ps.sku')
+                ->get();
+
+            $prItems = $rawItems->values()->map(function ($it, $idx) use ($itemMeta) {
+                $m = $itemMeta[$idx] ?? [];
+                return [
+                    'product_sku_id' => $it->product_sku_id,
+                    'product_name' => $m['product_name'] ?? ($it->product_name ?: 'Item'),
+                    'description' => $m['description'] ?? '',
+                    'hsn_sac' => $m['hsn_sac'] ?? ($it->sku ?? ''),
+                    'quantity' => (float) $it->quantity,
+                    'unit' => $m['unit'] ?? 'Pcs',
+                    'price' => (float) $it->price,
+                    'discount' => (float) $it->discount,
+                    'tax' => (float) $it->tax,
+                ];
+            });
+        }
+
+        return view('purchase::purchase_order.pr_form', compact('pr', 'prMeta', 'prItems', 'suppliers', 'warehouses', 'users', 'purchaseOrdersList', 'products', 'nextPrNo'));
+    }
+
+    public function purchaseReceiptsStore(Request $request)
+    {
+        return $this->savePurchaseReceipt($request, null);
+    }
+
+    public function purchaseReceiptsUpdate(Request $request, $id)
+    {
+        $pr = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PR')
+            ->where('id', $id)
+            ->first();
+        if (!$pr) {
+            abort(404);
+        }
+        return $this->savePurchaseReceipt($request, $pr);
+    }
+
+    protected function savePurchaseReceipt(Request $request, $pr = null)
+    {
+        $request->validate([
+            'supplier_id' => 'required|integer|exists:contacts,id',
+            'date' => 'required|date',
+            'items' => 'required|array|min:1',
+            'items.*.product_name' => 'required|string',
+            'items.*.quantity' => 'required|numeric|min:0.01',
+            'items.*.price' => 'required|numeric|min:0',
+        ]);
+
+        try {
+            $isUpdate = (bool) $pr;
+            $savedId = DB::transaction(function () use ($request, $pr) {
+                $itemsInput = array_values($request->input('items', []));
+                $subTotal = 0;
+                $totalDiscount = 0;
+                $totalTax = 0;
+                $totalQty = 0;
+                $preparedItems = [];
+                $itemMeta = [];
+
+                foreach ($itemsInput as $idx => $item) {
+                    $qty = max(0.01, (float) ($item['quantity'] ?? 1));
+                    $price = max(0, (float) ($item['price'] ?? 0));
+                    $discPct = max(0, min(100, (float) ($item['discount'] ?? 0)));
+                    $taxPct = max(0, min(100, (float) ($item['tax'] ?? 0)));
+
+                    $lineBase = $qty * $price;
+                    $lineDiscount = $lineBase * ($discPct / 100);
+                    $taxable = $lineBase - $lineDiscount;
+                    $lineTax = $taxable * ($taxPct / 100);
+
+                    $subTotal += $lineBase;
+                    $totalDiscount += $lineDiscount;
+                    $totalTax += $lineTax;
+                    $totalQty += $qty;
+
+                    $preparedItems[] = [
+                        'product_sku_id' => (int) ($item['product_sku_id'] ?? 0),
+                        'price' => $price,
+                        'quantity' => (int) round($qty),
+                        'discount' => $discPct,
+                        'tax' => $taxPct,
+                        'sub_total' => round($taxable + $lineTax, 2),
+                    ];
+                    $itemMeta[$idx] = [
+                        'product_name' => trim((string) ($item['product_name'] ?? '')),
+                        'description' => trim((string) ($item['description'] ?? '')),
+                        'hsn_sac' => trim((string) ($item['hsn_sac'] ?? '')),
+                        'unit' => trim((string) ($item['unit'] ?? 'Pcs')),
+                    ];
+                }
+
+                $grandTotal = round(($subTotal - $totalDiscount) + $totalTax, 2);
+                $isDraft = $request->boolean('is_draft');
+                $prNo = trim((string) $request->input('invoice_no', ''));
+                if ($prNo === '') {
+                    $prNo = $pr ? $pr->invoice_no : $this->generateUniquePurchaseReceiptNo();
+                }
+
+                $meta = [
+                    'is_draft' => $isDraft,
+                    'warehouse_name' => $request->input('warehouse_name', 'Main Warehouse'),
+                    'received_by' => $request->input('received_by', 'Admin'),
+                    'contact_person' => $request->input('contact_person', ''),
+                    'vendor_gstin' => $request->input('vendor_gstin', ''),
+                    'terms_conditions' => $request->input('terms_conditions', ''),
+                    'item_meta' => $itemMeta,
+                ];
+
+                $payload = [
+                    'supplier_id' => (int) $request->input('supplier_id'),
+                    'purchasable_id' => (int) (session('showroom_id') ?: 1),
+                    'purchasable_type' => 'KAN_PR',
+                    'date' => $request->input('date'),
+                    'amount' => round($subTotal, 2),
+                    'total_quantity' => (int) round($totalQty),
+                    'total_discount' => round($totalDiscount, 2),
+                    'discount_amount' => round($totalDiscount, 2),
+                    'total_vat' => round($totalTax, 2),
+                    'payable_amount' => $grandTotal,
+                    'invoice_no' => $prNo,
+                    'ref_no' => $request->input('ref_no', ''),
+                    'shipping_address' => $request->input('shipping_address', ''),
+                    'documents' => json_encode($meta),
+                    'status' => $isDraft ? 0 : 1,
+                    'notes' => $request->input('notes', ''),
+                    'updated_by' => Auth::id(),
+                    'updated_at' => now(),
+                ];
+
+                if ($pr) {
+                    DB::table('purchase_orders')->where('id', $pr->id)->update($payload);
+                    $prId = $pr->id;
+                    DB::table('product_item_details')
+                        ->where('itemable_type', 'KAN_PR')
+                        ->where('itemable_id', $prId)
+                        ->delete();
+                } else {
+                    $payload['created_by'] = Auth::id();
+                    $payload['created_at'] = now();
+                    $prId = DB::table('purchase_orders')->insertGetId($payload);
+                }
+
+                foreach ($preparedItems as $pi) {
+                    DB::table('product_item_details')->insert([
+                        'itemable_id' => $prId,
+                        'itemable_type' => 'KAN_PR',
+                        'productable_id' => $pi['product_sku_id'],
+                        'productable_type' => ProductSku::class,
+                        'product_sku_id' => $pi['product_sku_id'],
+                        'price' => $pi['price'],
+                        'quantity' => $pi['quantity'],
+                        'tax' => $pi['tax'],
+                        'discount' => $pi['discount'],
+                        'sub_total' => $pi['sub_total'],
+                        'return_date' => now(),
+                        'status' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+
+                return $prId;
+            });
+
+            $msg = $isUpdate ? 'Purchase Receipt updated successfully.' : 'Purchase Receipt created successfully.';
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'id' => $savedId,
+                    'message' => $msg,
+                    'redirect' => route('purchase_receipt.index'),
+                ]);
+            }
+            Toastr::success($msg);
+            return redirect()->route('purchase_receipt.index');
+        } catch (\Exception $e) {
+            \LogActivity::errorLog($e->getMessage());
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back()->withInput();
+        }
+    }
+
+    public function purchaseReceiptsDestroy($id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                DB::table('product_item_details')
+                    ->where('itemable_type', 'KAN_PR')
+                    ->where('itemable_id', $id)
+                    ->delete();
+                DB::table('purchase_orders')
+                    ->where('purchasable_type', 'KAN_PR')
+                    ->where('id', $id)
+                    ->delete();
+            });
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => true, 'message' => 'Purchase Receipt deleted successfully.']);
+            }
+            Toastr::success('Purchase Receipt deleted successfully.');
+            return back();
+        } catch (\Exception $e) {
+            if (request()->expectsJson() || request()->ajax()) {
+                return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+            }
+            Toastr::error(__('common.Something Went Wrong'));
+            return back();
+        }
+    }
+
+    public function purchaseReceiptsExport()
+    {
+        $rows = DB::table('purchase_orders as pr')
+            ->leftJoin('contacts as c', 'pr.supplier_id', '=', 'c.id')
+            ->where('pr.purchasable_type', 'KAN_PR')
+            ->select('pr.invoice_no', 'pr.ref_no', 'c.name as vendor_name', 'pr.date', 'pr.payable_amount', 'pr.documents')
+            ->orderByDesc('pr.id')
+            ->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="purchase-receipts-' . date('Y-m-d') . '.csv"',
+        ];
+
+        return response()->stream(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Receipt No.', 'PO No.', 'Vendor', 'Receipt Date', 'Warehouse', 'Received By', 'Amount', 'Status']);
+            foreach ($rows as $r) {
+                $meta = json_decode($r->documents ?: '{}', true) ?: [];
+                $status = !empty($meta['is_draft']) ? 'Draft' : 'Confirmed';
+                fputcsv($out, [
+                    $r->invoice_no,
+                    $r->ref_no ?: '-',
+                    $r->vendor_name ?: 'Vendor',
+                    $r->date,
+                    $meta['warehouse_name'] ?? 'Main Warehouse',
+                    $meta['received_by'] ?? 'Admin',
+                    number_format((float) $r->payable_amount, 2, '.', ''),
+                    $status,
+                ]);
+            }
+            fclose($out);
+        }, 200, $headers);
+    }
+
+    protected function generateUniquePurchaseReceiptNo()
+    {
+        $prefix = 'PR-' . date('Y-m') . '-';
+        $last = DB::table('purchase_orders')
+            ->where('purchasable_type', 'KAN_PR')
+            ->where('invoice_no', 'like', $prefix . '%')
+            ->orderByDesc('id')
+            ->value('invoice_no');
+
+        $seq = 1;
+        if ($last && preg_match('/(\d+)$/', $last, $m)) {
+            $seq = ((int) $m[1]) + 1;
+        }
+        return $prefix . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
+    }
 }
