@@ -440,13 +440,6 @@
                             </td>
                         </tr>
                     @endforeach
-                    @if(count($finalRows) === 0)
-                        <tr class="empty-state-row">
-                            <td colspan="11" style="text-align: center; padding: 36px 16px; color: #64748B; font-size: 13.5px; font-weight: 500;">
-                                No customers found. Click <strong>+ Add Customer</strong> to create your first customer.
-                            </td>
-                        </tr>
-                    @endif
                 </tbody>
             </table>
         </div>
@@ -4149,7 +4142,8 @@ function clearCustomerFilters() {
     }
 
     if (typeof window.kanToggleEmptyTableRow === 'function') {
-        window.kanToggleEmptyTableRow('customerTableBody', 1);
+        var totalCustRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+        window.kanToggleEmptyTableRow('customerTableBody', totalCustRows, 'No customers match your current search or filters.', 'clearCustomerFilters');
     }
     if (typeof updateKanPagination === 'function') {
         updateKanPagination(1);
@@ -4383,7 +4377,8 @@ function applyCustomerFilters() {
 
     if (!query && !group && !status && !city) {
         if (typeof window.kanToggleEmptyTableRow === 'function') {
-            window.kanToggleEmptyTableRow('customerTableBody', 1);
+            var totalCustRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+            window.kanToggleEmptyTableRow('customerTableBody', totalCustRows, 'No customers match your current search or filters.', 'clearCustomerFilters');
         }
         updateKanPagination(currentKanPage);
         return;
@@ -4421,6 +4416,13 @@ function applyCustomerFilters() {
 }
 
 document.getElementById('customerSearchInput').addEventListener('input', applyCustomerFilters);
+
+(function initCustomerEmptyState() {
+    var totalCustRows = document.querySelectorAll('#customerTableBody .customer-row').length;
+    if (totalCustRows === 0 && typeof window.kanToggleEmptyTableRow === 'function') {
+        window.kanToggleEmptyTableRow('customerTableBody', 0, 'No customers match your current search or filters.', 'clearCustomerFilters');
+    }
+})();
 
 function exportCustomerCSV() {
     var rows = [["Customer Code", "Customer Name", "Group", "GSTIN", "Contact Person", "Phone", "Email", "Outstanding", "Status"]];
