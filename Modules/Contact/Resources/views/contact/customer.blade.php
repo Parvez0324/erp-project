@@ -39,6 +39,12 @@
     </div>
 
     <!-- 2. 4 TOP METRIC SUMMARY CARDS (Exact match to Reference Image) -->
+    @php
+        $custTotalCount = isset($customers) ? count($customers) : 0;
+        $custTotalOutstanding = isset($customers) ? $customers->sum('opening_balance') : 0;
+        $custActiveCount = isset($customers) ? $customers->where('is_active', 1)->count() : 0;
+        $custHoldCount = max(0, $custTotalCount - $custActiveCount);
+    @endphp
     <div class="kan-cust-metrics-grid">
         <!-- Card 1: Total Customers -->
         <div class="kan-cust-metric-card">
@@ -48,7 +54,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Customers</span>
-                    <span class="kan-cust-metric-value">{{ count($customers) > 8 ? count($customers) : '1,248' }}</span>
+                    <span class="kan-cust-metric-value">{{ number_format($custTotalCount) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
                 </div>
             </div>
@@ -73,7 +79,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Total Outstanding</span>
-                    <span class="kan-cust-metric-value">₹ 32,75,000</span>
+                    <span class="kan-cust-metric-value">₹ {{ number_format($custTotalOutstanding, 0) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 8.3%</span>
                 </div>
             </div>
@@ -102,7 +108,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Active Customers</span>
-                    <span class="kan-cust-metric-value">1,120</span>
+                    <span class="kan-cust-metric-value">{{ number_format($custActiveCount) }}</span>
                     <span class="kan-cust-metric-trend trend-up"><i class="bi bi-arrow-up-short"></i> 10.1%</span>
                 </div>
             </div>
@@ -126,7 +132,7 @@
                 </div>
                 <div class="kan-cust-metric-content">
                     <span class="kan-cust-metric-label">Overdue Customers</span>
-                    <span class="kan-cust-metric-value">186</span>
+                    <span class="kan-cust-metric-value">{{ number_format($custHoldCount) }}</span>
                     <span class="kan-cust-metric-trend" style="color: #F97316; font-size: 11px; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> 5.7%</span>
                 </div>
             </div>
@@ -366,11 +372,8 @@
                             }
                         }
 
-                        // Combine: DB records on top, showcase records filling the rest
-                        $finalRows = array_merge($rows, array_slice($showcase, count($rows)));
-                        if (count($finalRows) < 40) {
-                            $finalRows = array_merge($finalRows, array_slice($showcase, 0, 40 - count($finalRows)));
-                        }
+                        // Show only real database customers (no hardcoded showcase fallback)
+                        $finalRows = $rows;
                     @endphp
 
                     @foreach($finalRows as $idx => $cust)
