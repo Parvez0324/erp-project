@@ -63,7 +63,7 @@
 @media (max-width: 760px) { .kan-po-top-grid { grid-template-columns: 1fr; } }
 .kan-po-stack { display: flex; flex-direction: column; gap: 8px; }
 .kan-po-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
-.kan-po-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
+.kan-po-grid-3 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; }
 .kan-po-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .kan-po-label { font-size: 11px; font-weight: 600; color: #475569; margin: 0; }
 .kan-po-label .req { color: #EF4444; }
@@ -193,24 +193,26 @@
                         <div class="kan-po-grid-3">
                             <div class="kan-po-field">
                                 <label class="kan-po-label">PO Number <span class="req">*</span></label>
-                                <input type="text" id="poNumberInput" class="kan-po-control" value="{{ $poNumber }}" oninput="renderPoPreview()">
+                                <input type="text" id="poNumberInput" class="kan-po-control" style="font-size: 11px !important; padding: 0 8px !important;" value="{{ $poNumber }}" oninput="renderPoPreview()">
                             </div>
                             <div class="kan-po-field">
                                 <label class="kan-po-label">PO Date <span class="req">*</span></label>
-                                <div class="kan-date-picker-wrap">
-                                    <div>
-                                        <i class="bi bi-calendar3" style="font-size: 12px; color: #64748B;"></i>
-                                        <input type="date" id="poDateInput" value="{{ $poDate }}" onchange="renderPoPreview()">
+                                <div class="kan-date-picker-wrap" style="position: relative; height: 34px !important; min-height: 34px !important; max-height: 34px !important; width: 100%; cursor: pointer;" onclick="openPoDatePicker('poDateInput')">
+                                    <div style="position: absolute; inset: 0; display: flex; align-items: center; padding: 0 9px; border: 1px solid #CBD5E1; border-radius: 7px; background: #FFFFFF; pointer-events: none; gap: 6px; box-sizing: border-box;">
+                                        <i class="bi bi-calendar3" style="font-size: 12px; color: #475569; flex-shrink: 0;"></i>
+                                        <span id="poDateDisplay" style="font-size: 11.5px; font-weight: 500; color: #0F172A; white-space: nowrap;">{{ \Carbon\Carbon::parse($poDate)->format('M d, Y') }}</span>
                                     </div>
+                                    <input type="date" id="poDateInput" value="{{ $poDate }}" required style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 5;" onchange="syncPoDateDisplay(this, 'poDateDisplay'); renderPoPreview();" onclick="openPoDatePicker('poDateInput')">
                                 </div>
                             </div>
                             <div class="kan-po-field">
                                 <label class="kan-po-label">Expected Delivery <span class="req">*</span></label>
-                                <div class="kan-date-picker-wrap">
-                                    <div>
-                                        <i class="bi bi-calendar3" style="font-size: 12px; color: #64748B;"></i>
-                                        <input type="date" id="poDeliveryDateInput" value="{{ $deliveryDate }}" onchange="renderPoPreview()">
+                                <div class="kan-date-picker-wrap" style="position: relative; height: 34px !important; min-height: 34px !important; max-height: 34px !important; width: 100%; cursor: pointer;" onclick="openPoDatePicker('poDeliveryDateInput')">
+                                    <div style="position: absolute; inset: 0; display: flex; align-items: center; padding: 0 9px; border: 1px solid #CBD5E1; border-radius: 7px; background: #FFFFFF; pointer-events: none; gap: 6px; box-sizing: border-box;">
+                                        <i class="bi bi-calendar3" style="font-size: 12px; color: #475569; flex-shrink: 0;"></i>
+                                        <span id="poDeliveryDisplay" style="font-size: 11.5px; font-weight: 500; color: #0F172A; white-space: nowrap;">{{ \Carbon\Carbon::parse($deliveryDate)->format('M d, Y') }}</span>
                                     </div>
+                                    <input type="date" id="poDeliveryDateInput" value="{{ $deliveryDate }}" required style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 5;" onchange="syncPoDateDisplay(this, 'poDeliveryDisplay'); renderPoPreview();" onclick="openPoDatePicker('poDeliveryDateInput')">
                                 </div>
                             </div>
                         </div>
@@ -247,16 +249,16 @@
                     <table class="kan-po-items-table">
                         <thead>
                             <tr>
-                                <th style="width: 24px; text-align: center;">#</th>
-                                <th style="min-width: 165px;">Product / Service</th>
-                                <th style="min-width: 120px;">Description</th>
-                                <th style="width: 68px;">HSN/SAC</th>
-                                <th style="min-width: 105px;">Qty</th>
-                                <th style="width: 74px;">Unit Price (₹)</th>
-                                <th style="width: 58px;">Disc (%)</th>
-                                <th style="width: 58px;">Tax (%)</th>
-                                <th style="width: 82px; text-align: right;">Amount (₹)</th>
-                                <th style="width: 34px; text-align: center;"></th>
+                                <th style="width: 22px; text-align: center;">#</th>
+                                <th style="min-width: 135px;">Product / Service</th>
+                                <th style="min-width: 95px;">Description</th>
+                                <th style="width: 58px;">HSN/SAC</th>
+                                <th style="min-width: 90px;">Qty</th>
+                                <th style="width: 68px;">Unit Price (₹)</th>
+                                <th style="width: 52px;">Disc (%)</th>
+                                <th style="width: 52px;">Tax (%)</th>
+                                <th style="width: 72px; text-align: right;">Amount (₹)</th>
+                                <th style="width: 28px; text-align: center;"></th>
                             </tr>
                         </thead>
                         <tbody id="poItemsBody"></tbody>
@@ -359,6 +361,26 @@
     var initialItems = @json($poItems);
     var isEdit = @json($isEdit);
     var editId = @json($isEdit ? $po->id : null);
+
+    window.openPoDatePicker = function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (typeof el.showPicker === 'function') {
+            try { el.showPicker(); } catch (e) { el.focus(); }
+        } else {
+            el.focus();
+        }
+    };
+
+    window.syncPoDateDisplay = function(input, displayId) {
+        var span = document.getElementById(displayId);
+        if (!span || !input || !input.value) return;
+        var parts = input.value.split('-');
+        if (parts.length === 3) {
+            var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+            span.textContent = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+        }
+    };
 
     window.onPoVendorChange = function() {
         var sid = document.getElementById('poSupplierSelect').value;

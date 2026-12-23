@@ -8,6 +8,9 @@
 .kan-po-badge.st-sent { background: #EFF6FF; color: #2563EB; }
 .kan-po-badge.st-received { background: #F5F3FF; color: #7C3AED; }
 .kan-po-badge.st-draft { background: #FFF7ED; color: #EA580C; }
+.kan-po-date-filter { position: relative; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0 8px; height: 32px; gap: 6px; box-sizing: border-box; }
+.kan-po-date-filter input[type="date"] { border: none; outline: none; background: transparent; font-size: 11px; font-weight: 500; color: #334155; cursor: pointer; padding: 0; font-family: inherit; width: 96px; }
+.kan-po-date-filter input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 </style>
 
 <div class="kan-po-index-page">
@@ -130,9 +133,9 @@
     <!-- 3. FILTER & SEARCH BAR -->
     <div class="kan-cust-filter-bar">
         <div class="kan-cust-filter-left">
-            <div class="kan-cust-search-wrap">
-                <i class="bi bi-search"></i>
-                <input type="text" id="poSearchInput" placeholder="Search by PO no., vendor, or ref..." oninput="applyPoFilters(true)">
+            <div class="kan-cust-search-box" style="position: relative;">
+                <i class="bi bi-search kan-cust-search-icon"></i>
+                <input type="text" id="poSearchInput" class="kan-cust-search-input" placeholder="Search by PO no., vendor, or ref..." autocomplete="off" oninput="applyPoFilters(true)">
             </div>
 
             <!-- Vendor Filter Dropdown with Tick -->
@@ -178,10 +181,10 @@
             </div>
 
             <!-- Dynamic Date Picker Field -->
-            <div class="kan-date-filter-box" style="display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0 8px; height: 32px; gap: 6px; box-sizing: border-box;">
+            <div class="kan-po-date-filter">
                 <i class="bi bi-calendar3" style="font-size: 11px; color: #64748B;"></i>
-                <input type="date" id="filterPoDateInput" class="kan-filter-date-input" style="border: none; outline: none; background: transparent; font-size: 11px; font-weight: 500; color: #334155; cursor: pointer; padding: 0; font-family: inherit; width: 110px;" onchange="applyPoFilters(true)" title="Filter by PO date">
-                <button type="button" id="clearPoDateBtn" onclick="clearPoDateInput()" style="display: none; border: none; background: transparent; color: #94A3B8; cursor: pointer; padding: 0; font-size: 13px; line-height: 1;" title="Clear date">&times;</button>
+                <input type="date" id="filterPoDateInput" onchange="applyPoFilters(true)" title="Filter by PO date">
+                <button type="button" id="clearPoDateBtn" onclick="clearPoDateInput()" style="display: none; position: relative; z-index: 3; border: none; background: transparent; color: #94A3B8; cursor: pointer; padding: 0; font-size: 13px; line-height: 1;" title="Clear date">&times;</button>
             </div>
         </div>
 

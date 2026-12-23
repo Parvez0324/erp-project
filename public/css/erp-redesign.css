@@ -115,6 +115,8 @@ header.kan-header {
   max-height: var(--header-h) !important;
   background: #FFFFFF !important;
   border-top: none !important;
+  box-shadow: none !important;
+  top: 0 !important;
   border-left: none !important;
   border-right: none !important;
   border-bottom: 1px solid var(--card-border) !important;
