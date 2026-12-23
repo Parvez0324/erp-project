@@ -51,7 +51,7 @@
 .kan-pr-btn-primary { height: 34px; padding: 0 15px; border-radius: 8px; border: none; background: #2563EB; color: #FFFFFF; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25); }
 .kan-pr-btn-primary:hover { background: #1D4ED8; }
 
-.kan-pr-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: start; }
+.kan-pr-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 325px; gap: 10px; align-items: start; }
 @media (max-width: 960px) { .kan-pr-workspace { grid-template-columns: 1fr; } }
 .kan-pr-left-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .kan-pr-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 13px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); box-sizing: border-box; }
@@ -111,15 +111,43 @@
 .kan-pr-preview-tabs { display: flex; border-bottom: 1px solid #E2E8F0; margin-bottom: 8px; }
 .kan-pr-preview-tabs button { flex: 1; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #64748B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
 .kan-pr-preview-tabs button.active { color: #2563EB; border-bottom-color: #2563EB; }
-.kan-pr-paper { border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px 10px; background: #FFFFFF; font-size: 10px; color: #1E293B; }
-.kan-pr-doc-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #2563EB; padding-bottom: 8px; margin-bottom: 10px; }
-.kan-pr-doc-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5px; }
-.kan-pr-doc-table th { background: #F8FAFC; color: #475569; padding: 4px; border: 1px solid #E2E8F0; text-align: left; }
-.kan-pr-doc-table td { padding: 4px; border: 1px solid #F1F5F9; }
+.kan-pr-paper { border: 1px solid #E2E8F0; border-radius: 6px; padding: 14px 12px; background: #FFFFFF; font-size: 9.5px; color: #1E293B; line-height: 1.4; }
+.kan-pr-doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 2px solid #2563EB; padding-bottom: 10px; margin-bottom: 10px; }
+.kan-pr-doc-brand { display: flex; align-items: center; gap: 6px; }
+.kan-pr-doc-logo { width: 24px; height: 24px; border-radius: 5px; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #FFFFFF; font-weight: 800; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kan-pr-doc-company { text-align: right; font-size: 8.5px; color: #475569; line-height: 1.35; }
+.kan-pr-doc-company strong { display: block; font-size: 10px; color: #0F172A; }
+.kan-pr-doc-title { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #1D4ED8; margin: 0 0 10px 0; text-transform: uppercase; }
+.kan-pr-doc-parties { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #F1F5F9; }
+.kan-pr-doc-meta { display: grid; grid-template-columns: auto auto; column-gap: 6px; row-gap: 2px; font-size: 8.5px; justify-content: end; text-align: right; }
+.kan-pr-doc-meta span { color: #64748B; }
+.kan-pr-doc-meta strong { color: #0F172A; font-weight: 600; }
+.kan-pr-doc-table { width: 100%; border-collapse: collapse; margin: 0 0 10px 0; font-size: 8.8px; font-variant-numeric: tabular-nums; }
+.kan-pr-doc-table th { background: #EFF6FF; color: #1E3A8A; font-weight: 700; padding: 5px 4px; border: 1px solid #DBEAFE; text-align: left; }
+.kan-pr-doc-table td { padding: 5px 4px; border: 1px solid #E2E8F0; vertical-align: top; color: #1E293B; }
+.kan-pr-doc-totals { margin-left: auto; width: 100%; display: flex; flex-direction: column; gap: 3px; font-size: 9.2px; font-variant-numeric: tabular-nums; }
+.kan-pr-doc-totals > div { display: flex; justify-content: space-between; align-items: center; padding: 2px 2px; }
+.kan-pr-doc-totals .doc-grand { background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 5px; padding: 6px 8px; color: #1D4ED8; font-weight: 800; font-size: 10.5px; margin-top: 3px; }
+.kan-pr-doc-footer { margin-top: 14px; padding-top: 8px; border-top: 1px dashed #CBD5E1; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-size: 8.5px; color: #475569; }
+.kan-pr-doc-sign { border-top: 1px solid #94A3B8; padding-top: 4px; min-width: 92px; text-align: center; font-weight: 600; color: #334155; }
+.kan-pr-doc-stamp { width: 54px; height: 54px; border: 1.5px double #93C5FD; border-radius: 50%; color: #3B82F6; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 7.5px; font-weight: 800; line-height: 1.15; transform: rotate(-12deg); flex-shrink: 0; }
 @media print {
+    @page { size: A4; margin: 12mm; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body * { visibility: hidden !important; }
     #kanPrPaper, #kanPrPaper * { visibility: visible !important; }
-    #kanPrPaper { position: fixed; left: 0; top: 0; width: 100%; border: none; padding: 15mm; font-size: 11px; }
+    #kanPrPaper { position: fixed; left: 0; top: 0; width: 100%; border: none; border-radius: 0; padding: 0; font-size: 11px; }
+    #kanPrPaper .kan-pr-doc-logo { width: 34px; height: 34px; font-size: 13px; }
+    #kanPrPaper .kan-pr-doc-company { font-size: 10px; }
+    #kanPrPaper .kan-pr-doc-company strong { font-size: 12.5px; }
+    #kanPrPaper .kan-pr-doc-title { font-size: 15px; margin: 12px 0; }
+    #kanPrPaper .kan-pr-doc-meta { font-size: 10.5px; }
+    #kanPrPaper .kan-pr-doc-table { font-size: 10.5px; }
+    #kanPrPaper .kan-pr-doc-table th, #kanPrPaper .kan-pr-doc-table td { padding: 7px 6px; }
+    #kanPrPaper .kan-pr-doc-totals { font-size: 11px; max-width: 280px; }
+    #kanPrPaper .kan-pr-doc-totals .doc-grand { font-size: 13px; padding: 8px 10px; }
+    #kanPrPaper .kan-pr-doc-footer { font-size: 10px; margin-top: 28px; }
+    #kanPrPaper .kan-pr-doc-stamp { width: 72px; height: 72px; font-size: 9px; }
 }
 </style>
 
@@ -314,41 +342,54 @@
             </div>
             <div class="kan-pr-paper" id="kanPrPaper">
                 <div class="kan-pr-doc-head">
-                    <div>
-                        <div style="font-size: 14px; font-weight: 800; color: #0F172A;">KAN ERP</div>
-                        <div style="font-size: 9px; color: #64748B;">Purchase Receipt</div>
+                    <div class="kan-pr-doc-brand">
+                        <span class="kan-pr-doc-logo">K</span>
+                        <div>
+                            <div style="font-size: 12.5px; font-weight: 800; color: #0F172A; line-height: 1.15;">KAN ERP</div>
+                            <div style="font-size: 8px; color: #64748B;">Receiving</div>
+                        </div>
                     </div>
-                    <div style="text-align: right;">
-                        <strong style="font-size: 11px; color: #2563EB;" id="pvPrNo">{{ $prNumber }}</strong>
-                        <div style="font-size: 9px; color: #475569;">Date: <span id="pvPrDate">{{ $prDate }}</span></div>
+                    <div class="kan-pr-doc-company">
+                        <strong>KAN Industries Pvt. Ltd.</strong>
+                        123 Business Park, Mumbai<br>
+                        GSTIN: 27ABCDE1234F1Z5
                     </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                <div class="kan-pr-doc-title">Purchase Receipt</div>
+                <div class="kan-pr-doc-parties">
                     <div>
-                        <div style="font-weight: 700; color: #475569;">From Vendor:</div>
-                        <div style="font-weight: 700; color: #0F172A;" id="pvVendorName">—</div>
-                        <div style="color: #64748B;" id="pvVendorAddr">—</div>
+                        <div style="font-size: 8px; font-weight: 700; color: #64748B; text-transform: uppercase;">From Vendor</div>
+                        <div style="font-weight: 700; color: #0F172A; font-size: 9.5px;" id="pvVendorName">—</div>
+                        <div style="font-size: 8.5px; color: #475569;" id="pvVendorAddr">—</div>
                     </div>
-                    <div style="text-align: right;">
-                        <div><span style="color: #64748B;">PO No.:</span> <strong id="pvPoRef">{{ $poRefNo ?: '—' }}</strong></div>
-                        <div><span style="color: #64748B;">Warehouse:</span> <strong id="pvWarehouse">{{ $selectedWarehouse }}</strong></div>
+                    <div class="kan-pr-doc-meta">
+                        <span>Receipt No.</span><strong id="pvPrNo" style="color: #2563EB;">{{ $prNumber }}</strong>
+                        <span>Date</span><strong id="pvPrDate">{{ $prDate }}</strong>
+                        <span>PO No.</span><strong id="pvPoRef">{{ $poRefNo ?: '—' }}</strong>
+                        <span>Warehouse</span><strong id="pvWarehouse">{{ $selectedWarehouse }}</strong>
                     </div>
                 </div>
                 <table class="kan-pr-doc-table">
                     <thead>
-                        <tr><th>#</th><th>Item</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Amount</th></tr>
+                        <tr><th style="width: 18px; text-align:center;">#</th><th>Item</th><th style="text-align:right; width: 34px;">Qty</th><th style="text-align:right; width: 52px;">Rate</th><th style="text-align:right; width: 56px;">Amount</th></tr>
                     </thead>
                     <tbody id="pvPrItemsBody">
-                        <tr><td colspan="4" style="text-align: center; color: #94A3B8;">No items added</td></tr>
+                        <tr><td colspan="5" style="text-align: center; color: #94A3B8; padding: 10px;">No items added</td></tr>
                     </tbody>
                 </table>
-                <div style="border-top: 1px solid #E2E8F0; padding-top: 6px; display: flex; flex-direction: column; gap: 3px; font-size: 10px;">
-                    <div style="display: flex; justify-content: space-between;"><span>Subtotal</span><strong id="pvPrSub">₹ 0.00</strong></div>
-                    <div style="display: flex; justify-content: space-between;"><span>Discount</span><strong id="pvPrDisc">₹ 0.00</strong></div>
-                    <div style="display: flex; justify-content: space-between;"><span>Tax</span><strong id="pvPrTax">₹ 0.00</strong></div>
-                    <div style="display: flex; justify-content: space-between; background: #EFF6FF; padding: 5px 6px; border-radius: 4px; color: #1D4ED8; font-weight: 700; margin-top: 3px;">
-                        <span>Total</span><span id="pvPrTotal">₹ 0.00</span>
+                <div class="kan-pr-doc-totals">
+                    <div><span style="color: #64748B;">Subtotal</span><strong id="pvPrSub">₹ 0.00</strong></div>
+                    <div><span style="color: #64748B;">Discount</span><strong id="pvPrDisc">₹ 0.00</strong></div>
+                    <div><span style="color: #64748B;">Tax</span><strong id="pvPrTax">₹ 0.00</strong></div>
+                    <div class="doc-grand"><span>Total Amount</span><span id="pvPrTotal">₹ 0.00</span></div>
+                </div>
+                <div class="kan-pr-doc-footer">
+                    <div>
+                        <div style="margin-bottom: 2px;">Goods received in good condition.</div>
+                        <strong style="color: #0F172A;">For KAN Industries Pvt. Ltd.</strong>
+                        <div class="kan-pr-doc-sign" style="margin-top: 22px;">Authorised Signatory</div>
                     </div>
+                    <div class="kan-pr-doc-stamp">PREVIEW<br>GRN</div>
                 </div>
             </div>
         </aside>
@@ -539,7 +580,7 @@
         var pvBody = document.getElementById('pvPrItemsBody');
         var rows = document.querySelectorAll('#prItemsBody .pr-item-row');
         if (!rows.length) {
-            pvBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94A3B8;">No items added</td></tr>';
+            pvBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94A3B8;padding:10px;">No items added</td></tr>';
             return;
         }
         var html = '';
@@ -547,8 +588,9 @@
             var nameInput = tr.querySelector('.pr-prod-name-input');
             var pname = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Item';
             var q = tr.querySelector('.pr-qty').value || '0';
+            var r = (parseFloat(tr.querySelector('.pr-price').value) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             var amt = tr.querySelector('.pr-line-amt').textContent || '0.00';
-            html += '<tr><td>' + (idx + 1) + '</td><td>' + pname.replace(/</g, '&lt;') + '</td><td style="text-align:right;">' + q + '</td><td style="text-align:right;">' + amt + '</td></tr>';
+            html += '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td>' + pname.replace(/</g, '&lt;') + '</td><td style="text-align:right;">' + q + '</td><td style="text-align:right;">' + r + '</td><td style="text-align:right;font-weight:600;">' + amt + '</td></tr>';
         });
         pvBody.innerHTML = html;
     };
