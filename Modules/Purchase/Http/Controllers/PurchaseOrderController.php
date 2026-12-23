@@ -2512,6 +2512,18 @@ class PurchaseOrderController extends Controller
         $stateName = $stateCodes[$stateCode] ?? 'Unknown State';
         $constitution = $entityTypes[$entityChar] ?? 'Registered Business';
 
+        // 0. Return cached live GSTIN response (30 days) so repeat lookups burn 0 API credits
+        $cacheKey = 'kan_gstin_lookup_' . $gstin;
+        $cachedPayload = \Illuminate\Support\Facades\Cache::get($cacheKey);
+        if (is_array($cachedPayload) && !empty($cachedPayload['company_name'])) {
+            return response()->json([
+                'success' => true,
+                'source' => 'Live GST API (Cached)',
+                'portal_url' => 'https://services.gst.gov.in/services/searchtp',
+                'data' => $cachedPayload,
+            ]);
+        }
+
         // 1. Live GSTIN API lookup when configured in .env (GSTIN_API_KEY / optional GSTIN_API_URL)
         $apiKey = trim((string) env('GSTIN_API_KEY', ''));
         $apiUrlTpl = trim((string) env('GSTIN_API_URL', ''));
@@ -2531,25 +2543,27 @@ class PurchaseOrderController extends Controller
                         } elseif (isset($d['principalPlaceOfBusiness'])) {
                             $addr = (string) $d['principalPlaceOfBusiness'];
                         }
+                        $payloadData = [
+                            'gstin' => $gstin,
+                            'company_name' => $d['lgnm'] ?? ($d['legalName'] ?? ($d['tradeNam'] ?? '')),
+                            'trade_name' => $d['tradeNam'] ?? ($d['tradeName'] ?? ($d['lgnm'] ?? '')),
+                            'registration_date' => $d['rgdt'] ?? ($d['registrationDate'] ?? 'Not available'),
+                            'status' => $d['sts'] ?? ($d['status'] ?? 'Active'),
+                            'taxpayer_type' => $d['dty'] ?? ($d['taxpayerType'] ?? 'Regular'),
+                            'centre_jurisdiction' => $d['ctj'] ?? ('State Code ' . $stateCode),
+                            'state_jurisdiction' => $d['stj'] ?? $stateName,
+                            'constitution' => $d['ctb'] ?? $constitution,
+                            'einvoicing' => !empty($d['einvoiceStatus']) ? $d['einvoiceStatus'] : 'Check IRP Portal',
+                            'address' => $addr,
+                            'state_option' => $stateName !== 'Unknown State' ? $stateName : '',
+                            'vendor_id' => null,
+                        ];
+                        \Illuminate\Support\Facades\Cache::put($cacheKey, $payloadData, now()->addDays(30));
                         return response()->json([
                             'success' => true,
                             'source' => 'Live GST API',
                             'portal_url' => 'https://services.gst.gov.in/services/searchtp',
-                            'data' => [
-                                'gstin' => $gstin,
-                                'company_name' => $d['lgnm'] ?? ($d['legalName'] ?? ($d['tradeNam'] ?? '')),
-                                'trade_name' => $d['tradeNam'] ?? ($d['tradeName'] ?? ($d['lgnm'] ?? '')),
-                                'registration_date' => $d['rgdt'] ?? ($d['registrationDate'] ?? 'Not available'),
-                                'status' => $d['sts'] ?? ($d['status'] ?? 'Active'),
-                                'taxpayer_type' => $d['dty'] ?? ($d['taxpayerType'] ?? 'Regular'),
-                                'centre_jurisdiction' => $d['ctj'] ?? ('State Code ' . $stateCode),
-                                'state_jurisdiction' => $d['stj'] ?? $stateName,
-                                'constitution' => $d['ctb'] ?? $constitution,
-                                'einvoicing' => !empty($d['einvoiceStatus']) ? $d['einvoiceStatus'] : 'Check IRP Portal',
-                                'address' => $addr,
-                                'state_option' => $stateName !== 'Unknown State' ? $stateName : '',
-                                'vendor_id' => null,
-                            ],
+                            'data' => $payloadData,
                         ]);
                     }
                     if (isset($json['flag']) && $json['flag'] === false) {
