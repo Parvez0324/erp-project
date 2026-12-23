@@ -8,8 +8,8 @@
 .kan-po-badge.st-sent { background: #EFF6FF; color: #2563EB; }
 .kan-po-badge.st-received { background: #F5F3FF; color: #7C3AED; }
 .kan-po-badge.st-draft { background: #FFF7ED; color: #EA580C; }
-.kan-po-date-filter { position: relative; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0 8px; height: 32px; gap: 6px; box-sizing: border-box; }
-.kan-po-date-filter input[type="date"] { border: none; outline: none; background: transparent; font-size: 11px; font-weight: 500; color: #334155; cursor: pointer; padding: 0; font-family: inherit; width: 96px; }
+.kan-po-date-filter { position: relative; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 0 9px; height: 32px; gap: 6px; box-sizing: border-box; cursor: pointer; min-width: 118px; }
+.kan-po-date-filter input[type="date"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; border: none; background: transparent; padding: 0; }
 .kan-po-date-filter input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 </style>
 
@@ -181,10 +181,11 @@
             </div>
 
             <!-- Dynamic Date Picker Field -->
-            <div class="kan-po-date-filter">
-                <i class="bi bi-calendar3" style="font-size: 11px; color: #64748B;"></i>
-                <input type="date" id="filterPoDateInput" onchange="applyPoFilters(true)" title="Filter by PO date">
-                <button type="button" id="clearPoDateBtn" onclick="clearPoDateInput()" style="display: none; position: relative; z-index: 3; border: none; background: transparent; color: #94A3B8; cursor: pointer; padding: 0; font-size: 13px; line-height: 1;" title="Clear date">&times;</button>
+            <div class="kan-po-date-filter" onclick="openPoFilterDatePicker()">
+                <i class="bi bi-calendar3" style="font-size: 11.5px; color: #64748B; flex-shrink: 0;"></i>
+                <span id="poFilterDateDisplay" style="font-size: 11.5px; font-weight: 500; color: #334155; white-space: nowrap;">Filter Date</span>
+                <input type="date" id="filterPoDateInput" onchange="onPoFilterDateChange()" title="Filter by PO date">
+                <button type="button" id="clearPoDateBtn" onclick="event.stopPropagation(); clearPoDateInput()" style="display: none; position: relative; z-index: 4; border: none; background: transparent; color: #94A3B8; cursor: pointer; padding: 0 0 0 2px; font-size: 13px; line-height: 1;" title="Clear date">&times;</button>
             </div>
         </div>
 
@@ -310,9 +311,40 @@
         applyPoFilters(true);
     };
 
+    window.openPoFilterDatePicker = function() {
+        var el = document.getElementById('filterPoDateInput');
+        if (!el) return;
+        if (typeof el.showPicker === 'function') {
+            try { el.showPicker(); } catch (e) { el.focus(); }
+        } else {
+            el.focus();
+        }
+    };
+
+    window.onPoFilterDateChange = function() {
+        var el = document.getElementById('filterPoDateInput');
+        var span = document.getElementById('poFilterDateDisplay');
+        if (el && span) {
+            if (el.value) {
+                var parts = el.value.split('-');
+                if (parts.length === 3) {
+                    var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+                    span.textContent = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+                } else {
+                    span.textContent = el.value;
+                }
+            } else {
+                span.textContent = 'Filter Date';
+            }
+        }
+        applyPoFilters(true);
+    };
+
     window.clearPoDateInput = function() {
         var el = document.getElementById('filterPoDateInput');
         if (el) el.value = '';
+        var span = document.getElementById('poFilterDateDisplay');
+        if (span) span.textContent = 'Filter Date';
         var btn = document.getElementById('clearPoDateBtn');
         if (btn) btn.style.display = 'none';
         applyPoFilters(true);
@@ -335,6 +367,8 @@
         });
         var dt = document.getElementById('filterPoDateInput');
         if (dt) dt.value = '';
+        var dtSpan = document.getElementById('poFilterDateDisplay');
+        if (dtSpan) dtSpan.textContent = 'Filter Date';
         var cBtn = document.getElementById('clearPoDateBtn');
         if (cBtn) cBtn.style.display = 'none';
         applyPoFilters(true);
