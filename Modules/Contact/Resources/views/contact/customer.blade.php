@@ -451,11 +451,10 @@
             </div>
             <div class="kan-pagination">
                 <button type="button" class="kan-page-btn" id="prevPageBtn" title="Previous"><i class="bi bi-chevron-left"></i></button>
-                <button type="button" class="kan-page-btn kan-pg-num active" data-page="1">1</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="2">2</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="3">3</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="4">4</button>
-                <button type="button" class="kan-page-btn kan-pg-num" data-page="5">5</button>
+                @php $totalCustPages = max(1, (int) ceil(count($finalRows) / 8)); @endphp
+                @for($p = 1; $p <= $totalCustPages; $p++)
+                    <button type="button" class="kan-page-btn kan-pg-num {{ $p === 1 ? 'active' : '' }}" data-page="{{ $p }}">{{ $p }}</button>
+                @endfor
                 <button type="button" class="kan-page-btn" id="nextPageBtn" title="Next"><i class="bi bi-chevron-right"></i></button>
 
                 <select class="kan-custom-select-source kan-pagination-select-source" id="pageSizeSelect">
@@ -4268,16 +4267,19 @@ function viewCustomerDetails(name, code, gstin, phone, email, group, balance) {
 // 8. INTERACTIVE PAGINATION & LIVE INSTANT SEARCH
 // ==========================================================================
 var currentKanPage = 1;
-var totalKanPages = 5;
 var kanPageSize = 8;
+var totalKanPages = Math.max(1, Math.ceil(document.querySelectorAll('#customerTableBody .customer-row').length / kanPageSize));
 
 function updateKanPagination(targetPage) {
+    var rows = document.querySelectorAll('#customerTableBody .customer-row');
+    totalKanPages = Math.max(1, Math.ceil(rows.length / kanPageSize));
     if (targetPage < 1) targetPage = 1;
     if (targetPage > totalKanPages) targetPage = totalKanPages;
     currentKanPage = targetPage;
 
     document.querySelectorAll('.kan-pg-num').forEach(btn => {
         var p = parseInt(btn.getAttribute('data-page'));
+        btn.style.display = (p <= totalKanPages) ? '' : 'none';
         if (p === currentKanPage) {
             btn.classList.add('active');
         } else {
@@ -4290,7 +4292,6 @@ function updateKanPagination(targetPage) {
     if (prevBtn) prevBtn.style.opacity = (currentKanPage === 1) ? '0.4' : '1';
     if (nextBtn) nextBtn.style.opacity = (currentKanPage === totalKanPages) ? '0.4' : '1';
 
-    var rows = document.querySelectorAll('#customerTableBody .customer-row');
     var startIdx = (currentKanPage - 1) * kanPageSize;
     var endIdx = startIdx + kanPageSize;
     var visibleOnPage = 0;
@@ -4304,7 +4305,7 @@ function updateKanPagination(targetPage) {
         }
     });
 
-    var countText = (startIdx + 1) + ' to ' + (startIdx + visibleOnPage);
+    var countText = visibleOnPage > 0 ? ((startIdx + 1) + ' to ' + (startIdx + visibleOnPage)) : '0';
     var shownCountEl = document.getElementById('shownCount');
     if (shownCountEl) shownCountEl.innerText = countText;
 }
