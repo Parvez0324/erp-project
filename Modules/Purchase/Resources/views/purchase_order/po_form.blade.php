@@ -196,7 +196,7 @@
                         <div class="kan-po-grid-3">
                             <div class="kan-po-field">
                                 <label class="kan-po-label">PO Number <span class="req">*</span></label>
-                                <input type="text" id="poNumberInput" class="kan-po-control" style="font-size: 11px !important; padding: 0 8px !important;" value="{{ $poNumber }}" oninput="renderPoPreview()">
+                                <input type="text" id="poNumberInput" class="kan-po-control" style="font-size: 11px !important; padding: 0 8px !important; background: #F8FAFC !important; color: #334155 !important; font-weight: 600 !important; cursor: not-allowed;" value="{{ $poNumber }}" readonly>
                             </div>
                             <div class="kan-po-field">
                                 <label class="kan-po-label">PO Date <span class="req">*</span></label>
@@ -266,11 +266,6 @@
                         </thead>
                         <tbody id="poItemsBody"></tbody>
                     </table>
-                    <datalist id="poProductsDatalist">
-                        @foreach($products as $p)
-                            <option value="{{ $p->product_name }}"></option>
-                        @endforeach
-                    </datalist>
                 </div>
                 <div style="margin-top: 8px;">
                     <button type="button" style="border: none; background: transparent; padding: 0; font-size: 11.5px; font-weight: 600; color: #2563EB; cursor: pointer;" onclick="togglePoTerms()">
@@ -446,7 +441,7 @@
             '<td><div class="kan-po-prod-cell">' +
                 '<input type="hidden" class="po-prod-id-input" value="' + pid + '">' +
                 '<span class="kan-po-prod-thumb" style="background:' + swatch + ';">' + initials + '</span>' +
-                '<input type="text" class="kan-po-cell-input po-prod-name-input" list="poProductsDatalist" value="' + String(pname).replace(/"/g, '&quot;') + '" placeholder="Product name" oninput="onPoProductInput(this)">' +
+                '<input type="text" class="kan-po-cell-input po-prod-name-input" value="' + String(pname).replace(/"/g, '&quot;') + '" placeholder="Product name" oninput="onPoProductInput(this)">' +
             '</div></td>' +
             '<td><input type="text" class="kan-po-cell-input po-desc" value="' + String(item.description || '').replace(/"/g, '&quot;') + '" placeholder="Description"></td>' +
             '<td><input type="text" class="kan-po-cell-input po-hsn" value="' + String(item.hsn_sac || '').replace(/"/g, '&quot;') + '" placeholder="HSN"></td>' +
@@ -489,6 +484,15 @@
     };
 
     window.removePoItemRow = function(btn) {
+        var rows = document.querySelectorAll('#poItemsBody .po-item-row');
+        if (rows.length <= 1) {
+            if (typeof window.showCompactToast === 'function') {
+                window.showCompactToast('Cannot Remove', 'At least one purchase item is required.', 'warning');
+            } else if (typeof toastr !== 'undefined') {
+                toastr.warning('At least one purchase item is required.');
+            }
+            return;
+        }
         var tr = btn.closest('tr');
         if (tr) tr.remove();
         recalcPoTotals();
