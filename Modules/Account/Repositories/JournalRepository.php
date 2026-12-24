@@ -115,6 +115,7 @@ class JournalRepository implements JournalRepositoryInterface
 
     public function update(array $data, $id)
     {
+        \App\Kan\Workflow\HostGate::voucherMutation((int)$id);
         $Voucher = '';
         $transactions = $this->trranactionEntry($data);
         $Voucher = Voucher::findOrFail($id);

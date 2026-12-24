@@ -121,6 +121,7 @@ class TransferRepository implements TransferRepositoryInterface
 
     public function update(array $data, $id)
     {
+        \App\Kan\Workflow\HostGate::voucherMutation((int)$id);
         $Voucher = '';
         $transactions = $this->trranactionEntry($data);
         $Voucher = Voucher::findOrFail($id);

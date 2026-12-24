@@ -90,6 +90,14 @@ class HomeController extends Controller
                 }
             }
 
+            // KAN_EXEC_DASHBOARD_LOCAL_PREVIEW
+            if (request()->query('dashboard') === 'executive'
+                && app()->environment('local')
+                && config('kan_dashboard_preview.enabled', false)
+                && $user->role->type === 'system_user') {
+                return response()->view('kan_dashboard.executive', [], 200, ['Cache-Control' => 'no-store']);
+            }
+
             $data = [
                 'purchases' => $this->purchaseOrderRepository->approvePurchase(),
                 'sales' => $this->saleRepository->approvedSales(),

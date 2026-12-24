@@ -163,6 +163,16 @@
                             Bills
                         </a>
                     </li>
+                    {{-- KAN_EXPENSES_MENU_V1 --}}
+                    @if(config('kan_expenses.enabled',false) && \Illuminate\Support\Facades\Route::has('kan.expenses.index') && auth()->check() && ((optional(auth()->user()->role)->type==='system_user') || (permissionCheck('expenses.show') && in_array((int)session('showroom_id'),array_map('intval',(array)(config('kan_expenses.memberships',[])[auth()->id()]??[])),true))))
+                    <li class="kan-subnav-item">
+                        <a href="{{ route('kan.expenses.index') }}" data-kan-full-page="true" class="kan-subnav-link {{ request()->is('purchase/expenses*')?'active':'' }}" title="Expenses" @if(request()->is('purchase/expenses*')) aria-current="page" @endif>
+                            <span class="kan-subnav-bullet {{ request()->is('purchase/expenses*')?'active-dot':'' }}"></span>
+                            Expenses
+                        </a>
+                    </li>
+                    @endif
+
                     <li class="kan-subnav-item">
                         @php
                             $kanPayActive = request()->is('purchase/payments*') || request()->is('purchase/workspace/payments');

@@ -54,6 +54,9 @@
                                                         {{ __('common.Select') }}
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu2">
+                                                        @if(\App\Kan\Workflow\Policy::active() && @$expense->voucher->is_approve == 0 && (\App\Kan\EInvoice\Access::admin() || (int)$expense->created_by===(int)auth()->id()))
+                                                        <form method="POST" action="{{ route('kan.workflow.submit',['module'=>'expenses','id'=>$expense->id]) }}">@csrf<input type="hidden" name="confirm" value="1"><button class="dropdown-item" type="submit">Submit / view approval</button></form>
+                                                        @endif
                                                         @if (@$expense->voucher->is_approve != 1)
                                                             @if (permissionCheck('expenses.edit'))
                                                                 <a href="{{ route('expenses.edit', $expense->id) }}" class="dropdown-item edit_brand">{{__('common.Edit')}}</a>

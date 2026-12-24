@@ -102,6 +102,8 @@ require __DIR__ . '/kan_inventory_views.php';
 
 // KAN ERP Purchase workspace routes
 require __DIR__ . '/kan_purchase_views.php';
+// KAN EXPENSES V1
+require __DIR__ . '/kan_expenses.php';
 
 // KAN ERP Reports workspace routes
 require __DIR__ . '/kan_reports_workspace.php';
@@ -109,3 +111,6 @@ require __DIR__ . '/kan_reports_workspace.php';
 // KAN Invoice Studio preview route
 require __DIR__ . '/kan_invoice_studio.php';
 require __DIR__ . '/kan_residency.php';
+
+// KAN_WORKFLOW_ROUTES_V1
+require __DIR__ . '/kan_workflow.php';

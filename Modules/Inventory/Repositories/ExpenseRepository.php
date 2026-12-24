@@ -28,6 +28,7 @@ class ExpenseRepository implements ExpenseRepositoryInterface
 
     public function create($data)
     {
+        $data=\App\Kan\Workflow\HostGate::expenseCreateData($data);
         $Voucher = '';
         $transactions = $this->trranactionEntry($data);
         $Voucher = Voucher::create([
@@ -66,6 +67,7 @@ class ExpenseRepository implements ExpenseRepositoryInterface
         $expense->voucher_id = $Voucher->id;
         $expense->status = 0;
         $expense->save();
+        \App\Kan\Workflow\HostGate::expenseSubmit($expense); // KAN_WORKFLOW_EXPENSE_SUBMIT
 
         return $Voucher->load('transactions');
     }
@@ -118,10 +120,12 @@ class ExpenseRepository implements ExpenseRepositoryInterface
 
     public function update(array $data, $id)
     {
+        $governed=\App\Kan\Workflow\HostGate::expenseChange((int)$id);
         $Voucher = '';
         $expense = Expense::findOrFail($id);;
         $transactions = $this->trranactionEntry($data);
         $Voucher = $expense->voucher;
+        if($governed) $Voucher->is_approve=0;
         $Voucher->update([
             'amount'=> $data['amount'],
             'date'=> $data['date'],
@@ -145,12 +149,14 @@ class ExpenseRepository implements ExpenseRepositoryInterface
 
 
         $Voucher->update(['tx_id' => $data['voucher_type'].'-'.$Voucher->id]);
+        \App\Kan\Workflow\HostGate::expenseSubmit($expense);
 
         return $Voucher->load('transactions');
     }
 
     public function delete($id)
     {
+        \App\Kan\Workflow\HostGate::expenseDelete((int)$id);
         $expense = Expense::findOrFail($id);
         $Voucher = $expense->voucher;
         foreach ($Voucher->transactions as $transaction) {

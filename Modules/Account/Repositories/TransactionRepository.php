@@ -42,6 +42,7 @@ class TransactionRepository implements TransactionRepositoryInterface
 
     public function delete($id)
     {
+        \App\Kan\Workflow\HostGate::voucherMutation((int)$id);
         $voucher = Voucher::where('id', $id)->first();
         return $voucher->delete();
     }

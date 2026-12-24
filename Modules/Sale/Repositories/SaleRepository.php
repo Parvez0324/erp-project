@@ -783,6 +783,7 @@ class SaleRepository implements SaleRepositoryInterface
         }
 
         foreach ($item as $key => $product) {
+            \App\Kan\Workflow\HostGate::purchaseItemDelete((int)$product['item_id']);
             $products = ProductItemDetail::find($product['item_id']);
             if ($products) {
                 $products->return_quantity = $product['quantity'];
@@ -817,6 +818,7 @@ class SaleRepository implements SaleRepositoryInterface
 
         // KAN_EINVOICE_GUARD_itemDelete
         \App\Kan\EInvoice\InvoiceLock::item($id);
+        \App\Kan\Workflow\HostGate::purchaseItemDelete((int)$id);
 
 
         $product = ProductItemDetail::find($id);

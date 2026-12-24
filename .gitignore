@@ -22,12 +22,15 @@ run-erp.bat
 /database/u640692995_erp.sql
 
 # Environment credentials
-.env
-.env.*
-!.env.example
-
-# Private database backups
-/database/*.sql
-/database/*.sql.gz
-/database/backups/
-*.sql.bak
+/.env
+/.env.*
+!/.env.example
+/vendor/
+/node_modules/
+/storage/app/kan-expenses/
+/storage/app/*backup*/
+/storage/logs/
+/bootstrap/cache/*.php
+*.sql
+*.pem
+*.key

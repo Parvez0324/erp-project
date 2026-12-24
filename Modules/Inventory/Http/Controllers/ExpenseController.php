@@ -53,6 +53,7 @@ class ExpenseController extends Controller
         }
         $account_id = $request->credit_account_id;
 
+        DB::beginTransaction();
         try {
             $this->expenseRepository->create([
                 'voucher_type' => $request->voucher_type == 1 ? 'CV' : 'BV' ,//modified
@@ -135,12 +136,15 @@ class ExpenseController extends Controller
 
     public function destroy($id)
     {
+        DB::beginTransaction();
         try {
             $voucher = $this->expenseRepository->delete($id);
+            DB::commit();
             \LogActivity::successLog('Expense has been destroyed.');
             Toastr::success(__('inventory.Expense has been deleted Successfully'));
             return back();
         } catch (\Exception $e) {
+            DB::rollBack();
             \LogActivity::errorLog($e->getMessage().' - Error has been detected for Expense Destroy');
             Toastr::error(__('common.Something Went Wrong'));
             return back();
