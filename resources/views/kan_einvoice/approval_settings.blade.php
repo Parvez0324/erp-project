@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-3">
 <div class="ke">
  <div class="breadcrumb-line">Integrations <i class="bi bi-chevron-right"></i> Invoice approval settings</div>
  <div class="top"><div><h1>Invoice approval settings</h1><p class="muted">Control approval requirements and the order of reviewers for submitted sales invoices.</p></div><div class="header-actions"><span class="tag {{ $policy->enabled?'approved':'pending' }}">{{ $policy->enabled?'Enabled':'Disabled' }}</span><a class="bt" href="{{ route('kan.approvals.queue') }}"><i class="bi bi-check2-square"></i> Approval queue</a></div></div>

@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-3">
 <div class="ke">
  <div class="breadcrumb-line">Integrations <i class="bi bi-chevron-right"></i> Approval queue</div>
  <div class="top"><div><h1>Invoice approval queue</h1><p class="muted">{{ $admin?'Monitor all submitted invoice revisions and their review progress.':'Review invoice requests submitted by you or assigned to you.' }}</p></div><div class="header-actions"><a class="bt" href="{{ route('invoice.index') }}"><i class="bi bi-arrow-left"></i> Sales invoices</a>@if($admin)<a class="bt primary" href="{{ route('kan.approvals.settings') }}"><i class="bi bi-sliders"></i> Approval settings</a>@endif</div></div>

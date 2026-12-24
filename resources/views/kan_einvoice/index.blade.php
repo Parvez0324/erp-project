@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-3">
 <div class="ke">
  <div class="breadcrumb-line">Integrations <i class="bi bi-chevron-right"></i> e-Invoice register</div>
  <div class="top"><div><h1>e-Invoice register</h1><p class="muted">Review approved sales invoices and monitor regional submission status.</p></div><div class="header-actions"><span class="tag {{ $mode==='local'?'local_only':'' }}">{{ strtoupper($mode) }} environment</span><a class="bt" href="{{ route('invoice.index') }}"><i class="bi bi-arrow-left"></i> Sales invoices</a></div></div>
