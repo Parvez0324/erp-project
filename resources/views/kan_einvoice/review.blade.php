@@ -1,9 +1,9 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-5">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-8">
 <div class="ke">
  <div class="breadcrumb-line">Integrations <span>/</span> <strong>e-Invoicing</strong></div>
- <div class="top"><div><h1>Review e-invoice</h1><p class="muted">{{ $sale->invoice_no }} · {{ $sale->date }} · {{ strtoupper($mode) }} mode</p></div><a class="bt" href="{{ route('kan.einvoice.index') }}">Back to Electronic Invoicing</a></div>
+ <div class="top"><div><h1>Review e-invoice</h1><p class="muted">{{ $sale->invoice_no }} · {{ $sale->date }} · {{ ucfirst(strtolower($mode)) }} Environment</p></div><a class="bt" href="{{ route('kan.einvoice.index') }}">Back to Electronic Invoicing</a></div>
  @if(session('notice'))<div role="status" class="bar">{{ session('notice') }}</div>@endif
  @if($errors->any())<div class="bar error" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
  @if($mode==='local')<div class="bar warn">Simulation only. No statutory IRN, QR code or UAE reporting acknowledgement will be generated.</div>@endif

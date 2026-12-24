@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-7">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-8">
 @php
     $sameCountry=$country===$savedCountry;
     $active=$sameCountry && $row && $row->enabled;
@@ -19,7 +19,7 @@
    <div class="breadcrumb-line">Integrations <span>/</span> <strong>e-Invoicing</strong></div>
    <div class="ke-head-title-row"><h1>e-Invoicing</h1><p class="muted">Manage issuing locations, taxpayer identities and regional integrations.</p></div>
   </div>
-  <div class="header-actions"><span class="tag {{ $mode==='local'?'pending':'' }}">{{ strtoupper($mode) }} environment</span></div>
+  <div class="header-actions"><span class="tag {{ $mode==='local'?'pending':'' }}">{{ ucfirst(strtolower($mode)) }} Environment</span></div>
  </div>
  @include('kan_einvoice.nav')
  @include('kan_einvoice.alerts')
