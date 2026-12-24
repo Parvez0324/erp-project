@@ -815,7 +815,7 @@
         advanceProgress(85);
 
         // Clean up any floating body-portaled dropdown menus from the previous page
-        document.querySelectorAll('body > .kan-dropdown-menu').forEach(function(m) {
+        document.querySelectorAll('body > .kan-dropdown-menu, body > .ke-dd-portal').forEach(function(m) {
             m.remove();
         });
 
@@ -947,7 +947,7 @@
     // Prefetch sidebar links on hover (debounced 60ms) + any eligible link on pointerdown
     var hoverPrefetchTimer = null;
     document.addEventListener('mouseover', function(e) {
-        var a = e.target.closest('#sidebar a, .kan-sidebar a, .kan-btn-primary-action, .kan-cust-table a, .kan-dropdown-menu a');
+        var a = e.target.closest('#sidebar a, .kan-sidebar a, .kan-btn-primary-action, .kan-cust-table a, .kan-dropdown-menu a, [data-kan-einvoice-nav="v4"] a, .ke a.ke-pg-btn');
         if (!a || !isEligibleLink(a)) return;
         if (a.hasAttribute('data-toggle') || a.hasAttribute('data-bs-toggle') || a.getAttribute('role') === 'button') return;
         if (getCachedPage(a.href) || inflightPrefetches.has(a.href)) return;

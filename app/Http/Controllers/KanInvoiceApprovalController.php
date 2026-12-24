@@ -26,15 +26,17 @@ class KanInvoiceApprovalController extends Controller
         Approval::savePolicy((bool)$x['enabled'],(bool)$x['allow_self'],$x['levels']??[],auth()->id());
         return redirect()->route('kan.approvals.settings')->with('notice','Approval policy saved. Earlier requests retain their assigned levels.');
     }
-    public function queue()
+    public function queue(Request $r)
     {
         $this->ready();$uid=auth()->id();$admin=Access::admin();
+        $perPage=(int)$r->query('per_page',10);
+        if(!in_array($perPage,[10,25,50],true)) $perPage=10;
         $q=DB::table('kan_invoice_approvals as a')->select('a.*');
         if(!$admin) $q->where(function($q)use($uid){$q->where('a.submitted_by',$uid)->orWhereExists(function($s)use($uid){$s->select(DB::raw(1))->from('kan_invoice_approval_steps as st')->whereColumn('st.approval_id','a.id')->where('st.approver_id',$uid);});});
-        $rows=$q->orderByDesc('a.id')->paginate(25);
+        $rows=$q->orderByDesc('a.id')->paginate($perPage)->appends($r->query());
         $numbers=DB::table('sales')->whereIn('id',$rows->pluck('sale_id')->all())->pluck('invoice_no','id');
         $names=User::whereIn('id',$rows->pluck('submitted_by')->all())->pluck('name','id');
-        return view('kan_einvoice.approval_queue',compact('rows','numbers','names','admin'));
+        return view('kan_einvoice.approval_queue',compact('rows','numbers','names','admin','perPage'));
     }
     public function show($id)
     {

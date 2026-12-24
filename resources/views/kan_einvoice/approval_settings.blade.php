@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-4">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-5">
 <div class="ke">
  <div class="top">
   <div>
@@ -67,5 +67,5 @@
   </aside>
  </div>
 </div>
-<script src="{{ asset('kan-einvoice/settings.js') }}?v=3" defer></script>
+<script src="{{ asset('kan-einvoice/settings.js') }}?v=enterprise-ui-5" defer></script>
 @endsection

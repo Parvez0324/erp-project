@@ -19,9 +19,11 @@ class KanEInvoiceController extends Controller
     public function index(Request $r)
     {
         $mode=$this->access();
-        $sales=SaleSource::query()->with('customer')->latest('id')->paginate(30);
+        $perPage=(int)$r->query('per_page',10);
+        if(!in_array($perPage,[10,25,50],true)) $perPage=10;
+        $sales=SaleSource::query()->with('customer')->latest('id')->paginate($perPage)->appends($r->query());
         $rows=DB::table('kan_einvoice_documents')->where('mode',$mode)->whereIn('sale_id',$sales->pluck('id'))->get()->keyBy('sale_id');
-        return view('kan_einvoice.index',compact('sales','rows','mode'));
+        return view('kan_einvoice.index',compact('sales','rows','mode','perPage'));
     }
     public function review($id)
     {

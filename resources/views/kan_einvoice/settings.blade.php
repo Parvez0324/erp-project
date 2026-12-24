@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-4">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-5">
 @php
     $sameCountry=$country===$savedCountry;
     $active=$sameCountry && $row && $row->enabled;
@@ -196,5 +196,5 @@
  </div>
  @endif
 </div>
-<script src="{{ asset('kan-einvoice/settings.js') }}?v=enterprise-ui-2" defer></script>
+<script src="{{ asset('kan-einvoice/settings.js') }}?v=enterprise-ui-5" defer></script>
 @endsection

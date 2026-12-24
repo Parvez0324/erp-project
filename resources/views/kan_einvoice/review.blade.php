@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-4">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-5">
 <div class="ke">
  <div class="breadcrumb-line">Integrations <span>/</span> <strong>e-Invoicing</strong></div>
  <div class="top"><div><h1>Review e-invoice</h1><p class="muted">{{ $sale->invoice_no }} · {{ $sale->date }} · {{ strtoupper($mode) }} mode</p></div><a class="bt" href="{{ route('kan.einvoice.index') }}">Back to Electronic Invoicing</a></div>

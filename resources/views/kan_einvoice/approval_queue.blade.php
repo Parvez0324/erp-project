@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-4">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-5">
 <div class="ke">
  <div class="top">
   <div>
@@ -24,8 +24,8 @@
    @empty<tr><td colspan="6" class="empty"><i class="bi bi-check2-square"></i>No approval requests found.</td></tr>@endforelse
    <tr data-ke-no-results hidden><td colspan="6" class="empty">No requests match your filter on this page.</td></tr>
   </tbody></table></div>
-  <div class="table-bottom"><span class="note" data-ke-count>{{ $rows->count() }} records on this page</span>{{ $rows->links() }}</div>
+  @include('kan_einvoice.pagination', ['paginator' => $rows, 'perPage' => $perPage ?? 10])
  </div>
 </div>
-<script src="{{ asset('kan-einvoice/settings.js') }}?v=3" defer></script>
+<script src="{{ asset('kan-einvoice/settings.js') }}?v=enterprise-ui-5" defer></script>
 @endsection
