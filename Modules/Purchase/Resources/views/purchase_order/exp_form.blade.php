@@ -463,21 +463,47 @@
                 <div class="kan-exp-row-2" style="margin-bottom: 10px;">
                     <div class="kan-exp-field" id="expSourceSupplyWrap">
                         <label class="kan-exp-label"><span class="kan-exp-label-main">Source of Supply <span class="req">*</span></span></label>
-                        <select id="expSourceSupply" class="kan-custom-select-source" onchange="updateDependentTaxOptions()">
+                        <select id="expSourceSupply" style="display:none;" onchange="updateDependentTaxOptions()">
                             <option value="">State/Province</option>
                             @foreach($indianStates as $st)
                                 <option value="{{ $st }}" {{ $sourceStateVal === $st ? 'selected' : '' }}>{{ $st }}</option>
                             @endforeach
                         </select>
+                        <div class="kan-sdd" id="sddSourceSupply">
+                            <button type="button" class="kan-sdd-btn" onclick="toggleSdd('sddSourceSupply', event)">
+                                <span class="kan-sdd-label {{ $sourceStateVal ? '' : 'kan-sdd-placeholder' }}" id="sddSourceSupplyLabel">{{ $sourceStateVal ?: 'State/Province' }}</span>
+                                <i class="bi bi-chevron-down" style="font-size: 10px; color: #64748B;"></i>
+                            </button>
+                            <div class="kan-sdd-menu" onclick="event.stopPropagation()">
+                                <div class="kan-sdd-search-wrap">
+                                    <i class="bi bi-search"></i>
+                                    <input type="text" class="kan-sdd-search" placeholder="Search state..." oninput="filterSdd('sddSourceSupply', this.value)">
+                                </div>
+                                <div class="kan-sdd-list" id="sddSourceSupplyList"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="kan-exp-field">
                         <label class="kan-exp-label"><span class="kan-exp-label-main">Destination of Supply <span class="req">*</span></span></label>
-                        <select id="expDestSupply" class="kan-custom-select-source" onchange="updateDependentTaxOptions()">
+                        <select id="expDestSupply" style="display:none;" onchange="updateDependentTaxOptions()">
                             @foreach($indianStates as $st)
                                 <option value="{{ $st }}" {{ $destStateVal === $st ? 'selected' : '' }}>{{ $st }}</option>
                             @endforeach
                         </select>
+                        <div class="kan-sdd" id="sddDestSupply">
+                            <button type="button" class="kan-sdd-btn" onclick="toggleSdd('sddDestSupply', event)">
+                                <span class="kan-sdd-label {{ $destStateVal ? '' : 'kan-sdd-placeholder' }}" id="sddDestSupplyLabel">{{ $destStateVal ?: 'State/Province' }}</span>
+                                <i class="bi bi-chevron-down" style="font-size: 10px; color: #64748B;"></i>
+                            </button>
+                            <div class="kan-sdd-menu" onclick="event.stopPropagation()">
+                                <div class="kan-sdd-search-wrap">
+                                    <i class="bi bi-search"></i>
+                                    <input type="text" class="kan-sdd-search" placeholder="Search state..." oninput="filterSdd('sddDestSupply', this.value)">
+                                </div>
+                                <div class="kan-sdd-list" id="sddDestSupplyList"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -726,6 +752,57 @@
         }).join('');
     }
 
+    var supplyStatesList = @json(array_values($indianStates));
+
+    function renderSddSupply(kind, filter) {
+        filter = (filter || '').toLowerCase().trim();
+        var isSource = (kind === 'source');
+        var selEl = document.getElementById(isSource ? 'expSourceSupply' : 'expDestSupply');
+        var list = document.getElementById(isSource ? 'sddSourceSupplyList' : 'sddDestSupplyList');
+        if (!selEl || !list) return;
+        var current = String(selEl.value || '');
+        var opts = isSource ? [''].concat(supplyStatesList) : supplyStatesList.slice();
+        var matches = opts.filter(function(st) {
+            var label = st || 'State/Province';
+            return !filter || label.toLowerCase().indexOf(filter) !== -1;
+        });
+        if (!matches.length) {
+            list.innerHTML = '<div class="kan-sdd-empty">No matching states found</div>';
+            return;
+        }
+        list.innerHTML = matches.map(function(st) {
+            var label = st || 'State/Province';
+            var sel = (st === current) ? ' selected' : '';
+            var safe = label.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            var jsVal = st.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return '<div class="kan-sdd-item' + sel + '" onclick="selectSddSupply(\'' + kind + '\',\'' + jsVal + '\')"><span>' + safe + '</span><i class="bi bi-check2 kan-sdd-tick"></i></div>';
+        }).join('');
+    }
+
+    window.selectSddSupply = function(kind, val) {
+        var isSource = (kind === 'source');
+        var selEl = document.getElementById(isSource ? 'expSourceSupply' : 'expDestSupply');
+        var lblEl = document.getElementById(isSource ? 'sddSourceSupplyLabel' : 'sddDestSupplyLabel');
+        var wrapEl = document.getElementById(isSource ? 'sddSourceSupply' : 'sddDestSupply');
+        if (selEl) selEl.value = val || '';
+        if (lblEl) {
+            lblEl.textContent = val || 'State/Province';
+            lblEl.classList.toggle('kan-sdd-placeholder', !val);
+        }
+        if (wrapEl) wrapEl.classList.remove('open');
+        updateDependentTaxOptions();
+    };
+
+    window.syncSupplyDropdownLabel = function(kind) {
+        var isSource = (kind === 'source');
+        var selEl = document.getElementById(isSource ? 'expSourceSupply' : 'expDestSupply');
+        var lblEl = document.getElementById(isSource ? 'sddSourceSupplyLabel' : 'sddDestSupplyLabel');
+        if (!selEl || !lblEl) return;
+        var val = selEl.value || '';
+        lblEl.textContent = val || 'State/Province';
+        lblEl.classList.toggle('kan-sdd-placeholder', !val);
+    };
+
     window.toggleSdd = function(id, e) {
         if (e) e.stopPropagation();
         var el = document.getElementById(id);
@@ -738,6 +815,8 @@
             if (id === 'sddExpenseAccount') renderSddAccount('');
             if (id === 'sddVendor') renderSddVendor('');
             if (id === 'sddTax') renderSddTax('');
+            if (id === 'sddSourceSupply') renderSddSupply('source', '');
+            if (id === 'sddDestSupply') renderSddSupply('dest', '');
         }
     };
 
@@ -745,6 +824,8 @@
         if (id === 'sddExpenseAccount') renderSddAccount(val);
         if (id === 'sddVendor') renderSddVendor(val);
         if (id === 'sddTax') renderSddTax(val);
+        if (id === 'sddSourceSupply') renderSddSupply('source', val);
+        if (id === 'sddDestSupply') renderSddSupply('dest', val);
     };
 
     var currentTaxOptions = [];
@@ -922,11 +1003,7 @@
             if (d.state_option) {
                 var srcSel = document.getElementById('expSourceSupply');
                 srcSel.value = d.state_option;
-                if (typeof window.initKanCustomSelects === 'function') {
-                    var sw = srcSel.closest('.kan-select-wrap');
-                    if (sw) sw.replaceWith(srcSel);
-                    window.initKanCustomSelects(srcSel.closest('.kan-exp-field'));
-                }
+                if (typeof window.syncSupplyDropdownLabel === 'function') window.syncSupplyDropdownLabel('source');
                 updateDependentTaxOptions();
             }
 
@@ -992,11 +1069,7 @@
             if (lastTaxpayerData.state_option) {
                 var srcSel = document.getElementById('expSourceSupply');
                 srcSel.value = lastTaxpayerData.state_option;
-                if (typeof window.initKanCustomSelects === 'function') {
-                    var wrap = srcSel.closest('.kan-select-wrap');
-                    if (wrap) wrap.replaceWith(srcSel);
-                    window.initKanCustomSelects(srcSel.closest('.kan-exp-field'));
-                }
+                if (typeof window.syncSupplyDropdownLabel === 'function') window.syncSupplyDropdownLabel('source');
                 updateDependentTaxOptions();
             }
             if (lastTaxpayerData.vendor_id && suppliersMap[lastTaxpayerData.vendor_id]) {
