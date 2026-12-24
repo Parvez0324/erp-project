@@ -1086,15 +1086,68 @@
         if (isItemized && document.querySelectorAll('#expItemizedBody tr').length === 0) addExpItemRow();
         recalcExpSummary();
     };
+    var itemRowSeq = 0;
+    window.renderRowAccountList = function(rowId, filter) {
+        filter = (filter || '').toLowerCase().trim();
+        var sdd = document.getElementById(rowId);
+        if (!sdd) return;
+        var current = sdd.parentElement.querySelector('.exp-it-acc').value || '';
+        var list = sdd.querySelector('.kan-sdd-list');
+        var matches = expenseAccounts.filter(function(a) { return !filter || a.toLowerCase().indexOf(filter) !== -1; });
+        if (!matches.length) {
+            list.innerHTML = '<div class="kan-sdd-empty">No matching accounts</div>';
+            return;
+        }
+        list.innerHTML = matches.map(function(a) {
+            var sel = (a === current) ? ' selected' : '';
+            var safe = a.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+            var jsSafe = a.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return '<div class="kan-sdd-item' + sel + '" onclick="selectRowAccount(\'' + rowId + '\', \'' + jsSafe + '\')"><span>' + safe + '</span><i class="bi bi-check2 kan-sdd-tick"></i></div>';
+        }).join('');
+    };
+    window.toggleRowAccountSdd = function(rowId, e) {
+        if (e) e.stopPropagation();
+        var el = document.getElementById(rowId);
+        var wasOpen = el.classList.contains('open');
+        document.querySelectorAll('.kan-sdd.open').forEach(function(x) { x.classList.remove('open'); });
+        if (!wasOpen) {
+            el.classList.add('open');
+            var inp = el.querySelector('.kan-sdd-search');
+            if (inp) { inp.value = ''; setTimeout(function() { inp.focus(); }, 30); }
+            renderRowAccountList(rowId, '');
+        }
+    };
+    window.selectRowAccount = function(rowId, name) {
+        var sdd = document.getElementById(rowId);
+        if (!sdd) return;
+        var hidden = sdd.parentElement.querySelector('.exp-it-acc');
+        if (hidden) hidden.value = name;
+        var lbl = sdd.querySelector('.kan-sdd-label');
+        if (lbl) { lbl.textContent = name; lbl.classList.remove('kan-sdd-placeholder'); }
+        sdd.classList.remove('open');
+    };
     window.addExpItemRow = function(item) {
         item = item || {};
+        itemRowSeq++;
+        var rowId = 'expRowAcc_' + itemRowSeq;
+        var accVal = item.account || '';
+        var safeLabel = accVal ? accVal.replace(/&/g, '&amp;').replace(/</g, '&lt;') : 'Select account';
         var tbody = document.getElementById('expItemizedBody');
         var tr = document.createElement('tr');
-        var opts = '<option value="">Select account</option>' + expenseAccounts.map(function(a) {
-            return '<option value="' + a.replace(/"/g, '&quot;') + '"' + (item.account === a ? ' selected' : '') + '>' + a + '</option>';
-        }).join('');
         tr.innerHTML =
-            '<td style="padding:4px;"><select class="kan-exp-control exp-it-acc" style="height:30px!important;">' + opts + '</select></td>' +
+            '<td style="padding:4px;min-width:190px;">' +
+                '<input type="hidden" class="exp-it-acc" value="' + String(accVal).replace(/"/g, '&quot;') + '">' +
+                '<div class="kan-sdd" id="' + rowId + '">' +
+                    '<button type="button" class="kan-sdd-btn" style="height:30px;" onclick="toggleRowAccountSdd(\'' + rowId + '\', event)">' +
+                        '<span class="kan-sdd-label' + (accVal ? '' : ' kan-sdd-placeholder') + '">' + safeLabel + '</span>' +
+                        '<i class="bi bi-chevron-down" style="font-size:10px;color:#64748B;"></i>' +
+                    '</button>' +
+                    '<div class="kan-sdd-menu" onclick="event.stopPropagation()">' +
+                        '<div class="kan-sdd-search-wrap"><i class="bi bi-search"></i><input type="text" class="kan-sdd-search" placeholder="Search account..." oninput="renderRowAccountList(\'' + rowId + '\', this.value)"></div>' +
+                        '<div class="kan-sdd-list"></div>' +
+                    '</div>' +
+                '</div>' +
+            '</td>' +
             '<td style="padding:4px;"><input type="text" class="kan-exp-control exp-it-note" style="height:30px!important;" value="' + String(item.notes || '').replace(/"/g, '&quot;') + '" placeholder="Description"></td>' +
             '<td style="padding:4px;"><input type="number" class="kan-exp-control exp-it-amt" style="height:30px!important;text-align:right;" value="' + (item.amount != null ? item.amount : '') + '" min="0" step="0.01" placeholder="0.00" oninput="recalcExpSummary()"></td>' +
             '<td style="padding:4px;text-align:center;"><button type="button" onclick="this.closest(\'tr\').remove();recalcExpSummary();" class="kan-exp-icon-btn del"><i class="bi bi-trash"></i></button></td>';
