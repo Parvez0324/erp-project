@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-6">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-7">
 <div class="ke">
  <div class="top">
   <div>

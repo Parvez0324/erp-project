@@ -303,11 +303,19 @@
 
 /* Toggle Switches (with !important to defeat any global theme override) */
 .ke .switch,.ke .toggle {
- display:inline-flex!important;align-items:center!important;gap:8px!important;margin:0!important;cursor:pointer!important;min-height:24px!important;font-weight:500!important;font-size:12px!important;color:var(--ke-ink-2)!important
+ display:inline-flex!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;cursor:pointer!important;min-height:24px!important;font-weight:500!important;font-size:12px!important;color:var(--ke-ink-2)!important
 }
+.ke .ke-confirm-wrap .ke-confirm {
+ display:flex!important;align-items:center!important;gap:8px!important;
+ height:auto!important;min-height:33px!important;padding:6px 10px!important;margin:0!important;
+ background:#f8fafc!important;border:1px solid var(--ke-line)!important;border-radius:var(--ke-radius-sm)!important;
+ line-height:1.25!important
+}
+.ke .switch > span,.ke .toggle > span {margin:0!important;padding:0!important;line-height:1.25!important}
 .ke .switch input[type=checkbox],.ke .toggle input[type=checkbox] {
  appearance:none!important;-webkit-appearance:none!important;
- width:38px!important;height:21px!important;flex:0 0 38px!important;margin:0!important;padding:0!important;
+ width:38px!important;height:21px!important;min-width:38px!important;max-width:38px!important;
+ flex:0 0 38px!important;margin:0!important;padding:0!important;left:auto!important;top:auto!important;
  border-radius:999px!important;border:1px solid #94a3b8!important;background-color:#cbd5e1!important;
  background-image:none!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;
  position:relative!important;transition:background-color .16s ease,border-color .16s ease!important;cursor:pointer!important
