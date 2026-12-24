@@ -484,7 +484,20 @@
                 <div class="kan-exp-row-3" style="align-items: end;">
                     <div class="kan-exp-field">
                         <label class="kan-exp-label"><span class="kan-exp-label-main">Tax <span class="req">*</span></span></label>
-                        <select id="expTaxSelect" class="kan-custom-select-source" onchange="recalcExpSummary()"></select>
+                        <select id="expTaxSelect" style="display:none;" onchange="recalcExpSummary()"></select>
+                        <div class="kan-sdd" id="sddTax">
+                            <button type="button" class="kan-sdd-btn" onclick="toggleSdd('sddTax', event)">
+                                <span class="kan-sdd-label" id="sddTaxLabel">Non-Taxable</span>
+                                <i class="bi bi-chevron-down" style="font-size: 10px; color: #64748B;"></i>
+                            </button>
+                            <div class="kan-sdd-menu" onclick="event.stopPropagation()">
+                                <div class="kan-sdd-search-wrap">
+                                    <i class="bi bi-search"></i>
+                                    <input type="text" class="kan-sdd-search" id="sddTaxSearch" placeholder="Search tax (GST / IGST)..." oninput="filterSdd('sddTax', this.value)">
+                                </div>
+                                <div class="kan-sdd-list" id="sddTaxList"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="kan-exp-field">
@@ -724,12 +737,43 @@
             if (inp) { inp.value = ''; setTimeout(function() { inp.focus(); }, 30); }
             if (id === 'sddExpenseAccount') renderSddAccount('');
             if (id === 'sddVendor') renderSddVendor('');
+            if (id === 'sddTax') renderSddTax('');
         }
     };
 
     window.filterSdd = function(id, val) {
         if (id === 'sddExpenseAccount') renderSddAccount(val);
         if (id === 'sddVendor') renderSddVendor(val);
+        if (id === 'sddTax') renderSddTax(val);
+    };
+
+    var currentTaxOptions = [];
+    function renderSddTax(filter) {
+        filter = (filter || '').toLowerCase().trim();
+        var taxSel = document.getElementById('expTaxSelect');
+        var current = taxSel ? taxSel.value : '';
+        var list = document.getElementById('sddTaxList');
+        if (!list) return;
+        var matches = currentTaxOptions.filter(function(o) { return !filter || o.label.toLowerCase().indexOf(filter) !== -1; });
+        if (!matches.length) {
+            list.innerHTML = '<div class="kan-sdd-empty">No matching tax options</div>';
+            return;
+        }
+        list.innerHTML = matches.map(function(o) {
+            var sel = (o.label === current) ? ' selected' : '';
+            var safe = o.label.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            var jsSafe = o.label.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return '<div class="kan-sdd-item' + sel + '" onclick="selectSddTax(\'' + jsSafe + '\')"><span>' + safe + '</span><i class="bi bi-check2 kan-sdd-tick"></i></div>';
+        }).join('');
+    }
+
+    window.selectSddTax = function(label) {
+        var taxSel = document.getElementById('expTaxSelect');
+        if (taxSel) taxSel.value = label;
+        var lbl = document.getElementById('sddTaxLabel');
+        if (lbl) lbl.textContent = label;
+        document.getElementById('sddTax').classList.remove('open');
+        recalcExpSummary();
     };
 
     window.selectSddAccount = function(name) {
@@ -1019,16 +1063,18 @@
                 { label: 'IGST 18%', rate: 18 },
                 { label: 'IGST 28%', rate: 28 },
             ];
+        currentTaxOptions = opts;
         var taxSel = document.getElementById('expTaxSelect');
-        var prev = preferredLabel || taxSel.value || '';
+        var prev = preferredLabel || taxSel.value || opts[0].label;
+        var exists = opts.some(function(o) { return o.label === prev; });
+        var chosen = exists ? prev : opts[0].label;
         taxSel.innerHTML = opts.map(function(o) {
-            return '<option value="' + o.label + '" data-rate="' + o.rate + '"' + (o.label === prev ? ' selected' : '') + '>' + o.label + '</option>';
+            return '<option value="' + o.label + '" data-rate="' + o.rate + '"' + (o.label === chosen ? ' selected' : '') + '>' + o.label + '</option>';
         }).join('');
-        if (typeof window.initKanCustomSelects === 'function') {
-            var wrap = taxSel.closest('.kan-select-wrap');
-            if (wrap) wrap.replaceWith(taxSel);
-            window.initKanCustomSelects(taxSel.closest('.kan-exp-field'));
-        }
+        taxSel.value = chosen;
+        var lbl = document.getElementById('sddTaxLabel');
+        if (lbl) lbl.textContent = chosen;
+        renderSddTax('');
         recalcExpSummary();
     };
 
