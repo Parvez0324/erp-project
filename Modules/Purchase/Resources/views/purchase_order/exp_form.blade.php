@@ -382,7 +382,7 @@
                         <tbody id="expItemizedBody"></tbody>
                     </table>
                     <button type="button" onclick="addExpItemRow()" style="margin-top: 6px; border: none; background: transparent; color: #2563EB; font-size: 11.5px; font-weight: 600; cursor: pointer;">
-                        <i class="bi bi-plus-lg"></i> Add Line
+                        <i class="bi bi-plus-lg"></i> Add Row
                     </button>
                 </div>
 
@@ -1006,9 +1006,19 @@
         document.getElementById('expSourceSupplyWrap').style.opacity = noGst ? '0.55' : '1';
         var opts = noGst
             ? [{ label: 'Non-Taxable (0%)', rate: 0 }, { label: 'Out of Scope (0%)', rate: 0 }]
-            : (src && dst && src === dst
-                ? [{ label: 'Non-Taxable', rate: 0 }, { label: 'GST0 [0%]', rate: 0 }, { label: 'GST5 [5%]', rate: 5 }, { label: 'GST12 [12%]', rate: 12 }, { label: 'GST18 [18%]', rate: 18 }, { label: 'GST28 [28%]', rate: 28 }]
-                : [{ label: 'Non-Taxable', rate: 0 }, { label: 'IGST0 [0%]', rate: 0 }, { label: 'IGST5 [5%]', rate: 5 }, { label: 'IGST12 [12%]', rate: 12 }, { label: 'IGST18 [18%]', rate: 18 }, { label: 'IGST28 [28%]', rate: 28 }]);
+            : [
+                { label: 'Non-Taxable', rate: 0 },
+                { label: 'GST 0%', rate: 0 },
+                { label: 'GST 5%', rate: 5 },
+                { label: 'GST 12%', rate: 12 },
+                { label: 'GST 18%', rate: 18 },
+                { label: 'GST 28%', rate: 28 },
+                { label: 'IGST 0%', rate: 0 },
+                { label: 'IGST 5%', rate: 5 },
+                { label: 'IGST 12%', rate: 12 },
+                { label: 'IGST 18%', rate: 18 },
+                { label: 'IGST 28%', rate: 28 },
+            ];
         var taxSel = document.getElementById('expTaxSelect');
         var prev = preferredLabel || taxSel.value || '';
         taxSel.innerHTML = opts.map(function(o) {
