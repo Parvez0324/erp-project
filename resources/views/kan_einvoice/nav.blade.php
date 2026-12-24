@@ -1,5 +1,5 @@
 {{-- KAN_EINVOICE_NAV_V4 --}}
-<link rel="stylesheet" href="{{ asset('kan-einvoice/kan-einvoice-navigation-v4.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/kan-einvoice-navigation-v4.css') }}?v=6">
 <style>
 /* KAN ERP - e-Invoicing tab navigation V5. Isolated to this partial. */
 div[data-kan-einvoice-nav="v4"] {
@@ -11,11 +11,11 @@ div[data-kan-einvoice-nav="v4"] {
     width:100% !important;
     max-width:100% !important;
     min-width:0 !important;
-    padding:0 10px !important;
-    margin:0 0 10px !important;
+    padding:0 8px !important;
+    margin:0 0 8px !important;
     box-sizing:border-box !important;
     border:1px solid #e2e8f0 !important;
-    border-radius:10px !important;
+    border-radius:9px !important;
     background:#ffffff !important;
     box-shadow:0 1px 2px rgba(15,23,42,.03) !important;
     overflow-x:auto !important;
@@ -46,14 +46,14 @@ div[data-kan-einvoice-nav="v4"] a.bt {
     align-items:center !important;
     justify-content:center !important;
     flex:0 0 auto !important;
-    gap:7px !important;
-    min-height:42px !important;
+    gap:6px !important;
+    min-height:38px !important;
     min-width:0 !important;
-    padding:0 13px !important;
+    padding:0 12px !important;
     margin:0 !important;
     box-sizing:border-box !important;
     font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif !important;
-    font-size:13px !important;
+    font-size:12.5px !important;
     font-weight:500 !important;
     line-height:1.3 !important;
     color:#475569 !important;

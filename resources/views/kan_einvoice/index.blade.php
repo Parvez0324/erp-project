@@ -1,12 +1,17 @@
 @extends('backEnd.master')
 @section('mainContent')
-<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-3">
+<link rel="stylesheet" href="{{ asset('kan-einvoice/einvoice.css') }}?v=enterprise-ui-4">
 <div class="ke">
- <div class="breadcrumb-line">Integrations <i class="bi bi-chevron-right"></i> e-Invoice register</div>
- <div class="top"><div><h1>e-Invoice register</h1><p class="muted">Review approved sales invoices and monitor regional submission status.</p></div><div class="header-actions"><span class="tag {{ $mode==='local'?'local_only':'' }}">{{ strtoupper($mode) }} environment</span><a class="bt" href="{{ route('invoice.index') }}"><i class="bi bi-arrow-left"></i> Sales invoices</a></div></div>
+ <div class="top">
+  <div>
+   <div class="breadcrumb-line">Integrations <i class="bi bi-chevron-right"></i> <strong>e-Invoice register</strong></div>
+   <div class="ke-head-title-row"><h1>e-Invoice register</h1><p class="muted">Review approved sales invoices and monitor regional submission status.</p></div>
+  </div>
+  <div class="header-actions"><span class="tag {{ $mode==='local'?'local_only':'' }}">{{ strtoupper($mode) }} environment</span><a class="bt" href="{{ route('invoice.index') }}"><i class="bi bi-arrow-left"></i> Sales invoices</a></div>
+ </div>
  @include('kan_einvoice.nav')
  @include('kan_einvoice.alerts')
- @if($mode==='local')<div class="bar warn"><i class="bi bi-info-circle"></i><div><strong>Local simulation</strong><p>No invoice is registered or reported to a tax authority.</p></div></div>@endif
+ @if($mode==='local')<div class="bar warn"><i class="bi bi-info-circle-fill"></i><div><strong>Local simulation</strong><p>No invoice is registered or reported to a tax authority.</p></div></div>@endif
  <div class="metrics">
   <div class="panel metric"><span class="mini-icon"><i class="bi bi-receipt"></i></span><div><span>Approved sales invoices</span><strong>{{ $sales->total() }}</strong></div></div>
   <div class="panel metric"><span class="mini-icon amber"><i class="bi bi-hourglass-split"></i></span><div><span>Not prepared · this page</span><strong>{{ $sales->count()-$rows->count() }}</strong></div></div>
