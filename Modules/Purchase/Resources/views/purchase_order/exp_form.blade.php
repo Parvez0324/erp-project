@@ -9,7 +9,7 @@
     $modeVal = $hasSource ? ($expMeta['mode'] ?? 'expense') : 'expense';
     $dateVal = $hasSource
         ? ($isCloneMode
-            ? \Carbon\Carbon::parse($expense->date)->addMonthNoOverflow()->format('Y-m-d')
+            ? date('Y-m-d')
             : \Carbon\Carbon::parse($expense->date)->format('Y-m-d'))
         : date('Y-m-d');
     $accountVal = $hasSource ? ($expMeta['expense_account'] ?? '') : '';
@@ -234,10 +234,19 @@
     </div>
 
     @if($isCloneMode)
-        <div class="kan-exp-clone-banner">
-            <i class="bi bi-info-circle-fill"></i>
-            <span>Cloned from <strong>{{ $clonedFromInvoice }}</strong> — Date has been automatically set to next month (<strong>{{ \Carbon\Carbon::parse($dateVal)->format('M d, Y') }}</strong>). Review or edit any details, enter a new Invoice#, and click <strong>Save Expense</strong> to create a new record.</span>
+        <div class="kan-exp-clone-banner" id="kanCloneBanner" style="justify-content: space-between; transition: opacity 0.35s ease, transform 0.35s ease;">
+            <span style="display: inline-flex; align-items: center; gap: 8px;">
+                <i class="bi bi-info-circle-fill"></i>
+                <span>Cloned from <strong>{{ $clonedFromInvoice }}</strong> — Date has been set to today (<strong>{{ \Carbon\Carbon::parse($dateVal)->format('M d, Y') }}</strong>). Review details, enter a new Invoice#, and click <strong>Save Expense</strong>.</span>
+            </span>
+            <button type="button" onclick="var b=document.getElementById('kanCloneBanner');if(b){b.style.opacity='0';setTimeout(function(){b.remove();},300);}" style="border:none;background:transparent;color:#1E40AF;font-size:18px;line-height:1;cursor:pointer;padding:0 2px;" title="Dismiss">&times;</button>
         </div>
+        <script>
+        setTimeout(function() {
+            var b = document.getElementById('kanCloneBanner');
+            if (b) { b.style.opacity = '0'; b.style.transform = 'translateY(-4px)'; setTimeout(function() { b.remove(); }, 350); }
+        }, 5000);
+        </script>
     @endif
 
     <!-- Mode Tabs -->

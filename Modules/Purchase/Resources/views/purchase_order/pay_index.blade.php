@@ -427,25 +427,45 @@
     window.closeAllPayActionMenus = function() {
         if (activePayMenu) {
             activePayMenu.classList.remove('open');
+            activePayMenu.style.removeProperty('display');
+            if (activePayMenu._origParent && activePayMenu.parentNode === document.body) {
+                activePayMenu._origParent.appendChild(activePayMenu);
+            }
             activePayMenu = null;
         }
-        document.querySelectorAll('#paymentsTable .kan-dropdown-menu.open').forEach(function(m) {
+        document.querySelectorAll('#paymentsTable .kan-dropdown-menu.open, body > .kan-dropdown-menu.open').forEach(function(m) {
             m.classList.remove('open');
+            m.style.removeProperty('display');
+            if (m._origParent && m.parentNode === document.body) m._origParent.appendChild(m);
         });
     };
 
     window.togglePayActionMenu = function(btn, e) {
         if (e) e.stopPropagation();
-        var menu = btn.nextElementSibling;
+        var wrap = btn.closest('.kan-dropdown-wrap');
+        var menu = btn._portalMenu || btn.nextElementSibling;
+        if (menu) btn._portalMenu = menu;
         var wasOpen = menu && menu.classList.contains('open');
         closeAllPayActionMenus();
         if (menu && !wasOpen) {
-            var rect = btn.getBoundingClientRect();
-            menu.style.position = 'fixed';
-            menu.style.top = (rect.bottom + 4) + 'px';
-            menu.style.left = Math.max(12, rect.right - 170) + 'px';
-            menu.style.zIndex = '99999';
+            if (!menu._origParent) menu._origParent = wrap || menu.parentNode;
+            document.body.appendChild(menu);
             menu.classList.add('open');
+            menu.style.setProperty('display', 'flex', 'important');
+            menu.style.setProperty('flex-direction', 'column', 'important');
+            menu.style.setProperty('position', 'fixed', 'important');
+            menu.style.setProperty('z-index', '9999999', 'important');
+            var rect = btn.getBoundingClientRect();
+            var mh = menu.offsetHeight || 110;
+            if ((window.innerHeight - rect.bottom) < (mh + 12) && rect.top > mh) {
+                menu.style.setProperty('bottom', (window.innerHeight - rect.top + 6) + 'px', 'important');
+                menu.style.setProperty('top', 'auto', 'important');
+            } else {
+                menu.style.setProperty('top', (rect.bottom + 6) + 'px', 'important');
+                menu.style.setProperty('bottom', 'auto', 'important');
+            }
+            menu.style.setProperty('right', Math.max(10, window.innerWidth - rect.right) + 'px', 'important');
+            menu.style.setProperty('left', 'auto', 'important');
             activePayMenu = menu;
         }
     };
