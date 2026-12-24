@@ -2654,7 +2654,7 @@ class PurchaseOrderController extends Controller
             $row->mode = $meta['mode'] ?? 'expense';
             $row->paid_through = $meta['paid_through'] ?? ($row->payment_method ?: 'Kan Infocom');
             $row->currency = $meta['currency'] ?? 'INR';
-            $row->attachments = is_array($meta['attachments'] ?? null) ? $meta['attachments'] : [];
+            $row->attachments = $this->normalizeExpenseAttachments(is_array($meta['attachments'] ?? null) ? $meta['attachments'] : []);
             $row->display_vendor = $row->vendor_name ?: '—';
             $row->status_label = $meta['status_label'] ?? 'Recorded';
             $row->status_class = strtolower($row->status_label);
@@ -2730,6 +2730,7 @@ class PurchaseOrderController extends Controller
                 $expMeta = $decoded;
             }
         }
+        $expMeta['attachments'] = $this->normalizeExpenseAttachments(is_array($expMeta['attachments'] ?? null) ? $expMeta['attachments'] : []);
         $clonedFromInvoice = $isClone && $expense ? $expense->invoice_no : null;
         return view('purchase::purchase_order.exp_form', compact('expense', 'expMeta', 'expenseAccounts', 'suppliers', 'customers', 'isClone', 'clonedFromInvoice'));
     }
@@ -2805,7 +2806,7 @@ class PurchaseOrderController extends Controller
                     $attachments[] = [
                         'name' => $origName,
                         'path' => 'uploads/expenses/' . $safeName,
-                        'url' => asset('uploads/expenses/' . $safeName),
+                        'url' => route('purchase_expense.attachment', $safeName),
                         'mime' => $ext,
                     ];
                 }
@@ -2950,6 +2951,57 @@ class PurchaseOrderController extends Controller
             Toastr::error(__('common.Something Went Wrong'));
             return back();
         }
+    }
+
+    protected function normalizeExpenseAttachments(array $attachments): array
+    {
+        $out = [];
+        foreach ($attachments as $att) {
+            if (!is_array($att)) {
+                continue;
+            }
+            $path = (string) ($att['path'] ?? '');
+            $filename = $path !== '' ? basename(str_replace('\\', '/', $path)) : '';
+            if ($filename !== '' && preg_match('/^[A-Za-z0-9._-]+$/', $filename)) {
+                $att['url'] = route('purchase_expense.attachment', $filename);
+                if (empty($att['mime'])) {
+                    $att['mime'] = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+                }
+            }
+            $out[] = $att;
+        }
+        return $out;
+    }
+
+    public function expensesAttachment($filename)
+    {
+        $safe = basename((string) $filename);
+        if ($safe === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $safe)) {
+            abort(404);
+        }
+
+        $candidates = [
+            public_path('uploads/expenses/' . $safe),
+            base_path('uploads/expenses/' . $safe),
+            storage_path('app/public/uploads/expenses/' . $safe),
+        ];
+
+        $fullPath = null;
+        foreach ($candidates as $candidate) {
+            if (is_file($candidate) && is_readable($candidate)) {
+                $fullPath = $candidate;
+                break;
+            }
+        }
+
+        if (!$fullPath) {
+            abort(404);
+        }
+
+        return response()->file($fullPath, [
+            'Content-Disposition' => 'inline; filename="' . $safe . '"',
+            'Cache-Control' => 'private, max-age=3600',
+        ]);
     }
 
     public function expensesExport()

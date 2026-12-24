@@ -1216,14 +1216,27 @@
         renderFileList();
     };
     window.previewExpenseFile = function(url, name, mime) {
-        document.getElementById('expPreviewTitle').textContent = name || 'Receipt Preview';
+        var safeName = name || 'Receipt Preview';
+        document.getElementById('expPreviewTitle').textContent = safeName;
         document.getElementById('expPreviewOpen').href = url;
         var body = document.getElementById('expPreviewBody');
-        var ext = (mime || name.split('.').pop() || '').toLowerCase();
+        var ext = (mime || (safeName.indexOf('.') !== -1 ? safeName.split('.').pop() : '') || (url.indexOf('.') !== -1 ? url.split('?')[0].split('.').pop() : '')).toLowerCase();
         if (ext.indexOf('image/') === 0 || ['png', 'jpg', 'jpeg', 'webp', 'gif'].indexOf(ext) !== -1) body.innerHTML = '<img src="' + url + '" style="max-width:100%;max-height:70vh;border-radius:6px;">';
         else if (ext === 'application/pdf' || ext === 'pdf') body.innerHTML = '<iframe src="' + url + '" style="width:100%;height:70vh;border:none;"></iframe>';
         else body.innerHTML = '<p style="color:#475569;margin:40px 0;">Preview not available.</p><a href="' + url + '" target="_blank" class="kan-exp-btn-primary">Download File</a>';
         document.getElementById('expPreviewModal').style.display = 'flex';
+    };
+    window.previewExistingAtt = function(idx) {
+        var att = existingAttachments[idx];
+        if (!att) return;
+        var url = att.url || ('/' + (att.path || '').replace(/^\/+/, ''));
+        window.previewExpenseFile(url, att.name || 'Receipt', att.mime || '');
+    };
+    window.previewNewFile = function(idx) {
+        var f = newFiles[idx];
+        if (!f) return;
+        var blobUrl = URL.createObjectURL(f);
+        window.previewExpenseFile(blobUrl, f.name || 'Receipt', f.type || '');
     };
     window.removeExistingAtt = function(idx) {
         var att = existingAttachments[idx];
@@ -1236,17 +1249,31 @@
         var list = document.getElementById('expFileList');
         list.innerHTML = '';
         existingAttachments.forEach(function(att, idx) {
-            var url = att.url || ('/' + att.path);
             var row = document.createElement('div');
             row.className = 'kan-exp-file-item';
-            row.innerHTML = '<span class="kan-exp-file-name"><i class="bi bi-file-earmark-check" style="color:#059669;margin-right:4px;"></i>' + (att.name || 'Receipt') + '</span><div style="display:flex;gap:4px;"><button type="button" class="kan-exp-icon-btn" title="View" onclick="previewExpenseFile(\'' + url + '\',\'' + (att.name || '').replace(/'/g, "\\'") + '\',\'' + (att.mime || '') + '\')"><i class="bi bi-eye"></i></button><button type="button" class="kan-exp-icon-btn del" title="Remove" onclick="removeExistingAtt(' + idx + ')"><i class="bi bi-trash"></i></button></div>';
+            var label = document.createElement('span');
+            label.className = 'kan-exp-file-name';
+            label.innerHTML = '<i class="bi bi-file-earmark-check" style="color:#059669;margin-right:4px;"></i>';
+            label.appendChild(document.createTextNode(att.name || 'Receipt'));
+            var actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:4px;';
+            actions.innerHTML = '<button type="button" class="kan-exp-icon-btn" title="View" onclick="previewExistingAtt(' + idx + ')"><i class="bi bi-eye"></i></button><button type="button" class="kan-exp-icon-btn del" title="Remove" onclick="removeExistingAtt(' + idx + ')"><i class="bi bi-trash"></i></button>';
+            row.appendChild(label);
+            row.appendChild(actions);
             list.appendChild(row);
         });
         newFiles.forEach(function(f, idx) {
-            var blobUrl = URL.createObjectURL(f);
             var row = document.createElement('div');
             row.className = 'kan-exp-file-item';
-            row.innerHTML = '<span class="kan-exp-file-name"><i class="bi bi-file-earmark-arrow-up" style="color:#2563EB;margin-right:4px;"></i>' + f.name + '</span><div style="display:flex;gap:4px;"><button type="button" class="kan-exp-icon-btn" title="View" onclick="previewExpenseFile(\'' + blobUrl + '\',\'' + f.name.replace(/'/g, "\\'") + '\',\'' + (f.type || '') + '\')"><i class="bi bi-eye"></i></button><button type="button" class="kan-exp-icon-btn del" title="Remove" onclick="removeNewFile(' + idx + ')"><i class="bi bi-trash"></i></button></div>';
+            var label = document.createElement('span');
+            label.className = 'kan-exp-file-name';
+            label.innerHTML = '<i class="bi bi-file-earmark-arrow-up" style="color:#2563EB;margin-right:4px;"></i>';
+            label.appendChild(document.createTextNode(f.name || 'Receipt'));
+            var actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:4px;';
+            actions.innerHTML = '<button type="button" class="kan-exp-icon-btn" title="View" onclick="previewNewFile(' + idx + ')"><i class="bi bi-eye"></i></button><button type="button" class="kan-exp-icon-btn del" title="Remove" onclick="removeNewFile(' + idx + ')"><i class="bi bi-trash"></i></button>';
+            row.appendChild(label);
+            row.appendChild(actions);
             list.appendChild(row);
         });
     }

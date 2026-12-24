@@ -229,7 +229,13 @@
                         <td style="color: #475569;">{{ $ex->paid_through }}</td>
                         <td style="text-align: center;">
                             @if(count($ex->attachments) > 0)
-                                <a href="javascript:void(0)" onclick="previewExpAtt('{{ asset($ex->attachments[0]['path']) }}', '{{ addslashes($ex->attachments[0]['name']) }}', '{{ $ex->attachments[0]['mime'] ?? '' }}')" style="color: #2563EB; font-size: 14px;" title="View receipt ({{ count($ex->attachments) }})">
+                                @php
+                                    $firstAtt = $ex->attachments[0];
+                                    $firstAttUrl = $firstAtt['url'] ?? route('purchase_expense.attachment', basename((string) ($firstAtt['path'] ?? '')));
+                                    $firstAttName = $firstAtt['name'] ?? 'Receipt';
+                                    $firstAttMime = $firstAtt['mime'] ?? '';
+                                @endphp
+                                <a href="javascript:void(0)" data-url="{{ $firstAttUrl }}" data-name="{{ $firstAttName }}" data-mime="{{ $firstAttMime }}" onclick="previewExpAtt(this.getAttribute('data-url'), this.getAttribute('data-name'), this.getAttribute('data-mime'))" style="color: #2563EB; font-size: 14px;" title="View receipt ({{ count($ex->attachments) }})">
                                     <i class="bi bi-eye"></i>
                                 </a>
                             @else
@@ -307,10 +313,10 @@
         document.getElementById('expIdxPreviewTitle').textContent = name || 'Receipt Preview';
         document.getElementById('expIdxPreviewDownload').href = url;
         var body = document.getElementById('expIdxPreviewBody');
-        var ext = (mime || url.split('.').pop() || '').toLowerCase();
-        if (['png', 'jpg', 'jpeg', 'webp', 'gif'].indexOf(ext) !== -1) {
+        var ext = (mime || (name && name.indexOf('.') !== -1 ? name.split('.').pop() : '') || (url.indexOf('.') !== -1 ? url.split('?')[0].split('.').pop() : '')).toLowerCase();
+        if (ext.indexOf('image/') === 0 || ['png', 'jpg', 'jpeg', 'webp', 'gif'].indexOf(ext) !== -1) {
             body.innerHTML = '<img src="' + url + '" style="max-width:100%; max-height:70vh; border-radius:6px;">';
-        } else if (ext === 'pdf') {
+        } else if (ext === 'application/pdf' || ext === 'pdf') {
             body.innerHTML = '<iframe src="' + url + '" style="width:100%; height:70vh; border:none;"></iframe>';
         } else {
             body.innerHTML = '<p style="color:#475569; margin:40px 0;">Preview not available for this file type.</p><a href="' + url + '" target="_blank" class="kan-btn-primary-action" style="text-decoration:none;">Download File</a>';

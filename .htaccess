@@ -4,6 +4,9 @@
     # Automatically route /images requests to /public/images
     RewriteRule ^images/(.*)$ public/images/$1 [L]
 
+    # Route expense attachment uploads to /public/uploads/expenses on root-served hosts
+    RewriteRule ^uploads/expenses/(.*)$ public/uploads/expenses/$1 [L]
+
     # Match the local ERP router for the existing Integration UI assets only.
     # Keep Blade URLs stable; never expose arbitrary project or private files.
     RewriteRule ^(kan-einvoice/(einvoice\.css|settings\.js|kan-einvoice-navigation-v4\.css)|kan-eway/(eway\.css|eway\.js)|kan-residency/(workspace\.css|workspace\.js))$ public/$1 [L]
