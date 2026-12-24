@@ -75,12 +75,20 @@ Route::get('/warehouse/search', 'WareHouseController@index')->name('warehouse.se
 
 Route::prefix('account')->group(function() {
 
-    //Expenses
-    Route::get('/expenses/index', 'ExpenseController@index')->name('expenses.index');
-    Route::get('/expenses/create', 'ExpenseController@create')->name('expenses.create');
-    Route::get('/expenses/{id}/edit', 'ExpenseController@edit')->name('expenses.edit');
-    Route::post('/expenses/{id}/update', 'ExpenseController@update')->name('expenses.update');
-    Route::post('/expenses/store', 'ExpenseController@store')->name('expenses.store');
-    Route::get('/expenses/{id}/destroy', 'ExpenseController@destroy')->name('expenses.destroy');
+    // Redirect legacy Expenses URLs to the new Purchase Expenses module
+    Route::get('/expenses/index', function () { return redirect()->route('purchase_expense.index'); })->name('expenses.index');
+    Route::get('/expenses/create', function () { return redirect()->route('purchase_expense.create'); })->name('expenses.create');
+    Route::get('/expenses/{id}/edit', function ($id) { return redirect()->route('purchase_expense.index'); })->name('expenses.edit');
+    Route::post('/expenses/{id}/update', function () { return redirect()->route('purchase_expense.index'); })->name('expenses.update');
+    Route::post('/expenses/store', function () { return redirect()->route('purchase_expense.index'); })->name('expenses.store');
+    Route::get('/expenses/{id}/destroy', function () { return redirect()->route('purchase_expense.index'); })->name('expenses.destroy');
+
+    // Legacy Expenses (renamed & preserved, not linked in UI)
+    Route::get('/legacy-expenses/index', 'ExpenseController@index')->name('legacy.expenses.index');
+    Route::get('/legacy-expenses/create', 'ExpenseController@create')->name('legacy.expenses.create');
+    Route::get('/legacy-expenses/{id}/edit', 'ExpenseController@edit')->name('legacy.expenses.edit');
+    Route::post('/legacy-expenses/{id}/update', 'ExpenseController@update')->name('legacy.expenses.update');
+    Route::post('/legacy-expenses/store', 'ExpenseController@store')->name('legacy.expenses.store');
+    Route::get('/legacy-expenses/{id}/destroy', 'ExpenseController@destroy')->name('legacy.expenses.destroy');
     
 });
