@@ -6,6 +6,7 @@ use App\Kan\Finance\Context;
 use App\Kan\Finance\Reports;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Carbon\Carbon;
@@ -46,6 +47,11 @@ class KanFinanceController extends Controller
     public function screen(Request $request,$company,$page)
     {
         $ctx=new Context($company);$ctx->require('read');
+        foreach(['kf_books','kf_accounts','kf_periods','kf_journals','kf_lines','kf_documents','kf_settlements'] as $table){
+            if(!Schema::hasTable($table)){
+                return response()->view('kan_finance.error',['ctx'=>$ctx,'message'=>'Complete Finance V1 database setup first (run pending migrations on live).'],503);
+            }
+        }
         try{
             $f=$this->filters($request,$ctx,$page);
             $book=DB::table('kf_books')->where('company',$company)->first();

@@ -645,6 +645,16 @@
             return false;
         }
 
+        // KAN-FINANCE-V1: Finance modules inline scoped CSS/JS and JSON data islands; require full page load.
+        if (anchor) {
+            var kanFinTarget = (anchor.pathname || '').toLowerCase();
+            var kanFinCurrent = window.location.pathname.toLowerCase();
+            if (kanFinTarget.indexOf('/kan/finance') !== -1 || kanFinTarget.indexOf('/kan/reports/finance') !== -1 || kanFinTarget.indexOf('/kan/reports/analysis') !== -1 ||
+                kanFinCurrent.indexOf('/kan/finance') !== -1 || kanFinCurrent.indexOf('/kan/reports/finance') !== -1 || kanFinCurrent.indexOf('/kan/reports/analysis') !== -1) {
+                return false;
+            }
+        }
+
         if (!anchor || !anchor.href) return false;
         if (anchor.target && anchor.target !== '_self') return false;
         if (anchor.hasAttribute('download')) return false;
