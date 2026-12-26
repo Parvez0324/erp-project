@@ -20,8 +20,13 @@ return [
   ),
 ),
     'memberships' => array (
-  1 => 
-  array (
+  1 => array (
+    'kan-industries' => 'admin',
+  ),
+  2 => array (
+    'kan-industries' => 'admin',
+  ),
+  4 => array (
     'kan-industries' => 'admin',
   ),
 ),

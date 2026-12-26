@@ -199,7 +199,15 @@
                 $kanFinanceCompanies = (array) config('kan_finance.companies', []);
                 $kanFinanceAllowed = [];
                 if (config('kan_finance.enabled', false) && auth()->check() && Route::has('kan.finance.screen')) {
-                    foreach ((array) config('kan_finance.memberships.'.auth()->id(), []) as $kanCompanyKey => $kanCompanyRole) {
+                    $kanFinanceMembers = (array) config('kan_finance.memberships.'.auth()->id(), []);
+                    if ((int) (auth()->user()->role_id ?? 0) === 1) {
+                        foreach ($kanFinanceCompanies as $kanCk => $kanCc) {
+                            if (is_array($kanCc) && !isset($kanFinanceMembers[$kanCk])) {
+                                $kanFinanceMembers[$kanCk] = 'admin';
+                            }
+                        }
+                    }
+                    foreach ($kanFinanceMembers as $kanCompanyKey => $kanCompanyRole) {
                         if (isset($kanFinanceCompanies[$kanCompanyKey])
                             && is_array($kanFinanceCompanies[$kanCompanyKey])
                             && preg_match('/^[a-zA-Z0-9_-]{1,64}$/D', (string) $kanCompanyKey)

@@ -8,7 +8,16 @@ class Context
     public static function memberships()
     {
         abort_unless(config('kan_finance.enabled') && Auth::check(),403);
-        return (array) config('kan_finance.memberships.'.Auth::id(),[]);
+        $user = Auth::user();
+        $members = (array) config('kan_finance.memberships.'.$user->id,[]);
+        if ((int)($user->role_id ?? 0) === 1) {
+            foreach ((array) config('kan_finance.companies',[]) as $key => $cfg) {
+                if (is_array($cfg) && !isset($members[$key])) {
+                    $members[$key] = 'admin';
+                }
+            }
+        }
+        return $members;
     }
     public function __construct($company)
     {
