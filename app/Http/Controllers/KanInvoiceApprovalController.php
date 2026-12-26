@@ -11,7 +11,6 @@ class KanInvoiceApprovalController extends Controller
     public function settings()
     {
         Access::adminOnly();$this->ready();
-        if(\App\Kan\Workflow\Policy::active()) return redirect()->route('kan.workflow.settings',['module'=>'sales_invoices']); // KAN_WORKFLOW_CENTRAL_SETTINGS
         $policy=Approval::policy();
         $levels=json_decode($policy->levels,true);$users=User::where('is_active',1)->orderBy('name')->get(['id','name','email']);
         return view('kan_einvoice.approval_settings',compact('policy','levels','users'));
@@ -19,9 +18,6 @@ class KanInvoiceApprovalController extends Controller
     public function saveSettings(Request $r)
     {
         Access::adminOnly();$this->ready();
-        if(\Illuminate\Support\Facades\Schema::hasTable('kan_workflow_policies') && (\App\Kan\Workflow\Policy::active() || (int)\App\Kan\Workflow\Policy::get('sales_invoices')->version>1)) {
-            return redirect()->route('kan.workflow.settings',['module'=>'sales_invoices'])->withErrors(['workflow'=>'Save approval policy through centralized Settings.']);
-        }
         $x=$r->validate(['enabled'=>'required|boolean','allow_self'=>'required|boolean','levels'=>'nullable|array|max:10','levels.*'=>'required|integer|min:1']);
         Approval::savePolicy((bool)$x['enabled'],(bool)$x['allow_self'],$x['levels']??[],auth()->id());
         return redirect()->route('kan.approvals.settings')->with('notice','Approval policy saved. Earlier requests retain their assigned levels.');
